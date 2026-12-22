@@ -32,7 +32,7 @@ The LAB audit status (`SUPPORTED_SCOPE`, `QUALIFIED`, `SOURCE_GAP`, `WITHHELD`) 
 
 | Shared question | Claims that intersect | Resolution for Ancestry Health |
 |---|---|---|
-| BMI action thresholds vs personal target weight | ANC-001/002/024/025/027; LAB-040/041 | Guidelines support group-level *screening* at specified contexts; they do **not** validate ancestry-weight equations or lab-based target recalculation. Existing formula issues remain open in [Issue #2](https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight/issues/2). |
+| BMI action thresholds vs personal target weight | ANC-001/002/024/025/027; LAB-040/041 | Guidelines support group-level *screening* at specified contexts; they do **not** validate ancestry-weight equations or lab-based target recalculation. Existing formula issues remain open in [Issue #2](https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/issues/2). |
 | Diabetes family history vs diagnosis | NUT-001/002/012; ANC screening profiles; LAB-001–007, LAB-037 | Record parent/sibling history, diagnosed condition and measured lab independently. No diabetes cap based on inferred disease or one value. |
 | A1c assay validity and ancestry | LAB-001/006/031/032; ANC subgroup context | Confirm *known* variant/turnover and assay method; ancestry is not an Hb-variant test or A1c correction factor. |
 | Lipids, inherited dyslipidemia and diet | LAB-008–014/033/041; NUT-003/015/016; PGX-014/015 | Lipid diet guidance can be broad; genotype cannot be inferred, and high LDL or measured Lp(a) should not trigger consumer medication or genetic advice. |

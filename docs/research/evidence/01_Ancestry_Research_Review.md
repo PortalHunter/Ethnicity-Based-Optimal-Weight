@@ -3,7 +3,7 @@
 **Research Team:** 1 (ancestry and population specificity)  
 **Version:** 1.0, 1 November 2026  
 **Project:** Ancestry-Adjusted Optimal Body Weight & Nutrition Calculator  
-**Existing implementation inspected:** [`optimal_body_weight_calculator-9.html`](https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight/blob/main/optimal_body_weight_calculator-9.html)  
+**Existing implementation inspected:** [`optimal_body_weight_calculator-9.html`](https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/blob/main/optimal_body_weight_calculator-9.html)  
 **Important limitation:** This is a targeted critical evidence review, **not** a registered exhaustive systematic review. No original individual-level data were analyzed and no thresholds were newly derived.
 
 ## Executive conclusion

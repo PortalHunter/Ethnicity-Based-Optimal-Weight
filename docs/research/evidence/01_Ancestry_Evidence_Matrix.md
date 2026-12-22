@@ -410,7 +410,7 @@
 - `outcome`: Computed overweight/obesity thresholds and weight bands
 - `effect_estimate_and_uncertainty`: Formula in current source: weighted interpolation; e.g. 50% produces overweight 24.0 and obesity 28.8; no observational effect estimate or trial
 - `study_design`: Source-code audit (lines ~3038–3068), compared with mixed-background guideline gap
-- `source_doi_pmid_or_url`: https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight/blob/main/optimal_body_weight_calculator-9.html ; https://doi.org/10.2337/doci26-0003
+- `source_doi_pmid_or_url`: https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/blob/main/optimal_body_weight_calculator-9.html ; https://doi.org/10.2337/doci26-0003
 - `evidence_grade`: D—unsourced model construct
 - `clinical_status`: insufficient
 - `limitations`: Ethnicity labels overlap and genetic percentages are not screening-rule effect sizes; no calibration, calibration slope or transportability; ADA does not recommend blending.
@@ -427,7 +427,7 @@
 - `outcome`: Suggested personal weight ceiling
 - `effect_estimate_and_uncertainty`: Code uses 22.0 for Asian-derived buffer, scaled by ancestry percentage, and cap at 21.9 for 100% Asian before family-history check; no validated effect/CI
 - `study_design`: Source-code audit (lines ~3194–3245 and 3424–3428)
-- `source_doi_pmid_or_url`: https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight/blob/main/optimal_body_weight_calculator-9.html ; https://doi.org/10.1016/S0140-6736(03)15268-3
+- `source_doi_pmid_or_url`: https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/blob/main/optimal_body_weight_calculator-9.html ; https://doi.org/10.1016/S0140-6736(03)15268-3
 - `evidence_grade`: D—unsupported translation of population association to individual prescription
 - `clinical_status`: insufficient
 - `limitations`: WHO 2004 risk continuum is NOT a validated treatment target; automatic cap can suggest unnecessarily low weight; no clinical outcome trial.
@@ -461,7 +461,7 @@
 - `outcome`: Proposed optimal weight band
 - `effect_estimate_and_uncertainty`: No validated ancestry-specific calibration or clinical outcome effect reported for this combination
 - `study_design`: Source-code audit (lines ~3154–3192); classic formula review
-- `source_doi_pmid_or_url`: https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight/blob/main/optimal_body_weight_calculator-9.html ; https://pmc.ncbi.nlm.nih.gov/articles/PMC4841935/
+- `source_doi_pmid_or_url`: https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/blob/main/optimal_body_weight_calculator-9.html ; https://pmc.ncbi.nlm.nih.gov/articles/PMC4841935/
 - `evidence_grade`: D—legacy heuristic not proven to identify metabolic optimum
 - `clinical_status`: insufficient
 - `limitations`: Formulas were developed for other purposes incl. drug dosing; untested waist/ancestry interaction; subjective false precision.
@@ -488,4 +488,4 @@
 
 ## Source and audit notes
 
-Direct calculator review: [optimal_body_weight_calculator-9.html](https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight/blob/main/optimal_body_weight_calculator-9.html). Literature identifiers are canonical DOI/PMID/official guideline URLs as individually stated; this matrix does not imply full systematic-search completeness. All listed sample sizes and intervals are study-specific and cannot be pooled naïvely.
+Direct calculator review: [optimal_body_weight_calculator-9.html](https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/blob/main/optimal_body_weight_calculator-9.html). Literature identifiers are canonical DOI/PMID/official guideline URLs as individually stated; this matrix does not imply full systematic-search completeness. All listed sample sizes and intervals are study-specific and cannot be pooled naïvely.

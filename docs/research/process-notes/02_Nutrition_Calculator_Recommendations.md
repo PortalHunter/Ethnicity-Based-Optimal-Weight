@@ -122,7 +122,7 @@ IF variant=FTO_or_AMY1_or_FADS2_or_APOA2 AND no_validated_treatment_interaction
 
 ## References
 
-- PortalHunter. optimal_body_weight_calculator-9.html, main branch, inspected 2026-11-01. https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight/blob/main/optimal_body_weight_calculator-9.html
+- PortalHunter. optimal_body_weight_calculator-9.html, main branch, inspected 2026-11-01. https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/blob/main/optimal_body_weight_calculator-9.html
 - American Diabetes Association. Standards of Care in Diabetes—2026, section 5. DOI: 10.2337/dc26-S005. https://doi.org/10.2337/dc26-S005
 - ACC/AHA et al. 2026 guideline on management of dyslipidemia. DOI: 10.1161/CIR.0000000000001423. https://doi.org/10.1161/CIR.0000000000001423
 - 2026 ACC/AHA dyslipidemia guideline, FH testing and cascade screening. DOI: 10.1161/CIR.0000000000001423. https://www.ahajournals.org/doi/10.1161/CIR.0000000000001423

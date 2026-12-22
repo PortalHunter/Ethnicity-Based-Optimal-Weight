@@ -35,8 +35,15 @@ test('summary shows frame, cut-off, limits and mixed-ancestry basis; ranges unch
     const value = () => txt('#quickRange .value');
 
     // 1. Baseline: nothing limited
-    await fill(); await calc();
+    await fill();
+    // Dual-band callout is visible above the fold before calculation.
+    assert.equal(await page.$eval('#dualBandHero', e => getComputedStyle(e).display !== 'none'), true);
+    assert.match(await txt('#dualBandHero'), /Guideline Screening Band/);
+    assert.match(await txt('#dualBandHero'), /Exploratory Frame Heuristic/);
+    await calc();
     assert.equal(await value(), '155-166 lb (70.0-75.5 kg)');
+    assert.match(await txt('#quickRange #dualBandBadge'), /WHO\/NICE\/ADA/);
+    assert.match(await txt('#quickRange #dualBandBadge'), /Grant\/MetLife/);
     assert.match(await txt('#basisFrame'), /Frame size: Medium, from your wrist \(height ÷ wrist = 10\.00\)/);
     assert.match(await txt('#basisCutoff'), /healthy BMI 18\.5 to 24\.9, from the WHO international cut-offs/);
     assert.match(await txt('#basisLimit'), /No cut-off limited this range/);

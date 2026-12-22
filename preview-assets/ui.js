@@ -520,6 +520,9 @@
       edge ? fmtEdge(selected.highKg, 'floor', v.heightCm, unit) : fmtRange(selected.lowKg, selected.highKg, unit);
     var quick = '<div class="primary-result" id="quickRange"><p class="eyebrow">Experimental range estimate</p><div class="value">' + primaryLabel + '</div>' +
       '<p class="range-answer" id="rangeAnswer">Your current weight updates the BMI shown below. Your estimated range can stay the same. Waist and age update the notes, not the range.</p>' +
+      '<div class="dual-band-badge" id="dualBandBadge" role="note" aria-label="Guideline Screening Band vs. Exploratory Frame Heuristic">' +
+      '<div class="band-row band-guideline"><span class="band-pill band-pill-guideline">Guideline Screening Band</span><span><strong>Guideline BMI / Waist Band:</strong> ' + fmtRange(r.band.lowKg, r.band.highKg, unit) + ' <span class="band-note">(established WHO/NICE/ADA population screening thresholds)</span></span></div>' +
+      '<div class="band-row band-heuristic"><span class="band-pill band-pill-heuristic">Exploratory Frame Heuristic</span><span><strong>Frame-Adjusted Sub-Range:</strong> ' + primaryLabel + ' <span class="band-note">(exploratory skeletal heuristic from Grant/MetLife + classic IBW overlap \u2014 not established metabolic/energetic research)</span></span></div></div>' +
       '<div class="metrics"><div class="metric"><small>BMI-based screening reference</small><strong>' + fmtRange(r.band.lowKg, r.band.highKg, unit) + '</strong></div>' +
       '<div class="metric"><small>Current BMI · ' + esc(r.bmiClass.label) + '</small><strong>' + r.bmiClass.bmiShown.toFixed(1) + ' kg/m²</strong></div></div>' +
       '<details class="calc-basis" id="calcBasis"' + (calcBasisOpen ? ' open' : '') + '><summary>How was this calculated?</summary>' + rangeBasisHtml(r, v, unit, ceiling ? selected.highKg : null) + '</details>' +

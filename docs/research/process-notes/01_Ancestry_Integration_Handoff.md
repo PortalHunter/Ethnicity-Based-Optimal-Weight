@@ -3,7 +3,7 @@
 **Version:** 1.0 | **Prepared:** 2026-11-01  
 **Scope:** Team 1 reports population/ancestry and metabolic-risk findings; **no endorsement or decision by Teams 2/3 is presumed**.  
 **Source of truth for claim records:** `01_Ancestry_Evidence_Matrix.md` (ANC-001 through ANC-028).  
-**Current calculator:** [repository HTML source](https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight/blob/main/optimal_body_weight_calculator-9.html). No modifications were made.
+**Current calculator:** [repository HTML source](https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/blob/main/optimal_body_weight_calculator-9.html). No modifications were made.
 
 ## 1. Executive handoff
 

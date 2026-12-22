@@ -3,8 +3,8 @@
 **Project:** Ancestry-Adjusted Optimal Body Weight & Nutrition Calculator  
 **Evidence cut-off:** 1 November 2026  
 **Status:** Research synthesis; **not** an implementation specification or medical advice  
-**Repository reviewed:** https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight  
-**Calculator reviewed:** https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight/blob/main/optimal_body_weight_calculator-9.html
+**Repository reviewed:** https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight  
+**Calculator reviewed:** https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/blob/main/optimal_body_weight_calculator-9.html
 
 ## Executive conclusion
 
