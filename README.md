@@ -5,7 +5,7 @@ It runs entirely in your browser. Nothing you type is sent anywhere.
 
 An optional **Lab Results & Nutrition Guidance** section lets you enter values from your own laboratory report, including units and the lab's high/low/critical flag when supplied. It offers source-linked explanations, practical questions for your clinician and general food-pattern examples where supported. Reported eGFR and urine ACR receive kidney-context notes only; unsupported tests receive no invented interpretation. **Lab entries never change the weight estimate or make diagnoses.** The optional section also contains a **separate, expandable diet-research comparison** (Mediterranean, DASH, Portfolio, lower-carb, keto, plant-forward and time-restricted eating), including study findings, limitations and safety cautions. Source-linked comparisons may be shown for selected reported high lab flags **only when no safety suppression is active**; they are prompts for discussion with a doctor or dietitian, never an individually prescribed eating plan. The evidence scope and limitations are documented in [Lab Education](docs/LAB_EDUCATION.md) and the [diet-pattern review](docs/research/DIET_PATTERN_EVIDENCE_2026-11-04.md).
 
-**[Open the calculator](https://portalhunter.github.io/Ethnicy-Based-Optimal-Weight/)**
+**[Open the calculator](https://portalhunter.github.io/Ethnicity-Based-Optimal-Weight/)**
 
 ## How it works
 
