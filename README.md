@@ -5,7 +5,19 @@ It runs entirely in your browser. Nothing you type is sent anywhere.
 
 An optional **Lab Results & Nutrition Guidance** section lets you enter values from your own laboratory report, including units and the lab's high/low/critical flag when supplied. It offers source-linked explanations, practical questions for your clinician and general food-pattern examples where supported. Reported eGFR and urine ACR receive kidney-context notes only; unsupported tests receive no invented interpretation. **Lab entries never change the weight estimate or make diagnoses.** The optional section also contains a **separate, expandable diet-research comparison** (Mediterranean, DASH, Portfolio, lower-carb, keto, plant-forward and time-restricted eating), including study findings, limitations and safety cautions. Source-linked comparisons may be shown for selected reported high lab flags **only when no safety suppression is active**; they are prompts for discussion with a doctor or dietitian, never an individually prescribed eating plan. The evidence scope and limitations are documented in [Lab Education](docs/LAB_EDUCATION.md) and the [diet-pattern review](docs/research/DIET_PATTERN_EVIDENCE_2026-11-04.md).
 
-**[Open the calculator](https://portalhunter.github.io/Ethnicy-Based-Optimal-Weight/)**
+**[Open the calculator](https://portalhunter.github.io/Ethnicity-Based-Optimal-Weight/)**
+
+## Contribute research, corrections, or ideas
+
+**Ancestry Health welcomes scientific and community scrutiny.** Clinicians, registered dietitians, researchers, pharmacists, geneticists, statisticians, software developers, students, and the public can submit relevant studies, point out limitations, challenge existing claims, improve accessibility, or propose additional educational modules. No credentials are required to submit a question or correction.
+
+- **[Submit a scientific study or guideline](https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight/issues/new?template=01-scientific-evidence.md)** — including contrary or negative findings.
+- **[Question or correct a health claim](https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight/issues/new?template=02-evidence-correction.md)** — evidence-based criticism is especially welcome.
+- **[Propose a new module](https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight/issues/new?template=03-module-proposal.md)** — extensions are welcome when they support the educational mission.
+- **[Share general or accessibility feedback](https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight/issues/new?template=04-general-feedback.md)** — help make the project clearer and more inclusive.
+- **[Browse and discuss open issues](https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight/issues)** or contribute code/documentation through a pull request.
+
+See the [scientific contribution and review policy](docs/SCIENTIFIC_CONTRIBUTIONS.md) and [contributor guide](CONTRIBUTING.md). Submissions are evaluated for evidence quality, uncertainty, safety, scope and copyright, not accepted automatically. Research contributions do not authorize clinical advice, medication decisions or unvalidated changes to weight calculations. **Please do not post real patient records or genomic data in public issues.**
 
 ## How it works
 
