@@ -6,11 +6,11 @@ This is a free, open-source **educational** project. It is not a diagnostic, pre
 
 ## How to participate
 
-1. **Share a source or original research:** [Submit scientific evidence](https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight/issues/new?template=01-scientific-evidence.md). Published papers, guidelines, replications, negative results and well-labeled preprints are welcome.
-2. **Challenge a claim:** [Question or correct scientific evidence](https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight/issues/new?template=02-evidence-correction.md). Cite the exact statement or method when possible. Corrections, contradictions and retractions are highly valued.
-3. **Suggest a new module:** [Propose an additional module](https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight/issues/new?template=03-module-proposal.md). New scope is welcome if connected to the mission and feasible to explain safely.
-4. **Improve accessibility or usability:** [Share feedback](https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight/issues/new?template=04-general-feedback.md).
-5. **Contribute text, tests or code:** Open a [pull request](https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight/pulls) following [CONTRIBUTING.md](../CONTRIBUTING.md), or first open an issue to discuss a larger change. GitHub issues and pull requests support public threaded comments.
+1. **Share a source or original research:** [Submit scientific evidence](https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/issues/new?template=01-scientific-evidence.md). Published papers, guidelines, replications, negative results and well-labeled preprints are welcome.
+2. **Challenge a claim:** [Question or correct scientific evidence](https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/issues/new?template=02-evidence-correction.md). Cite the exact statement or method when possible. Corrections, contradictions and retractions are highly valued.
+3. **Suggest a new module:** [Propose an additional module](https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/issues/new?template=03-module-proposal.md). New scope is welcome if connected to the mission and feasible to explain safely.
+4. **Improve accessibility or usability:** [Share feedback](https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/issues/new?template=04-general-feedback.md).
+5. **Contribute text, tests or code:** Open a [pull request](https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/pulls) following [CONTRIBUTING.md](../CONTRIBUTING.md), or first open an issue to discuss a larger change. GitHub issues and pull requests support public threaded comments.
 
 All submissions are public. Never include identifiable patient histories, medical records, raw DNA files or other private medical information. Use published aggregate findings or synthetic test cases. Security vulnerabilities should follow [SECURITY.md](../SECURITY.md), not a public issue.
 

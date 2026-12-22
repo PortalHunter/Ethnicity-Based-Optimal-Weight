@@ -95,7 +95,7 @@ The central evidence registry uses these exact keys for each claim: `claim_id`, 
 
 ## High-priority shared sources
 
-- PortalHunter. optimal_body_weight_calculator-9.html, main branch, inspected 2026-11-01. https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight/blob/main/optimal_body_weight_calculator-9.html
+- PortalHunter. optimal_body_weight_calculator-9.html, main branch, inspected 2026-11-01. https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/blob/main/optimal_body_weight_calculator-9.html
 - American Diabetes Association. Standards of Care in Diabetes—2026, section 5. DOI: 10.2337/dc26-S005. https://doi.org/10.2337/dc26-S005
 - ACC/AHA et al. 2026 guideline on management of dyslipidemia. DOI: 10.1161/CIR.0000000000001423. https://doi.org/10.1161/CIR.0000000000001423
 - EASL Clinical Practice Guidelines on haemochromatosis. J Hepatol. 2022;77:479–502. DOI: 10.1016/j.jhep.2022.03.033; PMID: 35662478. https://pubmed.ncbi.nlm.nih.gov/35662478/

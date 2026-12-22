@@ -75,6 +75,6 @@ A future proposed change is **approved for clinically framed outputs only if**: 
 
 ## Audit trace and references
 
-- Existing calculator inspected: [HTML source](https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight/blob/main/optimal_body_weight_calculator-9.html); ancestry mapping around source lines 2605–2650, mixed cutoff logic ~3038–3068, frame estimate ~3154–3192, BMI-22 buffer ~3194–3245, ADA waist logic ~3262–3321, final calculation ~3386–3453.
+- Existing calculator inspected: [HTML source](https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/blob/main/optimal_body_weight_calculator-9.html); ancestry mapping around source lines 2605–2650, mixed cutoff logic ~3038–3068, frame estimate ~3154–3192, BMI-22 buffer ~3194–3245, ADA waist logic ~3262–3321, final calculation ~3386–3453.
 - [ADA 2026 obesity diagnosis](https://doi.org/10.2337/doci26-0003); [NICE NG246](https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity); [WHO 2004](https://doi.org/10.1016/S0140-6736(03)15268-3).
 - [2026 Mexico genomic ancestry association](https://doi.org/10.1016/S2468-2667(25)00305-6); [HCHS/SOL CHD waist study](https://doi.org/10.2337/dc19-1855); [SCORE2](https://doi.org/10.1093/eurheartj/ehab309).

@@ -45,6 +45,8 @@ jobs:
         run: node scripts/check-legacy-review-batch.mjs
       - name: Verify Grok dietary handoff provenance and public-use gates
         run: node scripts/check-diet-handoffs.mjs
+      - name: Enforce public/private repository boundary
+        run: node scripts/check-public-boundary.mjs
       - name: Unit and real-browser regression tests
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}

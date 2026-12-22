@@ -165,4 +165,4 @@ Reviewed `optimal_body_weight_calculator-9.html` on 2026-11-01 [REPO]. The condi
 - **DASHSALT:** Sacks et al. DASH–Sodium randomized feeding trial. N Engl J Med. 2001. PMID: 11136953. https://pubmed.ncbi.nlm.nih.gov/11136953/
 - **SAT26:** Systematic review of saturated-fat interventions in randomized trials. Ann Intern Med. 2026. DOI: 10.7326/ANNALS-25-02229; PMID: 41397264. https://pubmed.ncbi.nlm.nih.gov/41397264/
 - **AMY26:** Review: Effects of salivary amylase gene copy number on metabolic health. 2026; PMID: 42730263. https://pubmed.ncbi.nlm.nih.gov/42730263/
-- **REPO:** PortalHunter. optimal_body_weight_calculator-9.html, main branch, inspected 2026-11-01. https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight/blob/main/optimal_body_weight_calculator-9.html
+- **REPO:** PortalHunter. optimal_body_weight_calculator-9.html, main branch, inspected 2026-11-01. https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/blob/main/optimal_body_weight_calculator-9.html

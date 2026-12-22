@@ -23,7 +23,7 @@ You may copy, redistribute, translate, adapt, and otherwise reuse the covered ma
 ### Suggested attribution
 
 > Based on original educational material from **Ancestry Health** by **PortalHunter and contributors**:
-> https://github.com/PortalHunter/Ethnicy-Based-Optimal-Weight
+> https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight
 > Licensed under **CC BY 4.0**:
 > https://creativecommons.org/licenses/by/4.0/
 > Changes: [describe your changes, or state that none were made].
