@@ -34,7 +34,7 @@ jobs:
           test -x "$CHROME_PATH"
           "$CHROME_PATH" --version
       - name: HTML structure validation
-        run: npx --yes html-validate@11.17.0 --config .htmlvalidate.json optimal_body_weight_calculator-9.html research-preview.html index.html bridge/index.html
+        run: npx --yes html-validate@11.17.0 --config .htmlvalidate.json optimal_body_weight_calculator-9.html research-preview.html index.html bridge/index.html atlas/index.html
       - name: JavaScript syntax and linting
         run: |
           node scripts/lint-inline.mjs

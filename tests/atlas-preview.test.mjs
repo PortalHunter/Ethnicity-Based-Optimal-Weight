@@ -1,0 +1,658 @@
+// Data integrity, boundary-cleanliness, and real-browser E2E smoke tests for /atlas/.
+// Uses puppeteer-core when installed (GitHub Actions CI), or falls back to a minimal
+// built-in Chrome DevTools Protocol WebSocket client when running locally without node_modules.
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import http from 'node:http';
+import { tmpdir } from 'node:os';
+import { extname, join, relative, resolve, sep } from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
+
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
+const BASE_PREFIX = '/Ethnicity-Based-Optimal-Weight';
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.csv': 'text/csv; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.md': 'text/markdown; charset=utf-8',
+};
+
+const context = vm.createContext({});
+vm.runInContext(readFileSync(new URL('../atlas/data.js', import.meta.url), 'utf8'), context);
+const projection = JSON.parse(JSON.stringify(context.AtlasData));
+vm.runInContext(readFileSync(new URL('../atlas/globe-data.js', import.meta.url), 'utf8'), context);
+const globe = context.AtlasGlobeData;
+const journalsPayload = JSON.parse(readFileSync(new URL('../atlas/journals.json', import.meta.url), 'utf8'));
+
+function publicHttps(value) {
+  const url = new URL(value);
+  assert.equal(url.protocol, 'https:', `Expected HTTPS URL: ${value}`);
+  assert.equal(url.username + url.password, '', `Unexpected URL credentials: ${value}`);
+  for (const field of url.searchParams.keys()) {
+    assert.doesNotMatch(field, /^(token|access_token|password|api_key|sessionid|signature)$/i);
+  }
+}
+
+test('Atlas exports only reviewed directory fields and public citation links', () => {
+  const { areas, institutions, types, conditions } = projection;
+  const known = new Set(areas.map(({ code }) => code));
+  assert.equal(institutions.length, 661);
+  assert.equal(new Set(institutions.map(({ id }) => id)).size, institutions.length);
+  assert.equal(Object.keys(types).length, 9);
+  for (const item of institutions) {
+    assert.deepEqual(Object.keys(item).sort(), [
+      'checked', 'conditions', 'id', 'local', 'name', 'places', 'source', 'status', 'type',
+    ]);
+    assert.ok(Object.hasOwn(types, item.type));
+    assert.ok(['authority', 'identity', 'publication', 'network'].includes(item.status));
+    assert.ok(!item.name.includes('translated_by_reviewer'), item.id);
+    publicHttps(item.source);
+    for (const place of item.places) {
+      assert.ok(known.has(place.code));
+      publicHttps(place.source);
+    }
+    for (const [condition, items] of Object.entries(item.conditions)) {
+      assert.ok(Object.hasOwn(conditions, condition));
+      for (const link of items) {
+        assert.deepEqual(Object.keys(link).sort(), ['evidence', 'source']);
+        assert.ok(['S1', 'S2', 'H', 'article', 'programme'].includes(link.evidence));
+        publicHttps(link.source);
+      }
+    }
+  }
+  assert.doesNotMatch(
+    JSON.stringify(projection),
+    /candidate_claim|ancestry_key|APPROVED_EDUCATIONAL|org:provisional:|translated_by_reviewer/
+  );
+});
+
+test('Atlas area coverage preserves M49 keys and distinguishes gaps', () => {
+  const { areas, coverage, conditions } = projection;
+  assert.equal(areas.length, 248);
+  const keys = areas.map(({ code }) => code);
+  assert.equal(new Set(keys).size, 248);
+  assert.equal(Object.keys(conditions).length, 7);
+  assert.ok(keys.every((code) => /^\d{3}$/.test(code)));
+  assert.ok(!keys.includes('158'));
+  assert.deepEqual(Object.keys(coverage).sort(), [...keys].sort());
+  for (const code of keys) {
+    assert.deepEqual(Object.keys(coverage[code]).sort(), Object.keys(conditions).sort());
+  }
+  assert.equal(areas.find(({ code }) => code === '010').status, 'UNKNOWN_REVIEW_NEEDED');
+  assert.equal(areas.find(({ code }) => code === '732').status, 'UNRESOLVED_CONFLICT_EXTERNAL_REVIEW');
+  assert.equal(areas.find(({ code }) => code === '260').status, 'SOURCE_SUPPORTED_DELEGATED_AUTHORITY');
+});
+
+test('Globe connections have unique identifiers, public citations and valid endpoints', () => {
+  const { nodes, edges, dots, coasts } = globe;
+  const m49 = new Set(projection.areas.map(({ code }) => code));
+  const institutions = new Set(projection.institutions.map(({ id }) => id));
+  const allowed = new Set(['authority', 'coverage', 'membership', 'cooperation', 'office', 'organization', 'research']);
+  const used = new Set();
+  const ids = new Set();
+  assert.equal(Object.keys(nodes).length, 563);
+  assert.equal(edges.length, 754);
+  assert.equal(coasts.length, 127);
+  assert.equal(dots.length, 1338);
+  let mappable = 0;
+  for (const { id, left, right, kind, source } of edges) {
+    assert.ok(!ids.has(id), id);
+    ids.add(id);
+    assert.ok(left !== right && Object.hasOwn(nodes, left) && Object.hasOwn(nodes, right), id);
+    assert.ok(allowed.has(kind), kind);
+    publicHttps(source);
+    used.add(left);
+    used.add(right);
+    if (nodes[left].position && nodes[right].position) mappable++;
+  }
+  assert.equal(mappable, 370);
+  assert.equal(edges.length - mappable, 384);
+  assert.ok(Object.keys(nodes).every((key) => used.has(key) || nodes[key].precision));
+  const position = ([lon, lat]) => {
+    assert.ok(Number.isFinite(lon) && Math.abs(lon) <= 180);
+    assert.ok(Number.isFinite(lat) && Math.abs(lat) <= 90);
+  };
+  for (const [key, node] of Object.entries(nodes)) {
+    assert.ok(!node.title.includes('translated_by_reviewer'), key);
+    if (node.position) position(node.position);
+    if (node.area) assert.ok(m49.has(node.area), key);
+    if (key.startsWith('m49:')) assert.equal(key, 'm49:' + node.area);
+    else {
+      assert.ok(institutions.has(key) || (key.startsWith('office:') && node.precision), key);
+      if (node.position) publicHttps(node.locationSource);
+      if (['site', 'street'].includes(node.precision)) {
+        assert.ok(node.address);
+        publicHttps(node.coordinateSource);
+      } else assert.equal(node.coordinateSource, undefined);
+    }
+  }
+  dots.forEach(position);
+  coasts.forEach((ring) => ring.forEach(position));
+});
+
+test('Globe shows source attribution separately from medical evidence appraisal', () => {
+  const research = globe.edges.filter((edge) => edge.kind === 'research');
+  assert.ok(research.length > 0);
+  for (const edge of research) {
+    assert.match(edge.id, /^research:pub:/);
+    assert.ok(edge.left.startsWith('B:') && edge.right.startsWith('B:'));
+    assert.notEqual(globe.nodes[edge.left].area, globe.nodes[edge.right].area);
+    assert.equal(edge.label, 'Attributed authorship in a shared research publication');
+  }
+  assert.doesNotMatch(JSON.stringify(globe.edges), /APPROVED_EDUCATIONAL|ancestry_key|candidate_claim/);
+  const indonesia = globe.edges.filter((edge) => edge.left === 'm49:360' && edge.kind === 'coverage');
+  assert.equal(indonesia.length, 1);
+  assert.equal(indonesia[0].right, 'D:WHO_WPRO');
+});
+
+test('Globe keeps health authority remit, office coverage and organizational roles distinct', () => {
+  const { nodes, edges } = globe;
+  function link(left, right, kind) {
+    assert.ok(edges.some((edge) => edge.left === left && edge.right === right && edge.kind === kind),
+      [left, right, kind].join(' '));
+  }
+  assert.equal(nodes['D:WHO'].precision, 'site');
+  assert.match(nodes['D:WHO'].address, /Avenue Appia 20/);
+  assert.equal(nodes['D:PAHO'].precision, 'street');
+  assert.deepEqual(nodes['D:PAHO'].position, nodes['D:WHO_AMRO'].position);
+  assert.notDeepEqual(nodes['D:AU'].position, nodes['D:AFRICA_CDC'].position);
+  assert.equal(nodes['D:EU'].position, null);
+  link('D:EMA', 'D:EU', 'organization');
+  link('office:africa-cdc-west', 'D:AFRICA_CDC', 'organization');
+  link('D:AFRICA_CDC', 'D:AU', 'organization');
+  link('D:WHO_MCO_BARBADOS', 'D:PAHO', 'organization');
+  link('D:PAHO', 'D:WHO_AMRO', 'organization');
+  link('D:WHO_MCO_SAMOA', 'D:WHO_WPRO', 'organization');
+  link('m49:184', 'D:WHO_MCO_SAMOA', 'office');
+  link('A:gov-360-001', 'm49:360', 'authority');
+  assert.ok(!edges.some((edge) => edge.left.startsWith('A:') && edge.right.startsWith('D:WHO')));
+});
+
+test('Distilled journals.json is valid and /atlas/ contains zero internal agent or handoff clutter', () => {
+  const m49 = new Set(projection.areas.map(({ code }) => code));
+  const instById = new Map(projection.institutions.map((item) => [item.id, item]));
+  const allowedBasis = new Set([
+    'original_english',
+    'english_translation',
+    'publisher_translation',
+    'bilingual_index_title',
+    'publisher_bilingual_title',
+  ]);
+  assert.equal(journalsPayload.schema_version, '1.0.0');
+  assert.equal(journalsPayload.journal_count, 27);
+  assert.equal(journalsPayload.journals.length, 27);
+  const seen = new Set();
+  for (const journal of journalsPayload.journals) {
+    assert.ok(!seen.has(journal.id), journal.id);
+    seen.add(journal.id);
+    const inst = instById.get(journal.id);
+    assert.ok(inst, `Missing institution for journal ${journal.id}`);
+    assert.equal(inst.type, 'journal');
+    assert.ok(m49.has(journal.publisher_area_m49), journal.publisher_area_m49);
+    assert.ok(allowedBasis.has(journal.translation_basis), journal.translation_basis);
+    publicHttps(journal.source_url);
+    if (journal.peer_review_policy_url !== null) publicHttps(journal.peer_review_policy_url);
+    if (journal.retraction_policy_url !== null) publicHttps(journal.retraction_policy_url);
+    assert.ok(!journal.name.includes('translated_by_reviewer'), journal.id);
+  }
+
+  assert.equal(existsSync(resolve(ROOT, 'docs/atlas/' + 'handoffs')), false);
+  assert.equal(existsSync(resolve(ROOT, 'atlas-preview')), false);
+
+  const officeCsv = readFileSync(new URL('../atlas/office-locations.csv', import.meta.url), 'utf8').trim();
+  const officeLines = officeCsv.split(/\r?\n/);
+  assert.equal(officeLines.length, 32);
+
+  const forbidden = [
+    'Ethni' + 'cy',
+    'docs/atlas/' + 'handoffs',
+    'translated_by_reviewer',
+    'pull/150',
+    'issues/149',
+    'Team E',
+    'hand' + 'off',
+    'PROVI' + 'SIONAL',
+    'UNRE' + 'VIEWED',
+  ];
+  const atlasDir = resolve(ROOT, 'atlas');
+  const walk = (dir) => readdirSync(dir).flatMap((name) => {
+    const full = join(dir, name);
+    return statSync(full).isDirectory() ? walk(full) : [full];
+  });
+  for (const full of walk(atlasDir)) {
+    const rel = relative(ROOT, full).split(sep).join('/');
+    const text = readFileSync(full, 'utf8');
+    for (const token of forbidden) {
+      assert.ok(!text.includes(token), `${rel} contains forbidden token: ${token}`);
+    }
+  }
+});
+
+function findChrome() {
+  const candidates = [
+    process.env.CHROME_PATH,
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Chromium.app/Contents/MacOS/Chromium',
+    '/usr/bin/google-chrome',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+  ].filter(Boolean);
+  return candidates.find(existsSync) || null;
+}
+
+function startStaticServer() {
+  const server = http.createServer((req, res) => {
+    const reqUrl = new URL(req.url || '/', 'http://127.0.0.1');
+    const pathname = decodeURIComponent(reqUrl.pathname);
+
+    if (!pathname.startsWith(BASE_PREFIX + '/') && pathname !== BASE_PREFIX) {
+      res.writeHead(404);
+      res.end('Not found');
+      return;
+    }
+    if (pathname === BASE_PREFIX) {
+      res.writeHead(302, { Location: `${BASE_PREFIX}/` });
+      res.end();
+      return;
+    }
+
+    let rel = pathname.slice(BASE_PREFIX.length + 1);
+    if (!rel || rel.endsWith('/')) rel += 'index.html';
+    const full = resolve(ROOT, rel);
+    if (!full.startsWith(resolve(ROOT))) {
+      res.writeHead(403);
+      res.end('Forbidden');
+      return;
+    }
+    if (!existsSync(full) || !statSync(full).isFile()) {
+      res.writeHead(404);
+      res.end('Not found');
+      return;
+    }
+    const mime = MIME[extname(full).toLowerCase()] || 'application/octet-stream';
+    res.writeHead(200, { 'Content-Type': mime });
+    res.end(readFileSync(full));
+  });
+
+  return new Promise((resolvePromise, reject) => {
+    server.on('error', reject);
+    server.listen(0, '127.0.0.1', () => {
+      const addr = server.address();
+      resolvePromise({ server, origin: `http://127.0.0.1:${addr.port}` });
+    });
+  });
+}
+
+async function createCdpDriver(chromePath) {
+  const profileDir = mkdtempSync(join(tmpdir(), 'atlas-cdp-'));
+  const proc = spawn(chromePath, [
+    '--headless=new',
+    '--no-sandbox',
+    '--disable-gpu',
+    '--no-first-run',
+    '--no-default-browser-check',
+    '--disable-background-networking',
+    '--user-data-dir=' + profileDir,
+    '--remote-debugging-port=0',
+    'about:blank',
+  ], { stdio: ['ignore', 'ignore', 'pipe'] });
+
+  const wsUrl = await new Promise((resolvePromise, reject) => {
+    let stderr = '';
+    const timer = setTimeout(() => reject(new Error('Timed out waiting for Chrome DevTools endpoint')), 12000);
+    proc.stderr.on('data', (chunk) => {
+      stderr += chunk.toString('utf8');
+      const m = stderr.match(/DevTools listening on (ws:\/\/[^\s]+)/);
+      if (m) {
+        clearTimeout(timer);
+        resolvePromise(m[1]);
+      }
+    });
+    proc.once('exit', (code) => {
+      clearTimeout(timer);
+      reject(new Error('Chrome exited before CDP ready with code ' + code));
+    });
+  });
+
+  const baseHttp = wsUrl.replace(/^ws:/, 'http:').replace(/\/devtools\/browser\/.*$/, '');
+  const listRes = await fetch(baseHttp + '/json/list');
+  const targets = await listRes.json();
+  const pageTarget = targets.find((t) => t.type === 'page') || targets[0];
+  if (!pageTarget?.webSocketDebuggerUrl) {
+    throw new Error('Could not find Chrome page debugging target');
+  }
+
+  const ws = new WebSocket(pageTarget.webSocketDebuggerUrl);
+  await new Promise((resolvePromise, reject) => {
+    ws.addEventListener('open', resolvePromise, { once: true });
+    ws.addEventListener('error', reject, { once: true });
+  });
+
+  let nextId = 1;
+  const pending = new Map();
+  const listeners = new Map();
+
+  ws.addEventListener('message', (event) => {
+    const msg = JSON.parse(String(event.data));
+    if (msg.id && pending.has(msg.id)) {
+      const { resolve: resFn, reject: rejFn } = pending.get(msg.id);
+      pending.delete(msg.id);
+      if (msg.error) rejFn(new Error(msg.error.message || JSON.stringify(msg.error)));
+      else resFn(msg.result);
+    } else if (msg.method && listeners.has(msg.method)) {
+      for (const fn of listeners.get(msg.method)) fn(msg.params);
+    }
+  });
+
+  function send(method, params = {}) {
+    const id = nextId++;
+    return new Promise((resolvePromise, reject) => {
+      pending.set(id, { resolve: resolvePromise, reject });
+      ws.send(JSON.stringify({ id, method, params }));
+    });
+  }
+
+  function on(method, fn) {
+    if (!listeners.has(method)) listeners.set(method, []);
+    listeners.get(method).push(fn);
+  }
+
+  await send('Page.enable');
+  await send('Runtime.enable');
+  await send('Network.enable');
+
+  const pageErrors = [];
+  const consoleErrors = [];
+  const requests = [];
+  const failedResponses = [];
+
+  on('Runtime.exceptionThrown', (params) => {
+    pageErrors.push(params.exceptionDetails?.text || 'Runtime exception');
+  });
+  on('Runtime.consoleAPICalled', (params) => {
+    if (params.type === 'error') {
+      consoleErrors.push((params.args || []).map((a) => a.value ?? a.description ?? '').join(' '));
+    }
+  });
+  on('Network.requestWillBeSent', (params) => {
+    if (params.request?.url) requests.push(params.request.url);
+  });
+  on('Network.responseReceived', (params) => {
+    if (params.response && params.response.status >= 400) {
+      failedResponses.push(`${params.response.status} ${params.response.url}`);
+    }
+  });
+
+  async function evaluate(fnOrExpr, arg) {
+    const expression = typeof fnOrExpr === 'function'
+      ? `(${fnOrExpr.toString()})(${arg === undefined ? '' : JSON.stringify(arg)})`
+      : fnOrExpr;
+    const res = await send('Runtime.evaluate', {
+      expression,
+      returnByValue: true,
+      awaitPromise: true,
+    });
+    if (res.exceptionDetails) {
+      throw new Error('Eval error: ' + (res.exceptionDetails.text || res.exceptionDetails.exception?.description));
+    }
+    return res.result?.value;
+  }
+
+  async function goto(url) {
+    const loaded = new Promise((resolvePromise) => {
+      const handler = () => {
+        const list = listeners.get('Page.loadEventFired') || [];
+        const idx = list.indexOf(handler);
+        if (idx !== -1) list.splice(idx, 1);
+        resolvePromise();
+      };
+      on('Page.loadEventFired', handler);
+    });
+    await send('Page.navigate', { url });
+    await loaded;
+  }
+
+  async function waitFor(fn, arg, timeoutMs = 8000) {
+    const start = Date.now();
+    while (Date.now() - start < timeoutMs) {
+      const ok = await evaluate(fn, arg);
+      if (ok) return;
+      await new Promise((r) => setTimeout(r, 40));
+    }
+    throw new Error('Timed out waiting for condition: ' + fn.toString());
+  }
+
+  async function setViewport(width, height) {
+    await send('Emulation.setDeviceMetricsOverride', {
+      width,
+      height,
+      deviceScaleFactor: 1,
+      mobile: width <= 600,
+    });
+  }
+
+  async function pressKey(key, code, keyCode) {
+    const params = { type: 'keyDown', key, code, windowsVirtualKeyCode: keyCode };
+    if (key.length === 1) {
+      params.text = key;
+      params.unmodifiedText = key;
+    }
+    await send('Input.dispatchKeyEvent', params);
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key, code, windowsVirtualKeyCode: keyCode });
+  }
+
+  async function close() {
+    try { ws.close(); } catch { /* ignore */ }
+    proc.kill('SIGTERM');
+    await new Promise((r) => setTimeout(r, 200));
+    try { rmSync(profileDir, { recursive: true, force: true }); } catch { /* ignore */ }
+  }
+
+  return {
+    pageErrors,
+    consoleErrors,
+    requests,
+    failedResponses,
+    evaluate,
+    goto,
+    waitFor,
+    setViewport,
+    pressKey,
+    close,
+  };
+}
+
+async function createPuppeteerDriver(puppeteerMod, chromePath) {
+  const puppeteer = puppeteerMod.default || puppeteerMod;
+  const browser = await puppeteer.launch({
+    executablePath: chromePath,
+    headless: true,
+    args: ['--no-sandbox', '--disable-gpu'],
+  });
+  const page = await browser.newPage();
+
+  const pageErrors = [];
+  const consoleErrors = [];
+  const requests = [];
+  const failedResponses = [];
+
+  page.on('pageerror', (e) => pageErrors.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
+  page.on('request', (r) => requests.push(r.url()));
+  page.on('response', (res) => { if (res.status() >= 400) failedResponses.push(`${res.status()} ${res.url()}`); });
+
+  return {
+    pageErrors,
+    consoleErrors,
+    requests,
+    failedResponses,
+    evaluate: (fn, arg) => (arg === undefined ? page.evaluate(fn) : page.evaluate(fn, arg)),
+    goto: (url) => page.goto(url, { waitUntil: 'load' }),
+    waitFor: (fn, arg, timeoutMs = 8000) => page.waitForFunction(fn, { timeout: timeoutMs }, arg),
+    setViewport: (width, height) => page.setViewport({ width, height, isMobile: width <= 600 }),
+    pressKey: (key) => page.keyboard.press(key),
+    close: () => browser.close(),
+  };
+}
+
+async function openDriver(chromePath) {
+  try {
+    const mod = await import('puppeteer-core');
+    return await createPuppeteerDriver(mod, chromePath);
+  } catch {
+    return await createCdpDriver(chromePath);
+  }
+}
+
+const CHROME = findChrome();
+
+test('Atlas browser smoke test: globe, directory, navigation, mobile & zero external requests', {
+  skip: !CHROME && 'Chrome missing (set CHROME_PATH)',
+}, async () => {
+  const { server, origin } = await startStaticServer();
+  const driver = await openDriver(CHROME);
+
+  try {
+    await driver.setViewport(1280, 850);
+    await driver.goto(`${origin}${BASE_PREFIX}/atlas/`);
+    await driver.waitFor(() => (
+      document.getElementById('area-total')?.textContent === '248'
+      && document.getElementById('entity-total')?.textContent === '661'
+      && document.querySelectorAll('#connection-list button').length > 0
+    ));
+
+    const desktopInit = await driver.evaluate(() => {
+      const rect = document.getElementById('globe-canvas').getBoundingClientRect();
+      return {
+        canvasWidth: rect.width,
+        canvasHeight: rect.height,
+        globeCount: document.getElementById('globe-count').textContent,
+        legendCount: document.querySelectorAll('#globe-legend .legend-item').length,
+        snapshotTag: document.getElementById('snapshot-tag').textContent,
+        navLinks: [...document.querySelectorAll('.site-nav a')].map((a) => ({
+          href: a.getAttribute('href'),
+          current: a.getAttribute('aria-current'),
+        })),
+      };
+    });
+    assert.ok(desktopInit.canvasWidth > 200 && desktopInit.canvasHeight > 200);
+    assert.match(desktopInit.globeCount, /370 mappable.*384 list only/);
+    assert.equal(desktopInit.legendCount, 7);
+    assert.match(desktopInit.snapshotTag, /Pinned snapshot 71c2a92/);
+    assert.ok(desktopInit.navLinks.some((l) => l.href === '../index.html'));
+    assert.ok(desktopInit.navLinks.some((l) => l.href === '../bridge/'));
+    assert.ok(desktopInit.navLinks.some((l) => l.href === 'index.html' && l.current === 'page'));
+    assert.ok(desktopInit.navLinks.some((l) => l.href === '../research-preview.html'));
+
+    await driver.evaluate(() => {
+      document.querySelector('#connection-list button').click();
+    });
+    await driver.waitFor(() => Boolean(document.querySelector('#connection-detail a')));
+    const connLink = await driver.evaluate(() => {
+      const a = document.querySelector('#connection-detail a');
+      return { href: a.href, target: a.target, rel: a.rel };
+    });
+    assert.match(connLink.href, /^https:\/\//);
+    assert.equal(connLink.target, '_blank');
+    assert.match(connLink.rel, /noopener/);
+
+    await driver.evaluate(() => {
+      const focusSel = document.getElementById('globe-focus');
+      focusSel.value = 'D:WHO';
+      focusSel.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await driver.waitFor(() => !document.getElementById('endpoint-detail').hidden);
+    const whoDetail = await driver.evaluate(() => document.getElementById('endpoint-detail').textContent);
+    assert.match(whoDetail, /Geneva, Switzerland/);
+    assert.match(whoDetail, /Avenue Appia 20/);
+    assert.match(whoDetail, /Geocoded site marker/);
+
+    await driver.evaluate(() => document.getElementById('globe-canvas').focus());
+    await driver.pressKey('ArrowRight', 'ArrowRight', 39);
+    await driver.pressKey('+', 'Equal', 187);
+    await driver.pressKey('Home', 'Home', 36);
+
+    // Directory search, journal filter, coverage view & modal dialog
+    await driver.evaluate(() => {
+      const q = document.getElementById('query');
+      q.value = 'Japan';
+      q.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await driver.waitFor(() => document.querySelectorAll('#table-body tr').length > 0);
+    const japanStatus = await driver.evaluate(() => document.getElementById('result-status').textContent);
+    assert.match(japanStatus, /Showing 1–/);
+
+    await driver.evaluate(() => {
+      document.getElementById('clear').click();
+      const typeSel = document.getElementById('type');
+      typeSel.value = 'journal';
+      typeSel.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await driver.waitFor(() => /27 records/.test(document.getElementById('result-status').textContent));
+
+    await driver.evaluate(() => {
+      document.getElementById('clear').click();
+      document.getElementById('coverage-view').click();
+    });
+    await driver.waitFor(() => (
+      document.getElementById('coverage-view').getAttribute('aria-pressed') === 'true'
+      && /248 areas/.test(document.getElementById('result-status').textContent)
+    ));
+
+    await driver.evaluate(() => {
+      document.querySelector('#table-body button.name').click();
+    });
+    await driver.waitFor(() => document.getElementById('details').open === true);
+    await driver.evaluate(() => {
+      document.querySelector('#details form button[type="submit"]').click();
+    });
+    await driver.waitFor(() => document.getElementById('details').open === false);
+
+    // Cross-page navigation verification
+    await driver.evaluate(() => {
+      document.querySelector('.site-nav a[href="../index.html"]').click();
+    });
+    await driver.waitFor(() => location.pathname.endsWith('/index.html') && Boolean(document.querySelector('.topbar nav a[href="atlas/"]')));
+
+    await driver.goto(`${origin}${BASE_PREFIX}/bridge/`);
+    await driver.waitFor(() => Boolean(document.querySelector('.topbar nav a[href="../atlas/"]')));
+
+    // Mobile layout verification
+    await driver.setViewport(390, 844);
+    await driver.goto(`${origin}${BASE_PREFIX}/atlas/`);
+    await driver.waitFor(() => document.getElementById('area-total')?.textContent === '248');
+    const mobileSnap = await driver.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+      canvasWidth: document.getElementById('globe-canvas').getBoundingClientRect().width,
+      rows: document.querySelectorAll('#table-body tr').length,
+    }));
+    assert.ok(
+      mobileSnap.scrollWidth <= mobileSnap.innerWidth + 1,
+      `Mobile horizontal overflow: scrollWidth=${mobileSnap.scrollWidth} > innerWidth=${mobileSnap.innerWidth}`
+    );
+    assert.ok(mobileSnap.canvasWidth > 200);
+    assert.ok(mobileSnap.rows > 0);
+
+    // Strictly zero errors and zero external runtime network fetches
+    assert.deepEqual(driver.pageErrors, [], `Page errors: ${driver.pageErrors.join('; ')}`);
+    assert.deepEqual(driver.consoleErrors, [], `Console errors: ${driver.consoleErrors.join('; ')}`);
+    assert.deepEqual(driver.failedResponses, [], `Failed HTTP responses: ${driver.failedResponses.join('; ')}`);
+    const externalRequests = driver.requests.filter(
+      (url) => !url.startsWith(origin) && !/^(?:data|blob):/.test(url)
+    );
+    assert.deepEqual(externalRequests, [], `Unexpected external requests: ${externalRequests.join(', ')}`);
+  } finally {
+    await driver.close();
+    server.close();
+  }
+});

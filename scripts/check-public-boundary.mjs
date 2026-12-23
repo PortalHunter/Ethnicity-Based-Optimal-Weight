@@ -21,6 +21,7 @@ const BINARY_EXTS = new Set([
 
 const FORBIDDEN_PATH_PATTERNS = [
   /(?:^|\/)(?:private-pipeline|doc_cache|backups|scraper|raw-intake|handoff-prompts)(?:\/|$)/i,
+  /(?:^|\/)docs\/atlas\/handoffs(?:\/|$)/i,
   /(?:^|\/)MASTER_EXECUTION_PLAN\.md$/i,
   /(?:^|\/)(?:yield_guard|import_intake|export_public|batched_extractor|embed_filter)\.[a-z0-9]+$/i,
   /prompt[_-]?transcript/i
