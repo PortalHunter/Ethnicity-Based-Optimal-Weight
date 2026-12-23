@@ -24,6 +24,33 @@
     uacr: {name: 'Urine albumin-to-creatinine ratio (kidney context only)', units: ['mg/g', 'mg/mmol']},
     other: {name: 'Another test (explanation not yet supported)', units: ['mg/dL', 'mmol/L', '%', 'g/dL', 'U/L', 'mEq/L', 'other / not listed']}
   };
+  var MARKER_OPTIONS = [
+    ['a1c', 'Hemoglobin A1c'],
+    ['glucose', 'Fasting plasma glucose'],
+    ['ldl', 'LDL cholesterol'],
+    ['tg', 'Triglycerides'],
+    ['total', 'Total cholesterol'],
+    ['hdl', 'HDL cholesterol'],
+    ['potassium', 'Potassium (safety/context)'],
+    ['egfr', 'Reported eGFR (kidney context)'],
+    ['uacr', 'Urine albumin-to-creatinine ratio (kidney context)'],
+    ['other', 'Another test (not yet interpreted)']
+  ];
+  function isCatchAllLabel(label) {
+    return /^(?:other|another)\b/i.test(String(label || '').trim());
+  }
+  function compareOptionLabels(a, b) {
+    var aOther = isCatchAllLabel(a), bOther = isCatchAllLabel(b);
+    if (aOther !== bOther) return aOther ? 1 : -1;
+    return String(a || '').localeCompare(String(b || ''), 'en', { sensitivity: 'base' });
+  }
+  function markerOptionsHtml() {
+    return MARKER_OPTIONS.slice().sort(function (a, b) {
+      return compareOptionLabels(a[1], b[1]);
+    }).map(function (item) {
+      return '<option value="' + item[0] + '"' + (item[0] === 'a1c' ? ' selected' : '') + '>' + item[1] + '</option>';
+    }).join('');
+  }
   var serial = 0;
   function node(tag, cls, text) {
     var x = document.createElement(tag);
@@ -65,16 +92,7 @@
       '<legend>Lab result ' + serial + '</legend>' +
       '<div class="lab-grid">' +
       '<label>Test<select class="lab-marker">' +
-      '<option value="a1c">Hemoglobin A1c</option>' +
-      '<option value="glucose">Fasting plasma glucose</option>' +
-      '<option value="ldl">LDL cholesterol</option>' +
-      '<option value="tg">Triglycerides</option>' +
-      '<option value="total">Total cholesterol</option>' +
-      '<option value="hdl">HDL cholesterol</option>' +
-      '<option value="potassium">Potassium (safety/context)</option>' +
-      '<option value="egfr">Reported eGFR (kidney context)</option>' +
-      '<option value="uacr">Urine albumin-to-creatinine ratio (kidney context)</option>' +
-      '<option value="other">Another test (not yet interpreted)</option>' +
+      markerOptionsHtml() +
       '</select></label>' +
       '<label class="lab-other-label" hidden>Test name<input class="lab-other" type="text" maxlength="80" autocomplete="off" placeholder="As written on the report"></label>' +
       '<label>Reported value<input class="lab-value" type="text" inputmode="decimal" maxlength="25" autocomplete="off" placeholder="e.g. 6.1"></label>' +
