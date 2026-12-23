@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { loadCore } from '../tests/load-core.mjs';
 
 const root = new URL('../', import.meta.url);
-const pages = ['README.md', 'CONTRIBUTING.md', 'index.html', 'bridge/index.html', 'research-preview.html',
+const pages = ['README.md', 'CONTRIBUTING.md', 'index.html', 'bridge/index.html', 'atlas/index.html', 'atlas/README.md', 'research-preview.html',
   'optimal_body_weight_calculator-9.html', 'docs/EVIDENCE_INTEGRATION.md',
   'docs/research/SOURCE_INDEX.md', 'docs/README.md', 'docs/research/README.md',
   'docs/research/evidence/README.md', 'docs/research/process-notes/README.md',
@@ -42,6 +42,36 @@ if (existsSync(guidelinesUrl)) {
       if (Array.isArray(item && item.external_pgx_links)) {
         for (const lk of item.external_pgx_links) {
           if (lk && lk.url) external.add(lk.url);
+        }
+      }
+    }
+  }
+}
+const atlasLineageUrl = new URL('data/atlas-lineage.json', root);
+if (existsSync(atlasLineageUrl)) {
+  const lineage = JSON.parse(readFileSync(atlasLineageUrl, 'utf8'));
+  if (Array.isArray(lineage.items)) {
+    for (const item of lineage.items) {
+      if (item && item.source_url) external.add(item.source_url);
+    }
+  }
+}
+const journalsUrl = new URL('atlas/journals.json', root);
+if (existsSync(journalsUrl)) {
+  const journalsPayload = JSON.parse(readFileSync(journalsUrl, 'utf8'));
+  if (Array.isArray(journalsPayload.discovery_indexes)) {
+    for (const idx of journalsPayload.discovery_indexes) {
+      if (idx && idx.source_url) external.add(idx.source_url);
+    }
+  }
+  if (Array.isArray(journalsPayload.journals)) {
+    for (const journal of journalsPayload.journals) {
+      if (journal && journal.source_url) external.add(journal.source_url);
+      if (journal && journal.peer_review_policy_url) external.add(journal.peer_review_policy_url);
+      if (journal && journal.retraction_policy_url) external.add(journal.retraction_policy_url);
+      if (Array.isArray(journal && journal.indexes)) {
+        for (const lk of journal.indexes) {
+          if (lk && lk.source_url) external.add(lk.source_url);
         }
       }
     }

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Interactive 3D globe and keyboard-accessible directory of national public-health authorities, regional biomedical journals, and documented institutional links across 248 UN M49 areas.">
+  <title>Global Health Atlas | Ancestry Health</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="globe.css">
+  <script src="data.js" defer></script>
+  <script src="directory.js" defer></script>
+  <script src="globe-data.js" defer></script>
+  <script src="globe.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#directory">Skip to main content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">AH</span> Ancestry Health</a>
+      <nav class="site-nav" aria-label="Site navigation">
+        <a href="../index.html">Calculator</a>
+        <a href="../bridge/">Guideline Bridge</a>
+        <a href="index.html" aria-current="page">World Atlas</a>
+        <span class="nav-planned" aria-disabled="true" title="Cultural Folklore Showcase — planned">Folklore (soon)</span>
+        <a href="../research-preview.html">Research sources</a>
+        <a class="preview" href="#directory-table">Searchable table ↓</a>
+      </nav>
+    </div>
+  </header>
+  <main id="directory" class="frame" tabindex="-1">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">Global Health Atlas</h1>
+        <p class="lede">Explore documented links between public health organizations, networks and countries.</p>
+        <div class="scope-note" role="note" aria-label="Atlas scope and boundaries">
+          <p><strong>Discovery &amp; non-sovereignty scope:</strong> Geographic records follow the UNSD M49 standard and Natural Earth physical land outlines without political borders or sovereignty claims. Institutional listings and shared-authorship connections support evidence discovery only and do not establish clinical recommendations or ancestry risk scores. Unknown or competing authority evidence stays visibly labeled.</p>
+        </div>
+      </div>
+      <dl class="overview">
+        <div><dt>Countries and areas</dt><dd id="area-total">—</dd></div>
+        <div><dt>Directory records</dt><dd id="entity-total">—</dd></div>
+      </dl>
+    </section>
+
+    <section class="globe-panel" aria-labelledby="network-title">
+      <div class="globe-panel-header">
+        <div>
+          <h2 id="network-title">Global connections</h2>
+          <p id="globe-count" role="status">Loading mapped connections…</p>
+        </div>
+        <div class="view-tools" role="group" aria-label="Globe view controls">
+          <button id="globe-zoom-in" type="button" aria-label="Zoom in">+</button>
+          <button id="globe-zoom-out" type="button" aria-label="Zoom out">−</button>
+          <button id="globe-reset" type="button">Reset view</button>
+        </div>
+      </div>
+      <div class="lineage-bar" id="lineage-bar">
+        <div class="lineage-bar-top">
+          <div class="lineage-toggle-group" role="group" aria-label="Guideline provenance overlay">
+            <button type="button" id="lineage-all" data-lineage="all" aria-pressed="true">All provenance</button>
+            <button type="button" id="lineage-native" data-lineage="native_cohort" aria-pressed="false"><span class="lineage-swatch native_cohort" aria-hidden="true"></span>Native cohort</button>
+            <button type="button" id="lineage-adapted" data-lineage="adapted_regional" aria-pressed="false"><span class="lineage-swatch adapted_regional" aria-hidden="true"></span>Adapted regional</button>
+            <button type="button" id="lineage-borrowed" data-lineage="borrowed_who_us_eu" aria-pressed="false"><span class="lineage-swatch borrowed_who_us_eu" aria-hidden="true"></span>Borrowed (WHO/US/EU)</button>
+            <button type="button" id="lineage-unknown" data-lineage="unknown" aria-pressed="false"><span class="lineage-swatch unknown" aria-hidden="true"></span>Unknown</button>
+          </div>
+          <div class="lineage-cond-wrap">
+            <label for="globe-lineage-condition">Provenance condition</label>
+            <select id="globe-lineage-condition">
+              <option value="">All 7 conditions</option>
+              <option value="diabetes">Diabetes</option>
+              <option value="hypertension">Hypertension</option>
+              <option value="dyslipidemia">Dyslipidemia / high cholesterol</option>
+              <option value="gout">Gout</option>
+              <option value="lactose">Lactose intolerance</option>
+              <option value="celiac">Celiac disease</option>
+              <option value="hemochromatosis">Hemochromatosis</option>
+            </select>
+          </div>
+        </div>
+        <p id="lineage-status" class="lineage-status" role="status" aria-live="polite">Loading guideline provenance…</p>
+      </div>
+      <div class="globe-grid">
+        <div class="globe-stage">
+          <canvas id="globe-canvas" tabindex="0" aria-label="Interactive globe of sourced health network connections" aria-describedby="globe-keys">
+            Use the connection list or the searchable table to explore sources.
+          </canvas>
+          <p class="globe-keys" id="globe-keys">Drag or use arrow keys to rotate. Use + and − to zoom. Select an office pin or a connection.</p>
+          <p class="globe-note">Natural Earth land outlines · Pin precision in office details</p>
+        </div>
+        <div class="globe-sidebar">
+          <div class="globe-controls">
+            <div><label for="globe-focus">Focus area or organization</label><select id="globe-focus"><option value="">All areas and organizations</option></select></div>
+            <div><label for="globe-layer">Connection type</label><select id="globe-layer"><option value="">All connection types</option></select></div>
+          </div>
+          <div id="globe-legend" aria-label="Line color legend"></div>
+          <p class="comparison-note">Agreement and contradiction require separately reviewed comparisons. None are recorded in this snapshot.</p>
+          <section class="endpoint-detail" id="endpoint-detail" aria-label="Focused endpoint" aria-live="polite" hidden></section>
+          <div class="connection-index">
+            <div class="connection-heading">
+              <h3>Connections</h3>
+              <div class="connection-pages" role="group" aria-label="Connection pages">
+                <button type="button" id="edges-prev" aria-label="Previous connections">‹</button>
+                <button type="button" id="edges-next" aria-label="Next connections">›</button>
+              </div>
+            </div>
+            <ul id="connection-list" aria-label="Visible connections"></ul>
+          </div>
+          <div class="connection-detail" id="connection-detail" aria-live="polite">
+            <p>Select a connection to see its source.</p>
+          </div>
+          <section class="lineage-panel" id="lineage-panel" aria-labelledby="lineage-panel-heading">
+            <div class="lineage-panel-heading">
+              <h3 id="lineage-panel-heading">Guideline provenance records</h3>
+              <div class="connection-pages" role="group" aria-label="Provenance pages">
+                <button type="button" id="lineage-prev" aria-label="Previous provenance records">‹</button>
+                <button type="button" id="lineage-next" aria-label="Next provenance records">›</button>
+              </div>
+            </div>
+            <ul id="lineage-list" aria-label="Guideline provenance records"></ul>
+            <div id="lineage-detail" class="lineage-detail" aria-live="polite">
+              <p>Select a provenance record or marker to inspect its lineage, coordinate precision, and source.</p>
+            </div>
+          </section>
+          <noscript><p>The interactive globe needs JavaScript.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="directory" id="directory-table" aria-labelledby="results-title">
+      <div class="directory-top">
+        <h2 id="results-title">Explore the directory</h2>
+        <div class="view-picker" role="group" aria-label="Directory view">
+          <button type="button" id="institutions-view" aria-pressed="true">Institutions</button>
+          <button type="button" id="coverage-view" aria-pressed="false">Area coverage</button>
+          <button type="button" id="journals-view" aria-pressed="false">Regional journals</button>
+        </div>
+      </div>
+      <div class="filters" role="group" aria-label="Filter directory entries">
+        <div class="filter search">
+          <label for="query">Search</label>
+          <input id="query" type="search" autocomplete="off" placeholder="Name, country or M49 code">
+        </div>
+        <div class="filter">
+          <label for="area">Country or area</label>
+          <select id="area"><option value="">All areas</option></select>
+        </div>
+        <div class="filter" id="type-filter">
+          <label for="type">Institution type</label>
+          <select id="type"><option value="">All types</option></select>
+        </div>
+        <div class="filter">
+          <label for="condition">Condition</label>
+          <select id="condition"><option value="">All conditions</option></select>
+        </div>
+        <div class="filter" id="evidence-filter">
+          <label for="evidence">Evidence status</label>
+          <select id="evidence"><option value="">All statuses</option></select>
+        </div>
+        <div class="filter" id="lineage-filter">
+          <label for="lineage">Guideline lineage</label>
+          <select id="lineage">
+            <option value="">All provenance</option>
+            <option value="native_cohort">Native cohort</option>
+            <option value="adapted_regional">Adapted regional</option>
+            <option value="borrowed_who_us_eu">Borrowed (WHO/US/EU)</option>
+            <option value="unknown">Unknown</option>
+          </select>
+        </div>
+        <div class="filter" id="journal-index-filter" hidden>
+          <label for="journal-index">Discovery index</label>
+          <select id="journal-index">
+            <option value="">All indexes</option>
+            <option value="C:index:AJOL">AJOL</option>
+            <option value="C:index:SCIELO">SciELO</option>
+            <option value="C:index:THAIJO">ThaiJO</option>
+            <option value="C:index:JSTAGE">J-STAGE</option>
+            <option value="C:index:DOAJ">DOAJ</option>
+            <option value="C:index:MAGIRAN">Magiran</option>
+            <option value="C:index:DERGIPARK">DergiPark</option>
+            <option value="none">Not recorded</option>
+          </select>
+        </div>
+        <div class="filter" id="journal-region-filter" hidden>
+          <label for="journal-region">UN region</label>
+          <select id="journal-region">
+            <option value="">All regions</option>
+            <option value="Africa">Africa</option>
+            <option value="Americas">Americas</option>
+            <option value="Asia">Asia</option>
+            <option value="Europe">Europe</option>
+            <option value="Oceania">Oceania</option>
+          </select>
+        </div>
+      </div>
+      <p id="journals-note" class="journals-note" hidden>Editorial neutrality note: Indexing, hosting, language, or international prestige is not a proxy for the validity of an individual study. Likewise, being a regional journal is not evidence of quality by itself.</p>
+      <div class="results-bar">
+        <p id="result-status" role="status" aria-live="polite">Loading directory…</p>
+        <button class="quiet" id="clear" type="button">Clear filters</button>
+      </div>
+      <p class="scroll-hint" id="scroll-hint">Scroll the table to see all columns.</p>
+      <div id="table-region" class="table-region" role="region" tabindex="0" aria-label="Directory results">
+        <table>
+          <caption class="sr-only" id="table-caption">Institution records</caption>
+          <thead id="table-head"></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="empty" hidden>No records match these filters. Try another search or clear the filters.</p>
+      <nav class="pagination" aria-label="Directory pages">
+        <button id="previous" type="button">Previous</button>
+        <span id="page-number"></span>
+        <button id="next" type="button">Next</button>
+      </nav>
+      <section id="discovery-indexes-panel" class="discovery-indexes" aria-labelledby="discovery-indexes-heading" hidden>
+        <h3 id="discovery-indexes-heading">Regional biomedical discovery indexes (13 platforms)</h3>
+        <p class="discovery-indexes-intro">Regional indexes help surface local-language and underserved-population research beyond English-language commercial indexes. Hosting and primary peer review remain separate responsibilities.</p>
+        <ul id="discovery-indexes-list" class="discovery-indexes-list"></ul>
+      </section>
+      <noscript><p>This directory needs JavaScript to display its local dataset.</p></noscript>
+    </section>
+
+    <footer class="notes">
+      <p>Coverage reflects this versioned public snapshot. Unknown coverage does not imply an absence of institutions or disease. Institutional sources do not establish clinical recommendations or sovereignty claims.</p>
+      <p class="footer-links">
+        <a id="dataset-link" href="https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/issues/64" target="_blank" rel="noopener noreferrer">Atlas roadmap &amp; source provenance</a>
+        <a href="../bridge/">Compare US vs. country guidelines</a>
+        <a href="../research-preview.html">Research sources</a>
+        <span id="snapshot-tag" class="snapshot-tag"></span>
+      </p>
+    </footer>
+  </main>
+  <dialog id="details" aria-labelledby="detail-title">
+    <div class="dialog-header">
+      <h2 id="detail-title"></h2>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </div>
+    <div id="detail-body"></div>
+  </dialog>
+</body>
+</html>
