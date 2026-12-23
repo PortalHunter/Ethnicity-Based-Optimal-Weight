@@ -27,9 +27,19 @@
     return E.round(x, 2);
   }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function isCatchAllLabel(label) {
+    return /^(?:other|another)\b/i.test(String(label || '').trim());
+  }
+  function compareOptionLabels(a, b) {
+    var aOther = isCatchAllLabel(a), bOther = isCatchAllLabel(b);
+    if (aOther !== bOther) return aOther ? 1 : -1;
+    return String(a || '').localeCompare(String(b || ''), 'en', { sensitivity: 'base' });
+  }
 
   function ancestryOptions(selected, includeSubgroups) {
-    return Object.keys(E.ANCESTRIES).filter(function (k) { return includeSubgroups || !E.ANCESTRIES[k].parent; }).map(function (k) {
+    return Object.keys(E.ANCESTRIES).filter(function (k) { return includeSubgroups || !E.ANCESTRIES[k].parent; }).sort(function (a, b) {
+      return compareOptionLabels(E.ANCESTRIES[a].label, E.ANCESTRIES[b].label);
+    }).map(function (k) {
       return '<option value="' + k + '"' + (k === selected ? ' selected' : '') + '>' + esc(E.ANCESTRIES[k].label) + '</option>';
     }).join('');
   }
@@ -43,13 +53,19 @@
   }
   function setupPopulationRow(prefix, underlyingId, index) {
     var region = $(prefix+'Region'+(index || '')), detail = $(prefix+'Detail'+(index || '')), underlying = $(underlyingId);
-    region.innerHTML = '<option value="">-- choose --</option>' + E.POP_REGIONS.map(function (r) {
+    var sortedRegions = E.POP_REGIONS.slice().sort(function (a, b) {
+      return compareOptionLabels(a[1], b[1]);
+    });
+    region.innerHTML = '<option value="">-- choose --</option>' + sortedRegions.map(function (r) {
       return '<option value="'+esc(r[0])+'">'+esc(r[1])+'</option>';
     }).join('');
     function sync(reset) {
       var r = regionInfo(region.value), previous = reset ? '' : detail.value;
+      var sortedDetails = r ? r[3].slice().sort(function (a, b) {
+        return compareOptionLabels(a[1], b[1]);
+      }) : [];
       detail.innerHTML = '<option value="">Use broad classification</option>' +
-        (r ? r[3].map(function (a) {return '<option value="'+esc(a[0])+'">'+esc(a[1])+'</option>';}).join('') : '');
+        sortedDetails.map(function (a) {return '<option value="'+esc(a[0])+'">'+esc(a[1])+'</option>';}).join('');
       detail.disabled = !r || !r[3].length;
       detail.value = r && r[3].some(function (a) {return a[0]===previous;}) ? previous : '';
       underlying.value = r ? (detail.value || r[2]) : '';
@@ -68,14 +84,19 @@
   // Keep the identify-with list in step with the ancestries entered. A choice the person made is kept while
   // it is still listed; otherwise the background with the largest share is preselected (ties: first entered).
   function refreshIdentify() {
-    var sel = $('identifyWith'), cur = sel.value, seen = {}, opts = '', best = '', bestPct = -1;
+    var sel = $('identifyWith'), cur = sel.value, seen = {}, entries = [], best = '', bestPct = -1;
     for (var i = 1; i <= 3; i++) {
       var k = $('mixAnc' + i).value, p = E.parseNum(String($('mixPct' + i).value).replace(/\s*%$/, ''));
       if (!E.ANCESTRIES[k] || seen[k]) continue;
-      seen[k] = true; opts += '<option value="' + k + '">' + esc(E.ANCESTRIES[k].label) + '</option>';
+      seen[k] = true;
+      entries.push({ key: k, label: E.ANCESTRIES[k].label });
       if (isNaN(p)) p = 0;
       if (p > bestPct) { best = k; bestPct = p; }
     }
+    entries.sort(function (a, b) { return compareOptionLabels(a.label, b.label); });
+    var opts = entries.map(function (entry) {
+      return '<option value="' + entry.key + '">' + esc(entry.label) + '</option>';
+    }).join('');
     sel.innerHTML = opts || '<option value="">-- enter backgrounds above --</option>';
     if (!(sel.dataset.user === '1' && seen[cur])) { sel.dataset.user = ''; cur = best; }
     sel.value = cur;
