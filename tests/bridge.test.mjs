@@ -638,6 +638,67 @@ test('bridge UI: navigation, 7-condition comparisons, gaps, clinician worksheet,
       assert.match(await driver.evaluate(() => document.getElementById('usBaselineCard').textContent), /American Diabetes Association/);
     });
 
+    await t.test('accessibility landmarks, skip link, heading hierarchy, and live regions', async () => {
+      await driver.setViewport(1280, 850);
+      await driver.goto(`${origin}${BASE_PREFIX}/bridge/`);
+      await driver.waitFor(() => document.querySelectorAll('.comparison-card').length > 0);
+
+      const a11y = await driver.evaluate(() => {
+        const skip = document.querySelector('.skip-link');
+        const main = document.getElementById('mainContent');
+        let skipRect = null;
+        if (skip) {
+          skip.focus();
+          const r = skip.getBoundingClientRect();
+          skipRect = { width: r.width, height: r.height, top: r.top, left: r.left };
+          skip.blur();
+        }
+        const h1Count = document.querySelectorAll('h1').length;
+        const headingLevels = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')]
+          .filter((el) => {
+            if (el.closest('[hidden]')) return false;
+            const st = getComputedStyle(el);
+            return st.display !== 'none' && st.visibility !== 'hidden';
+          })
+          .map((el) => Number(el.tagName.slice(1)));
+        let skippedLevel = false;
+        for (let i = 1; i < headingLevels.length; i++) {
+          if (headingLevels[i] > headingLevels[i - 1] + 1) {
+            skippedLevel = true;
+            break;
+          }
+        }
+        return {
+          hasSkipLink: !!skip,
+          skipHref: skip ? skip.getAttribute('href') : null,
+          hasMainTarget: !!main && main.tagName === 'MAIN',
+          skipRect,
+          h1Count,
+          headingLevels,
+          skippedLevel,
+          hasHeader: !!document.querySelector('header'),
+          hasLabeledNav: !!document.querySelector('nav[aria-label]'),
+          hasFooter: !!document.querySelector('footer'),
+          ariaCurrent: document.querySelector('.topbar nav a[aria-current="page"]')?.getAttribute('href') || null,
+          resultSummaryLive: document.getElementById('resultSummary')?.getAttribute('aria-live') || null,
+          questionCountLive: document.getElementById('questionCount')?.getAttribute('aria-live') || null
+        };
+      });
+
+      assert.equal(a11y.hasSkipLink, true);
+      assert.equal(a11y.skipHref, '#mainContent');
+      assert.equal(a11y.hasMainTarget, true);
+      assert.ok(a11y.skipRect && a11y.skipRect.width > 0 && a11y.skipRect.height > 0, `Skip link must be visible on focus: ${JSON.stringify(a11y.skipRect)}`);
+      assert.equal(a11y.h1Count, 1);
+      assert.equal(a11y.skippedLevel, false, `Skipped heading level in: ${JSON.stringify(a11y.headingLevels)}`);
+      assert.equal(a11y.hasHeader, true);
+      assert.equal(a11y.hasLabeledNav, true);
+      assert.equal(a11y.hasFooter, true);
+      assert.equal(a11y.ariaCurrent, 'index.html');
+      assert.equal(a11y.resultSummaryLive, 'polite');
+      assert.equal(a11y.questionCountLive, 'polite');
+    });
+
     await t.test('zero external network requests, zero 4xx/5xx responses, zero console/page errors', async () => {
       const externalRequests = driver.requests.filter((u) => /^https?:\/\//.test(u) && !u.startsWith(origin));
       assert.deepEqual(externalRequests, []);
