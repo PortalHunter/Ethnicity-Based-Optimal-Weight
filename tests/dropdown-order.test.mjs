@@ -93,7 +93,14 @@ async function createBrowserSession(chromePath) {
       evaluate: (fn, arg) => page.evaluate(fn, arg),
       select: (sel, val) => page.select(sel, val),
       click: (sel) => page.click(sel),
-      type: (sel, val) => page.type(sel, val),
+      type: async (sel, val) => {
+        await page.$eval(sel, (el) => { el.value = ''; });
+        if (val !== '') await page.type(sel, val);
+        await page.$eval(sel, (el) => {
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+          el.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+      },
       close: async () => { await browser.close(); }
     };
   }
