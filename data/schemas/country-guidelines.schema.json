@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://portalhunter.github.io/Ethnicity-Based-Optimal-Weight/data/schemas/country-guidelines.schema.json",
+  "title": "Ancestry Health US vs. Country Guideline Comparison Bundle",
+  "description": "Strict schema for human-reviewed, scoped educational comparisons between US clinical guidance and national or regional guidelines across the seven core conditions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "pillar",
+    "generated_at",
+    "approval_policy",
+    "approval_status",
+    "item_count",
+    "items"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "pillar": {
+      "type": "string",
+      "const": "bridge"
+    },
+    "generated_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "approval_policy": {
+      "type": "string",
+      "const": "APPROVED_SCOPED_ONLY"
+    },
+    "approval_status": {
+      "type": "string",
+      "const": "APPROVED_SCOPED"
+    },
+    "item_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "us_baselines": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "diabetes",
+        "hypertension",
+        "dyslipidemia",
+        "gout",
+        "lactose",
+        "celiac",
+        "hemochromatosis"
+      ],
+      "properties": {
+        "diabetes": { "$ref": "#/$defs/UsConditionBaseline" },
+        "hypertension": { "$ref": "#/$defs/UsConditionBaseline" },
+        "dyslipidemia": { "$ref": "#/$defs/UsConditionBaseline" },
+        "gout": { "$ref": "#/$defs/UsConditionBaseline" },
+        "lactose": { "$ref": "#/$defs/UsConditionBaseline" },
+        "celiac": { "$ref": "#/$defs/UsConditionBaseline" },
+        "hemochromatosis": { "$ref": "#/$defs/UsConditionBaseline" }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/GuidelineComparisonItem" }
+    }
+  },
+  "$defs": {
+    "HttpsUrl": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 500,
+      "pattern": "^https://[A-Za-z0-9.-]+(?::[0-9]{1,5})?(?:/[^\\s]*)?$"
+    },
+    "UsConditionBaseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "condition_label",
+        "scope_clarification",
+        "us_issuer",
+        "us_guideline_year",
+        "us_default_summary",
+        "source_url"
+      ],
+      "properties": {
+        "condition_label": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "scope_clarification": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 500
+        },
+        "us_issuer": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 240
+        },
+        "us_guideline_year": {
+          "type": "integer",
+          "minimum": 1950,
+          "maximum": 2100
+        },
+        "us_default_summary": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 700
+        },
+        "source_url": { "$ref": "#/$defs/HttpsUrl" }
+      }
+    },
+    "ExternalReferenceLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "label", "url"],
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["CPIC", "PharmGKB", "FAO", "WHO", "OTHER"]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 240
+        },
+        "url": { "$ref": "#/$defs/HttpsUrl" }
+      }
+    },
+    "GuidelineComparisonItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "export_id",
+        "approval_status",
+        "reviewed_by",
+        "reviewed_at",
+        "scope_note",
+        "condition",
+        "country_iso",
+        "cohort_description",
+        "issuer",
+        "guideline_year",
+        "us_baseline_value",
+        "country_value",
+        "difference_summary",
+        "biological_or_method_rationale",
+        "clinician_questions",
+        "lineage_type",
+        "source_url"
+      ],
+      "properties": {
+        "export_id": {
+          "type": "string",
+          "pattern": "^(?:DEC-[0-9]{6}|SEED-BRIDGE-[0-9]{3})$"
+        },
+        "approval_status": {
+          "type": "string",
+          "const": "APPROVED_SCOPED"
+        },
+        "reviewed_by": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "reviewed_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+        },
+        "scope_note": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 600
+        },
+        "condition": {
+          "type": "string",
+          "enum": [
+            "diabetes",
+            "hypertension",
+            "dyslipidemia",
+            "gout",
+            "lactose",
+            "celiac",
+            "hemochromatosis"
+          ]
+        },
+        "country_iso": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}(?:-[A-Z0-9]{2,8})?$"
+        },
+        "cohort_description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 400
+        },
+        "issuer": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 240
+        },
+        "guideline_year": {
+          "type": "integer",
+          "minimum": 1950,
+          "maximum": 2100
+        },
+        "us_baseline_value": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "country_value": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "difference_summary": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 700
+        },
+        "biological_or_method_rationale": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 900
+        },
+        "clinician_questions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 15,
+            "maxLength": 320
+          }
+        },
+        "lineage_type": {
+          "type": "string",
+          "enum": [
+            "native_cohort",
+            "adapted_regional",
+            "borrowed_who_us_eu"
+          ]
+        },
+        "source_url": { "$ref": "#/$defs/HttpsUrl" },
+        "external_pgx_links": {
+          "type": "array",
+          "maxItems": 6,
+          "items": { "$ref": "#/$defs/ExternalReferenceLink" }
+        },
+        "citation_title": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 400
+        },
+        "evidence_quote": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "claim_text": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        }
+      }
+    }
+  }
+}

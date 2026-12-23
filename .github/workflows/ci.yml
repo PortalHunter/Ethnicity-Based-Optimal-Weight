@@ -47,6 +47,8 @@ jobs:
         run: node scripts/check-diet-handoffs.mjs
       - name: Enforce public/private repository boundary
         run: node scripts/check-public-boundary.mjs
+      - name: Validate country guideline comparison schema and seed
+        run: node scripts/check-country-guidelines.mjs
       - name: Unit and real-browser regression tests
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}

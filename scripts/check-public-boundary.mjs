@@ -66,6 +66,27 @@ function walk(dir, out) {
   }
 }
 
+function checkSchemaApprovalConst(node, rel, failures, path = '$') {
+  if (!node || typeof node !== 'object' || Array.isArray(node)) return;
+  if (node.properties && typeof node.properties === 'object' && !Array.isArray(node.properties)) {
+    for (const key of ['approval_status', 'review_status']) {
+      if (Object.hasOwn(node.properties, key)) {
+        const def = node.properties[key];
+        if (!def || typeof def !== 'object' || def.const !== 'APPROVED_SCOPED') {
+          failures.push(`${rel}: ${path}.properties.${key} must enforce const "APPROVED_SCOPED"`);
+        }
+      }
+    }
+  }
+  for (const [k, v] of Object.entries(node)) {
+    if (Array.isArray(v)) {
+      v.forEach((item, idx) => checkSchemaApprovalConst(item, rel, failures, `${path}.${k}[${idx}]`));
+    } else if (v && typeof v === 'object') {
+      checkSchemaApprovalConst(v, rel, failures, `${path}.${k}`);
+    }
+  }
+}
+
 function checkDataJsonApproval(node, rel, failures) {
   if (!node || typeof node !== 'object') return;
   if (Array.isArray(node)) {
@@ -133,7 +154,11 @@ for (const full of files) {
   if (rel.startsWith('data/') && ext === '.json') {
     try {
       const parsed = JSON.parse(text);
-      checkDataJsonApproval(parsed, rel, failures);
+      if (rel.startsWith('data/schemas/') && rel.endsWith('.schema.json')) {
+        checkSchemaApprovalConst(parsed, rel, failures);
+      } else {
+        checkDataJsonApproval(parsed, rel, failures);
+      }
     } catch (err) {
       failures.push(`${rel}: invalid JSON (${err.message})`);
     }
