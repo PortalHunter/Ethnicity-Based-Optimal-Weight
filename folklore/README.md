@@ -5,6 +5,7 @@
 
 ## Navigation
 
+- [Open the Cultural Folklore Showcase (live page)](index.html)
 - [Weight Calculator & Lab Context](../index.html)
 - [US vs. Country Guideline Bridge](../bridge/index.html)
 - [Global Health Atlas](../atlas/index.html)
@@ -15,9 +16,10 @@
 
 To keep this public repository respectful, lawful, and high-signal, `/folklore/` contains **only**:
 
-1. **Governance & release gates** — [GOVERNANCE.md](GOVERNANCE.md).
-2. **Six-entity research dossier schema** — [schema/folklore-research.schema.json](schema/folklore-research.schema.json), formalizing `story_family`, `attestation`, `relationship`, `feature`, `hypothesis`, and `review` so distinct variants, dates, translation chains, nonmedical alternatives, and negative controls are never collapsed.
-3. **Public cluster bundle schema & dataset** — [../data/schemas/folklore-clusters.schema.json](../data/schemas/folklore-clusters.schema.json) and [../data/folklore-clusters.json](../data/folklore-clusters.json), strictly restricted to `APPROVED_SCOPED`, metadata-and-paraphrase-only clusters with at least two distinct dated attestations.
+1. **Interactive showcase UI** — [index.html](index.html), `folklore.css`, and `folklore.js` (strict CSP, zero external runtime fetches, side-by-side motif variant comparator, and non-clinical banner).
+2. **Governance & release gates** — [GOVERNANCE.md](GOVERNANCE.md).
+3. **Six-entity research dossier schema** — [schema/folklore-research.schema.json](schema/folklore-research.schema.json), formalizing `story_family`, `attestation`, `relationship`, `feature`, `hypothesis`, and `review` so distinct variants, dates, translation chains, nonmedical alternatives, and negative controls are never collapsed.
+4. **Public cluster bundle schema & dataset** — [../data/schemas/folklore-clusters.schema.json](../data/schemas/folklore-clusters.schema.json) and [../data/folklore-clusters.json](../data/folklore-clusters.json), strictly restricted to `APPROVED_SCOPED`, metadata-and-paraphrase-only clusters with at least two distinct dated attestations.
 
 Unscreened bulk catalog dumps, copyrighted full texts, private informant details, and internal staging notes are excluded from public branches and enforced by CI (`scripts/check-folklore.mjs` and `scripts/check-public-boundary.mjs`).
 

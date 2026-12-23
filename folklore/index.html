@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="CARE-compliant, strictly non-clinical explorer of cultural folklore, historical accounts, and testable biomedical hypotheses across 12 curated multi-variant clusters.">
+  <title>Cultural Folklore &amp; Historical Health Signals | Ancestry Health</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="folklore.css">
+  <script src="folklore.js" defer></script>
+</head>
+<body>
+  <a class="skip-link no-print" href="#mainContent">Skip to main content</a>
+  <header class="topbar no-print">
+    <strong>Ancestry Health</strong>
+    <nav aria-label="Site navigation">
+      <a href="../index.html">Calculator</a>
+      <a href="../bridge/">Guideline Bridge</a>
+      <a href="../atlas/">World Atlas</a>
+      <a href="index.html" aria-current="page">Folklore</a>
+      <a href="../research-preview.html">Research sources</a>
+      <a href="https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/issues/new?template=01-scientific-evidence.md" target="_blank" rel="noopener noreferrer">Contribute</a>
+    </nav>
+  </header>
+
+  <main id="mainContent">
+    <section class="hero">
+      <p class="eyebrow">Ancestry Health · Pillar 4</p>
+      <h1>Cultural Folklore &amp; Historical Health Signals</h1>
+      <p class="hero-subtitle">Explore curated, multi-variant historical traditions and oral-history leads alongside candidate biomedical questions, nonmedical alternatives, and literary negative controls.</p>
+
+      <div id="nonClinicalBanner" class="safety-banner" role="note" aria-label="Non-clinical scope and CARE stewardship boundaries">
+        <strong>Exploratory Cultural &amp; Historical Signal — Not Medical Advice</strong>
+        <ul class="safety-list">
+          <li><strong>Non-clinical cultural &amp; historical research only:</strong> Not medical advice, diagnosis, ancestry risk scoring, or treatment endorsement. Historical practices and botanical remedies (such as wild conifer infusions or <em>Colchicum</em>) are documented solely as ethnography or history and can be toxic.</li>
+          <li><strong>Strict 5-layer separation:</strong> Reported experiences, cultural/narrative explanations, historical practices/remedies, candidate biomedical hypotheses, and alternative nonmedical explanations (plus explicit literary negative controls) are always displayed separately and never conflated as clinical proof.</li>
+          <li><strong>CARE stewardship &amp; browser-local privacy:</strong> Displays only human-reviewed (<code>APPROVED_SCOPED</code>) metadata and brief paraphrases (zero copyrighted full texts, zero restricted Indigenous texts, zero living-informant PII), runs locally in your browser tab with zero external runtime fetches, and never modifies the weight calculator or lab tools.</li>
+        </ul>
+      </div>
+
+      <div id="jsNotice" class="js-notice" role="alert">
+        If you can read this message, the viewer you opened this page in is not running JavaScript. Open this page in Safari, Chrome, Firefox, or Edge to browse the folklore clusters.
+      </div>
+      <noscript>
+        <div class="js-notice">
+          JavaScript is disabled or blocked, so the interactive folklore showcase cannot load its dataset. Enable JavaScript to explore the curated clusters.
+        </div>
+      </noscript>
+    </section>
+
+    <section id="statsSummary" class="stats-bar" aria-label="Dataset summary statistics">
+      <div class="stat-card">
+        <span class="stat-value" id="statClusters">—</span>
+        <span class="stat-label">Approved clusters</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="statAttestations">—</span>
+        <span class="stat-label">Dated attestations</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="statRegions">—</span>
+        <span class="stat-label">Distinct regions</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="statControls">—</span>
+        <span class="stat-label">Negative-control cluster</span>
+      </div>
+    </section>
+
+    <section id="filterPanel" class="panel no-print" aria-labelledby="filterHeading">
+      <h2 id="filterHeading" class="sr-only">Filter folklore clusters</h2>
+
+      <div class="chip-section">
+        <span class="field-label" id="roleChipsLabel">Cluster role</span>
+        <div id="roleChips" class="role-chips" role="group" aria-labelledby="roleChipsLabel">
+          <button type="button" class="role-chip" data-role="all" aria-pressed="true">All clusters</button>
+          <button type="button" class="role-chip" data-role="signal" aria-pressed="false">Biomedical hypothesis clusters</button>
+          <button type="button" class="role-chip" data-role="control" aria-pressed="false">Negative controls</button>
+          <button type="button" class="role-chip" data-role="bridge_linked" aria-pressed="false">With Guideline Bridge cross-link</button>
+        </div>
+      </div>
+
+      <div class="filter-grid">
+        <div class="filter-field">
+          <label for="searchInput">Search motifs, genes, regions, or sources</label>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="e.g., G6PD, Bangungot, Dúchas, lactase">
+        </div>
+        <div class="filter-field">
+          <label for="regionSelect">Region</label>
+          <select id="regionSelect">
+            <option value="ALL">All regions</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="conditionSelect">Related condition cross-link (separate clinical track)</label>
+          <select id="conditionSelect">
+            <option value="ALL">All clusters (including unlinked)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-footer">
+        <p id="resultSummary" class="result-summary" aria-live="polite">Loading approved folklore dataset…</p>
+        <button type="button" id="resetFiltersBtn" class="btn-secondary">Reset filters</button>
+      </div>
+    </section>
+
+    <section id="comparatorSection" class="panel comparator-panel" aria-labelledby="comparatorHeading">
+      <p class="section-eyebrow">Variant comparison tool</p>
+      <h2 id="comparatorHeading">Side-by-side motif variant comparator</h2>
+      <p class="comparator-intro">Compare any two clusters side by side to see why similar cultural words or motifs must not be merged without checking dates, genres, and alternative explanations.</p>
+
+      <div class="preset-row no-print" role="group" aria-label="Comparison presets">
+        <button type="button" id="presetSundsVsSleep" class="btn-secondary btn-compact">Fatal SUNDS (Bangungot/Lai Tai) vs. Nonfatal Sleep Paralysis (Alpdrücken/Batibat)</button>
+        <button type="button" id="presetFavaVsControl" class="btn-secondary btn-compact">Historical Signal (Fava/G6PD) vs. Literary Negative Control (Ibong Adarna)</button>
+      </div>
+
+      <div class="compare-selects no-print">
+        <div class="filter-field">
+          <label for="compareSelectA">Cluster A</label>
+          <select id="compareSelectA"></select>
+        </div>
+        <div class="filter-field">
+          <label for="compareSelectB">Cluster B</label>
+          <select id="compareSelectB"></select>
+        </div>
+      </div>
+
+      <div id="comparatorGrid" class="comparator-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="loadError" class="panel error-panel" role="alert" hidden></section>
+
+    <section id="showcaseSection" aria-labelledby="showcaseHeading">
+      <h2 id="showcaseHeading" class="sr-only">Curated folklore clusters</h2>
+      <div id="clustersContainer" class="clusters-list" aria-live="polite"></div>
+    </section>
+
+    <section id="resourcesSection" class="panel resources-panel no-print" aria-labelledby="resourcesHeading">
+      <p class="section-eyebrow">Governance, schema &amp; public standards</p>
+      <h2 id="resourcesHeading">Documentation and external reference resources</h2>
+      <p class="resources-intro">This public showcase omits bulk raw intake dumps, copyrighted full texts, and private informant data. Inspect the governance safeguards and companion standards below:</p>
+      <ul class="resources-list">
+        <li>
+          <a href="GOVERNANCE.md">Governance &amp; CARE Stewardship Policy</a>
+          <span>Release gates, copyright limits, non-clinical boundary, and human-review standards.</span>
+        </li>
+        <li>
+          <a href="schema/folklore-research.schema.json">Six-Entity Research Schema (JSON Schema)</a>
+          <span>Variant-aware model separating <code>story_family</code>, <code>attestation</code>, <code>relationship</code>, <code>feature</code>, <code>hypothesis</code>, and <code>review</code>.</span>
+        </li>
+        <li>
+          <a href="README.md">Folklore Pillar Overview</a>
+          <span>Scope notes and curated cluster index for this section.</span>
+        </li>
+        <li>
+          <a href="../bridge/">US vs. Country Clinical Guideline Bridge</a>
+          <span>Separate clinical-education track comparing national screening thresholds across seven conditions.</span>
+        </li>
+        <li>
+          <a href="../atlas/">Global Health Atlas &amp; Guideline-Lineage Map</a>
+          <span>Interactive globe and directory of public-health authorities and regional biomedical journals.</span>
+        </li>
+        <li>
+          <a href="https://www.gida-global.org/careprinciples" target="_blank" rel="noopener noreferrer">CARE Principles for Indigenous Data Governance</a>
+          <span>Collective benefit, authority to control, responsibility, and ethics framework.</span>
+        </li>
+        <li>
+          <a href="https://d-place.org/" target="_blank" rel="noopener noreferrer">D-PLACE</a>
+          <span>Database of Places, Language, Culture and Environment (external cross-cultural reference).</span>
+        </li>
+        <li>
+          <a href="https://www.duchas.ie/en/info/cbe" target="_blank" rel="noopener noreferrer">National Folklore Collection (Dúchas)</a>
+          <span>Archival provenance and collection-specific reuse documentation example.</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      <a href="../index.html">Calculator</a> ·
+      <a href="../bridge/">Guideline Bridge</a> ·
+      <a href="../atlas/">World Atlas</a> ·
+      <a href="../research-preview.html">Research sources</a> ·
+      <a href="../PRIVACY.md">Privacy</a> ·
+      <a href="https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/issues/141" target="_blank" rel="noopener noreferrer">Tracking Issue #141</a>
+    </p>
+    <p class="footer-note">Exploratory cultural and historical signal only — not medical advice. All displayed entries are human-reviewed metadata and brief paraphrases.</p>
+  </footer>
+</body>
+</html>
