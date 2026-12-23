@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { loadCore } from '../tests/load-core.mjs';
 
 const root = new URL('../', import.meta.url);
-const pages = ['README.md', 'CONTRIBUTING.md', 'index.html', 'research-preview.html',
+const pages = ['README.md', 'CONTRIBUTING.md', 'index.html', 'bridge/index.html', 'research-preview.html',
   'optimal_body_weight_calculator-9.html', 'docs/EVIDENCE_INTEGRATION.md',
   'docs/research/SOURCE_INDEX.md', 'docs/README.md', 'docs/research/README.md',
   'docs/research/evidence/README.md', 'docs/research/process-notes/README.md',

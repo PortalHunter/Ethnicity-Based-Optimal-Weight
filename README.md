@@ -31,7 +31,7 @@ See the [scientific contribution and review policy](docs/SCIENTIFIC_CONTRIBUTION
 ## Four-Pillar Roadmap
 
 1. **Dual-Band Weight Calculator & Lab Context (`/`, live now):** Side-by-side separation of established WHO/NICE/ADA BMI and waist screening bands from the exploratory Grant/MetLife + classic IBW frame heuristic, plus optional browser-local Lab Results & Nutrition Guidance.
-2. **US vs. Homogeneous-Country Clinical Guideline Bridge (`/bridge/`, planned):** Side-by-side screening threshold comparisons across 7 core conditions (*type 2 diabetes, hypertension, dyslipidemia, gout, lactose intolerance, celiac disease, and hemochromatosis*) with plain-language clinician discussion prompts.
+2. **US vs. Homogeneous-Country Clinical Guideline Bridge ([`bridge/`](bridge/index.html), on `feature/guideline-bridge`):** Side-by-side screening threshold comparisons across 7 core conditions (*type 2 diabetes, hypertension, dyslipidemia, gout, lactose intolerance, celiac disease, and hemochromatosis*) with plain-language clinician discussion prompts (expanded cohort population ships to `main` in the next release).
 3. **Interactive World Map & Guideline-Lineage Network (`/atlas/`, planned):** National health authorities, regional biomedical journals, and provenance links showing which guidelines derive from native cohorts versus borrowed US/European/WHO standards.
 4. **Cultural Folklore & Historical Health Signals Showcase (`/folklore/`, planned):** Strictly non-clinical, CARE-compliant explorer connecting multi-regional stories and oral histories to candidate biomedical hypotheses and alternative explanations.
 
@@ -49,6 +49,7 @@ Rather than duplicating mature open resources, Ancestry Health cross-links direc
 ## What's in this repository
 
 - [`index.html`](index.html) and [`preview-assets/`](preview-assets/): the live calculator.
+- [`bridge/`](bridge/index.html) and [`data/country-guidelines.json`](data/country-guidelines.json): the US vs. Country Clinical Guideline Bridge and its verified 7-condition seed dataset.
 - [`optimal_body_weight_calculator-9.html`](optimal_body_weight_calculator-9.html): the classic single-file calculator, which uses the same calculation engine.
 - [`research-preview.html`](research-preview.html): the public list of sources.
 - [`docs/`](docs/README.md): how the calculator works, the research behind it, and maintainer notes.
