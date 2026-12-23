@@ -51,6 +51,8 @@ jobs:
         run: node scripts/check-country-guidelines.mjs
       - name: Validate atlas guideline lineage schema and coordinate parity
         run: node scripts/check-atlas-lineage.mjs
+      - name: Validate folklore CARE governance, 6-entity schema, and cluster bundle
+        run: node scripts/check-folklore.mjs
       - name: Unit and real-browser regression tests
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
