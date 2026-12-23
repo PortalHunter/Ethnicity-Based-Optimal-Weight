@@ -1,0 +1,426 @@
+{
+  "schema_version": "1.0.0",
+  "pillar": "bridge",
+  "generated_at": "2026-12-23T15:25:00Z",
+  "approval_policy": "APPROVED_SCOPED_ONLY",
+  "approval_status": "APPROVED_SCOPED",
+  "item_count": 13,
+  "us_baselines": {
+    "diabetes": {
+      "condition_label": "Type 2 diabetes & screening",
+      "scope_clarification": "Distinguishes diagnosed type 2 diabetes, prediabetes, and family history; family history alone does not constitute a diagnosis or justify an ancestry-blended weight cap.",
+      "us_issuer": "American Diabetes Association (ADA) Standards of Care in Diabetes",
+      "us_guideline_year": 2026,
+      "us_default_summary": "General adult screening starts at age 35, or earlier with overweight/obesity (BMI >= 25 kg/m2, or >= 23 kg/m2 for Asian American adults) plus additional risk factors; diagnostic cut-offs include HbA1c >= 6.5%, FPG >= 126 mg/dL, or 2-hour 75-g OGTT >= 200 mg/dL.",
+      "source_url": "https://diabetesjournals.org/care/article/49/Supplement_1/S27/163926"
+    },
+    "hypertension": {
+      "condition_label": "Hypertension (high blood pressure)",
+      "scope_clarification": "Separates office clinic measurements, standardized home blood pressure readings, and diagnostic versus treatment-target thresholds.",
+      "us_issuer": "AHA/ACC Multisociety Guideline for High Blood Pressure in Adults",
+      "us_guideline_year": 2025,
+      "us_default_summary": "Defines stage 1 hypertension starting at office blood pressure 130-139/80-89 mmHg (stage 2 >= 140/90 mmHg), with elevated blood pressure at 120-129/<80 mmHg; general treatment goals commonly target < 130/80 mmHg.",
+      "source_url": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001356"
+    },
+    "dyslipidemia": {
+      "condition_label": "Dyslipidemia / high cholesterol",
+      "scope_clarification": "Distinguishes nonspecific elevated LDL-C from monogenic familial hypercholesterolemia (FH) and hypertriglyceridemia; incorporates June and September 2026 published errata context (ApoB TG criterion >= 150 mg/dL).",
+      "us_issuer": "ACC/AHA Guideline on the Management of Dyslipidemia (with Jun/Sep 2026 errata)",
+      "us_guideline_year": 2026,
+      "us_default_summary": "Frames lipid management around global 10-year ASCVD risk estimation (fatal + nonfatal events), emphasizes LDL-C >= 190 mg/dL and/or apoB >= 140 mg/dL as severe hypercholesterolemia context, endorses selective apoB testing for discordance, and recommends once-in-adulthood Lp(a) measurement.",
+      "source_url": "https://doi.org/10.1161/CIR.0000000000001423"
+    },
+    "gout": {
+      "condition_label": "Gout & hyperuricemia",
+      "scope_clarification": "Separates symptomatic crystal-proven or clinical gout flares from asymptomatic elevated serum urate; elevated urate alone does not equal gout.",
+      "us_issuer": "American College of Rheumatology (ACR) Gout Management Guideline",
+      "us_guideline_year": 2020,
+      "us_default_summary": "Conditionally recommends against initiating urate-lowering therapy (ULT) for asymptomatic hyperuricemia alone; recommends allopurinol as first-line ULT for clinical gout targeting serum urate < 6 mg/dL (~357 umol/L), and conditionally advises pre-treatment HLA-B*58:01 testing in Southeast Asian and African American patients.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10563586/"
+    },
+    "lactose": {
+      "condition_label": "Lactose intolerance & lactase persistence",
+      "scope_clarification": "Separates inherited lactase non-persistence (genotype), objective lactose malabsorption, symptomatic lactose intolerance, and secondary intestinal enteropathy.",
+      "us_issuer": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK / NIH)",
+      "us_guideline_year": 2024,
+      "us_default_summary": "Emphasizes symptom-guided evaluation and hydrogen breath testing (or elimination/rechallenge) rather than inferring intolerance from ancestry alone; standard commercial panels often test only the European-origin MCM6 -13910C>T locus.",
+      "source_url": "https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/diagnosis"
+    },
+    "celiac": {
+      "condition_label": "Celiac disease",
+      "scope_clarification": "Distinguishes HLA-DQ2/DQ8 genetic susceptibility, positive celiac serology (tTG-IgA/EmA), and confirmed mucosal disease; gluten should not be removed before clinician-directed testing.",
+      "us_issuer": "American College of Gastroenterology (ACG) Celiac Disease Guidelines Update",
+      "us_guideline_year": 2023,
+      "us_default_summary": "Recommends tTG-IgA with total IgA on a gluten-containing diet as initial screening, followed by upper endoscopy with duodenal biopsies to confirm celiac disease in most adults (recognizing biopsy-sparing pathways primarily in pediatric populations or exceptional adult cases).",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/36602836/"
+    },
+    "hemochromatosis": {
+      "condition_label": "Hemochromatosis & iron overload",
+      "scope_clarification": "Distinguishes HFE carrier status, biallelic pathogenic genotypes with incomplete penetrance, biochemical hyperferritinemia from secondary causes, and clinical organ iron overload.",
+      "us_issuer": "NIDDK / NCBI GeneReviews: HFE-Related Hemochromatosis",
+      "us_guideline_year": 2024,
+      "us_default_summary": "Focuses initial workup on transferrin saturation (TSAT) and serum ferritin followed by targeted HFE C282Y/H63D genotyping; primary treatment for confirmed overload is therapeutic phlebotomy rather than restrictive dietary iron avoidance.",
+      "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK1440/"
+    }
+  },
+  "items": [
+    {
+      "export_id": "SEED-BRIDGE-001",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T15:25:00Z",
+      "scope_note": "Educational comparison scoped to Korean clinical practice (KDA 2025 consensus). Not an automatic screening order or diagnosis for individuals of Korean ancestry outside Korea.",
+      "condition": "diabetes",
+      "country_iso": "KR",
+      "cohort_description": "South Korean adults modeled via KNHANES 2016-2020 and NHIS sample cohort 2012-2017.",
+      "issuer": "Korean Diabetes Association (KDA)",
+      "guideline_year": 2025,
+      "us_baseline_value": "ADA 2026: universal screening starting at age 35, or earlier with overweight/obesity (BMI >= 23 kg/m2 in Asian American adults) plus additional risk factors.",
+      "country_value": "KDA 2025: screening starting at age 35 for all adults, or from age 19 with risk factors including abdominal obesity; repeat every 1-2 years if normal (annually with risk factors or prediabetes).",
+      "difference_summary": "Matches the US age-35 universal screening start (lowered from age 40 since 2023) while explicitly initiating risk-factor screening at age 19 and incorporating Korean-epidemiology abdominal obesity and insulin-secretion context.",
+      "biological_or_method_rationale": "KDA cites rising diabetes and abdominal obesity among Korean adults under age 40 alongside relatively prominent impaired insulin secretion compared with predominantly insulin-resistant Western cohorts, prompting paired-test options (e.g., FPG + HbA1c) in high-risk adults.",
+      "clinician_questions": [
+        "Given my age and any family history or abdominal obesity, should diabetes screening start earlier than standard routine labs?",
+        "Would combining fasting plasma glucose and HbA1c give clearer context than a single screening test?",
+        "How often should I repeat screening if my current glucose and HbA1c results are within range?"
+      ],
+      "external_pgx_links": [
+        {
+          "source": "WHO",
+          "label": "WHO 2004 Expert Consultation on Asian BMI Action Points",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14726171/"
+        }
+      ],
+      "lineage_type": "native_cohort",
+      "source_url": "https://doi.org/10.4093/dmj.2025.0978",
+      "citation_title": "Bridging Evidence and Practice: A Consensus Statement from the Korean Diabetes Association on Diabetes Screening, Pharmacological Treatment and Severe Diabetes",
+      "evidence_quote": "Recommends risk-aligned screening from age 35 or 19 with risk factors."
+    },
+    {
+      "export_id": "SEED-BRIDGE-002",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T15:25:00Z",
+      "scope_note": "Educational comparison scoped to New Zealand primary-care screening guidelines (NZSSD). Does not apply automatically to diaspora residents or predict individual disease risk.",
+      "condition": "diabetes",
+      "country_iso": "NZ",
+      "cohort_description": "New Zealand adult population including Maori, Pacific, and South Asian subgroups.",
+      "issuer": "New Zealand Society for the Study of Diabetes (NZSSD)",
+      "guideline_year": 2024,
+      "us_baseline_value": "ADA 2026: universal screening starting at age 35; earlier screening triggered by BMI >= 25 kg/m2 (>= 23 kg/m2 Asian American) plus risk factors, without separate age thresholds for Pacific or Maori groups.",
+      "country_value": "NZSSD: HbA1c screening as part of CVD risk assessment starting at age 30 in men and 40 in women for Maori, Pacific, and/or South Asian ethnicity (vs. age 45 men / 55 women baseline), or every 3 years from age 18 with overweight/obesity plus a risk factor.",
+      "difference_summary": "Sets sex-stratified, ethnicity-specific earlier CVD/diabetes screening start ages (30 men / 40 women) for Maori, Pacific, and South Asian adults, 15 years earlier than New Zealand's baseline European cohort age.",
+      "biological_or_method_rationale": "Reflects national New Zealand epidemiology documenting earlier-onset cardiovascular and glycemic morbidity in Maori, Pacific, and South Asian residents, integrating HbA1c directly into routine CVD risk assessments while noting local healthcare equity priorities.",
+      "clinician_questions": [
+        "Should HbA1c be bundled with my cardiovascular risk assessment given my age, family history, and background?",
+        "How should BMI be interpreted alongside waist circumference and lab values for my body composition?",
+        "What follow-up interval is appropriate if an HbA1c falls in the borderline prediabetes range?"
+      ],
+      "lineage_type": "native_cohort",
+      "source_url": "https://www.t2dm.nzssd.org.nz/Section-112-Screening-for-diabetes-in-asymptomatic-adults",
+      "citation_title": "NZSSD: Screening for diabetes in asymptomatic adults (Section 1.1.2)",
+      "evidence_quote": "At 30 years in men and 40 years in women if Māori, Pacific and/or South Asian ethnicity"
+    },
+    {
+      "export_id": "SEED-BRIDGE-003",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T15:25:00Z",
+      "scope_note": "Educational comparison scoped to Brazilian national diabetes guidance (SBD 2026). Illustrates why admixed national cohorts may omit ethnicity as a standalone screening criterion; Brazil does not represent all South American populations.",
+      "condition": "diabetes",
+      "country_iso": "BR",
+      "cohort_description": "Ethnically admixed adult population in Brazil (VIGITEL 2023 context).",
+      "issuer": "Sociedade Brasileira de Diabetes (SBD)",
+      "guideline_year": 2026,
+      "us_baseline_value": "ADA 2026: lists higher-risk race/ethnicity categories among risk factors that can prompt earlier screening below age 35.",
+      "country_value": "SBD 2026: universal screening from age 35 (or younger with overweight/obesity plus another risk factor or high FINDRISC score), while explicitly declining to use ethnicity as an independent screening factor in Brazil.",
+      "difference_summary": "Retains the age-35 universal screening entry point and FINDRISC risk stratification but intentionally excludes self-reported ethnicity from routine screening criteria, diverging from both US and New Zealand approaches.",
+      "biological_or_method_rationale": "SBD judges ethnicity-based risk scoring inappropriate for Brazil's extensively admixed population, prioritizing direct clinical risk factors, glycemic tests (FPG/HbA1c, with 1-hour OGTT >= 209 mg/dL diagnostic alignment noted from IDF), and validated questionnaire scores.",
+      "clinician_questions": [
+        "When ancestry is mixed, which direct clinical measurements and family-history factors should carry the most weight for diabetes screening?",
+        "Would a validated risk questionnaire like FINDRISC help determine whether earlier screening makes sense for me?",
+        "If fasting glucose and HbA1c disagree, when is an oral glucose tolerance test worth considering?"
+      ],
+      "lineage_type": "adapted_regional",
+      "source_url": "https://diretriz.diabetes.org.br/diagnostico-de-diabetes-mellitus/",
+      "citation_title": "Diagnóstico de diabetes mellitus — Diretriz da Sociedade Brasileira de Diabetes (2026)",
+      "evidence_quote": "Entretanto, julgamos inadequado considerar a etnia como um dos fatores de risco a serem contabilizados entre os critérios de rastreamento na população brasileira, considerando que ela é etnicamente miscigenada."
+    },
+    {
+      "export_id": "SEED-BRIDGE-004",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T15:25:00Z",
+      "scope_note": "Educational comparison scoped to Japanese adult hypertension guidance (JSH2025). Blood pressure diagnosis and medication targets must be individualized by a clinician.",
+      "condition": "hypertension",
+      "country_iso": "JP",
+      "cohort_description": "Japanese adult cohorts including HOMED-BP, HONEST, and NIPPON DATA 2010.",
+      "issuer": "Japanese Society of Hypertension (JSH2025)",
+      "guideline_year": 2025,
+      "us_baseline_value": "AHA/ACC 2025: classifies stage 1 hypertension starting at office BP >= 130/80 mmHg (elevated BP 120-129/<80 mmHg); general treatment target < 130/80 mmHg.",
+      "country_value": "JSH2025: retains hypertension diagnosis at office BP >= 140/90 mmHg or home BP >= 135/85 mmHg (calling 130-139/80-89 office elevated BP), while unifying adult treatment targets to < 130/80 mmHg office and < 125/75 mmHg home.",
+      "difference_summary": "Sets a higher diagnostic label threshold than US stage 1 hypertension (>= 140/90 vs. >= 130/80 mmHg office) yet converges on an intensive < 130/80 mmHg office target and adds a distinct < 125/75 mmHg home blood pressure target.",
+      "biological_or_method_rationale": "Grounded in Japanese stroke-prevention epidemiology, high dietary sodium exposure, and local home-BP outcome trials (HOMED-BP and HONEST), JSH2025 emphasizes routine morning/evening home monitoring to separate white-coat from masked hypertension.",
+      "clinician_questions": [
+        "Should I track validated home blood pressure readings in the morning and evening alongside clinic readings?",
+        "How do office measurements compare with home blood pressure targets when evaluating my overall cardiovascular risk?",
+        "Could dietary sodium patterns or sleep factors be contributing to elevated home or morning blood pressure?"
+      ],
+      "lineage_type": "native_cohort",
+      "source_url": "https://www.nature.com/articles/s41440-025-02462-y",
+      "citation_title": "The Japanese Society of Hypertension Guidelines for the management of elevated blood pressure and hypertension 2025 (JSH2025)",
+      "evidence_quote": "The target for home BP should be <125/75 mmHg based on the results of HOMED-BP [ 278 , 302 ] and HONEST [ 344 ] in Japan (Table 6-3 )."
+    },
+    {
+      "export_id": "SEED-BRIDGE-005",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T15:25:00Z",
+      "scope_note": "Educational comparison scoped to Sub-Saharan African primary-care delivery protocols (ISH/PASCAR 2026). Regional guidance addresses health-system realities and does not assign biological BP targets from ancestry alone.",
+      "condition": "hypertension",
+      "country_iso": "ZA",
+      "cohort_description": "Sub-Saharan African primary-care populations (regional multi-country advisory scope; South Africa ISO anchor).",
+      "issuer": "ISH African Regional Advisory Group & Pan African Society of Cardiology (PASCAR)",
+      "guideline_year": 2026,
+      "us_baseline_value": "AHA/ACC 2025: assumes physician-led clinic access, regular cuff calibration, ambulatory/home confirmation, and tiered multi-visit diagnostic workflows.",
+      "country_value": "ISH/PASCAR 2026: prioritizes Africa-centred, simplified primary-care protocols designed for non-physician health workers plus opportunistic life-course screening in schools, markets, and places of worship.",
+      "difference_summary": "Shifts implementation from specialist- and clinic-centered confirmation toward simplified, task-shifted community protocols built to close high undiagnosed-hypertension gaps.",
+      "biological_or_method_rationale": "High rates of undiagnosed and uncontrolled hypertension across Sub-Saharan Africa stem substantially from underfunded screening programs, workforce shortages, and delayed care; adapting delivery pathways matters as much as selecting numeric cut-offs.",
+      "clinician_questions": [
+        "What is the best validated schedule and cuff size for confirming high blood pressure outside a brief clinic visit?",
+        "Which practical lifestyle steps (sodium, potassium-rich whole foods when kidney function permits, activity) matter most in my context?",
+        "How often should blood pressure be rechecked if an opportunistic community reading was elevated?"
+      ],
+      "lineage_type": "adapted_regional",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/42554264/",
+      "citation_title": "2026 ISH guidelines for the management of hypertension in Africa: the International Society of Hypertension (ISH) African Regional Advisory Group and the Pan African Society of Cardiology (PASCAR)",
+      "evidence_quote": "Africa-centred hypertension guidelines are now a priority because international models fail to address the continent's unique clinical, cultural and resource realities."
+    },
+    {
+      "export_id": "SEED-BRIDGE-006",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T15:25:00Z",
+      "scope_note": "Educational comparison scoped to Japanese adult dyslipidemia screening and prevention (JAS 2022). Not an individual statin prescription or ancestry-derived LDL target.",
+      "condition": "dyslipidemia",
+      "country_iso": "JP",
+      "cohort_description": "Japanese adult cohorts including the Hisayama Study prospective population.",
+      "issuer": "Japan Atherosclerosis Society (JAS)",
+      "guideline_year": 2022,
+      "us_baseline_value": "ACC/AHA 2026: interprets LDL-C through global 10-year ASCVD risk calculators (identifying LDL-C >= 190 mg/dL as severe hypercholesterolemia) without a standalone 120-139 mg/dL diagnostic band.",
+      "country_value": "JAS 2022: sets hyper-LDL-cholesterolemia screening at fasting LDL-C >= 140 mg/dL, designates 120-139 mg/dL as borderline hyper-LDL-cholesterolemia requiring assessment of overlapping risk factors, and uses Japanese cohort risk scoring (Hisayama).",
+      "difference_summary": "Defines explicit screening (140 mg/dL) and borderline (120-139 mg/dL) LDL-C tiers tied to a native Japanese risk equation rather than US pooled ASCVD risk models.",
+      "biological_or_method_rationale": "Historically lower baseline coronary event rates relative to Western cohorts and distinct lipid-risk distributions in Japanese prospective studies (such as Hisayama) motivated recalibrating risk equations and separating borderline LDL-C from definite hyper-LDL-cholesterolemia.",
+      "clinician_questions": [
+        "How does my LDL-C fit alongside non-HDL-C, apoB, Lp(a), and overall risk rather than a single cutoff?",
+        "Does my personal risk profile suggest evaluating familial hypercholesterolemia or repeating a fasting lipid panel?",
+        "If statin therapy is ever discussed, would baseline clinical factors or pharmacogenetic testing be relevant?"
+      ],
+      "external_pgx_links": [
+        {
+          "source": "CPIC",
+          "label": "CPIC Guideline for Statins (SLCO1B1, ABCG2, CYP2C9)",
+          "url": "https://cpicpgx.org/guidelines/cpic-guideline-for-statins/"
+        }
+      ],
+      "lineage_type": "native_cohort",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11150976/",
+      "citation_title": "Japan Atherosclerosis Society (JAS) Guidelines for Prevention of Atherosclerotic Cardiovascular Diseases 2022",
+      "evidence_quote": "this guideline sets the screening threshold for Japanese as LDL-C 140 mg/dL or higher, and LDL-C 120 to 139 mg/dL as the borderline range where the influence of overlapping other risk factors should be carefully judged."
+    },
+    {
+      "export_id": "SEED-BRIDGE-007",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T15:25:00Z",
+      "scope_note": "Educational lineage example illustrating borrowed European ESC/EAS lipid guidance in Albania (2022 primary-care guideline). SCORE fatal-CVD percentages cannot be compared 1:1 with US fatal+nonfatal ASCVD percentages.",
+      "condition": "dyslipidemia",
+      "country_iso": "AL",
+      "cohort_description": "Albanian primary-care adults evaluated via the European High-Risk SCORE reference table.",
+      "issuer": "Ministry of Health and Social Protection of Albania",
+      "guideline_year": 2022,
+      "us_baseline_value": "ACC/AHA 2026: estimates 10-year combined fatal and nonfatal ASCVD risk using US-derived equations and emphasizes severe LDL-C >= 190 mg/dL and apoB discordance.",
+      "country_value": "Albania 2022 primary-care guideline: adopts the 2019 ESC/EAS dyslipidemia framework and European High-Risk SCORE 10-year fatal CVD bands (< 1%, 1-< 5%, 5-10%, >= 10%), alongside general abnormality markers (TC >= 240 mg/dL, LDL-C > 160 mg/dL, TG > 200 mg/dL, HDL-C < 40 mg/dL).",
+      "difference_summary": "Borrows an external European society framework and fatal-only CVD risk chart rather than calibrating risk from a native Albanian prospective cohort, illustrating why raw risk percentages differ across borders.",
+      "biological_or_method_rationale": "When large domestic cardiovascular outcome cohorts are unavailable, national ministries commonly adopt regional society standards (here ESC/EAS 2019) and choose the matching risk-calibration tier (High-Risk Europe). Comparing a fatal-only SCORE percentage directly against a US fatal+nonfatal percentage causes misinterpretation.",
+      "clinician_questions": [
+        "When my clinician quotes a 10-year heart-risk percentage, does that calculator measure fatal events only or fatal plus nonfatal heart attacks and strokes?",
+        "Was that risk calculator calibrated for the country where I live or for a different reference population?",
+        "How do apoB or non-HDL-C add context if my triglycerides and LDL-C point in different directions?"
+      ],
+      "lineage_type": "borrowed_who_us_eu",
+      "source_url": "https://oshksh.gov.al/wp-content/uploads/2022/07/Udherrefyes-Klinik-per-Kujdesin-Shendetesor-Paresor-Dislipidemia.pdf",
+      "citation_title": "Udhërrëfyes Klinik për Kujdesin Shëndetësor Parësor: Dislipidemia (Albania, 2022)",
+      "evidence_quote": "9. 2019 ESC/EAS Guidelines for the management of dyslipidaemias"
+    },
+    {
+      "export_id": "SEED-BRIDGE-008",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T15:25:00Z",
+      "scope_note": "Educational comparison scoped to Chinese gout and hyperuricemia guideline updates (2024 update, published 2025). Medication choices, benzbromarone availability, and HLA-B*58:01 testing require clinician oversight; ancestry never determines genotype.",
+      "condition": "gout",
+      "country_iso": "CN",
+      "cohort_description": "Chinese adults with hyperuricemia or gout evaluated in national guideline evidence syntheses.",
+      "issuer": "Chinese Hyperuricemia and Gout Guideline Update Working Group",
+      "guideline_year": 2024,
+      "us_baseline_value": "ACR 2020: advises against ULT for asymptomatic hyperuricemia alone; recommends allopurinol first-line for clinical gout targeting serum urate < 6 mg/dL (~357 umol/L); conditionally advises pre-treatment HLA-B*58:01 testing in Southeast Asian and African American patients.",
+      "country_value": "China 2024 update: outlines ULT consideration in asymptomatic hyperuricemia (incorporating prior SU >= 9 mg/dL or comorbidities criteria) using febuxostat, allopurinol, or benzbromarone; tailors ULT by renal urate excretion subtype; targets SU 180-300 umol/L (~3.0-5.0 mg/dL) in chronic gouty arthritis.",
+      "difference_summary": "Actively addresses asymptomatic hyperuricemia treatment, adds urate-excretion subtyping (including benzbromarone, unavailable in the US), sets a stricter chronic-gout SU target (180-300 umol/L), and elevates febuxostat alongside allopurinol partly due to HLA-B*58:01 hypersensitivity prevalence.",
+      "biological_or_method_rationale": "Higher population carriage of HLA-B*58:01 increases severe cutaneous adverse reaction risk with allopurinol at the population level (though individual risk depends strictly on tested genotype, not ancestry alone). Regional drug approvals and differing views on renal/cardiovascular outcomes in hyperuricemia explain further divergence from US ACR 2020 guidance.",
+      "clinician_questions": [
+        "Does an elevated uric acid lab without joint flares warrant treatment or simply monitoring and addressing underlying risk factors?",
+        "If allopurinol is ever considered for clinical gout, should pre-treatment HLA-B*58:01 genetic testing be discussed?",
+        "What serum urate target fits my specific history (first flare vs. recurrent flares or tophi) and kidney function?"
+      ],
+      "external_pgx_links": [
+        {
+          "source": "CPIC",
+          "label": "CPIC Guideline for Allopurinol and HLA-B*58:01",
+          "url": "https://cpicpgx.org/guidelines/guideline-for-allopurinol-and-hla-b/"
+        },
+        {
+          "source": "PharmGKB",
+          "label": "ClinPGx / PharmGKB Allopurinol–HLA-B*58:01 Guideline Summary",
+          "url": "https://www.clinpgx.org/guideline/PA166251446"
+        }
+      ],
+      "lineage_type": "native_cohort",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12280528/",
+      "citation_title": "2024 Update of the Chinese Guidelines for the Diagnosis and Management of Hyperuricemia and Gout",
+      "evidence_quote": "Furthermore, Asians have a higher risk of allergic reaction to allopurinol due to the prevalence of HLA‐B*5801, which may affect the risk–benefit ratio in the Chinese population."
+    },
+    {
+      "export_id": "SEED-BRIDGE-009",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T15:25:00Z",
+      "scope_note": "Educational evidence synthesis scoped to African pastoralist and non-pastoralist studies reviewed in Physiological Genomics (2026). Lactase genotype never substitutes for symptom evaluation or rules out secondary enteropathy.",
+      "condition": "lactose",
+      "country_iso": "KE",
+      "cohort_description": "28 African human studies synthesized via PRISMA 2020 (53.3% from East African pastoralist cohorts; Kenya ISO anchor).",
+      "issuer": "Physiological Genomics PRISMA Systematic Review (African Lactose Digestion)",
+      "guideline_year": 2026,
+      "us_baseline_value": "NIDDK / US routine panels: focus on symptomatic assessment or breath testing; many commercial genetic panels assay primarily the single European-origin MCM6 -13910C>T allele.",
+      "country_value": "African synthesis: documents convergent East African pastoralist lactase-persistence alleles (-14010C alongside -13910T in MCM6 intron 13 reaching 40%-43%), > 70% lactase non-persistence in Southern/West/North African groups, and 65%-68% secondary impaired lactose digestion in malnourished or infected children.",
+      "difference_summary": "Highlights multiple independently evolved African lactase-persistence variants missed by European-only -13910C>T assays, and shows how environmental enteropathy mimics primary genetic non-persistence.",
+      "biological_or_method_rationale": "Convergent gene-culture evolution linked to cattle, camel, and goat pastoralism produced distinct regulatory mutations around LCT/MCM6 across East Africa, the Middle East, and Europe. Testing only the European allele yields false-negative persistence calls in East African and admixed populations, while infections or malnutrition drive reversible secondary malabsorption.",
+      "clinician_questions": [
+        "If I ever look at a genetic lactose test, does the panel check non-European MCM6 variants (such as -14010C or -13915G) or only -13910T?",
+        "Could digestive symptoms after dairy reflect secondary gut irritation (such as infection or celiac disease) rather than lifelong lactase non-persistence?",
+        "What lactose-free or fermented dairy options can help maintain calcium and protein intake if dairy causes symptoms?"
+      ],
+      "lineage_type": "native_cohort",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/41369576/",
+      "citation_title": "Genetic and environmental factors associated with lactose digestion in African populations",
+      "evidence_quote": "Twenty-eight studies were included, predominantly from East African pastoralists (53.3%), where LP alleles, including -13910T and -14010C in MCM6 intron 13, reached frequencies of 40%-43%."
+    },
+    {
+      "export_id": "SEED-BRIDGE-010",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T15:25:00Z",
+      "scope_note": "Educational comparison scoped to Finnish Current Care Guidelines (Kaypa hoito hoi08001, 2018 edition; marked under update). Never stop eating gluten before clinician-directed diagnostic testing.",
+      "condition": "celiac",
+      "country_iso": "FI",
+      "cohort_description": "Finnish adult and pediatric primary- and specialty-care celiac disease cohorts.",
+      "issuer": "Finnish Medical Society Duodecim & Finnish Society of Gastroenterology (Current Care)",
+      "guideline_year": 2018,
+      "us_baseline_value": "ACG 2023 (US): recommends initial tTG-IgA + total IgA serology followed by upper endoscopy with duodenal biopsy to confirm celiac disease in most adults.",
+      "country_value": "Finland Current Care (hoi08001): states that markedly elevated tTG-IgA (> 10x upper limit of normal) combined with positive endomysial antibodies (EmA) is diagnostic of celiac disease without requiring a mandatory small-bowel biopsy; lower positive titers still require biopsy.",
+      "difference_summary": "Permits a non-invasive, serology-only diagnostic pathway for strongly positive adults (> 10x ULN tTG-IgA + EmA) rather than requiring routine duodenal biopsy as in standard US adult practice.",
+      "biological_or_method_rationale": "High celiac prevalence, standardized assay performance, and strong positive predictive value of > 10x ULN tTG-IgA paired with EmA enabled Finland to decentralize diagnosis into primary care and reduce invasive endoscopies—contingent on patients still consuming gluten and receiving follow-up dietitian care.",
+      "clinician_questions": [
+        "Am I eating enough gluten regularly for celiac blood tests and any biopsy to be accurate?",
+        "If my tTG-IgA result is very high, is a confirmatory endomysial antibody test or duodenal biopsy still recommended in my health system?",
+        "Should total IgA also be checked to rule out selective IgA deficiency affecting the tTG-IgA result?"
+      ],
+      "lineage_type": "native_cohort",
+      "source_url": "https://www.kaypahoito.fi/hoi08001",
+      "citation_title": "Keliakia — Käypä hoito -suositus (hoi08001, Finnish Medical Society Duodecim)",
+      "evidence_quote": "Suuret (> 10 kertaa viitealueen yläraja) transglutaminaasivasta-ainepitoisuudet yhdessä positiivisten endomysiumvasta-aineiden kanssa ovat diagnostisia keliakialle, eikä ohutsuolen limakalvon koepala ole niiden esiintyessä välttämätön."
+    },
+    {
+      "export_id": "SEED-BRIDGE-011",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T15:25:00Z",
+      "scope_note": "Educational population comparison from a 23,331-adult Indian screening study (2016). Shows why staple diet exposure overrides HLA-DQ2/DQ8 frequency in explaining regional celiac rates; does not diagnose celiac disease from region or wheat intake.",
+      "condition": "celiac",
+      "country_iso": "IN",
+      "cohort_description": "23,331 healthy adults sampled across Northern (n=6,207), Northeastern (n=8,149), and Southern (n=8,973) India.",
+      "issuer": "Multi-Region Indian Adult Celiac Disease Screening Consortium (Am J Gastroenterol)",
+      "guideline_year": 2016,
+      "us_baseline_value": "US ACG 2023: recognizes HLA-DQ2/DQ8 as common susceptibility markers (~20-30% general prevalence) with poor positive predictive value; recommends testing based on symptoms, family history, or associated conditions rather than ancestry alone.",
+      "country_value": "India 3-region screening study: HLA-DQ2/DQ8 prevalence was similar in North (38.1%), Northeast (31.4%), and South India (36.4%), yet confirmed celiac prevalence was 8.53/1,000 in wheat-staple North (455 g/day wheat) vs. 0.11/1,000 in rice-staple South (25 g/day wheat).",
+      "difference_summary": "Demonstrates a roughly 77-fold intra-country gap in adult celiac prevalence driven primarily by staple-grain exposure (wheat vs. rice) despite nearly identical underlying HLA-DQ2/DQ8 susceptibility.",
+      "biological_or_method_rationale": "Environmental gluten dose interacts strongly with genetic predisposition: treating a country as a single uniform ethnic risk category—or inferring low celiac probability solely from South Asian heritage—misses stark regional dietary differences inside India itself.",
+      "clinician_questions": [
+        "Does my typical staple-grain intake (wheat, barley, rye vs. rice/millet) affect how likely celiac symptoms are to appear?",
+        "Why is a positive HLA-DQ2 or DQ8 genetic result alone insufficient to start a lifelong gluten-free diet?",
+        "What nutritional deficiencies (iron, folate, vitamin B12) should be monitored if celiac disease is formally diagnosed?"
+      ],
+      "external_pgx_links": [
+        {
+          "source": "FAO",
+          "label": "FAO Food-Based Dietary Guidelines Portal (Global Staple Diets)",
+          "url": "https://www.fao.org/nutrition/education/food-dietary-guidelines/en/"
+        }
+      ],
+      "lineage_type": "native_cohort",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/26729543/",
+      "citation_title": "Prevalence of Adult Celiac Disease in India: Regional Variations and Associations",
+      "evidence_quote": "The prevalence correlated with wheat intake and did not reflect differences in the genetic background."
+    },
+    {
+      "export_id": "SEED-BRIDGE-012",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T15:25:00Z",
+      "scope_note": "Educational comparison scoped to European clinical practice guidelines on haemochromatosis (EASL 2022). Never diagnose iron overload or restrict dietary iron based solely on Northern European ancestry or carrier status.",
+      "condition": "hemochromatosis",
+      "country_iso": "EU",
+      "cohort_description": "European adult cohorts assessed for HFE p.Cys282Tyr-related and non-C282Y haemochromatosis.",
+      "issuer": "European Association for the Study of the Liver (EASL)",
+      "guideline_year": 2022,
+      "us_baseline_value": "US NIDDK / GeneReviews: directs initial screening with transferrin saturation (TSAT) and serum ferritin plus targeted HFE genotyping, prioritizing therapeutic phlebotomy over dietary iron restriction when overload is confirmed.",
+      "country_value": "EASL 2022: specifies sex- and menopausal-status-stratified provisional iron-overload criteria for HFE p.Cys282Tyr homozygotes (TSAT > 45% + ferritin > 200 ug/L females; TSAT > 50% + ferritin > 300 ug/L males/postmenopausal women), requires hepatic MRI or biopsy for non-C282Y-homozygous genotypes, and targets ferritin < 50 ug/L (induction) and < 100 ug/L (maintenance).",
+      "difference_summary": "Codifies explicit sex/menopausal biochemical diagnostic thresholds for C282Y homozygotes and formalizes non-invasive MRI hepatic iron confirmation for non-classical genotypes alongside numeric phlebotomy targets.",
+      "biological_or_method_rationale": "Because HFE C282Y penetrance differs substantially by sex and age (and ferritin rises with inflammation, alcohol, or fatty liver), combining TSAT, sex-stratified ferritin, and genotype—with MRI confirmation for atypical genotypes—avoids both missed organ iron loading and false-positive diagnoses from isolated hyperferritinemia.",
+      "clinician_questions": [
+        "Were both transferrin saturation (TSAT) and ferritin measured together, and could inflammation or liver fat explain a high ferritin?",
+        "Does my genotype (e.g., carrier vs. homozygous C282Y) change whether liver MRI confirmation is needed?",
+        "Should I avoid unnecessary iron or high-dose vitamin C supplements rather than restricting iron-rich whole foods without a confirmed diagnosis?"
+      ],
+      "lineage_type": "native_cohort",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/35662478/",
+      "citation_title": "EASL Clinical Practice Guidelines on haemochromatosis",
+      "evidence_quote": "In patients homozygous for p.Cys282Tyr in HFE, provisional iron overload based on serum iron parameters (TSAT >45% and ferritin >200 μg/L in females and TSAT >50% and ferritin >300 μg/L in males and postmenopausal women) is sufficient to diagnose haemochromatosis."
+    },
+    {
+      "export_id": "SEED-BRIDGE-013",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T15:25:00Z",
+      "scope_note": "Educational comparison from a 2025 Brazilian iron-overload genetics review and diagnostic proposal. Highlights lower HFE C282Y prevalence outside Northern European cohorts; not a validated screening rule for individuals.",
+      "condition": "hemochromatosis",
+      "country_iso": "BR",
+      "cohort_description": "Previously published Brazilian patient cohorts presenting with iron overload.",
+      "issuer": "Brazilian Iron-Overload Genetics Review Group (Hematol Transfus Cell Ther)",
+      "guideline_year": 2025,
+      "us_baseline_value": "US / European-derived baseline algorithms: center initial genetic workup around HFE C282Y/H63D testing derived primarily from Northern European cohorts.",
+      "country_value": "Brazil 2025 proposal: reports a relevant but markedly smaller share of HFE C282Y/C282Y among Brazilian iron-overload patients alongside notable non-HFE variants (TFR2, SLC40A1, HJV, HAMP, BMP6, SLC11A1) and acquired causes, proposing an adapted investigation algorithm.",
+      "difference_summary": "Cautions that a negative European-centric HFE C282Y panel leaves a larger fraction of true hereditary or mixed-etiology iron overload unexplained in admixed Brazilian populations.",
+      "biological_or_method_rationale": "Historical hemochromatosis guidelines drew heavily on Northern European Caucasian cohorts where C282Y homozygosity dominates. In populations with diverse African, Indigenous, Iberian, and other ancestries, non-HFE iron-regulation genes and secondary causes (transfusions, metabolic liver disease, alcohol, hepatitis) make up a greater proportion of cases.",
+      "clinician_questions": [
+        "If my iron saturation and liver MRI show true iron overload but standard HFE testing is negative, should non-HFE genes be considered?",
+        "Have secondary or acquired causes of high ferritin (metabolic liver health, inflammation, alcohol, prior iron therapy) been evaluated first?",
+        "Does family history suggest testing relatives using iron studies rather than relying solely on a single HFE variant?"
+      ],
+      "lineage_type": "adapted_regional",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/40378601/",
+      "citation_title": "Iron overload is not the same everywhere: Particularities of iron-metabolism gene mutations in Brazil and a proposal for the investigation and management of iron overload in this population",
+      "evidence_quote": "This study analyzed previously published genetic data obtained from Brazilian patients with iron overload and found a relevant but small prevalence of HFE C282Y/C282Y patients when compared to European populations"
+    }
+  ]
+}

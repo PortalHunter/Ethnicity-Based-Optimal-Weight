@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Side-by-side educational comparison of US clinical guidance and national or regional guidelines across seven core health conditions.">
+  <title>US vs. Country Clinical Guideline Bridge | Ancestry Health</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="bridge.css">
+</head>
+<body>
+  <a class="skip-link no-print" href="#mainContent">Skip to main content</a>
+  <header class="topbar no-print">
+    <strong>Ancestry Health</strong>
+    <nav aria-label="Site navigation">
+      <a href="../index.html">Calculator</a>
+      <a href="index.html" aria-current="page">Guideline Bridge</a>
+      <a href="../research-preview.html">Research sources</a>
+      <a href="https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/issues/new?template=01-scientific-evidence.md" target="_blank" rel="noopener noreferrer">Contribute</a>
+    </nav>
+  </header>
+
+  <main id="mainContent">
+    <section class="hero">
+      <p class="eyebrow">Ancestry Health · Pillar 2</p>
+      <h1>US vs. Global Clinical Guideline Bridge</h1>
+      <p class="hero-subtitle">Compare US default screening and threshold guidance side by side with human-reviewed national and regional guidelines across seven tracked conditions.</p>
+
+      <div id="safetyBanner" class="safety-banner" role="note" aria-label="Educational scope and clinical safety boundaries">
+        <strong>Important educational &amp; clinical-safety boundaries</strong>
+        <ul class="safety-list">
+          <li><strong>Educational comparison only:</strong> Not medical advice, diagnosis, or prescribing guidance. Always interpret labs and screening thresholds with a licensed clinician.</li>
+          <li><strong>Jurisdiction &amp; genotype boundary:</strong> National guidelines were written for healthcare systems and studied cohorts in that jurisdiction. They do not automatically apply to all diaspora residents or individuals of a given heritage, and ancestry never substitutes for individual lab or genetic testing (for example, <em>HLA-B*58:01</em>, <em>LCT/MCM6</em>, or <em>HFE</em>).</li>
+          <li><strong>Browser-local &amp; calculator-independent:</strong> Your selections and notes stay in this browser tab (zero external runtime fetches, zero uploads) and never alter the weight calculator equations or personal lab entries.</li>
+        </ul>
+      </div>
+
+      <div id="jsNotice" class="js-notice" role="alert">
+        If you can read this message, the viewer you opened this page in is not running JavaScript. Open this page in Safari, Chrome, Firefox, or Edge to browse the guideline comparisons.
+      </div>
+      <noscript>
+        <div class="js-notice">
+          JavaScript is disabled or blocked, so the interactive guideline bridge cannot load its dataset. Enable JavaScript to compare US and national clinical guidelines.
+        </div>
+      </noscript>
+    </section>
+
+    <section id="filterPanel" class="panel no-print" aria-labelledby="filterHeading">
+      <h2 id="filterHeading" class="sr-only">Filter guideline comparisons</h2>
+
+      <div class="chip-section">
+        <span class="field-label" id="conditionChipsLabel">Condition quick-pick</span>
+        <div id="conditionChips" class="condition-chips" role="group" aria-labelledby="conditionChipsLabel"></div>
+      </div>
+
+      <div class="filter-grid">
+        <div class="filter-field">
+          <label for="conditionSelect">Condition (1 of 7)</label>
+          <select id="conditionSelect"></select>
+        </div>
+        <div class="filter-field">
+          <label for="countrySelect">Country or cohort guideline</label>
+          <select id="countrySelect">
+            <option value="ALL">All approved cohorts for this condition</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="compareCountrySelect">Second background / country (optional — shown independently)</label>
+          <select id="compareCountrySelect">
+            <option value="">None (single filter)</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="lineageFilter">Guideline lineage</label>
+          <select id="lineageFilter">
+            <option value="ALL">All lineage types</option>
+            <option value="native_cohort">Native homogeneous cohort</option>
+            <option value="adapted_regional">Adapted regional / admixed</option>
+            <option value="borrowed_who_us_eu">Borrowed external standard (WHO/US/EU)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-footer">
+        <p id="resultSummary" class="result-summary" aria-live="polite">Loading approved guideline data…</p>
+        <button type="button" id="resetFiltersBtn" class="btn-secondary">Reset filters</button>
+      </div>
+    </section>
+
+    <section id="loadError" class="panel error-panel" role="alert" hidden></section>
+
+    <section id="conditionScopeSection" class="panel scope-panel" aria-labelledby="activeConditionTitle">
+      <p class="section-eyebrow">Condition scope &amp; clinical distinction</p>
+      <h2 id="activeConditionTitle">Type 2 diabetes &amp; screening</h2>
+      <p id="activeScopeClarification" class="scope-text">Loading scope clarification…</p>
+    </section>
+
+    <section id="comparisonSection" aria-label="US baseline versus country guideline comparisons">
+      <div class="comparison-layout">
+        <aside id="usBaselineCard" class="us-baseline-card" aria-labelledby="usBaselineHeading">
+          <p class="section-eyebrow">US clinical reference baseline</p>
+          <h2 id="usBaselineHeading">US Default Guidance</h2>
+          <p id="usBaselineMeta" class="baseline-meta"></p>
+          <p id="usBaselineSummary" class="baseline-summary"></p>
+          <p id="usBaselineLinkRow" class="citation-row"></p>
+          <p class="baseline-footnote">Shown alongside each country guideline so you can see where thresholds, diagnostic pathways, or risk equations align or diverge.</p>
+        </aside>
+
+        <div id="countryCardsContainer" class="cards-column" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="clinicianSection" class="panel clinician-panel" aria-labelledby="clinicianHeading">
+      <div class="clinician-header">
+        <div>
+          <p class="section-eyebrow">Printable conversation aid</p>
+          <h2 id="clinicianHeading">Clinician discussion questions</h2>
+          <p class="clinician-intro">Check the questions that fit your visit. Use copy or print to bring a focused list with primary-source citations to your doctor, pharmacist, or registered dietitian.</p>
+        </div>
+        <div class="question-bulk-actions no-print">
+          <button type="button" id="selectAllQuestionsBtn" class="btn-secondary btn-compact">Select all</button>
+          <button type="button" id="clearAllQuestionsBtn" class="btn-secondary btn-compact">Clear all</button>
+        </div>
+      </div>
+
+      <p id="questionCount" class="question-count" aria-live="polite"></p>
+      <div id="clinicianQuestionsList" class="questions-list"></div>
+
+      <div class="notes-block">
+        <label for="clinicianNotes">Optional personal notes for printout (stays in this browser tab only)</label>
+        <textarea id="clinicianNotes" rows="3" placeholder="e.g., Ask how my recent fasting lab panel and family history fit together…"></textarea>
+      </div>
+
+      <div class="clinician-actions no-print">
+        <button type="button" id="copyQuestionsBtn" class="btn-primary">Copy clinician questions</button>
+        <button type="button" id="printQuestionsBtn" class="btn-secondary">Print clinician worksheet</button>
+        <span id="actionStatus" class="action-status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section id="externalToolsSection" class="panel external-tools-panel no-print" aria-labelledby="externalToolsHeading">
+      <p class="section-eyebrow">Complementary open public tools</p>
+      <h2 id="externalToolsHeading">Related external reference tools</h2>
+      <p class="external-intro">Rather than duplicating mature public databases, Ancestry Health links directly to these established external references (no runtime requests are made unless you click a link):</p>
+      <ul class="external-tools-list">
+        <li>
+          <a href="https://cpicpgx.org/guidelines/" target="_blank" rel="noopener noreferrer">CPIC Clinical Practice Guidelines</a>
+          <span>Peer-reviewed drug–gene prescribing guidelines for tested individual genotypes (e.g., <em>HLA-B*58:01</em>, <em>SLCO1B1</em>).</span>
+        </li>
+        <li>
+          <a href="https://www.pharmgkb.org/" target="_blank" rel="noopener noreferrer">PharmGKB / ClinPGx</a>
+          <span>Curated pharmacogenetic evidence, variant annotations, and drug label summaries.</span>
+        </li>
+        <li>
+          <a href="https://www.fao.org/nutrition/education/food-dietary-guidelines/en/" target="_blank" rel="noopener noreferrer">FAO Food-Based Dietary Guidelines Portal</a>
+          <span>Repository of 100+ national food guides and cultural staple patterns.</span>
+        </li>
+        <li>
+          <a href="https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/" target="_blank" rel="noopener noreferrer">UK NHS BMI Calculator (NICE)</a>
+          <span>Benchmark consumer calculator displaying lower 23.0 / 27.5 BMI cut-offs and waist-to-height context.</span>
+        </li>
+        <li>
+          <a href="https://diabetes.org/living-with-diabetes/newly-diagnosed" target="_blank" rel="noopener noreferrer">American Diabetes Association (ADA) Patient Education</a>
+          <span>Official US standards and patient-facing resources for diabetes screening and management.</span>
+        </li>
+      </ul>
+      <p class="roadmap-note">Upcoming roadmap pillars (not yet published): Interactive World Atlas &amp; Guideline-Lineage Map and Cultural Folklore &amp; Historical Health Signals Showcase.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      <a href="../index.html">Calculator</a> ·
+      <a href="../research-preview.html">Research sources</a> ·
+      <a href="../PRIVACY.md">Privacy</a> ·
+      <a href="https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/issues/new?template=02-evidence-correction.md" target="_blank" rel="noopener noreferrer">Submit research or correction</a>
+    </p>
+    <p class="footer-note">Educational information only. Comparisons reflect human-reviewed, citation-anchored records scoped to their stated jurisdictions and cohorts.</p>
+  </footer>
+
+  <script src="bridge.js"></script>
+</body>
+</html>

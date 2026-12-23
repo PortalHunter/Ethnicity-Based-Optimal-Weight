@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { loadCore } from '../tests/load-core.mjs';
 
 const root = new URL('../', import.meta.url);
-const pages = ['README.md', 'CONTRIBUTING.md', 'index.html', 'research-preview.html',
+const pages = ['README.md', 'CONTRIBUTING.md', 'index.html', 'bridge/index.html', 'research-preview.html',
   'optimal_body_weight_calculator-9.html', 'docs/EVIDENCE_INTEGRATION.md',
   'docs/research/SOURCE_INDEX.md', 'docs/README.md', 'docs/research/README.md',
   'docs/research/evidence/README.md', 'docs/research/process-notes/README.md',
@@ -28,6 +28,25 @@ for (const filename of pages) {
 }
 const { E } = loadCore();
 for (const r of E.REFS) external.add(r[2]);
+const guidelinesUrl = new URL('data/country-guidelines.json', root);
+if (existsSync(guidelinesUrl)) {
+  const guidelines = JSON.parse(readFileSync(guidelinesUrl, 'utf8'));
+  if (guidelines.us_baselines && typeof guidelines.us_baselines === 'object') {
+    for (const base of Object.values(guidelines.us_baselines)) {
+      if (base && base.source_url) external.add(base.source_url);
+    }
+  }
+  if (Array.isArray(guidelines.items)) {
+    for (const item of guidelines.items) {
+      if (item && item.source_url) external.add(item.source_url);
+      if (Array.isArray(item && item.external_pgx_links)) {
+        for (const lk of item.external_pgx_links) {
+          if (lk && lk.url) external.add(lk.url);
+        }
+      }
+    }
+  }
+}
 for (const url of external) assert.equal(new URL(url).protocol, 'https:', 'External citation must be HTTPS: ' + url);
 console.log('Local links: ' + internal.length + '; external HTTPS references: ' + external.size);
 

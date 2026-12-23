@@ -34,7 +34,7 @@ jobs:
           test -x "$CHROME_PATH"
           "$CHROME_PATH" --version
       - name: HTML structure validation
-        run: npx --yes html-validate@11.17.0 --config .htmlvalidate.json optimal_body_weight_calculator-9.html research-preview.html index.html
+        run: npx --yes html-validate@11.17.0 --config .htmlvalidate.json optimal_body_weight_calculator-9.html research-preview.html index.html bridge/index.html
       - name: JavaScript syntax and linting
         run: |
           node scripts/lint-inline.mjs
@@ -47,6 +47,8 @@ jobs:
         run: node scripts/check-diet-handoffs.mjs
       - name: Enforce public/private repository boundary
         run: node scripts/check-public-boundary.mjs
+      - name: Validate country guideline comparison schema and seed
+        run: node scripts/check-country-guidelines.mjs
       - name: Unit and real-browser regression tests
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}

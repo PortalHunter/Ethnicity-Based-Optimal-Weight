@@ -5,7 +5,7 @@ It runs entirely in your browser. Nothing you type is sent anywhere.
 
 An optional **Lab Results & Nutrition Guidance** section lets you enter values from your own laboratory report, including units and the lab's high/low/critical flag when supplied. It offers source-linked explanations, practical questions for your clinician and general food-pattern examples where supported. Reported eGFR and urine ACR receive kidney-context notes only; unsupported tests receive no invented interpretation. **Lab entries never change the weight estimate or make diagnoses.** The optional section also contains a **separate, expandable diet-research comparison** (Mediterranean, DASH, Portfolio, lower-carb, keto, plant-forward and time-restricted eating), including study findings, limitations and safety cautions. Source-linked comparisons may be shown for selected reported high lab flags **only when no safety suppression is active**; they are prompts for discussion with a doctor or dietitian, never an individually prescribed eating plan. The evidence scope and limitations are documented in [Lab Education](docs/LAB_EDUCATION.md) and the [diet-pattern review](docs/research/DIET_PATTERN_EVIDENCE_2026-11-04.md).
 
-**[Open the calculator](https://portalhunter.github.io/Ethnicity-Based-Optimal-Weight/)**
+**[Open the calculator](https://portalhunter.github.io/Ethnicity-Based-Optimal-Weight/)** · **[Open the Guideline Bridge](https://portalhunter.github.io/Ethnicity-Based-Optimal-Weight/bridge/)**
 
 ## Contribute research, corrections, or ideas
 
@@ -31,7 +31,7 @@ See the [scientific contribution and review policy](docs/SCIENTIFIC_CONTRIBUTION
 ## Four-Pillar Roadmap
 
 1. **Dual-Band Weight Calculator & Lab Context (`/`, live now):** Side-by-side separation of established WHO/NICE/ADA BMI and waist screening bands from the exploratory Grant/MetLife + classic IBW frame heuristic, plus optional browser-local Lab Results & Nutrition Guidance.
-2. **US vs. Homogeneous-Country Clinical Guideline Bridge (`/bridge/`, planned):** Side-by-side screening threshold comparisons across 7 core conditions (*type 2 diabetes, hypertension, dyslipidemia, gout, lactose intolerance, celiac disease, and hemochromatosis*) with plain-language clinician discussion prompts.
+2. **US vs. Homogeneous-Country Clinical Guideline Bridge ([`/bridge/`](https://portalhunter.github.io/Ethnicity-Based-Optimal-Weight/bridge/), live now):** Side-by-side screening threshold comparisons across 7 core conditions (*type 2 diabetes, hypertension, dyslipidemia, gout, lactose intolerance, celiac disease, and hemochromatosis*) with plain-language clinician discussion prompts.
 3. **Interactive World Map & Guideline-Lineage Network (`/atlas/`, planned):** National health authorities, regional biomedical journals, and provenance links showing which guidelines derive from native cohorts versus borrowed US/European/WHO standards.
 4. **Cultural Folklore & Historical Health Signals Showcase (`/folklore/`, planned):** Strictly non-clinical, CARE-compliant explorer connecting multi-regional stories and oral histories to candidate biomedical hypotheses and alternative explanations.
 
@@ -49,6 +49,7 @@ Rather than duplicating mature open resources, Ancestry Health cross-links direc
 ## What's in this repository
 
 - [`index.html`](index.html) and [`preview-assets/`](preview-assets/): the live calculator.
+- [`bridge/`](bridge/index.html) and [`data/country-guidelines.json`](data/country-guidelines.json): the US vs. Country Clinical Guideline Bridge and its verified 7-condition seed dataset.
 - [`optimal_body_weight_calculator-9.html`](optimal_body_weight_calculator-9.html): the classic single-file calculator, which uses the same calculation engine.
 - [`research-preview.html`](research-preview.html): the public list of sources.
 - [`docs/`](docs/README.md): how the calculator works, the research behind it, and maintainer notes.
@@ -76,6 +77,7 @@ node scripts/check-evidence.mjs
 node scripts/check-legacy-review-batch.mjs
 node scripts/check-diet-handoffs.mjs
 node scripts/check-public-boundary.mjs
+node scripts/check-country-guidelines.mjs
 node scripts/check-links.mjs
 ```
 
