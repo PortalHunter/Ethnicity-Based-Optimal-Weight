@@ -1,0 +1,588 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://portalhunter.github.io/Ethnicity-Based-Optimal-Weight/folklore/schema/folklore-research.schema.json",
+  "title": "Ancestry Health Cultural Folklore Research Dossier Schema",
+  "description": "Variant-aware, CARE-compliant Draft 2020-12 schema defining the six core entities (story_family, attestation, relationship, feature, hypothesis, review) for exploratory historical and cultural health signal research. Metadata and brief paraphrases only; strictly non-clinical.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "non_clinical_banner",
+    "story_family",
+    "attestations",
+    "relationships",
+    "features",
+    "hypotheses",
+    "reviews"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "non_clinical_banner": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 400
+    },
+    "story_family": {
+      "$ref": "#/$defs/story_family"
+    },
+    "attestations": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "#/$defs/attestation"
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationship"
+      }
+    },
+    "features": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/feature"
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/hypothesis"
+      }
+    },
+    "reviews": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/review"
+      }
+    }
+  },
+  "$defs": {
+    "https_url": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 500,
+      "pattern": "^https://[A-Za-z0-9.-]+(?::[0-9]{1,5})?(?:/[^\\s]*)?$"
+    },
+    "iso_utc": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "care_stewardship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "copyright_status",
+        "indigenous_restricted",
+        "attribution_note"
+      ],
+      "properties": {
+        "copyright_status": {
+          "const": "metadata_and_brief_paraphrase_only"
+        },
+        "indigenous_restricted": {
+          "const": false
+        },
+        "attribution_note": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        }
+      }
+    },
+    "literature_citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "year",
+        "source_url"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 300
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 1800,
+          "maximum": 2100
+        },
+        "source_url": {
+          "$ref": "#/$defs/https_url"
+        }
+      }
+    },
+    "story_family": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "family_id",
+        "title",
+        "summary_paraphrase",
+        "regions",
+        "motif_tags",
+        "is_negative_control",
+        "non_genealogical_grouping_note"
+      ],
+      "properties": {
+        "family_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 240
+        },
+        "summary_paraphrase": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 1000
+        },
+        "regions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          }
+        },
+        "motif_tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          }
+        },
+        "is_negative_control": {
+          "type": "boolean"
+        },
+        "non_genealogical_grouping_note": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 600
+        }
+      }
+    },
+    "attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attestation_id",
+        "family_id",
+        "title_as_cataloged",
+        "source_kind",
+        "source_url",
+        "date_documented",
+        "genre",
+        "rights_status",
+        "care_stewardship",
+        "full_text_included",
+        "living_informant_pii_included"
+      ],
+      "properties": {
+        "attestation_id": {
+          "type": "string",
+          "pattern": "^FOL-[A-Z0-9-]{4,40}$"
+        },
+        "family_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+        },
+        "title_as_cataloged": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "source_kind": {
+          "type": "string",
+          "enum": [
+            "primary_archive_page",
+            "historical_publication",
+            "secondary_synthesis",
+            "scholarly_article",
+            "portal_or_collection",
+            "oral_audio_catalog",
+            "community_record_metadata"
+          ]
+        },
+        "source_url": {
+          "$ref": "#/$defs/https_url"
+        },
+        "archive_collection": {
+          "type": ["string", "null"],
+          "maxLength": 240
+        },
+        "archive_record_locator": {
+          "type": ["string", "null"],
+          "maxLength": 240
+        },
+        "edition_or_recording_id": {
+          "type": ["string", "null"],
+          "maxLength": 160
+        },
+        "original_language": {
+          "type": ["string", "null"],
+          "maxLength": 80
+        },
+        "translation_language": {
+          "type": ["string", "null"],
+          "maxLength": 80
+        },
+        "translation_provenance": {
+          "type": ["string", "null"],
+          "maxLength": 300
+        },
+        "collector_or_editor": {
+          "type": ["string", "null"],
+          "maxLength": 200
+        },
+        "printed_historical_narrator_note": {
+          "type": ["string", "null"],
+          "maxLength": 240
+        },
+        "community_self_identification": {
+          "type": ["string", "null"],
+          "maxLength": 160
+        },
+        "location_as_recorded": {
+          "type": ["string", "null"],
+          "maxLength": 160
+        },
+        "date_documented": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "date_narrative_setting": {
+          "type": ["string", "null"],
+          "maxLength": 80
+        },
+        "genre": {
+          "type": "string",
+          "enum": [
+            "oral_eyewitness",
+            "firsthand_ethnography",
+            "collector_transcription",
+            "printed_folktale_or_fable",
+            "explanatory_tradition",
+            "ritual_or_remedy_description",
+            "scholarly_bridge",
+            "literary_negative_control"
+          ]
+        },
+        "rights_status": {
+          "type": "string",
+          "enum": [
+            "link_only",
+            "public_domain_verified",
+            "licensed_metadata_paraphrase_only"
+          ]
+        },
+        "care_stewardship": {
+          "$ref": "#/$defs/care_stewardship"
+        },
+        "full_text_included": {
+          "const": false
+        },
+        "living_informant_pii_included": {
+          "const": false
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relationship_id",
+        "from_attestation_id",
+        "to_attestation_id",
+        "relationship_type",
+        "evidence_note"
+      ],
+      "properties": {
+        "relationship_id": {
+          "type": "string",
+          "pattern": "^REL-[A-Z0-9-]{3,40}$"
+        },
+        "from_attestation_id": {
+          "type": "string",
+          "pattern": "^FOL-[A-Z0-9-]{4,40}$"
+        },
+        "to_attestation_id": {
+          "type": "string",
+          "pattern": "^FOL-[A-Z0-9-]{4,40}$"
+        },
+        "relationship_type": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "independent_telling",
+            "same_work_edition",
+            "translation",
+            "copy",
+            "adaptation",
+            "cross_cultural_analogue",
+            "contradictory_account",
+            "disputed"
+          ]
+        },
+        "evidence_note": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "evidence_url": {
+          "$ref": "#/$defs/https_url"
+        }
+      }
+    },
+    "feature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "feature_id",
+        "attestation_id",
+        "literalness_category",
+        "reported_experience",
+        "narrative_explanation",
+        "practice_or_remedy",
+        "reported_outcome",
+        "remedy_safety_note"
+      ],
+      "properties": {
+        "feature_id": {
+          "type": "string",
+          "pattern": "^FEAT-[A-Z0-9-]{3,40}$"
+        },
+        "attestation_id": {
+          "type": "string",
+          "pattern": "^FOL-[A-Z0-9-]{4,40}$"
+        },
+        "literalness_category": {
+          "type": "string",
+          "enum": [
+            "described_human_experience",
+            "symbolic_or_moral_motif",
+            "ritual_or_social_practice",
+            "fictional_or_magical_control",
+            "uncertain"
+          ]
+        },
+        "reported_experience": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 800
+        },
+        "narrative_explanation": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 800
+        },
+        "practice_or_remedy": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 600
+        },
+        "reported_outcome": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 600
+        },
+        "remedy_safety_note": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 400
+        },
+        "contradictions_or_omissions": {
+          "type": ["string", "null"],
+          "maxLength": 600
+        }
+      }
+    },
+    "hypothesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hypothesis_id",
+        "family_id",
+        "supporting_feature_ids",
+        "candidate_biomedical_question",
+        "biomedical_hypothesis",
+        "alternative_nonmedical_explanations",
+        "falsifiable_predictions",
+        "disconfirming_or_limiting_evidence",
+        "literature_citations",
+        "evidence_grade",
+        "non_clinical_disclaimer"
+      ],
+      "properties": {
+        "hypothesis_id": {
+          "type": "string",
+          "pattern": "^HYP-[A-Z0-9-]{3,40}$"
+        },
+        "family_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+        },
+        "supporting_feature_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^FEAT-[A-Z0-9-]{3,40}$"
+          }
+        },
+        "candidate_biomedical_question": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 500
+        },
+        "biomedical_hypothesis": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "alternative_nonmedical_explanations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 400
+          }
+        },
+        "falsifiable_predictions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 400
+          }
+        },
+        "disconfirming_or_limiting_evidence": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 800
+        },
+        "literature_citations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/literature_citation"
+          }
+        },
+        "related_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "diabetes",
+              "hypertension",
+              "dyslipidemia",
+              "gout",
+              "lactose",
+              "celiac",
+              "hemochromatosis"
+            ]
+          }
+        },
+        "evidence_grade": {
+          "type": "string",
+          "enum": [
+            "A_observational_resemblance",
+            "B_specific_features_plausible_alternatives",
+            "C_derivative_or_symbolic_suggestive_only",
+            "D_negative_control_or_nonmedical"
+          ]
+        },
+        "non_clinical_disclaimer": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 400
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "review_id",
+        "target_type",
+        "target_id",
+        "stage",
+        "reviewer",
+        "reviewed_at",
+        "cultural_governance_outcome",
+        "review_outcome",
+        "scope_note"
+      ],
+      "properties": {
+        "review_id": {
+          "type": "string",
+          "pattern": "^REV-[A-Z0-9-]{3,40}$"
+        },
+        "target_type": {
+          "type": "string",
+          "enum": [
+            "story_family",
+            "attestation",
+            "relationship",
+            "feature",
+            "hypothesis"
+          ]
+        },
+        "target_id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80
+        },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "cultural_and_rights_gate",
+            "historical_text_and_variant_gate",
+            "hypothesis_hygiene_gate"
+          ]
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "reviewed_at": {
+          "$ref": "#/$defs/iso_utc"
+        },
+        "cultural_governance_outcome": {
+          "const": "cleared_public_metadata_only"
+        },
+        "review_outcome": {
+          "type": "string",
+          "enum": [
+            "APPROVED_SCOPED",
+            "negative_control_confirmed"
+          ]
+        },
+        "scope_note": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 800
+        },
+        "reviewer_disagreement_note": {
+          "type": ["string", "null"],
+          "maxLength": 600
+        }
+      }
+    }
+  }
+}

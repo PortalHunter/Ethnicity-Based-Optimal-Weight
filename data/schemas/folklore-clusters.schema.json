@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://portalhunter.github.io/Ethnicity-Based-Optimal-Weight/data/schemas/folklore-clusters.schema.json",
+  "title": "Ancestry Health Folklore Clusters Bundle",
+  "description": "Strict schema for human-approved, CARE-compliant cultural folklore and historical health signal clusters published to /folklore/. Enforces APPROVED_SCOPED status, at least two distinct attestations per cluster, metadata/brief-paraphrase-only copyright compliance, and explicit non-clinical disclaimers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "pillar",
+    "generated_at",
+    "approval_policy",
+    "approval_status",
+    "item_count",
+    "items"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "pillar": {
+      "const": "folklore"
+    },
+    "generated_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "approval_policy": {
+      "const": "APPROVED_SCOPED_ONLY"
+    },
+    "approval_status": {
+      "const": "APPROVED_SCOPED"
+    },
+    "item_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/folkloreClusterItem"
+      }
+    }
+  },
+  "$defs": {
+    "httpsUrl": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 500,
+      "pattern": "^https://[A-Za-z0-9.-]+(?::[0-9]{1,5})?(?:/[^\\s]*)?$"
+    },
+    "attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "date_or_period",
+        "region",
+        "source_url"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 240
+        },
+        "date_or_period": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "region": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "source_url": {
+          "$ref": "#/$defs/httpsUrl"
+        }
+      }
+    },
+    "careStewardship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "copyright_status",
+        "indigenous_restricted",
+        "attribution_note"
+      ],
+      "properties": {
+        "copyright_status": {
+          "const": "metadata_and_brief_paraphrase_only"
+        },
+        "indigenous_restricted": {
+          "const": false
+        },
+        "attribution_note": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        }
+      }
+    },
+    "folkloreClusterItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "export_id",
+        "approval_status",
+        "reviewed_by",
+        "reviewed_at",
+        "scope_note",
+        "cluster_id",
+        "title",
+        "regions",
+        "reported_experience",
+        "narrative_explanation",
+        "practice_or_remedy",
+        "biomedical_hypothesis",
+        "alternative_nonmedical_explanations",
+        "attestations",
+        "care_stewardship",
+        "non_clinical_disclaimer",
+        "source_url"
+      ],
+      "properties": {
+        "export_id": {
+          "type": "string",
+          "pattern": "^(?:SEED-FOLKLORE-\\d{3}|DEC-\\d+)$"
+        },
+        "approval_status": {
+          "const": "APPROVED_SCOPED"
+        },
+        "reviewed_by": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "reviewed_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+        },
+        "scope_note": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 800
+        },
+        "cluster_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 240
+        },
+        "regions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          }
+        },
+        "reported_experience": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "narrative_explanation": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "practice_or_remedy": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 800
+        },
+        "biomedical_hypothesis": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "alternative_nonmedical_explanations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 400
+          }
+        },
+        "attestations": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/attestation"
+          }
+        },
+        "care_stewardship": {
+          "$ref": "#/$defs/careStewardship"
+        },
+        "non_clinical_disclaimer": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 400
+        },
+        "source_url": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "negative_controls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 400
+          }
+        },
+        "related_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "diabetes",
+              "hypertension",
+              "dyslipidemia",
+              "gout",
+              "lactose",
+              "celiac",
+              "hemochromatosis"
+            ]
+          }
+        },
+        "uncertainty_note": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 800
+        }
+      }
+    }
+  }
+}

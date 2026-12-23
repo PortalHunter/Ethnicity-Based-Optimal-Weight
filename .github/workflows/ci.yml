@@ -34,7 +34,7 @@ jobs:
           test -x "$CHROME_PATH"
           "$CHROME_PATH" --version
       - name: HTML structure validation
-        run: npx --yes html-validate@11.17.0 --config .htmlvalidate.json optimal_body_weight_calculator-9.html research-preview.html index.html bridge/index.html atlas/index.html
+        run: npx --yes html-validate@11.17.0 --config .htmlvalidate.json optimal_body_weight_calculator-9.html research-preview.html index.html bridge/index.html atlas/index.html folklore/index.html
       - name: JavaScript syntax and linting
         run: |
           node scripts/lint-inline.mjs
@@ -51,6 +51,8 @@ jobs:
         run: node scripts/check-country-guidelines.mjs
       - name: Validate atlas guideline lineage schema and coordinate parity
         run: node scripts/check-atlas-lineage.mjs
+      - name: Validate folklore CARE governance, 6-entity schema, and cluster bundle
+        run: node scripts/check-folklore.mjs
       - name: Unit and real-browser regression tests
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}

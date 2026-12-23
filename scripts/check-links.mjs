@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { loadCore } from '../tests/load-core.mjs';
 
 const root = new URL('../', import.meta.url);
-const pages = ['README.md', 'CONTRIBUTING.md', 'index.html', 'bridge/index.html', 'atlas/index.html', 'atlas/README.md', 'research-preview.html',
+const pages = ['README.md', 'CONTRIBUTING.md', 'index.html', 'bridge/index.html', 'atlas/index.html', 'atlas/README.md', 'folklore/index.html', 'folklore/README.md', 'folklore/GOVERNANCE.md', 'research-preview.html',
   'optimal_body_weight_calculator-9.html', 'docs/EVIDENCE_INTEGRATION.md',
   'docs/research/SOURCE_INDEX.md', 'docs/README.md', 'docs/research/README.md',
   'docs/research/evidence/README.md', 'docs/research/process-notes/README.md',
@@ -53,6 +53,20 @@ if (existsSync(atlasLineageUrl)) {
   if (Array.isArray(lineage.items)) {
     for (const item of lineage.items) {
       if (item && item.source_url) external.add(item.source_url);
+    }
+  }
+}
+const folkloreClustersUrl = new URL('data/folklore-clusters.json', root);
+if (existsSync(folkloreClustersUrl)) {
+  const folklore = JSON.parse(readFileSync(folkloreClustersUrl, 'utf8'));
+  if (Array.isArray(folklore.items)) {
+    for (const item of folklore.items) {
+      if (item && item.source_url) external.add(item.source_url);
+      if (Array.isArray(item && item.attestations)) {
+        for (const att of item.attestations) {
+          if (att && att.source_url) external.add(att.source_url);
+        }
+      }
     }
   }
 }
