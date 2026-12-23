@@ -10,6 +10,11 @@ import { extname, join, relative, resolve, sep } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import {
+  DEFAULT_DATA_PATH as LINEAGE_DATA_PATH,
+  DEFAULT_SCHEMA_PATH as LINEAGE_SCHEMA_PATH,
+  validateAtlasLineageBundle,
+} from '../scripts/check-atlas-lineage.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const BASE_PREFIX = '/Ethnicity-Based-Optimal-Weight';
@@ -190,7 +195,16 @@ test('Distilled journals.json is valid and /atlas/ contains zero internal agent 
   assert.equal(journalsPayload.schema_version, '1.0.0');
   assert.equal(journalsPayload.journal_count, 27);
   assert.equal(journalsPayload.journals.length, 27);
+  assert.equal(journalsPayload.index_link_count, 14);
+  assert.equal(journalsPayload.discovery_index_count, 13);
+  assert.equal(journalsPayload.discovery_indexes.length, 13);
+  const indexIds = new Set(journalsPayload.discovery_indexes.map((ix) => ix.id));
+  for (const ix of journalsPayload.discovery_indexes) {
+    assert.ok(ix.id.startsWith('C:index:'), ix.id);
+    publicHttps(ix.source_url);
+  }
   const seen = new Set();
+  let totalIndexLinks = 0;
   for (const journal of journalsPayload.journals) {
     assert.ok(!seen.has(journal.id), journal.id);
     seen.add(journal.id);
@@ -198,12 +212,22 @@ test('Distilled journals.json is valid and /atlas/ contains zero internal agent 
     assert.ok(inst, `Missing institution for journal ${journal.id}`);
     assert.equal(inst.type, 'journal');
     assert.ok(m49.has(journal.publisher_area_m49), journal.publisher_area_m49);
+    assert.ok(journal.publisher_area_name, journal.id);
+    assert.ok(Array.isArray(journal.conditions), journal.id);
+    assert.ok(Array.isArray(journal.indexes), journal.id);
     assert.ok(allowedBasis.has(journal.translation_basis), journal.translation_basis);
     publicHttps(journal.source_url);
     if (journal.peer_review_policy_url !== null) publicHttps(journal.peer_review_policy_url);
     if (journal.retraction_policy_url !== null) publicHttps(journal.retraction_policy_url);
+    for (const ix of journal.indexes) {
+      assert.ok(indexIds.has(ix.id), `${journal.id} -> ${ix.id}`);
+      assert.ok(ix.role && ix.name, `${journal.id} -> ${ix.id}`);
+      publicHttps(ix.source_url);
+      totalIndexLinks += 1;
+    }
     assert.ok(!journal.name.includes('translated_by_reviewer'), journal.id);
   }
+  assert.equal(totalIndexLinks, 14);
 
   assert.equal(existsSync(resolve(ROOT, 'docs/atlas/' + 'handoffs')), false);
   assert.equal(existsSync(resolve(ROOT, 'atlas-preview')), false);
@@ -235,6 +259,58 @@ test('Distilled journals.json is valid and /atlas/ contains zero internal agent 
       assert.ok(!text.includes(token), `${rel} contains forbidden token: ${token}`);
     }
   }
+});
+
+test('Atlas guideline lineage bundle passes schema, coordinate parity, and fail-closed negative tests', () => {
+  const schema = JSON.parse(readFileSync(LINEAGE_SCHEMA_PATH, 'utf8'));
+  const bundle = JSON.parse(readFileSync(LINEAGE_DATA_PATH, 'utf8'));
+  const res = validateAtlasLineageBundle(bundle, schema, {
+    requireFullSeedCoverage: true,
+    checkGlobeCoordParity: true,
+  });
+  assert.equal(res.ok, true, res.errors.join('; '));
+  assert.equal(res.stats.itemCount, 13);
+  assert.equal(res.stats.conditionCount, 7);
+  assert.deepEqual(res.stats.lineageTypes, ['adapted_regional', 'borrowed_who_us_eu', 'native_cohort']);
+
+  const clone = () => JSON.parse(JSON.stringify(bundle));
+
+  // Non-APPROVED_SCOPED rejected
+  const badStatus = clone();
+  badStatus.items[0].approval_status = 'PROVI' + 'SIONAL';
+  assert.equal(validateAtlasLineageBundle(badStatus, schema, { requireFullSeedCoverage: false }).ok, false);
+
+  // Fabricated coordinates on list-only rejected
+  const badListOnly = clone();
+  const euItem = badListOnly.items.find((i) => i.country_iso === 'EU');
+  euItem.latitude = 50.0;
+  euItem.longitude = 10.0;
+  assert.equal(validateAtlasLineageBundle(badListOnly, schema, { requireFullSeedCoverage: false }).ok, false);
+
+  // Missing coordinates on interpolated rejected
+  const badInterp = clone();
+  delete badInterp.items[0].latitude;
+  assert.equal(validateAtlasLineageBundle(badInterp, schema, { requireFullSeedCoverage: false }).ok, false);
+
+  // Bot reviewer rejected
+  const badReviewer = clone();
+  badReviewer.items[0].reviewed_by = 'auto-bot';
+  assert.equal(validateAtlasLineageBundle(badReviewer, schema, { requireFullSeedCoverage: false }).ok, false);
+
+  // Non-HTTPS URL rejected
+  const badUrl = clone();
+  badUrl.items[0].source_url = 'http://example.org/guideline';
+  assert.equal(validateAtlasLineageBundle(badUrl, schema, { requireFullSeedCoverage: false }).ok, false);
+
+  // Invalid lineage_type rejected
+  const badLineage = clone();
+  badLineage.items[0].lineage_type = 'unverified_guess';
+  assert.equal(validateAtlasLineageBundle(badLineage, schema, { requireFullSeedCoverage: false }).ok, false);
+
+  // Coordinate mismatch vs. globe-data.js Natural Earth point rejected
+  const badCoord = clone();
+  badCoord.items[0].latitude = 12.34;
+  assert.equal(validateAtlasLineageBundle(badCoord, schema, { requireFullSeedCoverage: false, checkGlobeCoordParity: true }).ok, false);
 });
 
 function findChrome() {
@@ -557,13 +633,81 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
       document.querySelector('#connection-list button').click();
     });
     await driver.waitFor(() => Boolean(document.querySelector('#connection-detail a')));
-    const connLink = await driver.evaluate(() => {
+    const connCheck = await driver.evaluate(() => {
       const a = document.querySelector('#connection-detail a');
-      return { href: a.href, target: a.target, rel: a.rel };
+      return {
+        href: a.href,
+        target: a.target,
+        rel: a.rel,
+        precisionBadges: [...document.querySelectorAll('#connection-detail .precision-badge')].map((b) => b.textContent),
+      };
     });
-    assert.match(connLink.href, /^https:\/\//);
-    assert.equal(connLink.target, '_blank');
-    assert.match(connLink.rel, /noopener/);
+    assert.match(connCheck.href, /^https:\/\//);
+    assert.equal(connCheck.target, '_blank');
+    assert.match(connCheck.rel, /noopener/);
+    assert.equal(connCheck.precisionBadges.length, 2);
+    assert.ok(connCheck.precisionBadges.every((p) => ['site', 'interpolated', 'list-only'].includes(p)));
+
+    // Globe guideline provenance overlay checks (all 4 lineage filters + condition filter + precision badges)
+    await driver.waitFor(() => /13 reviewed provenance records/.test(document.getElementById('lineage-status').textContent));
+    await driver.evaluate(() => {
+      document.getElementById('lineage-borrowed').click();
+    });
+    await driver.waitFor(() => /1 reviewed provenance records/.test(document.getElementById('lineage-status').textContent));
+    await driver.evaluate(() => {
+      document.querySelector('#lineage-list button').click();
+    });
+    await driver.waitFor(() => /Borrowed \(WHO\/US\/EU\)/.test(document.getElementById('lineage-detail').textContent));
+    const alDetail = await driver.evaluate(() => document.getElementById('lineage-detail').textContent);
+    assert.match(alDetail, /interpolated/);
+    assert.match(alDetail, /ESC\/EAS 2019/);
+    assert.match(await driver.evaluate(() => document.querySelector('#lineage-detail a').href), /^https:\/\//);
+
+    await driver.evaluate(() => {
+      document.getElementById('lineage-native').click();
+      const condSel = document.getElementById('globe-lineage-condition');
+      condSel.value = 'hemochromatosis';
+      condSel.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await driver.waitFor(() => /1 reviewed provenance records.*0 mapped, 1 list-only/.test(document.getElementById('lineage-status').textContent));
+    await driver.evaluate(() => {
+      document.querySelector('#lineage-list button').click();
+    });
+    await driver.waitFor(() => /list-only/.test(document.getElementById('lineage-detail').textContent));
+    assert.match(await driver.evaluate(() => document.getElementById('lineage-detail').textContent), /EASL/);
+
+    await driver.evaluate(() => {
+      document.getElementById('lineage-adapted').click();
+      const condSel = document.getElementById('globe-lineage-condition');
+      condSel.value = '';
+      condSel.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await driver.waitFor(() => /3 reviewed provenance records/.test(document.getElementById('lineage-status').textContent));
+
+    await driver.evaluate(() => {
+      const condSel = document.getElementById('globe-lineage-condition');
+      condSel.value = 'dyslipidemia';
+      condSel.dispatchEvent(new Event('change', { bubbles: true }));
+      document.getElementById('lineage-all').click();
+    });
+    await driver.waitFor(() => /2 reviewed provenance records/.test(document.getElementById('lineage-status').textContent));
+
+    await driver.evaluate(() => {
+      document.getElementById('lineage-unknown').click();
+    });
+    await driver.waitFor(() => /246 unknown M49 areas/.test(document.getElementById('lineage-status').textContent));
+    await driver.evaluate(() => {
+      document.querySelector('#lineage-list button').click();
+    });
+    await driver.waitFor(() => /Unknown provenance/.test(document.getElementById('lineage-detail').textContent));
+
+    // Reset lineage condition filter
+    await driver.evaluate(() => {
+      const condSel = document.getElementById('globe-lineage-condition');
+      condSel.value = '';
+      condSel.dispatchEvent(new Event('change', { bubbles: true }));
+      document.getElementById('lineage-all').click();
+    });
 
     await driver.evaluate(() => {
       const focusSel = document.getElementById('globe-focus');
@@ -608,10 +752,78 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
       && /248 areas/.test(document.getElementById('result-status').textContent)
     ));
 
+    // Directory Area coverage guideline lineage filters (including high_chol <-> dyslipidemia)
+    await driver.evaluate(() => {
+      const condSel = document.getElementById('condition');
+      condSel.value = 'high_chol';
+      condSel.dispatchEvent(new Event('change', { bubbles: true }));
+      const linSel = document.getElementById('lineage');
+      linSel.value = 'borrowed_who_us_eu';
+      linSel.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await driver.waitFor(() => /1 areas/.test(document.getElementById('result-status').textContent));
     await driver.evaluate(() => {
       document.querySelector('#table-body button.name').click();
     });
     await driver.waitFor(() => document.getElementById('details').open === true);
+    const alModalText = await driver.evaluate(() => document.getElementById('detail-body').textContent);
+    assert.match(alModalText, /Guideline provenance/);
+    assert.match(alModalText, /Borrowed \(WHO\/US\/EU\)/);
+    assert.match(alModalText, /ESC\/EAS 2019/);
+    await driver.evaluate(() => {
+      document.querySelector('#details form button[type="submit"]').click();
+    });
+    await driver.waitFor(() => document.getElementById('details').open === false);
+
+    await driver.evaluate(() => {
+      const linSel = document.getElementById('lineage');
+      linSel.value = 'unknown';
+      linSel.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await driver.waitFor(() => /246 areas/.test(document.getElementById('result-status').textContent));
+
+    await driver.evaluate(() => {
+      document.getElementById('clear').click();
+      document.getElementById('coverage-view').click();
+    });
+    await driver.waitFor(() => /248 areas/.test(document.getElementById('result-status').textContent));
+
+    // Regional journals view & discovery index filters
+    await driver.evaluate(() => {
+      document.getElementById('journals-view').click();
+    });
+    await driver.waitFor(() => (
+      document.getElementById('journals-view').getAttribute('aria-pressed') === 'true'
+      && /27 journals/.test(document.getElementById('result-status').textContent)
+      && document.querySelectorAll('#discovery-indexes-list a').length === 13
+    ));
+    const indexFilterChecks = [
+      ['C:index:SCIELO', /5 journals/],
+      ['C:index:AJOL', /3 journals/],
+      ['C:index:THAIJO', /2 journals/],
+      ['C:index:JSTAGE', /1 journals/],
+    ];
+    for (const [val, pattern] of indexFilterChecks) {
+      await driver.evaluate((idxVal) => {
+        const sel = document.getElementById('journal-index');
+        sel.value = idxVal;
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      }, val);
+      await driver.waitFor((reSrc) => new RegExp(reSrc).test(document.getElementById('result-status').textContent), pattern.source);
+    }
+    await driver.evaluate(() => {
+      document.getElementById('clear').click();
+      const reg = document.getElementById('journal-region');
+      reg.value = 'Africa';
+      reg.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await driver.waitFor(() => /[1-9]\d* journals/.test(document.getElementById('result-status').textContent));
+    await driver.evaluate(() => {
+      document.querySelector('#table-body button.name').click();
+    });
+    await driver.waitFor(() => document.getElementById('details').open === true);
+    const jModal = await driver.evaluate(() => document.getElementById('detail-body').textContent);
+    assert.match(jModal, /Editorial policy presence is distinct/);
     await driver.evaluate(() => {
       document.querySelector('#details form button[type="submit"]').click();
     });

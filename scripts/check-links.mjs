@@ -47,6 +47,36 @@ if (existsSync(guidelinesUrl)) {
     }
   }
 }
+const atlasLineageUrl = new URL('data/atlas-lineage.json', root);
+if (existsSync(atlasLineageUrl)) {
+  const lineage = JSON.parse(readFileSync(atlasLineageUrl, 'utf8'));
+  if (Array.isArray(lineage.items)) {
+    for (const item of lineage.items) {
+      if (item && item.source_url) external.add(item.source_url);
+    }
+  }
+}
+const journalsUrl = new URL('atlas/journals.json', root);
+if (existsSync(journalsUrl)) {
+  const journalsPayload = JSON.parse(readFileSync(journalsUrl, 'utf8'));
+  if (Array.isArray(journalsPayload.discovery_indexes)) {
+    for (const idx of journalsPayload.discovery_indexes) {
+      if (idx && idx.source_url) external.add(idx.source_url);
+    }
+  }
+  if (Array.isArray(journalsPayload.journals)) {
+    for (const journal of journalsPayload.journals) {
+      if (journal && journal.source_url) external.add(journal.source_url);
+      if (journal && journal.peer_review_policy_url) external.add(journal.peer_review_policy_url);
+      if (journal && journal.retraction_policy_url) external.add(journal.retraction_policy_url);
+      if (Array.isArray(journal && journal.indexes)) {
+        for (const lk of journal.indexes) {
+          if (lk && lk.source_url) external.add(lk.source_url);
+        }
+      }
+    }
+  }
+}
 for (const url of external) assert.equal(new URL(url).protocol, 'https:', 'External citation must be HTTPS: ' + url);
 console.log('Local links: ' + internal.length + '; external HTTPS references: ' + external.size);
 

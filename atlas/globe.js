@@ -2,6 +2,7 @@
   'use strict';
 
   const data = globalThis.AtlasGlobeData;
+  const atlasData = globalThis.AtlasData;
   const get = (id) => document.getElementById(id);
   const canvas = get('globe-canvas');
   const ctx = canvas.getContext('2d');
@@ -19,6 +20,23 @@
     cooperation: { name: 'Cooperation and service', color: '#9cf2a3', dash: [1.5, 3], cap: 16 },
     organization: { name: 'Organizational role', color: '#bea7ff', dash: [], cap: 18 },
   };
+  const lineageMeta = {
+    native_cohort: { label: 'Native cohort', color: '#34d399', shape: 'circle' },
+    adapted_regional: { label: 'Adapted regional', color: '#fbbf24', shape: 'diamond' },
+    borrowed_who_us_eu: { label: 'Borrowed (WHO/US/EU)', color: '#f472b6', shape: 'square' },
+    unknown: { label: 'Unknown provenance', color: '#94a3b8', shape: 'hollow' },
+  };
+  const allowedLineageTypes = new Set(Object.keys(lineageMeta));
+  const allowedPrecisions = new Set(['site', 'interpolated', 'list-only']);
+  const conditionLabels = {
+    diabetes: 'Diabetes',
+    hypertension: 'Hypertension',
+    dyslipidemia: 'Dyslipidemia / high cholesterol',
+    gout: 'Gout',
+    lactose: 'Lactose intolerance',
+    celiac: 'Celiac disease',
+    hemochromatosis: 'Hemochromatosis',
+  };
   const initial = { lon: -13, lat: 26, zoom: 1 };
   const view = { ...initial };
   const focus = get('globe-focus');
@@ -28,7 +46,15 @@
   const endpointDetail = get('endpoint-detail');
   const previous = get('edges-prev');
   const next = get('edges-next');
+  const lineageButtons = [...document.querySelectorAll('#lineage-bar [data-lineage]')];
+  const lineageCondition = get('globe-lineage-condition');
+  const lineageStatus = get('lineage-status');
+  const lineageList = get('lineage-list');
+  const lineageDetail = get('lineage-detail');
+  const lineagePrev = get('lineage-prev');
+  const lineageNext = get('lineage-next');
   const PAGE_SIZE = 8;
+  const LINEAGE_PAGE_SIZE = 6;
   const RAD = Math.PI / 180;
   let matched = [];
   let drawn = [];
@@ -38,8 +64,18 @@
   let frame = 0;
   let hitLines = [];
   let hitOffices = [];
+  let hitLineage = [];
+  let lineageLoaded = false;
+  let lineageFailed = false;
+  let lineageItems = [];
+  let activeLineage = 'all';
+  let selectedLineageId = '';
+  let lineagePage = 0;
+  let lineageMatched = [];
   const pointers = new Map();
   let dragged = false;
+
+  const areasByIso = new Map((atlasData?.areas || []).map((area) => [area.iso, area]));
 
   function el(tag, text, className) {
     const node = document.createElement(tag);
@@ -48,18 +84,40 @@
     return node;
   }
 
-  function source(url, title) {
+  function isSafeHttps(url) {
     try {
-      const parsed = new URL(url);
-      if (parsed.protocol !== 'https:') return el('span', title);
-      const anchor = el('a', title);
-      anchor.href = parsed.href;
-      anchor.target = '_blank';
-      anchor.rel = 'noopener noreferrer';
-      return anchor;
+      return new URL(url).protocol === 'https:';
     } catch {
-      return el('span', title);
+      return false;
     }
+  }
+
+  function source(url, title) {
+    if (!isSafeHttps(url)) return el('span', 'Unknown source', 'unknown-source-badge');
+    const parsed = new URL(url);
+    const anchor = el('a', title);
+    anchor.href = parsed.href;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    return anchor;
+  }
+
+  function normalizedPrecision(raw) {
+    if (raw === 'site') return 'site';
+    if (raw === 'street' || raw === 'district' || raw === 'city' || raw === 'interpolated') {
+      return 'interpolated';
+    }
+    return 'list-only';
+  }
+
+  function precisionBadge(raw) {
+    const tier = normalizedPrecision(raw);
+    return el('span', tier, 'precision-badge ' + tier);
+  }
+
+  function lineageBadge(type) {
+    const meta = lineageMeta[type] || lineageMeta.unknown;
+    return el('span', meta.label, 'lineage-badge ' + (lineageMeta[type] ? type : 'unknown'));
   }
 
   function sphere([lon, lat]) {
@@ -95,6 +153,115 @@
   }
   const paths = new Map(data.edges.filter(mappable).map((edge) => [edge.id, Array.from({ length: 37 }, (_, i) =>
     interpolate(points[edge.left], points[edge.right], i / 36))]));
+
+  function validateLineageItem(item) {
+    if (!item || typeof item !== 'object') return false;
+    if (item.approval_status !== 'APPROVED_SCOPED') return false;
+    if (!allowedLineageTypes.has(item.lineage_type)) return false;
+    if (!allowedPrecisions.has(item.coordinate_precision)) return false;
+    if (!isSafeHttps(item.source_url)) return false;
+    const hasLat = typeof item.latitude === 'number' && Number.isFinite(item.latitude);
+    const hasLon = typeof item.longitude === 'number' && Number.isFinite(item.longitude);
+    if (item.coordinate_precision === 'list-only') {
+      if (hasLat || hasLon) return false;
+    } else if (!hasLat || !hasLon) {
+      return false;
+    }
+    return true;
+  }
+
+  function buildUnknownEntries(condFilter) {
+    const coveredIsos = new Set(
+      lineageItems
+        .filter((item) => (!condFilter || item.condition === condFilter) && item.lineage_type !== 'unknown')
+        .map((item) => item.country_iso)
+    );
+    const areas = atlasData?.areas || [];
+    return areas
+      .filter((area) => !coveredIsos.has(area.iso))
+      .map((area) => {
+        const gNode = data.nodes['m49:' + area.code];
+        const hasPos = Array.isArray(gNode?.position);
+        return {
+          export_id: 'unknown:' + area.code,
+          isUnknownArea: true,
+          entity_name: area.name,
+          country_iso: area.iso,
+          area_code: area.code,
+          condition: condFilter || '',
+          lineage_type: 'unknown',
+          coordinate_precision: hasPos ? 'interpolated' : 'list-only',
+          longitude: hasPos ? gNode.position[0] : undefined,
+          latitude: hasPos ? gNode.position[1] : undefined,
+          vec: hasPos ? sphere(gNode.position) : null,
+          summary: 'Guideline provenance has not yet been reviewed for this area'
+            + (condFilter ? ' and condition (' + (conditionLabels[condFilter] || condFilter) + ')' : '')
+            + ' in this snapshot.',
+          scope_note: 'Unknown provenance does not imply absence of national guidelines or clinical research.',
+          source_url: atlasData?.catalog || 'https://unstats.un.org/unsd/methodology/m49/overview/',
+        };
+      })
+      .sort((a, b) => a.entity_name.localeCompare(b.entity_name));
+  }
+
+  function drawLineageMarker(x, y, meta, active) {
+    const r = active ? 6.5 : 4.8;
+    ctx.save();
+    ctx.strokeStyle = meta.color;
+    ctx.fillStyle = meta.color;
+    ctx.lineWidth = active ? 2.2 : 1.6;
+    if (active) {
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = meta.color;
+    }
+    if (meta.shape === 'hollow') {
+      ctx.globalAlpha = active ? 1 : 0.72;
+      ctx.beginPath();
+      ctx.arc(x, y, active ? 4.8 : 3.2, 0, 2 * Math.PI);
+      ctx.stroke();
+    } else if (meta.shape === 'diamond') {
+      ctx.beginPath();
+      ctx.moveTo(x, y - r - 1.5);
+      ctx.lineTo(x + r + 1.5, y);
+      ctx.lineTo(x, y + r + 1.5);
+      ctx.lineTo(x - r - 1.5, y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#071320';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x, y, r + 4.5, 0, 2 * Math.PI);
+      ctx.strokeStyle = meta.color;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+    } else if (meta.shape === 'square') {
+      ctx.fillRect(x - r, y - r, r * 2, r * 2);
+      ctx.strokeStyle = '#071320';
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(x - r, y - r, r * 2, r * 2);
+      ctx.setLineDash([3, 2]);
+      ctx.beginPath();
+      ctx.arc(x, y, r + 5, 0, 2 * Math.PI);
+      ctx.strokeStyle = meta.color;
+      ctx.lineWidth = 1.15;
+      ctx.stroke();
+      ctx.setLineDash([]);
+    } else {
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.strokeStyle = '#071320';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x, y, r + 4.2, 0, 2 * Math.PI);
+      ctx.strokeStyle = meta.color;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
 
   function render() {
     frame = 0;
@@ -187,6 +354,7 @@
 
     hitLines = [];
     hitOffices = [];
+    hitLineage = [];
     const visibleNodes = new Set(!focus.value && !filter.value ? officeIds : []);
     if (points[focus.value]) visibleNodes.add(focus.value);
     const selectedEdge = matched.find((edge) => edge.id === selected);
@@ -250,6 +418,23 @@
       if (active) labels.push({ id, x, y });
     }
 
+    // Draw guideline provenance overlay markers
+    const markersToDraw = lineageMatched.filter((item) => item.vec);
+    const seenCoordCounts = new Map();
+    for (const item of markersToDraw) {
+      const coordKey = item.longitude + ',' + item.latitude;
+      const offsetIdx = seenCoordCounts.get(coordKey) || 0;
+      seenCoordCounts.set(coordKey, offsetIdx + 1);
+      const [bx, by, depth] = project(item.vec);
+      if (depth <= .025 || bx < 0 || bx > width || by < 0 || by > height) continue;
+      const x = bx + (offsetIdx ? offsetIdx * 9 : 0);
+      const y = by - (offsetIdx ? offsetIdx * 7 : 0);
+      const meta = lineageMeta[item.lineage_type] || lineageMeta.unknown;
+      const isSelected = selectedLineageId === item.export_id;
+      drawLineageMarker(x, y, meta, isSelected);
+      hitLineage.push({ id: item.export_id, x, y, radius: item.isUnknownArea ? 7 : 10 });
+    }
+
     labels.sort((a, b) => Number(b.id === focus.value) - Number(a.id === focus.value));
     const placed = [];
     ctx.font = '600 12px system-ui, sans-serif';
@@ -308,7 +493,11 @@
     endpointDetail.hidden = !focus.value;
     if (!focus.value) return;
     const node = data.nodes[focus.value];
-    endpointDetail.append(el('h3', node.title), el('p', node.location, 'detail-locations'));
+    const heading = el('h3', node.title);
+    endpointDetail.append(heading);
+    const badgeRow = el('p', '', 'badge-row');
+    badgeRow.append(precisionBadge(node.precision || (node.position ? 'interpolated' : 'list-only')));
+    endpointDetail.append(badgeRow, el('p', node.location, 'detail-locations'));
     if (node.address) endpointDetail.append(el('p', node.address));
     if (node.precision) {
       const links = el('p', precisionLabels[node.precision] + ' · ');
@@ -334,6 +523,13 @@
     const name = el('p');
     name.append(el('strong', left.title + ' → ' + right.title));
     const location = el('p', left.location + ' → ' + right.location, 'detail-locations');
+    const precisionRow = el('p', '', 'badge-row');
+    precisionRow.append(
+      el('span', 'Endpoints: ', 'detail-locations'),
+      precisionBadge(left.precision || (left.position ? 'interpolated' : 'list-only')),
+      el('span', ' → ', 'detail-locations'),
+      precisionBadge(right.precision || (right.position ? 'interpolated' : 'list-only')),
+    );
     const label = el('p', edge.label + (edge.effective ? ' · Effective ' + edge.effective : '') +
       (edge.observed ? ' · Recorded ' + edge.observed : ''));
     const locationSources = [left.locationSource, right.locationSource].filter(Boolean);
@@ -342,7 +538,7 @@
     for (const url of new Set(locationSources)) {
       links.append(' · ', source(url, 'Placement source'));
     }
-    detail.replaceChildren(name, label, location, links);
+    detail.replaceChildren(name, precisionRow, label, location, links);
     if (edge.scope) detail.append(el('p', edge.scope, 'detail-locations'));
     if (!mappable(edge)) {
       detail.append(el('p', 'List only. A map position is unavailable for one or both endpoints.', 'detail-locations'));
@@ -362,6 +558,114 @@
       button.setAttribute('aria-pressed', String(button.dataset.edge === selected));
     }
     if (moveGlobe) orientToEdge(edge);
+    schedule();
+  }
+
+  function showLineageDetail(item, moveGlobe) {
+    selectedLineageId = item.export_id;
+    const heading = el('p');
+    heading.append(el('strong', item.entity_name));
+    const badges = el('p', '', 'badge-row');
+    badges.append(lineageBadge(item.lineage_type), precisionBadge(item.coordinate_precision));
+    const metaParts = [item.country_iso];
+    if (item.condition) metaParts.push(conditionLabels[item.condition] || item.condition);
+    if (item.guideline_year) metaParts.push(String(item.guideline_year));
+    const metaLine = el('p', metaParts.join(' · '), 'detail-locations');
+    const children = [heading, badges, metaLine];
+    if (item.borrowed_from_issuer) {
+      children.push(el('p', 'Reference / adapted from: ' + item.borrowed_from_issuer, 'detail-locations'));
+    }
+    if (item.journal_name) {
+      children.push(el('p', 'Journal: ' + item.journal_name, 'detail-locations'));
+    }
+    children.push(el('p', item.summary));
+    if (item.scope_note) children.push(el('p', item.scope_note, 'detail-locations'));
+    const links = el('p');
+    links.append(source(item.source_url, item.isUnknownArea ? 'Open UNSD M49 source' : 'Open guideline source'));
+    if (!item.isUnknownArea) {
+      const bridgeLink = el('a', 'Compare vs. US in Guideline Bridge');
+      bridgeLink.href = '../bridge/';
+      links.append(' · ', bridgeLink);
+    }
+    children.push(links);
+    lineageDetail.replaceChildren(...children);
+    for (const button of lineageList.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(button.dataset.lineageId === selectedLineageId));
+    }
+    if (moveGlobe && item.vec) {
+      view.lon = item.longitude;
+      view.lat = item.latitude;
+      view.zoom = Math.min(view.zoom, 1.8);
+    }
+    schedule();
+  }
+
+  function renderLineageList() {
+    lineageList.replaceChildren();
+    const slice = lineageMatched.slice(lineagePage * LINEAGE_PAGE_SIZE, (lineagePage + 1) * LINEAGE_PAGE_SIZE);
+    for (const item of slice) {
+      const li = el('li', '', 'lineage-item ' + item.lineage_type);
+      const btn = el('button');
+      btn.type = 'button';
+      btn.dataset.lineageId = item.export_id;
+      btn.setAttribute('aria-pressed', String(item.export_id === selectedLineageId));
+      btn.append(el('span', item.entity_name));
+      const subParts = [item.country_iso];
+      if (item.condition) subParts.push(conditionLabels[item.condition] || item.condition);
+      subParts.push((lineageMeta[item.lineage_type] || lineageMeta.unknown).label);
+      subParts.push(item.coordinate_precision);
+      btn.append(el('small', subParts.join(' · ')));
+      btn.addEventListener('click', () => showLineageDetail(item, true));
+      li.append(btn);
+      lineageList.append(li);
+    }
+    if (!slice.length) {
+      lineageList.append(el('li', lineageFailed
+        ? 'Guideline provenance data could not be loaded.'
+        : 'No provenance records match this filter.'));
+    }
+    lineagePrev.disabled = lineagePage === 0;
+    lineageNext.disabled = (lineagePage + 1) * LINEAGE_PAGE_SIZE >= lineageMatched.length;
+  }
+
+  function updateLineageView() {
+    for (const btn of lineageButtons) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.lineage === activeLineage));
+    }
+    if (!lineageLoaded) {
+      lineageMatched = [];
+      renderLineageList();
+      schedule();
+      return;
+    }
+    const cond = lineageCondition.value;
+    selectedLineageId = '';
+    lineagePage = 0;
+
+    if (activeLineage === 'unknown') {
+      lineageMatched = buildUnknownEntries(cond);
+      lineageStatus.textContent = lineageMatched.length + ' unknown M49 areas'
+        + (cond ? ' for ' + (conditionLabels[cond] || cond) : ' (no reviewed provenance record in this snapshot)');
+    } else {
+      lineageMatched = lineageItems.filter((item) => (
+        (!cond || item.condition === cond)
+        && (activeLineage === 'all' || item.lineage_type === activeLineage)
+      ));
+      const mappableCount = lineageMatched.filter((item) => item.vec).length;
+      const listOnlyCount = lineageMatched.length - mappableCount;
+      const condText = cond ? ' for ' + (conditionLabels[cond] || cond) : ' across 7 conditions';
+      const typeText = activeLineage === 'all' ? '' : ' · ' + lineageMeta[activeLineage].label;
+      const unknownCount = buildUnknownEntries(cond).length;
+      lineageStatus.textContent = lineageMatched.length + ' reviewed provenance records'
+        + condText + typeText
+        + ' (' + mappableCount + ' mapped, ' + listOnlyCount + ' list-only; '
+        + unknownCount + ' M49 areas unknown)';
+    }
+
+    lineageDetail.replaceChildren(
+      el('p', 'Select a provenance record or marker to inspect its lineage, coordinate precision, and source.')
+    );
+    renderLineageList();
     schedule();
   }
 
@@ -436,6 +740,10 @@
     return hitOffices.find((office) => Math.hypot(office.x - x, office.y - y) < 6);
   }
 
+  function nearbyLineage(x, y) {
+    return hitLineage.find((marker) => Math.hypot(marker.x - x, marker.y - y) < marker.radius);
+  }
+
   function zoom(scale) {
     view.zoom = Math.max(.65, Math.min(32, view.zoom * scale));
     schedule();
@@ -467,6 +775,23 @@
   filter.addEventListener('change', updateFilters);
   previous.addEventListener('click', () => { page -= 1; renderList(); if (previous.disabled) next.focus(); });
   next.addEventListener('click', () => { page += 1; renderList(); if (next.disabled) previous.focus(); });
+  lineagePrev.addEventListener('click', () => {
+    lineagePage -= 1;
+    renderLineageList();
+    if (lineagePrev.disabled) lineageNext.focus();
+  });
+  lineageNext.addEventListener('click', () => {
+    lineagePage += 1;
+    renderLineageList();
+    if (lineageNext.disabled) lineagePrev.focus();
+  });
+  for (const btn of lineageButtons) {
+    btn.addEventListener('click', () => {
+      activeLineage = btn.dataset.lineage || 'all';
+      updateLineageView();
+    });
+  }
+  lineageCondition.addEventListener('change', updateLineageView);
   get('globe-zoom-in').addEventListener('click', () => zoom(1.23));
   get('globe-zoom-out').addEventListener('click', () => zoom(1 / 1.23));
   get('globe-reset').addEventListener('click', reset);
@@ -498,7 +823,8 @@
     const point = pointers.get(event.pointerId);
     if (!point) {
       const id = nearest(event.offsetX, event.offsetY);
-      canvas.style.cursor = id || nearbyOffice(event.offsetX, event.offsetY) ? 'pointer' : 'grab';
+      const hasHit = Boolean(id || nearbyOffice(event.offsetX, event.offsetY) || nearbyLineage(event.offsetX, event.offsetY));
+      canvas.style.cursor = hasHit ? 'pointer' : 'grab';
       if (hovered !== id) {
         hovered = id;
         schedule();
@@ -526,6 +852,14 @@
   canvas.addEventListener('pointerup', (event) => {
     const held = pointers.delete(event.pointerId);
     if (held && !dragged && !pointers.size) {
+      const lineageHit = nearbyLineage(event.offsetX, event.offsetY);
+      if (lineageHit) {
+        const item = lineageMatched.find((entry) => entry.export_id === lineageHit.id);
+        if (item) {
+          showLineageDetail(item, false);
+          return;
+        }
+      }
       const office = nearbyOffice(event.offsetX, event.offsetY);
       if (office) {
         selectEndpoint(office.id);
@@ -541,4 +875,31 @@
   canvas.addEventListener('pointerleave', () => { hovered = ''; canvas.style.cursor = ''; schedule(); });
   new ResizeObserver(schedule).observe(canvas);
   updateFilters();
+
+  fetch('../data/atlas-lineage.json', { cache: 'no-store' })
+    .then((res) => {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then((payload) => {
+      if (!payload || payload.approval_status !== 'APPROVED_SCOPED' || !Array.isArray(payload.items)) {
+        throw new Error('Invalid or unapproved lineage bundle');
+      }
+      lineageItems = payload.items.filter(validateLineageItem).map((item) => {
+        const area = areasByIso.get(item.country_iso);
+        const hasPos = typeof item.latitude === 'number' && typeof item.longitude === 'number';
+        return {
+          ...item,
+          area_code: area ? area.code : '',
+          vec: hasPos ? sphere([item.longitude, item.latitude]) : null,
+        };
+      });
+      lineageLoaded = true;
+      updateLineageView();
+    })
+    .catch(() => {
+      lineageFailed = true;
+      lineageStatus.textContent = 'Guideline provenance overlay unavailable; institutional globe remains active.';
+      renderLineageList();
+    });
 })();

@@ -49,6 +49,8 @@ jobs:
         run: node scripts/check-public-boundary.mjs
       - name: Validate country guideline comparison schema and seed
         run: node scripts/check-country-guidelines.mjs
+      - name: Validate atlas guideline lineage schema and coordinate parity
+        run: node scripts/check-atlas-lineage.mjs
       - name: Unit and real-browser regression tests
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}

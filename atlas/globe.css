@@ -88,3 +88,48 @@
 .endpoint-detail .detail-locations { color: #b0c8d8; }
 .endpoint-actions { display: grid; gap: .3rem; margin: .48rem 0; }
 .endpoint-actions button { text-align: left; padding: .35rem .45rem; }
+
+.lineage-bar { padding: .7rem 1.2rem; border-bottom: 1px solid #234054; background: #0a1e30; display: grid; gap: .45rem; }
+.lineage-bar-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .6rem 1rem; }
+.lineage-toggle-group { display: flex; flex-wrap: wrap; gap: .35rem; }
+.lineage-toggle-group button { display: inline-flex; align-items: center; gap: .38rem; padding: .32rem .62rem; font-size: .78rem; border-radius: 999px; }
+.lineage-toggle-group button[aria-pressed=true] { background: #1e4b63; border-color: #69e9f2; color: #ffffff; }
+.lineage-swatch { width: .62rem; height: .62rem; border-radius: 999px; display: inline-block; flex: none; }
+.lineage-swatch.native_cohort { background: #34d399; }
+.lineage-swatch.adapted_regional { background: #fbbf24; transform: rotate(45deg); border-radius: 1px; }
+.lineage-swatch.borrowed_who_us_eu { background: #f472b6; border-radius: 2px; }
+.lineage-swatch.unknown { border: 1.5px solid #94a3b8; background: transparent; }
+.lineage-cond-wrap { display: grid; gap: .18rem; min-width: min(230px, 100%); }
+.lineage-cond-wrap label { font-size: .74rem; color: #bacfe1; }
+.lineage-cond-wrap select { height: 34px; font-size: .8rem; padding: .2rem .5rem; }
+.lineage-status { margin: 0; font-size: .78rem; color: #b5d4e6; }
+
+.badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: .32rem; margin: .28rem 0; }
+.lineage-badge, .precision-badge, .unknown-source-badge { display: inline-block; padding: .12rem .42rem; border-radius: .3rem; font-size: .7rem; font-weight: 650; letter-spacing: .01em; }
+.lineage-badge.native_cohort { background: #0f3a2e; color: #7ef0c4; border: 1px solid #2b8a6b; }
+.lineage-badge.adapted_regional { background: #3f2e0e; color: #ffd97d; border: 1px solid #a87a22; }
+.lineage-badge.borrowed_who_us_eu { background: #451b33; color: #ffadd6; border: 1px solid #b84a83; }
+.lineage-badge.unknown { background: #1e2d3b; color: #cbd5e1; border: 1px solid #52687d; }
+.precision-badge.site { background: #0f3445; color: #8ce9f5; border: 1px solid #3589a3; }
+.precision-badge.interpolated { background: #262e42; color: #c7d6ff; border: 1px solid #5a6d99; }
+.precision-badge.list-only { background: #2a2d36; color: #d5dae6; border: 1px dashed #697387; }
+.unknown-source-badge { background: #3b2626; color: #f5b5b5; border: 1px solid #8a4a4a; }
+
+.lineage-panel { margin-top: .85rem; padding-top: .7rem; border-top: 1px solid #284457; }
+.lineage-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.lineage-panel-heading h3 { font-size: .92rem; }
+#lineage-list { list-style: none; display: grid; gap: .28rem; max-height: 158px; overflow-y: auto; margin: .45rem 0; padding: 2px .25rem 2px 2px; }
+#lineage-list li { min-width: 0; }
+#lineage-list button { text-align: left; width: 100%; padding: .3rem .45rem; font-size: .78rem; border-left: 3px solid #64748b; }
+#lineage-list li.native_cohort button { border-left-color: #34d399; }
+#lineage-list li.adapted_regional button { border-left-color: #fbbf24; }
+#lineage-list li.borrowed_who_us_eu button { border-left-color: #f472b6; }
+#lineage-list button[aria-pressed=true] { background: #1a384c; }
+#lineage-list small { display: block; color: #bad1e0; font-size: .72rem; }
+.lineage-detail { padding-top: .42rem; border-top: 1px dashed #2d4c61; font-size: .78rem; }
+.lineage-detail p { margin: .22rem 0; }
+.lineage-detail .detail-locations { color: #b0c8d8; }
+
+@media (max-width: 560px) {
+  .lineage-bar { padding-inline: .75rem; }
+}

@@ -2,357 +2,686 @@
   "schema_version": "1.0.0",
   "snapshot": "71c2a927bdb7f4e1bd1a2bb284a39e722375145c",
   "journal_count": 27,
+  "index_link_count": 14,
+  "discovery_index_count": 13,
+  "discovery_indexes": [
+    {
+      "id": "C:index:AIM",
+      "name": "African Index Medicus",
+      "source_url": "https://indexmedicus.afro.who.int/"
+    },
+    {
+      "id": "C:index:AJOL",
+      "name": "African Journals Online",
+      "source_url": "https://www.ajol.info/"
+    },
+    {
+      "id": "C:index:DERGIPARK",
+      "name": "DergiPark",
+      "source_url": "https://dergipark.org.tr/en/"
+    },
+    {
+      "id": "C:index:DOAJ",
+      "name": "Directory of Open Access Journals",
+      "source_url": "https://doaj.org/"
+    },
+    {
+      "id": "C:index:GIM",
+      "name": "Global Index Medicus",
+      "source_url": "https://www.globalindexmedicus.net/"
+    },
+    {
+      "id": "C:index:IMEMR",
+      "name": "Index Medicus for Eastern Mediterranean Region",
+      "source_url": "https://www.emro.who.int/e-library/imemr/"
+    },
+    {
+      "id": "C:index:IMSEAR",
+      "name": "Index Medicus for South-East Asia Region",
+      "source_url": "https://www.globalindexmedicus.net/"
+    },
+    {
+      "id": "C:index:JSTAGE",
+      "name": "J-STAGE",
+      "source_url": "https://www.jstage.jst.go.jp/"
+    },
+    {
+      "id": "C:index:LILACS",
+      "name": "Latin American and Caribbean Health Sciences Literature",
+      "source_url": "https://lilacs.bvsalud.org/"
+    },
+    {
+      "id": "C:index:MAGIRAN",
+      "name": "Magiran",
+      "source_url": "https://www.magiran.com/"
+    },
+    {
+      "id": "C:index:SCIELO",
+      "name": "Scientific Electronic Library Online (SciELO)",
+      "source_url": "https://www.scielo.org/"
+    },
+    {
+      "id": "C:index:THAIJO",
+      "name": "Thai Journals Online (ThaiJO)",
+      "source_url": "https://www.tci-thaijo.org/en"
+    },
+    {
+      "id": "C:index:WPRIM",
+      "name": "Western Pacific Region Index Medicus",
+      "source_url": "https://wprim.whocc.org.cn/wprim/index"
+    }
+  ],
   "journals": [
     {
       "id": "C:journal:BRA_ABC",
       "name": "Brazilian Archives of Cardiology",
       "local": "Arquivos Brasileiros de Cardiologia",
       "publisher_area_m49": "076",
+      "publisher_area_name": "Brazil",
+      "un_region": "Americas",
+      "who_region": "AMRO",
+      "conditions": [
+        "high_chol"
+      ],
       "issn": null,
       "eissn": null,
       "source_url": "https://www.scielo.br/j/abc/",
       "peer_review_policy_url": null,
       "retraction_policy_url": null,
       "access_model": null,
-      "translation_basis": "publisher_translation"
+      "translation_basis": "publisher_translation",
+      "indexes": [
+        {
+          "id": "C:index:SCIELO",
+          "name": "Scientific Electronic Library Online (SciELO)",
+          "role": "Article archive hosted in SciELO",
+          "source_url": "https://www.scielo.br/j/abc/a/tRJrwGzKX6C4GvMqdJpZcGk/"
+        }
+      ]
     },
     {
       "id": "C:journal:BRA_CSC",
       "name": "Science & Collective Health",
       "local": "Ciência & Saúde Coletiva",
       "publisher_area_m49": "076",
+      "publisher_area_name": "Brazil",
+      "un_region": "Americas",
+      "who_region": "AMRO",
+      "conditions": [
+        "lactose"
+      ],
       "issn": null,
       "eissn": null,
       "source_url": "https://www.scielo.br/j/csc/",
       "peer_review_policy_url": "https://www.scielo.br/journal/csc/about/?lang=pt",
       "retraction_policy_url": null,
       "access_model": null,
-      "translation_basis": "english_translation"
+      "translation_basis": "english_translation",
+      "indexes": [
+        {
+          "id": "C:index:SCIELO",
+          "name": "Scientific Electronic Library Online (SciELO)",
+          "role": "Article archive hosted in SciELO",
+          "source_url": "https://www.scielo.br/j/csc/a/4Qh3Rd46QRJky4nnvqWHrPk/"
+        }
+      ]
     },
     {
       "id": "C:journal:BRA_RBHH",
       "name": "Brazilian Journal of Hematology and Hemotherapy",
       "local": "Revista Brasileira de Hematologia e Hemoterapia",
       "publisher_area_m49": "076",
+      "publisher_area_name": "Brazil",
+      "un_region": "Americas",
+      "who_region": "AMRO",
+      "conditions": [
+        "hemochromatosis"
+      ],
       "issn": null,
       "eissn": null,
       "source_url": "https://www.scielo.br/j/rbhh/",
       "peer_review_policy_url": null,
       "retraction_policy_url": null,
       "access_model": null,
-      "translation_basis": "english_translation"
+      "translation_basis": "english_translation",
+      "indexes": [
+        {
+          "id": "C:index:SCIELO",
+          "name": "Scientific Electronic Library Online (SciELO)",
+          "role": "Historical article archive hosted in SciELO",
+          "source_url": "https://www.scielo.br/j/rbhh/a/YGX8c3fghWkWCDntKCgtxMN/"
+        }
+      ]
     },
     {
       "id": "C:journal:BRA_RSP",
       "name": "Journal of Public Health",
       "local": "Revista de Saúde Pública",
       "publisher_area_m49": "076",
+      "publisher_area_name": "Brazil",
+      "un_region": "Americas",
+      "who_region": "AMRO",
+      "conditions": [],
       "issn": "0034-8910",
       "eissn": "1518-8787",
       "source_url": "https://www.scielo.br/j/rsp/",
       "peer_review_policy_url": null,
       "retraction_policy_url": null,
       "access_model": null,
-      "translation_basis": "english_translation"
+      "translation_basis": "english_translation",
+      "indexes": [
+        {
+          "id": "C:index:SCIELO",
+          "name": "Scientific Electronic Library Online (SciELO)",
+          "role": "Article archive hosted in SciELO",
+          "source_url": "https://www.scielo.br/j/rsp/"
+        }
+      ]
     },
     {
       "id": "C:journal:CHL_ARS",
       "name": "ARS Medica: Journal of Medical Sciences",
       "local": "ARS Medica Revista de Ciencias Médicas",
       "publisher_area_m49": "152",
+      "publisher_area_name": "Chile",
+      "un_region": "Americas",
+      "who_region": "AMRO",
+      "conditions": [],
       "issn": null,
       "eissn": "0719-1855",
       "source_url": "https://www.arsmedica.cl/",
       "peer_review_policy_url": "https://www.arsmedica.cl/index.php/MED/about",
       "retraction_policy_url": null,
       "access_model": null,
-      "translation_basis": "english_translation"
+      "translation_basis": "english_translation",
+      "indexes": []
     },
     {
       "id": "C:journal:CHL_RMC",
       "name": "Medical Journal of Chile",
       "local": "Revista Médica de Chile",
       "publisher_area_m49": "152",
+      "publisher_area_name": "Chile",
+      "un_region": "Americas",
+      "who_region": "AMRO",
+      "conditions": [
+        "celiac"
+      ],
       "issn": "0034-9887",
       "eissn": "0717-6163",
       "source_url": "https://www.scielo.cl/scielo.php?lng=es&pid=0034-9887&script=sci_serial",
       "peer_review_policy_url": null,
       "retraction_policy_url": null,
       "access_model": null,
-      "translation_basis": "english_translation"
+      "translation_basis": "english_translation",
+      "indexes": [
+        {
+          "id": "C:index:SCIELO",
+          "name": "Scientific Electronic Library Online (SciELO)",
+          "role": "Journal archive hosted in SciELO Chile",
+          "source_url": "https://www.scielo.cl/scielo.php?lng=es&pid=0034-9887&script=sci_serial"
+        }
+      ]
     },
     {
       "id": "C:journal:CHN_CJDM",
       "name": "Chinese Journal of Diabetes Mellitus",
       "local": "中华糖尿病杂志",
       "publisher_area_m49": "156",
+      "publisher_area_name": "China",
+      "un_region": "Asia",
+      "who_region": "WPRO",
+      "conditions": [
+        "diabetes"
+      ],
       "issn": "1674-5809",
       "eissn": "2098-1139",
       "source_url": "https://cs.medjournals.cn/cn/zhtnbzz/authors",
       "peer_review_policy_url": "https://cs.medjournals.cn/cn/zhtnbzz/authors",
       "retraction_policy_url": null,
       "access_model": "public_issue_metadata_full_article_access_not_verified",
-      "translation_basis": "publisher_bilingual_title"
+      "translation_basis": "publisher_bilingual_title",
+      "indexes": []
     },
     {
       "id": "C:journal:CUB_RCE",
       "name": "Cuban Journal of Endocrinology",
       "local": "Revista Cubana de Endocrinología",
       "publisher_area_m49": "192",
+      "publisher_area_name": "Cuba",
+      "un_region": "Americas",
+      "who_region": "AMRO",
+      "conditions": [],
       "issn": null,
       "eissn": "1561-2953",
       "source_url": "https://www.revendocrinologia.sld.cu/index.php/endocrinologia/index",
       "peer_review_policy_url": null,
       "retraction_policy_url": null,
       "access_model": null,
-      "translation_basis": "english_translation"
+      "translation_basis": "english_translation",
+      "indexes": []
     },
     {
       "id": "C:journal:DZA_BJMS",
       "name": "Batna Journal of Medical Sciences",
       "local": "",
       "publisher_area_m49": "012",
+      "publisher_area_name": "Algeria",
+      "un_region": "Africa",
+      "who_region": "AFRO",
+      "conditions": [
+        "diabetes"
+      ],
       "issn": null,
       "eissn": "2437-0665",
       "source_url": "https://batnajms.net/",
       "peer_review_policy_url": "https://batnajms.net/index.php/2025/04/18/peer-reviewer-guidelines/",
       "retraction_policy_url": null,
       "access_model": "open_access_licence_not_verified",
-      "translation_basis": "original_english"
+      "translation_basis": "original_english",
+      "indexes": []
     },
     {
       "id": "C:journal:ESP_REED",
       "name": "Spanish Journal of Gastroenterology",
       "local": "Revista Española de Enfermedades Digestivas",
       "publisher_area_m49": "724",
+      "publisher_area_name": "Spain",
+      "un_region": "Europe",
+      "who_region": "EURO",
+      "conditions": [
+        "celiac"
+      ],
       "issn": "1130-0108",
       "eissn": "2340-4167",
       "source_url": "https://www.reed.es/",
       "peer_review_policy_url": "https://www.sepd.es/marco_etico",
       "retraction_policy_url": null,
       "access_model": null,
-      "translation_basis": "english_translation"
+      "translation_basis": "english_translation",
+      "indexes": []
     },
     {
       "id": "C:journal:ESP_RESP",
       "name": "Spanish Journal of Public Health",
       "local": "Revista Española de Salud Pública",
       "publisher_area_m49": "724",
+      "publisher_area_name": "Spain",
+      "un_region": "Europe",
+      "who_region": "EURO",
+      "conditions": [],
       "issn": "1135-5727",
       "eissn": "2173-9110",
       "source_url": "https://scielo.isciii.es/scielo.php?lng=es&pid=1135-5727&script=sci_serial",
       "peer_review_policy_url": null,
       "retraction_policy_url": null,
       "access_model": null,
-      "translation_basis": "english_translation"
+      "translation_basis": "english_translation",
+      "indexes": []
     },
     {
       "id": "C:journal:ETH_EJHS",
       "name": "Ethiopian Journal of Health Sciences",
       "local": "",
       "publisher_area_m49": "231",
+      "publisher_area_name": "Ethiopia",
+      "un_region": "Africa",
+      "who_region": "AFRO",
+      "conditions": [],
       "issn": "1029-1857",
       "eissn": "2413-7170",
       "source_url": "https://www.ajol.info/index.php/ejhs",
       "peer_review_policy_url": "https://www.ajol.info/index.php/ejhs/about",
       "retraction_policy_url": null,
       "access_model": null,
-      "translation_basis": "original_english"
+      "translation_basis": "original_english",
+      "indexes": [
+        {
+          "id": "C:index:AJOL",
+          "name": "African Journals Online",
+          "role": "Journal hosted on AJOL",
+          "source_url": "https://www.ajol.info/index.php/ejhs/about"
+        }
+      ]
     },
     {
       "id": "C:journal:IDN_JGKI",
       "name": "Indonesian Journal of Clinical Nutrition",
       "local": "Jurnal Gizi Klinik Indonesia",
       "publisher_area_m49": "360",
+      "publisher_area_name": "Indonesia",
+      "un_region": "Asia",
+      "who_region": "WPRO",
+      "conditions": [
+        "gout"
+      ],
       "issn": "1693-900X",
       "eissn": "2502-4140",
       "source_url": "https://journal.ugm.ac.id/jgki",
       "peer_review_policy_url": "https://journal.ugm.ac.id/jgki/about/submissions",
       "retraction_policy_url": null,
       "access_model": null,
-      "translation_basis": "publisher_bilingual_title"
+      "translation_basis": "publisher_bilingual_title",
+      "indexes": []
     },
     {
       "id": "C:journal:IRN_IJDLD",
       "name": "Iranian Journal of Diabetes and Lipid Disorders",
       "local": "مجله دیابت و متابولیسم ایران",
       "publisher_area_m49": "364",
+      "publisher_area_name": "Iran (Islamic Republic of)",
+      "un_region": "Asia",
+      "who_region": "EMRO",
+      "conditions": [
+        "diabetes"
+      ],
       "issn": "2345-4008",
       "eissn": null,
       "source_url": "https://www.magiran.com/magazine/about/2991",
       "peer_review_policy_url": null,
       "retraction_policy_url": null,
       "access_model": null,
-      "translation_basis": "bilingual_index_title"
+      "translation_basis": "bilingual_index_title",
+      "indexes": [
+        {
+          "id": "C:index:MAGIRAN",
+          "name": "Magiran",
+          "role": "Journal catalogued in Magiran",
+          "source_url": "https://www.magiran.com/magazine/about/2991"
+        }
+      ]
     },
     {
       "id": "C:journal:JPN_TONY",
       "name": "Diabetes",
       "local": "糖尿病",
       "publisher_area_m49": "392",
+      "publisher_area_name": "Japan",
+      "un_region": "Asia",
+      "who_region": "WPRO",
+      "conditions": [
+        "diabetes"
+      ],
       "issn": "0021-437X",
       "eissn": "1881-588X",
       "source_url": "https://www.jstage.jst.go.jp/browse/tonyobyo/_pubinfo/-char/ja/",
       "peer_review_policy_url": "https://www.jstage.jst.go.jp/browse/tonyobyo/_pubinfo/-char/ja/",
       "retraction_policy_url": null,
       "access_model": null,
-      "translation_basis": "english_translation"
+      "translation_basis": "english_translation",
+      "indexes": [
+        {
+          "id": "C:index:JSTAGE",
+          "name": "J-STAGE",
+          "role": "Journal archive hosted in J-STAGE",
+          "source_url": "https://www.jstage.jst.go.jp/browse/tonyobyo/list/-char/ja"
+        }
+      ]
     },
     {
       "id": "C:journal:KOR_KJM",
       "name": "The Korean Journal of Medicine",
       "local": "대한내과학회지",
       "publisher_area_m49": "410",
+      "publisher_area_name": "Republic of Korea",
+      "un_region": "Asia",
+      "who_region": "WPRO",
+      "conditions": [],
       "issn": "1738-9364",
       "eissn": "2289-0769",
       "source_url": "https://www.ekjm.org/",
       "peer_review_policy_url": null,
       "retraction_policy_url": null,
       "access_model": null,
-      "translation_basis": "publisher_bilingual_title"
+      "translation_basis": "publisher_bilingual_title",
+      "indexes": []
     },
     {
       "id": "C:journal:MEX_SPM",
       "name": "Public Health of Mexico",
       "local": "Salud Pública de México",
       "publisher_area_m49": "484",
+      "publisher_area_name": "Mexico",
+      "un_region": "Americas",
+      "who_region": "AMRO",
+      "conditions": [],
       "issn": "0036-3634",
       "eissn": "1606-7916",
       "source_url": "https://www.saludpublica.mx/index.php/spm/about",
       "peer_review_policy_url": "https://www.saludpublica.mx/index.php/spm/about",
       "retraction_policy_url": null,
       "access_model": null,
-      "translation_basis": "english_translation"
+      "translation_basis": "english_translation",
+      "indexes": []
     },
     {
       "id": "C:journal:MLI_MALI",
       "name": "Mali Medical",
       "local": "Mali Médical",
       "publisher_area_m49": "466",
+      "publisher_area_name": "Mali",
+      "un_region": "Africa",
+      "who_region": "AFRO",
+      "conditions": [],
       "issn": null,
       "eissn": "1993-0836",
       "source_url": "https://www.malimedical.org/",
       "peer_review_policy_url": "https://www.malimedical.org/publier-avec-nous/recommandation-aux-auteurs/",
       "retraction_policy_url": null,
       "access_model": null,
-      "translation_basis": "english_translation"
+      "translation_basis": "english_translation",
+      "indexes": []
     },
     {
       "id": "C:journal:MLI_RMST",
       "name": "Malian Journal of Science and Technology",
       "local": "Revue Malienne de Science et de Technologie",
       "publisher_area_m49": "466",
+      "publisher_area_name": "Mali",
+      "un_region": "Africa",
+      "who_region": "AFRO",
+      "conditions": [
+        "hypertension"
+      ],
       "issn": null,
       "eissn": null,
       "source_url": "https://www.revues.ml/index.php/rmst/about",
       "peer_review_policy_url": null,
       "retraction_policy_url": null,
       "access_model": "immediate_free_access_licence_not_verified",
-      "translation_basis": "english_translation"
+      "translation_basis": "english_translation",
+      "indexes": []
     },
     {
       "id": "C:journal:MRT_MM",
       "name": "Mauritanian Medical Journal",
       "local": "Mauritanie Médicale",
       "publisher_area_m49": "478",
+      "publisher_area_name": "Mauritania",
+      "un_region": "Africa",
+      "who_region": "AFRO",
+      "conditions": [
+        "hypertension"
+      ],
       "issn": "2788-970X",
       "eissn": null,
       "source_url": "https://ejournals.univ-nkc.mr/index.php/Medicales/about",
       "peer_review_policy_url": "https://ejournals.univ-nkc.mr/index.php/Medicales/Exigences-publication",
       "retraction_policy_url": null,
       "access_model": "CC_BY_4_0",
-      "translation_basis": "english_translation"
+      "translation_basis": "english_translation",
+      "indexes": []
     },
     {
       "id": "C:journal:NZL_PHD",
       "name": "Pacific Health Dialog",
       "local": "",
       "publisher_area_m49": "554",
+      "publisher_area_name": "New Zealand",
+      "un_region": "Oceania",
+      "who_region": "WPRO",
+      "conditions": [],
       "issn": "1015-7867",
       "eissn": "2422-8656",
       "source_url": "https://pacifichealthdialog.nz/index.php/phd/about",
       "peer_review_policy_url": "https://pacifichealthdialog.nz/index.php/phd/about/submissions",
       "retraction_policy_url": null,
       "access_model": null,
-      "translation_basis": "original_english"
+      "translation_basis": "original_english",
+      "indexes": []
     },
     {
       "id": "C:journal:RWA_RMJ",
       "name": "Rwanda Medical Journal",
       "local": "",
       "publisher_area_m49": "646",
+      "publisher_area_name": "Rwanda",
+      "un_region": "Africa",
+      "who_region": "AFRO",
+      "conditions": [],
       "issn": "2079-097X",
       "eissn": "2410-8626",
       "source_url": "https://www.rwandamedicaljournal.org/",
       "peer_review_policy_url": "https://www.rwandamedicaljournal.org/author-instructions.html",
       "retraction_policy_url": null,
       "access_model": null,
-      "translation_basis": "original_english"
+      "translation_basis": "original_english",
+      "indexes": [
+        {
+          "id": "C:index:AJOL",
+          "name": "African Journals Online",
+          "role": "Journal hosted on AJOL",
+          "source_url": "https://www.ajol.info/index.php/rmj/about"
+        },
+        {
+          "id": "C:index:DOAJ",
+          "name": "Directory of Open Access Journals",
+          "role": "Indexed in DOAJ (as of 2019)",
+          "source_url": "https://doaj.org/toc/2410-8626"
+        }
+      ]
     },
     {
       "id": "C:journal:THA_TJHP",
       "name": "Thai Journal of Hospital Pharmacy",
       "local": "วารสารเภสัชกรรมโรงพยาบาล",
       "publisher_area_m49": "764",
+      "publisher_area_name": "Thailand",
+      "un_region": "Asia",
+      "who_region": "SEARO",
+      "conditions": [
+        "high_chol"
+      ],
       "issn": null,
       "eissn": "2774-0102",
       "source_url": "https://he02.tci-thaijo.org/index.php/TJHP",
       "peer_review_policy_url": "https://he02.tci-thaijo.org/index.php/TJHP/about",
       "retraction_policy_url": null,
       "access_model": null,
-      "translation_basis": "publisher_bilingual_title"
+      "translation_basis": "publisher_bilingual_title",
+      "indexes": [
+        {
+          "id": "C:index:THAIJO",
+          "name": "Thai Journals Online (ThaiJO)",
+          "role": "Journal hosted on ThaiJO",
+          "source_url": "https://he02.tci-thaijo.org/index.php/TJHP/about"
+        }
+      ]
     },
     {
       "id": "C:journal:THA_TJPH",
       "name": "Thai Journal of Public Health and Health Sciences",
       "local": "วารสารสาธารณสุขและวิทยาศาสตร์สุขภาพ",
       "publisher_area_m49": "764",
+      "publisher_area_name": "Thailand",
+      "un_region": "Asia",
+      "who_region": "SEARO",
+      "conditions": [],
       "issn": "2672-9148",
       "eissn": "2651-1711",
       "source_url": "https://he02.tci-thaijo.org/index.php/tjph",
       "peer_review_policy_url": null,
       "retraction_policy_url": null,
       "access_model": null,
-      "translation_basis": "publisher_bilingual_title"
+      "translation_basis": "publisher_bilingual_title",
+      "indexes": [
+        {
+          "id": "C:index:THAIJO",
+          "name": "Thai Journals Online (ThaiJO)",
+          "role": "Journal hosted on ThaiJO",
+          "source_url": "https://he02.tci-thaijo.org/index.php/tjph"
+        }
+      ]
     },
     {
       "id": "C:journal:TUR_TJPH",
       "name": "Turkish Journal of Public Health",
       "local": "",
       "publisher_area_m49": "792",
+      "publisher_area_name": "Türkiye",
+      "un_region": "Asia",
+      "who_region": "EURO",
+      "conditions": [],
       "issn": null,
       "eissn": "1304-1088",
       "source_url": "https://dergipark.org.tr/en/pub/tjph",
       "peer_review_policy_url": null,
       "retraction_policy_url": null,
       "access_model": null,
-      "translation_basis": "original_english"
+      "translation_basis": "original_english",
+      "indexes": [
+        {
+          "id": "C:index:DERGIPARK",
+          "name": "DergiPark",
+          "role": "Journal hosted on DergiPark",
+          "source_url": "https://dergipark.org.tr/en/pub/tjph"
+        }
+      ]
     },
     {
       "id": "C:journal:UGA_AHS",
       "name": "African Health Sciences",
       "local": "",
       "publisher_area_m49": "800",
+      "publisher_area_name": "Uganda",
+      "un_region": "Africa",
+      "who_region": "AFRO",
+      "conditions": [],
       "issn": "1680-6905",
       "eissn": "1729-0503",
       "source_url": "https://africanhealthsciences.org/",
       "peer_review_policy_url": "https://africanhealthsciences.org/authors/",
       "retraction_policy_url": "https://africanhealthsciences.org/authors/",
       "access_model": "CC_BY_4_0_no_author_fees",
-      "translation_basis": "original_english"
+      "translation_basis": "original_english",
+      "indexes": [
+        {
+          "id": "C:index:AJOL",
+          "name": "African Journals Online",
+          "role": "Journal hosted on AJOL",
+          "source_url": "https://www.ajol.info/index.php/ahs/about"
+        }
+      ]
     },
     {
       "id": "C:journal:VNM_VMJ",
       "name": "Vietnam Medical Journal",
       "local": "Tạp chí Y học Việt Nam",
       "publisher_area_m49": "704",
+      "publisher_area_name": "Viet Nam",
+      "un_region": "Asia",
+      "who_region": "WPRO",
+      "conditions": [
+        "hypertension"
+      ],
       "issn": "1859-1868",
       "eissn": null,
       "source_url": "https://tapchiyhocvietnam.vn/index.php/vmj/",
       "peer_review_policy_url": "https://tapchiyhocvietnam.vn/index.php/vmj/",
       "retraction_policy_url": null,
       "access_model": null,
-      "translation_basis": "publisher_bilingual_title"
+      "translation_basis": "publisher_bilingual_title",
+      "indexes": []
     }
   ]
 }

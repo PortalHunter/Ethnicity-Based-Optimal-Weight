@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://portalhunter.github.io/Ethnicity-Based-Optimal-Weight/data/schemas/atlas-lineage.schema.json",
+  "title": "Ancestry Health Atlas Guideline Lineage Bundle",
+  "description": "Strict schema for human-approved, citation-anchored guideline provenance records displayed in /atlas/. Enforces fail-closed APPROVED_SCOPED status and coordinate-precision parity.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "pillar",
+    "generated_at",
+    "approval_policy",
+    "approval_status",
+    "item_count",
+    "items"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "pillar": {
+      "const": "atlas"
+    },
+    "generated_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "approval_policy": {
+      "const": "APPROVED_SCOPED_ONLY"
+    },
+    "approval_status": {
+      "const": "APPROVED_SCOPED"
+    },
+    "item_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/lineageItem"
+      }
+    }
+  },
+  "$defs": {
+    "lineageItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "export_id",
+        "approval_status",
+        "reviewed_by",
+        "reviewed_at",
+        "scope_note",
+        "entity_name",
+        "country_iso",
+        "authority_type",
+        "lineage_type",
+        "coordinate_precision",
+        "summary",
+        "source_url"
+      ],
+      "properties": {
+        "export_id": {
+          "type": "string",
+          "pattern": "^(?:SEED-ATLAS-\\d{3}|DEC-\\d+)$"
+        },
+        "approval_status": {
+          "const": "APPROVED_SCOPED"
+        },
+        "reviewed_by": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "reviewed_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+        },
+        "scope_note": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 800
+        },
+        "entity_name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "country_iso": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}(?:-[A-Z0-9]{2,8})?$"
+        },
+        "authority_type": {
+          "type": "string",
+          "enum": [
+            "ministry",
+            "clinical_society",
+            "regulatory_agency",
+            "public_health_institute",
+            "regional_journal",
+            "research_consortium"
+          ]
+        },
+        "lineage_type": {
+          "type": "string",
+          "enum": [
+            "native_cohort",
+            "adapted_regional",
+            "borrowed_who_us_eu",
+            "unknown"
+          ]
+        },
+        "coordinate_precision": {
+          "type": "string",
+          "enum": [
+            "site",
+            "interpolated",
+            "list-only"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1200
+        },
+        "source_url": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 500,
+          "pattern": "^https://"
+        },
+        "condition": {
+          "type": "string",
+          "enum": [
+            "diabetes",
+            "hypertension",
+            "dyslipidemia",
+            "gout",
+            "lactose",
+            "celiac",
+            "hemochromatosis",
+            "multi",
+            "general"
+          ]
+        },
+        "borrowed_from_issuer": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "latitude": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "longitude": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "journal_name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "citation_title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 400
+        },
+        "guideline_year": {
+          "type": "integer",
+          "minimum": 1950,
+          "maximum": 2100
+        }
+      }
+    }
+  }
+}
