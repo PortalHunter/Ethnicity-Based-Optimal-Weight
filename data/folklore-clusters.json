@@ -1,9 +1,691 @@
 {
   "schema_version": "1.0.0",
   "pillar": "folklore",
-  "generated_at": "2026-12-23T18:00:00Z",
+  "generated_at": "2026-12-23T19:45:00Z",
   "approval_policy": "APPROVED_SCOPED_ONLY",
   "approval_status": "APPROVED_SCOPED",
-  "item_count": 0,
-  "items": []
+  "item_count": 12,
+  "items": [
+    {
+      "export_id": "SEED-FOLKLORE-001",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T19:45:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; distinguishes fatal SUNDS literature from nonfatal sleep-paralysis traditions. Not clinical advice.",
+      "cluster_id": "bangungot-lai-tai-pokkuri-nocturnal-death",
+      "title": "Bangungot, Lai Tai, and Pokkuri Sudden Nocturnal Death Traditions",
+      "regions": [
+        "Philippines",
+        "Northeast Thailand (Isan)",
+        "Japan"
+      ],
+      "reported_experience": "Sudden unexpected nocturnal death in previously healthy young adults (predominantly men), sometimes preceded by vocal groaning, gasping, or restless breathing during sleep as reported in medical-historical reviews.",
+      "narrative_explanation": "Regional cultural traditions attribute sudden nighttime deaths to nocturnal nightmare spirits, widow ghosts (phi mae mai), or beliefs linking episodes to heavy late-night meals and acute illness.",
+      "practice_or_remedy": "Historical and ethnographic accounts describe waking sleeping companions who groan, adjusting sleeping posture, or displaying protective household charms. These are cultural descriptions only and are not medical advice or proven protection.",
+      "biomedical_hypothesis": "Electrophysiological research tests whether a subset of sudden unexplained nocturnal death syndrome (SUNDS) cases involve inherited cardiac sodium-channelopathies or Brugada-pattern nocturnal ventricular fibrillation.",
+      "alternative_nonmedical_explanations": [
+        "Umbrella linguistic terms group heterogeneous nocturnal deaths rather than a single biological entity.",
+        "Observer recall bias and retrospective narrative framing shape family descriptions of unwitnessed nighttime events.",
+        "Secondary clinical review articles synthesize past reports and are not independent primary oral recordings."
+      ],
+      "attestations": [
+        {
+          "label": "Philippine clinical-historical synthesis of 1917-modern bangungot reports and Brugada syndrome investigations",
+          "date_or_period": "1917 first medical series (reviewed 2012)",
+          "region": "Philippines",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3404490/"
+        },
+        {
+          "label": "Three-decade review of Thai Lai Tai nocturnal death accounts and Brugada electrophysiology",
+          "date_or_period": "1990-2022 clinical-epidemiological series",
+          "region": "Northeast Thailand (Isan)",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9795288/"
+        },
+        {
+          "label": "Histopathological cardiac conduction-system study of Japanese Pokkuri sudden unexpected nocturnal death",
+          "date_or_period": "1976",
+          "region": "Japan",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/966364/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases anchored to open-access PubMed/PMC clinical-historical reviews; zero copyrighted full texts or living-informant PII included."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice, diagnosis, or ancestry-based risk scoring.",
+      "negative_controls": [
+        "Nonfatal sleep-paralysis traditions (Alpdrücken, Batibat, Pisadeira) must not be equated with fatal SUNDS or ventricular arrhythmia."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Published clinical syntheses summarize heterogeneous cases over decades; vernacular labels cannot establish cause of death without autopsy and electrophysiological evidence.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3404490/"
+    },
+    {
+      "export_id": "SEED-FOLKLORE-002",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T19:45:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; keeps nonfatal waking sleep-pressure traditions strictly separate from fatal nocturnal death syndromes.",
+      "cluster_id": "alpdrucken-batibat-pisadeira-sleep-pressure",
+      "title": "Alpdrücken, Mor-riden, Batibat, and Pisadeira Waking Sleep-Pressure Traditions",
+      "regions": [
+        "Germany (Bavaria & Mecklenburg)",
+        "Philippines",
+        "Brazil",
+        "Italy"
+      ],
+      "reported_experience": "Transient inability to move or speak while waking or falling asleep, often accompanied by perceived chest pressure, breathing constriction, and a sensed figure near the bed, followed by spontaneous recovery.",
+      "narrative_explanation": "Regional motifs attribute episodes to pressing nocturnal figures or spirits such as the Alp, Mahr, Batibat, Pisadeira, or Pandafeche sitting on the sleeper's chest.",
+      "practice_or_remedy": "Ethnographic sources describe trying to wiggle a toe or finger, turning household objects, or reciting protective formulas. These are recorded strictly as historical customs, not medical advice.",
+      "biomedical_hypothesis": "Cross-cultural sleep-neurophysiology research tests whether waking immobility, chest-pressure sensations, and sensed-presence imagery reflect REM sleep muscle atonia intruding into wakefulness.",
+      "alternative_nonmedical_explanations": [
+        "Literary copying and shared motifs across 19th-century German Sagen anthologies (adjacent compiler entries may not be independent witnesses).",
+        "Ordinary distressing dreams or hypnagogic hallucinations recounted through familiar cultural imagery.",
+        "Translation and scholarly compilation can homogenize distinct regional genres into one composite motif."
+      ],
+      "attestations": [
+        {
+          "label": "Bavarian regional legend 'Das Alpdrücken' (Alexander Schöppner, Sagenbuch der Bayerischen Lande, Vol. 3, #1024)",
+          "date_or_period": "1852-1853 print edition",
+          "region": "Bavaria, Germany",
+          "source_url": "https://sagenarchiv.de/archive/regional-sagenbuch-bayerische-lande-schoeppner-1852-1853-band-3-tg1040-vbjt-0/textzeugen/regional-sagenbuch-bayerische-lande-schoeppner-1852-1853-band-3-tg1040-vbjt-0"
+        },
+        {
+          "label": "Mecklenburg account 'Mort-riden' (Karl Bartsch, Sagen, Märchen und Gebräuche aus Meklenburg, Vol. 1, #2)",
+          "date_or_period": "1879-1880 print edition",
+          "region": "Mecklenburg, Germany",
+          "source_url": "https://sagenarchiv.de/archive/regional-sagen-maerchen-gebraeuche-meklenburg-bartsch-1879-1880-bartsch-zdjr-0/textzeugen/regional-sagen-maerchen-gebraeuche-meklenburg-bartsch-1879-1880-bartsch-zdjr-0"
+        },
+        {
+          "label": "Brazilian Pisadeira and cross-cultural sleep-paralysis folklore comparison",
+          "date_or_period": "2016",
+          "region": "Brazil and cross-regional",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5013036/"
+        },
+        {
+          "label": "Italian Pandafeche cultural phenomenology and sleep-paralysis study",
+          "date_or_period": "2021",
+          "region": "Abruzzo and central Italy",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8060733/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Links to public archival German legend witnesses (Sagenarchiv) and open-access PMC studies; brief paraphrase only with no copyrighted full texts or living-informant PII."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice or a personal sleep-disorder diagnosis.",
+      "negative_controls": [
+        "Nonfatal sleep-paralysis accounts must not be conflated with fatal nocturnal cardiac arrhythmia (SUNDS).",
+        "Printed legend variants compiled by one editor do not count as independent clinical observations."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Historical legend collections rarely record original narrators, sleep stage, or spontaneous recovery timing; phenomenological resemblance does not prove identical underlying events.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5013036/"
+    },
+    {
+      "export_id": "SEED-FOLKLORE-003",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T19:45:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; compares classical Mediterranean bean-avoidance traditions with G6PD favism literature without assigning retrospective diagnoses.",
+      "cluster_id": "pythagorean-mediterranean-fava-bean-g6pd",
+      "title": "Mediterranean Fava-Bean Taboos and Pythagorean Avoidances vs. G6PD Favism",
+      "regions": [
+        "Southern Italy (Magna Graecia)",
+        "Greece",
+        "Sardinia & Mediterranean Basin"
+      ],
+      "reported_experience": "Abrupt pallor, dark urine, jaundice, and marked weakness occurring hours to days after eating fresh fava beans (Vicia faba) or encountering seasonal bean pollen in certain families.",
+      "narrative_explanation": "Classical Pythagorean and Mediterranean philosophical-ritual texts frame broad beans as spiritually impure, vessels of souls, or associated with underworld symbolism and civic voting tokens.",
+      "practice_or_remedy": "Ancient biographical traditions describe strict dietary and ritual avoidance of touching, consuming, or walking through flowering fava-bean fields. Recorded strictly as historical custom, not personalized nutrition or medical advice.",
+      "biomedical_hypothesis": "Biochemical and historical-medical research asks whether ancient Mediterranean fava-bean taboos partially overlapped repeated observations of acute oxidative hemolysis triggered by vicine and covicine in individuals with X-linked G6PD deficiency.",
+      "alternative_nonmedical_explanations": [
+        "Symbolic and political Pythagorean meanings (beans used as voting pebbles, flatulence metaphors, and reincarnation cosmology) may explain taboos without any illness trigger.",
+        "Surviving accounts of Pythagorean prohibitions were recorded by later biographers centuries after Pythagoras's lifetime.",
+        "Dietary austerity rules in philosophical schools served social identity boundaries independent of toxic exposures."
+      ],
+      "attestations": [
+        {
+          "label": "Historical-medical review of ancient Pythagorean fava-bean prohibitions (6th century BCE traditions) and G6PD deficiency",
+          "date_or_period": "6th century BCE traditions (analyzed 2008)",
+          "region": "Greece and Magna Graecia (Southern Italy)",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/18397314/"
+        },
+        {
+          "label": "Biochemical pathophysiology study of vicine/covicine oxidative hemolysis in Mediterranean favism",
+          "date_or_period": "1989",
+          "region": "Mediterranean Basin",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/2481620/"
+        },
+        {
+          "label": "Clinical and age-stratified review of G6PD-deficient favism episodes following fava bean ingestion",
+          "date_or_period": "2023",
+          "region": "Italy and Mediterranean cohorts",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9864644/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Summary metadata citing PubMed and open-access PMC literature; zero copyrighted full texts or living-informant PII included."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice or a substitute for clinical G6PD testing.",
+      "negative_controls": [
+        "Symbolic dietary prohibitions in ancient philosophical schools can arise for purely religious, political, or social-boundary reasons without any underlying genetic trigger."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "No primary contemporary text from Pythagoras survives; retrospective links between classical philosophical taboos and G6PD deficiency remain plausible hypotheses rather than established historical causation.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9864644/"
+    },
+    {
+      "export_id": "SEED-FOLKLORE-004",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T19:45:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; links pastoralist dairy traditions to published convergent MCM6/LCT adaptation research.",
+      "cluster_id": "pastoralist-milk-traditions-lactase-persistence",
+      "title": "Pastoralist Fresh-Milk and Cultured-Dairy Traditions vs. Convergent Lactase Persistence",
+      "regions": [
+        "East Africa (Tanzania, Kenya, Sudan)",
+        "Northern & Central Europe",
+        "Eurasian Steppe"
+      ],
+      "reported_experience": "Adult tolerance of unfermented liquid milk reported in certain herding communities, contrasted with abdominal cramping, bloating, or reliance on soured and fermented curds in neighboring or non-pastoral groups.",
+      "narrative_explanation": "Pastoral origin myths, cattle-blessing songs, and hospitality codes portray milk or fermented dairy as sacred ancestral sustenance and a marker of kinship wealth.",
+      "practice_or_remedy": "Ethnographic and archaeological records document lactic fermentation, souring, whey draining, and cheese or yogurt preparation reducing lactose load alongside fresh-milk drinking customs. Descriptive history only, not dietary advice.",
+      "biomedical_hypothesis": "Evolutionary-genetics studies examine convergent positive selection on independent MCM6 regulatory enhancers upstream of LCT (-14010G>C, -13907C>G, -13915T>G in Africa vs. -13910C>T in Europe) alongside archaeological evidence of dairying millennia before allele fixation.",
+      "alternative_nonmedical_explanations": [
+        "Fermentation and souring preserve nutrients in warm climates independently of adult host LCT genotype.",
+        "Cultural prestige of cattle keeping and trade networks can spread dairy lore across populations with differing allele frequencies.",
+        "Gut microbiome adaptation and small divided servings can buffer lactose symptoms without lactase persistence."
+      ],
+      "attestations": [
+        {
+          "label": "Convergent lactase-persistence MCM6 regulatory variants and pastoralist milk traditions in East Africa",
+          "date_or_period": "2007",
+          "region": "East Africa (Tanzania, Kenya, Sudan)",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2672153/"
+        },
+        {
+          "label": "Pan-African pastoralist migration history, dairy subsistence customs, and five-allele lactase persistence survey",
+          "date_or_period": "2014",
+          "region": "Sub-Saharan and North Africa",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3980415/"
+        },
+        {
+          "label": "Neolithic-to-medieval pottery lipid residue archive (7000 BCE-1500 CE) showing widespread dairying prior to LCT allele sweep",
+          "date_or_period": "7000 BCE-1500 CE archive (published 2022)",
+          "region": "Europe",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7615474/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Summary metadata and brief paraphrases from open-access PMC evolutionary-genetics and archaeological studies; zero restricted oral texts or living-informant PII."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice and does not determine individual lactose tolerance from ancestry.",
+      "negative_controls": [
+        "Widespread dairying pottery residues predated high-frequency lactase-persistence alleles by millennia, showing milk traditions alone do not prove genetic persistence."
+      ],
+      "related_conditions": [
+        "lactose"
+      ],
+      "uncertainty_note": "Ancestry or pastoralist heritage never predicts an individual's symptoms; clinical lactose intolerance depends on genotype, microbiome, fermentation, and dose.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2672153/"
+    },
+    {
+      "export_id": "SEED-FOLKLORE-005",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T19:45:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; summarizes Edo/Meiji kakke and Batavia beriberi history linked to nutritional thiamine discovery.",
+      "cluster_id": "polished-rice-kakke-beriberi-thiamine",
+      "title": "Polished White-Rice Prestige Diets and Kakke / Beriberi Accounts vs. Thiamine Deficiency",
+      "regions": [
+        "Japan",
+        "Java (Indonesia)",
+        "Maritime East & Southeast Asia"
+      ],
+      "reported_experience": "Progressive lower-limb numbness, foot drop, edema, palpitations, and heart failure reported among urban residents, garrisons, and long-voyage sailors subsisting heavily on milled white rice, while barley- or unpolished-rice-eating villagers were often spared.",
+      "narrative_explanation": "Historical Edo and Meiji vernacular concepts framed kakke ('leg qi' or ground vapor) as humid lowland miasma, seasonal contagion, or an ironic affliction associated with urban white-rice prosperity.",
+      "practice_or_remedy": "Nineteenth-century naval and institutional reforms replaced pure white-rice rations with barley-rice mixtures (mugimeshi), unpolished rice bran (pericarp), beans, and protein staples. Recorded strictly as historical public-health history, not personal supplementation advice.",
+      "biomedical_hypothesis": "Nutritional-biochemical discovery linked mechanical removal of the rice aleurone and pericarp bran layer during polishing to severe thiamine (vitamin B1) depletion causing dry and wet beriberi.",
+      "alternative_nonmedical_explanations": [
+        "Confounding crowd infections in barracks, prisons, and crowded ships sustained competing bacterial and miasma explanations for decades.",
+        "Class status signaling around refined white grain created social stigma against barley or brown rice regardless of nutrition.",
+        "Historical accounts pooled multiple causes of peripheral neuropathy and edema under broad pre-laboratory names."
+      ],
+      "attestations": [
+        {
+          "label": "Kanehiro Takaki's 1882-1884 Ryujo vs. Tsukuba naval voyage ration comparison for Japanese kakke (beriberi)",
+          "date_or_period": "1882-1885 naval voyages (reviewed 2013)",
+          "region": "Japan",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3725862/"
+        },
+        {
+          "label": "Christiaan Eijkman's 1886-1897 Batavia (Java) observations contrasting polished white rice and pericarp-intact rice",
+          "date_or_period": "1886-1897 Java investigations (reviewed 2019)",
+          "region": "Java, Indonesia",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6803585/"
+        },
+        {
+          "label": "Historical-nutritional review of rice-milling expansion, 'anti-beriberi factor' research, and thiamine isolation",
+          "date_or_period": "1890s-1930s literature (reviewed 2012)",
+          "region": "East and Southeast Asia",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/23183292/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases referencing open-access PMC and PubMed historical-nutrition papers; zero copyrighted full texts or PII included."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice or a dietary prescription.",
+      "negative_controls": [
+        "Early germ-theory hypotheses and miasma attributions persisted despite dietary clues, illustrating how plausible competing models coexist during historical discovery."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Historical ration trials lacked modern blinding and biochemical assays; early Japanese and Dutch observers initially attributed benefits to total protein or rice toxins before thiamine was isolated.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3725862/"
+    },
+    {
+      "export_id": "SEED-FOLKLORE-006",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T19:45:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; warns explicitly that conifer misidentification (e.g., yew) is lethally toxic. Never a DIY remedy.",
+      "cluster_id": "winter-evergreen-anneda-scurvy-ascorbate",
+      "title": "Winter Evergreen Decoctions (Anneda) and Maritime Antiscorbutic Lore vs. Vitamin C Deficiency",
+      "regions": [
+        "St. Lawrence Valley (Stadacona / Quebec)",
+        "North Atlantic Maritime Routes",
+        "Northern Europe"
+      ],
+      "reported_experience": "Swollen bleeding gums, loose teeth, skin bruising, limb pain, and severe exhaustion during prolonged icebound winters or ocean voyages lacking fresh plant foods, followed by recovery reported after fresh evergreen infusions or citrus rations.",
+      "narrative_explanation": "Early European maritime chronicles attributed winter scurvy to corrupt sea air, cold humors, or moral trial, while recording St. Lawrence Iroquoian botanical knowledge of the 'tree of life' (anneda) during the 1535-1536 winter.",
+      "practice_or_remedy": "Historical accounts describe boiling fresh evergreen foliage and bark (anneda) or issuing citrus juice, scurvy-grass, and malt aboard 16th-18th century ships. Recorded purely as history: misidentified conifers such as yew (Taxus) are lethally toxic and must never be brewed.",
+      "biomedical_hypothesis": "Biochemical and ethnobotanical studies examine water-soluble L-ascorbic acid (vitamin C) extraction from fresh conifer needles and citrus fruits as reversing impaired collagen hydroxylation in scurvy.",
+      "alternative_nonmedical_explanations": [
+        "Botanical ambiguity across 16th-century French and Iroquoian wordlists leaves exact species identification (white cedar vs. spruce vs. hemlock) debated.",
+        "Heat, oxygen, and copper storage vessels degraded vitamin C in many historical maritime syrups, producing erratic outcomes that fueled skepticism.",
+        "Icebound crews suffered overlapping winter deficiencies (energy, iron, folate, infection) alongside ascorbate depletion."
+      ],
+      "attestations": [
+        {
+          "label": "Ethnobotanical and biochemical analysis of St. Lawrence Iroquoian 'anneda' decoction recorded during Jacques Cartier's 1535-1536 winter",
+          "date_or_period": "1535-1536 chronicle (analyzed 2009)",
+          "region": "St. Lawrence Valley, Canada",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2647905/"
+        },
+        {
+          "label": "Jacques Rousseau's historical-botanical study identifying Cartier's 1536 'l'annedda' tree from archival texts",
+          "date_or_period": "1536 account / 1945 botanical study",
+          "region": "Quebec / St. Lawrence Valley",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/21018223/"
+        },
+        {
+          "label": "Experimental-history reassessment of James Lind's 1747 HMS Salisbury citrus trial and competing naval remedies",
+          "date_or_period": "1747-1753 treatise (reassessed 1975)",
+          "region": "North Atlantic / Great Britain",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1081662/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Summary metadata citing published ethnobotanical and medical-history literature (PMC/PubMed); acknowledges St. Lawrence Iroquoian knowledge without reproducing restricted oral texts."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice. Never forage or consume wild evergreen infusions.",
+      "negative_controls": [
+        "Many competing 18th-century naval antiscorbutics (vinegar, seawater, sulfuric elixir, boiled rob) had no antiscorbutic benefit despite strong contemporary advocacy."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Exact botanical identity of 1536 anneda remains discussed among botanists and historians, and Cartier's account reflects a single outsider chronicle.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2647905/"
+    },
+    {
+      "export_id": "SEED-FOLKLORE-007",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T19:45:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; compares Mesoamerican nixtamalization culinary tradition with historical untreated-maize pellagra records.",
+      "cluster_id": "mesoamerican-nixtamal-maize-vs-pellagra",
+      "title": "Mesoamerican Lime-Ash Maize (Nixtamal) Culinary Traditions vs. Untreated-Maize Pellagra",
+      "regions": [
+        "Mesoamerica (Mexico & Guatemala)",
+        "Northern Italy & Spain",
+        "Southern United States"
+      ],
+      "reported_experience": "Seasonal sun-exposed dermatitis (mal de la rosa), glossitis, chronic diarrhea, and neurocognitive decline documented in 18th-20th century European and US sharecropping regions dependent on untreated dry-milled maize, contrasted with rarity of that syndrome in Mesoamerican nixtamal-dough cultures.",
+      "narrative_explanation": "Mesoamerican culinary traditions pair maize preparation with hearth ash or slaked lime and companion legumes in sacred agricultural cycles, whereas early European accounts blamed spoiled corn toxins, sun exposure, or hereditary taint.",
+      "practice_or_remedy": "Traditional nixtamalization soaks and cooks dried maize kernels in alkaline wood-ash lye or calcium hydroxide before hulling and grinding into masa alongside beans and squash. Described as historical foodways only, not clinical treatment advice.",
+      "biomedical_hypothesis": "Nutritional-chemistry research evaluates how alkaline nixtamalization releases hemicellulose-bound niacin (vitamin B3) and modifies amino-acid ratios supporting tryptophan-to-NAD synthesis, lowering pellagra risk in maize-heavy diets.",
+      "alternative_nonmedical_explanations": [
+        "Broader dietary diversity (beans, chiles, wild greens, animal protein) in Mesoamerican polyculture buffered niacin independently of alkali cooking alone.",
+        "Monocrop poverty rations during agrarian crises in Italy, Spain, and the US South stripped away complementary protein sources.",
+        "Early European pellagra names conflated multiple dermatologic and nutritional deficiencies before niacin discovery."
+      ],
+      "attestations": [
+        {
+          "label": "Kenneth Carpenter's quantitative re-examination of Mesoamerican alkaline maize processing versus historical pellagra-associated diets",
+          "date_or_period": "18th-20th century dietary records (analyzed 1985)",
+          "region": "Mesoamerica, Southern Europe, and US South",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/3998856/"
+        },
+        {
+          "label": "Historical and biochemical review from Gaspar Casal's 1735 Asturian 'mal de la rosa' to bound-niacin maize pellagra mechanisms",
+          "date_or_period": "1735-modern clinical review (2021)",
+          "region": "Spain, Italy, and United States",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/34882669/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases from PubMed-indexed nutrition history and clinical reviews; zero copyrighted full texts or living-informant PII."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice or a substitute for balanced clinical nutrition.",
+      "negative_controls": [
+        "Food-processing customs do not automatically explain regional disease differences when economic inequality and dietary variety differ dramatically."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Historical food-composition estimates depend on retrospective diet reconstruction; alkali treatment acted alongside legumes and varied staples rather than in isolation.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/3998856/"
+    },
+    {
+      "export_id": "SEED-FOLKLORE-008",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T19:45:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; separates colonial-era iron-drum brewing shifts and non-HFE SLC40A1 modifiers from European HFE C282Y hemochromatosis.",
+      "cluster_id": "southern-african-iron-brewing-ferroportin",
+      "title": "Southern African Iron-Vessel Brewing Traditions vs. Dietary Iron Overload and Ferroportin Variants",
+      "regions": [
+        "Zimbabwe",
+        "South Africa",
+        "Sub-Saharan Africa"
+      ],
+      "reported_experience": "Adult hepatic and reticuloendothelial iron accumulation documented in 20th-century rural Southern African studies involving high lifetime consumption of traditional sorghum or millet beer fermented in unlined iron or steel drums.",
+      "narrative_explanation": "Communal homestead hospitality, ancestral libation customs, and social exchange center on opaque grain beer historically brewed in porous clay pots before industrial metal drums became widely available.",
+      "practice_or_remedy": "Ethnographic records describe acidic lactic-alcoholic grain mash (pH roughly 3.3-3.8) fermented in unlined iron or steel drums versus traditional fired-clay vessels. Recorded purely as historical material-culture shift, never as dietary advice.",
+      "biomedical_hypothesis": "Gene-environment research tests interactions between bioavailable ferrous iron leached from acidic fermentation in iron drums and non-HFE genetic modifiers such as SLC40A1 (ferroportin) Q248H reduced hepcidin sensitivity, distinct from European HFE C282Y hemochromatosis.",
+      "alternative_nonmedical_explanations": [
+        "Colonial-era container substitution (scrap-steel drums replacing clay pots) represents a modern industrial exposure rather than an ancient cultural trait.",
+        "Alcohol-related liver injury and viral hepatitis confound markers of hepatic iron and liver cancer risk.",
+        "Elevated serum ferritin often reflects chronic inflammation rather than true parenchymal iron overload."
+      ],
+      "attestations": [
+        {
+          "label": "Clinical-epidemiological study of traditional home-brewed beer fermented in steel drums and rural African iron overload",
+          "date_or_period": "1995",
+          "region": "Zimbabwe and Southern Africa",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1382882/"
+        },
+        {
+          "label": "Hematology synthesis contrasting non-HFE African dietary-plus-genetic iron loading against European HFE C282Y hemochromatosis",
+          "date_or_period": "2002",
+          "region": "Sub-Saharan Africa",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/12382201/"
+        },
+        {
+          "label": "Functional characterization of SLC40A1 (ferroportin) Q248H polymorphism hepcidin sensitivity in African-ancestry cohorts",
+          "date_or_period": "2013",
+          "region": "Sub-Saharan Africa and African diaspora",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3659936/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Summary metadata citing open-access PMC and PubMed hematology studies; zero stigmatizing generalizations or living-informant PII."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice or a diagnostic rule for any ancestry group.",
+      "negative_controls": [
+        "Traditional clay-pot fermentation without iron leaching does not carry the same ferrous iron load, underscoring why vessel material matters more than cultural label."
+      ],
+      "related_conditions": [
+        "hemochromatosis"
+      ],
+      "uncertainty_note": "Iron overload in Southern Africa reflects interacting vessel chemistry, lifetime intake, inflammation, and polygenic modifiers rather than a single universal inherited condition.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1382882/"
+    },
+    {
+      "export_id": "SEED-FOLKLORE-009",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T19:45:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; deconstructs stigmatizing 'Disease of Kings' caricature against osteoarchaeology and urate-transporter genetics.",
+      "cluster_id": "podagra-king-disease-lore-vs-urate-genetics",
+      "title": "Podagra 'Disease of Kings' Banquet Satires vs. Inherited Renal/Gut Urate-Transporter Biology",
+      "regions": [
+        "Mediterranean & British Print Culture",
+        "Aotearoa New Zealand (Māori)",
+        "Polynesia / Pacific"
+      ],
+      "reported_experience": "Recurrent, acutely painful overnight swelling and redness of the first metatarsophalangeal joint (podagra) and urate tophi documented across diverse historical eras, social classes, and populations.",
+      "narrative_explanation": "Greco-Roman aphorisms and 18th-century Georgian print satires personified gout as a moralizing 'Disease of Kings' punishing aristocratic gluttony and port-wine excess—a stereotype that still drives stigma.",
+      "practice_or_remedy": "Historical treatises describe humoral purging, dietary moralizing, and autumn crocus (Colchicum) extracts. Recorded strictly as historical background; raw Colchicum has narrow, potentially fatal toxicity and is never safe to self-administer.",
+      "biomedical_hypothesis": "Genetic-physiological research contrasts moralizing banquet folklore against inherited variation in renal and intestinal urate transporters (e.g., SLC2A9, ABCG2) interacting with environmental exposures, helping explain elevated gout burden in Māori and Pacific cohorts independent of 'indulgence'.",
+      "alternative_nonmedical_explanations": [
+        "Survivorship and print-culture bias made elite aristocrats far more visible in portraits and caricatures than ordinary laborers.",
+        "Lead-adulterated Georgian port wines and pewter vessels confounded 18th-century British 'saturnine gout' epidemics.",
+        "Medieval osteoarchaeology reveals podagra lesions in non-royal urban and monastic burials overlooked by satire."
+      ],
+      "attestations": [
+        {
+          "label": "Historical review of Hippocratic podagra aphorisms, Georgian 'Disease of Kings' caricatures, and urate crystal discovery",
+          "date_or_period": "5th century BCE-19th century sources (reviewed 2006)",
+          "region": "Greece, Rome, and Great Britain",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3226106/"
+        },
+        {
+          "label": "Osteoarchaeological study of medieval Cambridge burials demonstrating podagra across non-royal social strata",
+          "date_or_period": "Medieval England skeletal series (published 2021)",
+          "region": "England",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8214166/"
+        },
+        {
+          "label": "Historical, osteological, and genetic urate-handling review of gout in Māori and Polynesian populations",
+          "date_or_period": "Pre-colonial to modern synthesis (2014)",
+          "region": "Aotearoa New Zealand and Polynesia",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/24067884/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Summary metadata from open-access PMC and PubMed historical/genetic reviews; treats Māori and Pacific health equity context respectfully without restricted oral texts."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice or a substitute for serum urate testing and clinician care.",
+      "negative_controls": [
+        "Georgian caricature tropes conflate moral satire with etiology and serve as a counter-example against taking literary blame narratives literally."
+      ],
+      "related_conditions": [
+        "gout"
+      ],
+      "uncertainty_note": "Skeletal lesions cannot capture acute flares without bone erosion, and modern gout risk reflects complex gene-by-environment interactions rather than diet or ancestry alone.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3226106/"
+    },
+    {
+      "export_id": "SEED-FOLKLORE-010",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T19:45:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; distinguishes colonial mineral-vapor metaphors from hypobaric hypoxia and convergent high-altitude EPAS1 research.",
+      "cluster_id": "andean-soroche-mountain-lore-hypoxia-epas1",
+      "title": "Andean Soroche ('Ore-Vapor') Mountain Lore vs. High-Altitude Hypoxia and EPAS1 Adaptation",
+      "regions": [
+        "Andean Highlands (Peru & Bolivia)",
+        "Tibetan Plateau"
+      ],
+      "reported_experience": "Acute headache, breathlessness, nausea, and dizziness reported by lowland travelers crossing mountain passes above 3,500 meters, contrasted with late-onset cyanosis and plethora in a subset of long-term highland residents.",
+      "narrative_explanation": "Early colonial Andean chronicles (including José de Acosta, 1590) and highland lore described soroche as heavy metallic or antimony ore vapors exhaled by high peaks, paralleling Tibetan 'pass poison' (la dug) imagery.",
+      "practice_or_remedy": "Highland travel accounts describe gradual staged ascent, pass offerings, and traditional infusions such as coca or muña leaf teas. Recorded purely as historical ethnography, never as clinical altitude-illness treatment.",
+      "biomedical_hypothesis": "Physiological and population-genomic studies link pass sickness and chronic mountain sickness (Monge's disease, 1925) to barometric hypobaric hypoxia and evaluate distinct convergent adaptations in EPAS1 (HIF-2A) across Tibetan and Andean highlanders.",
+      "alternative_nonmedical_explanations": [
+        "Colonial mining vocabulary mapped mineral terms (soroche meaning lead/antimony ore) directly onto acute altitude discomfort.",
+        "Cold exposure, dehydration, and exertion along steep mountain trails compound symptoms described in early travelogues.",
+        "Rhetorical dramatization in 16th-century Spanish narratives exaggerated pass hazards for European readers."
+      ],
+      "attestations": [
+        {
+          "label": "Centennial historical-physiological review from 16th-century Andean soroche chronicles and Carlos Monge Medrano's 1925 chronic mountain sickness study",
+          "date_or_period": "1590 chronicle & 1925 clinical milestone (reviewed 2025)",
+          "region": "Peru and Andean Highlands",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12553845/"
+        },
+        {
+          "label": "Functional Andean highland EPAS1/HIF-2A missense variant and hematocrit adaptation study in Cerro de Pasco",
+          "date_or_period": "2024",
+          "region": "Peruvian Andes",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10857371/"
+        },
+        {
+          "label": "Tibetan plateau exome adaptation study identifying high-altitude EPAS1 hypoxia-pathway selection",
+          "date_or_period": "2010",
+          "region": "Tibetan Plateau",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3711608/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Summary metadata and brief paraphrases from open-access PMC physiological and genomic studies; no restricted sacred texts or living-informant PII."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice for high-altitude travel or chronic mountain sickness.",
+      "negative_controls": [
+        "Geological 'ore-vapor' metaphors reflect pre-modern chemistry vocabulary rather than verified toxic gas plumes on mountain passes."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "High-altitude adaptation involves distinct genetic architectures in Andean and Tibetan populations; historical soroche accounts cannot separate hypoxia from cold, dehydration, or fatigue.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10857371/"
+    },
+    {
+      "export_id": "SEED-FOLKLORE-011",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T19:45:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; honors National Folklore Collection (Dúchas) archive reuse terms with zero living-informant PII.",
+      "cluster_id": "irish-falling-sickness-holy-well-lexicon",
+      "title": "Irish Archival 'Falling Sickness' and Holy-Well Accounts vs. Seizure/Syncope Differential",
+      "regions": [
+        "Ireland (Leitrim, Cork, and National Folklore Collection)",
+        "Western Europe"
+      ],
+      "reported_experience": "Sudden episodic collapse or convulsive 'fits' grouped under the historical vernacular umbrella phrase 'falling sickness' in 1930s Irish folklore manuscripts.",
+      "narrative_explanation": "Archival accounts attribute onset to fairy interference near ringforts or wells, or emphasize saintly patronage and miraculous protection associated with local holy wells.",
+      "practice_or_remedy": "The 1937-1939 Irish Schools' Collection and Main Manuscript Collection catalog visits to named holy wells, votive tokens, and hereditary local charms. Described strictly as archival history; never evidence of efficacy or a reason to alter seizure care.",
+      "biomedical_hypothesis": "Medical-lexicon research asks how historical 'falling sickness' labels pooled clinically distinct modern entities—epileptic seizures, vasovagal or cardiogenic syncope, and functional episodes—that cannot be separated without eyewitness semiology or clinical testing.",
+      "alternative_nonmedical_explanations": [
+        "Adjacent Dúchas school pages from the same parish (such as Loughsallagh) may copy the same informant or classroom exercise rather than reflect independent events.",
+        "Hagiographic and religious storytelling conventions shape holy-well cure narratives across Ireland.",
+        "Broad vernacular labels shifted meaning across centuries and languages (Irish and English)."
+      ],
+      "attestations": [
+        {
+          "label": "Dúchas Schools' Collection (CBÉS 5008921 / p. 5107665): Loughsallagh holy-well and 'falling sickness' manuscript entry",
+          "date_or_period": "1937-1939 archival manuscript",
+          "region": "County Leitrim, Ireland",
+          "source_url": "https://www.duchas.ie/en/cbes/5008921/4966729/5107665"
+        },
+        {
+          "label": "Dúchas Schools' Collection (CBÉS 4672101 / p. 4683046): Dún Béicín local holy-well cure belief for 'falling sickness'",
+          "date_or_period": "1937-1939 archival manuscript",
+          "region": "County Cork, Ireland",
+          "source_url": "https://www.duchas.ie/en/cbes/4672101/4670117/4683046"
+        },
+        {
+          "label": "Dúchas Main Manuscript Collection (CBÉ 0042 / p. 9094618): archival cure record referencing epileptic fits",
+          "date_or_period": "1930s archival manuscript",
+          "region": "Ireland",
+          "source_url": "https://www.duchas.ie/en/cbe/9001108/7028751/9094618"
+        },
+        {
+          "label": "Medical-humanities study tracing historical 'falling sickness' terminology and cross-cultural epilepsy beliefs",
+          "date_or_period": "2021",
+          "region": "Western Europe and cross-cultural comparison",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/33434883/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Links to the National Folklore Collection, UCD (Dúchas) respecting collection-specific reuse terms (link-only metadata and brief paraphrases); zero full manuscript copies or living-informant PII."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice and cannot diagnose epilepsy or syncope from archival wording.",
+      "negative_controls": [
+        "Holy-well miracle and saint-patronage stories are devotional genres and must not be scored as clinical evidence of seizure remission."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Brief school-collection entries lack witness medical confirmation and original Gaelic/English phrasing requires archival review before drawing any terminology conclusions.",
+      "source_url": "https://www.duchas.ie/en/cbes/5008921/4966729/5107665"
+    },
+    {
+      "export_id": "SEED-FOLKLORE-012",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-23T19:45:00Z",
+      "scope_note": "Dedicated literary and magical negative-control cluster calibrating reviewers and automated tools to reject retrospective clinical diagnosis in fiction and animal fables.",
+      "cluster_id": "literary-magical-cure-and-animal-fable-controls",
+      "title": "Literary & Magical Negative Controls: Ibong Adarna Song-Cure, Gamong Revival, and Animal Etiologies",
+      "regions": [
+        "Philippines",
+        "Borneo (Tinjar Valley historical print)",
+        "Norway",
+        "Flanders (Belgium)"
+      ],
+      "reported_experience": "Explicitly fictional or mythic plot events: a king wasted by mysterious illness cured by a color-changing bird's seven-fold song while princes turn to stone (Ibong Adarna), a hero reviving after a three-day spirit journey (Gamong), and a bear losing its tail ice-fishing at a fox's trick.",
+      "narrative_explanation": "Chivalric romance quest trials, afterlife cosmology, and comic animal-trickster origin fables (Aarne-Thompson-Uther ATU 2) govern narrative causation rather than empirical observation.",
+      "practice_or_remedy": "Questing for enchanted birdsong, squeezing lime juice onto self-inflicted palm cuts to stay awake in romance verse, or magical resurrection motifs are purely fictional plot devices with zero therapeutic meaning.",
+      "biomedical_hypothesis": "Explicit negative-control calibration: no biomedical disease or treatment hypothesis is warranted. This cluster verifies that reviewers and extraction pipelines reject retrospective diagnosis when bodily words (illness, fever, stone, tail loss, revival) appear in magical or allegorical genres.",
+      "alternative_nonmedical_explanations": [
+        "Cross-border chivalric corrido print adaptation explains royal wasting and miraculous cure tropes in Ibong Adarna.",
+        "Shared ATU 2 animal-fable diffusion links Norwegian (1859 English edition) and Flemish (1918) stumpy-tail bear stories without independent biological observation.",
+        "Colonial-era English retelling (Furness 1899) mediates legendary Borneo afterlife narratives through outsider framing."
+      ],
+      "attestations": [
+        {
+          "label": "Tagalog corrido 'Ibong Adarna' enchanted bird-song royal cure romance (Project Gutenberg #16157)",
+          "date_or_period": "Early 20th-century Juliana Martinez print",
+          "region": "Philippines",
+          "source_url": "https://www.gutenberg.org/ebooks/16157"
+        },
+        {
+          "label": "W. H. Furness 'Folk-lore in Borneo' (pp. 18-20): legendary Gamong three-day afterlife journey and revival narrative (Gutenberg #30233)",
+          "date_or_period": "1899 print edition",
+          "region": "Borneo (Tinjar Valley as printed)",
+          "source_url": "https://www.gutenberg.org/ebooks/30233"
+        },
+        {
+          "label": "G. W. Dasent translation of Asbjørnsen & Moe 'Popular Tales from the Norse' (#23: 'Why the Bear Is Stumpy-Tailed', Gutenberg #8933)",
+          "date_or_period": "1859 English edition (1840s Norwegian collection)",
+          "region": "Norway",
+          "source_url": "https://www.gutenberg.org/ebooks/8933"
+        },
+        {
+          "label": "Jean de Bosschère 'Folk Tales of Flanders' (p. 168: analogous stumpy-tail bear fable, Gutenberg #46960)",
+          "date_or_period": "1918 print edition",
+          "region": "Flanders, Belgium",
+          "source_url": "https://www.gutenberg.org/ebooks/46960"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Links to public-domain Project Gutenberg bibliographic editions with brief non-verbatim summaries; flags Furness 1899 colonial framing and excludes living-informant PII."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical negative control only; not medical advice and contains zero clinical evidence.",
+      "negative_controls": [
+        "Ibong Adarna enchanted birdsong cure (fictional romance plot).",
+        "Gamong three-day spirit revival (legendary narrative, not medical resuscitation).",
+        "ATU 2 stumpy-tail bear ice-fishing fable (talking-animal literary control)."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Edition dates and transmission chains vary across Tagalog corrido prints and European fable translations; similarity in print never equates to independent witnessing.",
+      "source_url": "https://www.gutenberg.org/ebooks/16157"
+    }
+  ]
 }

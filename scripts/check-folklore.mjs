@@ -203,7 +203,77 @@ export function validateFolkloreClustersBundle(
           errors.push(`${itemPath}.care_stewardship.indigenous_restricted must be explicitly false`);
         }
       }
+
+      if (requireCuratedClusterRange) {
+        if (Array.isArray(item.attestations)) {
+          item.attestations.forEach((att, attIdx) => {
+            if (!att || typeof att !== 'object') return;
+            const d = typeof att.date_or_period === 'string' ? att.date_or_period : '';
+            if (!/\b(?:\d{3,4}s?|century|BCE|CE|antiquity|medieval|neolithic)\b/i.test(d)) {
+              errors.push(`${itemPath}.attestations[${attIdx}].date_or_period: must include an explicit year, century, or historical period ("${d}")`);
+            }
+          });
+        }
+
+        const layers = [
+          ['reported_experience', item.reported_experience],
+          ['narrative_explanation', item.narrative_explanation],
+          ['practice_or_remedy', item.practice_or_remedy],
+          ['biomedical_hypothesis', item.biomedical_hypothesis]
+        ];
+        const seenLayers = new Map();
+        for (const [name, raw] of layers) {
+          const norm = typeof raw === 'string' ? raw.trim().toLowerCase() : '';
+          if (norm) {
+            if (seenLayers.has(norm)) {
+              errors.push(`${itemPath}.${name}: must be distinct from ${seenLayers.get(norm)} (preserve 5-layer separation)`);
+            } else {
+              seenLayers.set(norm, name);
+            }
+          }
+        }
+
+        const claimCheckRe = /\b(?:clinically\s+proven\s+cure|recommended\s+treatment|proves\s+that\s+folklore|take\s+\d+\s*(?:mg|ml|g|cups?)\s+daily)\b/i;
+        for (const [name, raw] of [
+          ['reported_experience', item.reported_experience],
+          ['practice_or_remedy', item.practice_or_remedy],
+          ['biomedical_hypothesis', item.biomedical_hypothesis]
+        ]) {
+          if (typeof raw === 'string' && claimCheckRe.test(raw)) {
+            errors.push(`${itemPath}.${name}: forbidden clinical-proof or remedy-prescription phrasing`);
+          }
+        }
+
+        if (!Array.isArray(item.negative_controls) || item.negative_controls.length < 1) {
+          errors.push(`${itemPath}.negative_controls: curated clusters must include at least 1 negative control note`);
+        }
+        if (typeof item.uncertainty_note !== 'string' || item.uncertainty_note.trim().length < 15) {
+          errors.push(`${itemPath}.uncertainty_note: curated clusters must include an uncertainty_note (>= 15 chars)`);
+        }
+      }
     });
+
+    if (requireCuratedClusterRange) {
+      const distinctRegions = new Set();
+      let hasNegativeControlCluster = false;
+      for (const item of bundle.items) {
+        if (!item || typeof item !== 'object') continue;
+        if (Array.isArray(item.regions)) {
+          for (const r of item.regions) {
+            if (typeof r === 'string' && r.trim()) distinctRegions.add(r.trim());
+          }
+        }
+        if (/negative[-_\s]control/i.test(`${item.cluster_id || ''} ${item.title || ''}`)) {
+          hasNegativeControlCluster = true;
+        }
+      }
+      if (distinctRegions.size < 6) {
+        errors.push(`$.items: curated clusters must span >= 6 distinct regions (got ${distinctRegions.size})`);
+      }
+      if (!hasNegativeControlCluster) {
+        errors.push('$.items: curated clusters must include at least 1 dedicated negative-control cluster');
+      }
+    }
   }
 
   return {
@@ -333,7 +403,7 @@ function main() {
   const schema = JSON.parse(readFileSync(DEFAULT_CLUSTER_SCHEMA_PATH, 'utf8'));
   const bundle = JSON.parse(readFileSync(DEFAULT_CLUSTER_DATA_PATH, 'utf8'));
   const validation = validateFolkloreClustersBundle(bundle, schema, {
-    requireCuratedClusterRange: false
+    requireCuratedClusterRange: true
   });
   const errors = [...hygiene.errors, ...validation.errors];
   if (errors.length > 0) {

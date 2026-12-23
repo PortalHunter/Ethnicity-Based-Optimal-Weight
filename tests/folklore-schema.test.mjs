@@ -200,17 +200,128 @@ function sampleResearchDossier() {
   };
 }
 
-test('live folklore directory hygiene, 6-entity research schema, and empty cluster bundle pass', () => {
+test('live folklore directory hygiene, 6-entity research schema, and curated 12-cluster bundle pass', () => {
   const hygiene = checkFolkloreDirectoryHygiene(FOLKLORE_DIR_PATH);
   assert.equal(hygiene.ok, true, hygiene.errors.join('\n'));
   for (const entity of REQUIRED_RESEARCH_ENTITIES) {
     assert.ok(Object.hasOwn(researchSchema.$defs, entity), `Missing $defs.${entity}`);
   }
   const res = validateFolkloreClustersBundle(clusterBundle, clusterSchema, {
-    requireCuratedClusterRange: false
+    requireCuratedClusterRange: true
   });
   assert.equal(res.ok, true, res.errors.join('\n'));
-  assert.equal(res.stats.itemCount, 0);
+  assert.equal(res.stats.itemCount, 12);
+
+  const expectedIds = [
+    'bangungot-lai-tai-pokkuri-nocturnal-death',
+    'alpdrucken-batibat-pisadeira-sleep-pressure',
+    'pythagorean-mediterranean-fava-bean-g6pd',
+    'pastoralist-milk-traditions-lactase-persistence',
+    'polished-rice-kakke-beriberi-thiamine',
+    'winter-evergreen-anneda-scurvy-ascorbate',
+    'mesoamerican-nixtamal-maize-vs-pellagra',
+    'southern-african-iron-brewing-ferroportin',
+    'podagra-king-disease-lore-vs-urate-genetics',
+    'andean-soroche-mountain-lore-hypoxia-epas1',
+    'irish-falling-sickness-holy-well-lexicon',
+    'literary-magical-cure-and-animal-fable-controls'
+  ];
+  const actualIds = clusterBundle.items.map((item) => item.cluster_id);
+  assert.deepEqual(actualIds, expectedIds);
+
+  for (const item of clusterBundle.items) {
+    assert.ok(item.attestations.length >= 2, `${item.cluster_id} needs >= 2 dated attestations`);
+    assert.ok(Array.isArray(item.negative_controls) && item.negative_controls.length >= 1);
+    assert.ok(typeof item.uncertainty_note === 'string' && item.uncertainty_note.trim().length >= 15);
+    assert.notEqual(
+      item.reported_experience.trim().toLowerCase(),
+      item.biomedical_hypothesis.trim().toLowerCase()
+    );
+  }
+});
+
+test('curated-bundle gate fails closed on undated attestations, conflated layers, clinical claims, missing controls, or no negative-control cluster', () => {
+  const makeCuratedBundle = (mutate) => {
+    const items = Array.from({ length: 10 }, (_, idx) => {
+      const idNum = String(idx + 1).padStart(3, '0');
+      const isControl = idx === 9;
+      const item = sampleClusterItem(
+        `SEED-FOLKLORE-${idNum}`,
+        isControl ? `literary-negative-control-${idNum}` : `cluster-region-${idNum}`
+      );
+      item.regions = [`Region-${idx + 1}`];
+      item.title = isControl
+        ? `Negative Control Cluster ${idNum}`
+        : `Curated Folklore Cluster ${idNum}`;
+      return item;
+    });
+    const bundle = {
+      schema_version: '1.0.0',
+      pillar: 'folklore',
+      generated_at: '2026-12-23T19:45:00Z',
+      approval_policy: 'APPROVED_SCOPED_ONLY',
+      approval_status: 'APPROVED_SCOPED',
+      item_count: items.length,
+      items
+    };
+    mutate(bundle);
+    return bundle;
+  };
+
+  const valid = makeCuratedBundle(() => {});
+  assert.equal(
+    validateFolkloreClustersBundle(valid, clusterSchema, { requireCuratedClusterRange: true }).ok,
+    true
+  );
+
+  const undated = makeCuratedBundle((b) => {
+    b.items[0].attestations[0].date_or_period = 'recent';
+  });
+  assert.equal(
+    validateFolkloreClustersBundle(undated, clusterSchema, { requireCuratedClusterRange: true }).ok,
+    false
+  );
+
+  const conflated = makeCuratedBundle((b) => {
+    b.items[0].biomedical_hypothesis = b.items[0].reported_experience;
+  });
+  assert.equal(
+    validateFolkloreClustersBundle(conflated, clusterSchema, { requireCuratedClusterRange: true }).ok,
+    false
+  );
+
+  const clinicalClaim = makeCuratedBundle((b) => {
+    b.items[0].practice_or_remedy = 'Clinically proven cure for fever when taken daily.';
+  });
+  assert.equal(
+    validateFolkloreClustersBundle(clinicalClaim, clusterSchema, { requireCuratedClusterRange: true }).ok,
+    false
+  );
+
+  const missingNegativeControls = makeCuratedBundle((b) => {
+    delete b.items[0].negative_controls;
+  });
+  assert.equal(
+    validateFolkloreClustersBundle(missingNegativeControls, clusterSchema, { requireCuratedClusterRange: true }).ok,
+    false
+  );
+
+  const missingUncertainty = makeCuratedBundle((b) => {
+    delete b.items[0].uncertainty_note;
+  });
+  assert.equal(
+    validateFolkloreClustersBundle(missingUncertainty, clusterSchema, { requireCuratedClusterRange: true }).ok,
+    false
+  );
+
+  const noControlCluster = makeCuratedBundle((b) => {
+    b.items[9].cluster_id = 'cluster-region-010';
+    b.items[9].title = 'Curated Folklore Cluster 010';
+  });
+  assert.equal(
+    validateFolkloreClustersBundle(noControlCluster, clusterSchema, { requireCuratedClusterRange: true }).ok,
+    false
+  );
 });
 
 test('6-entity research dossier validates cleanly and rejects CARE/privacy/alternative-explanation violations', () => {
