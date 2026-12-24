@@ -93,7 +93,13 @@
         <div class="globe-sidebar">
           <div class="globe-controls">
             <div><label for="globe-focus">Focus area or organization</label><select id="globe-focus"><option value="">All areas and organizations</option></select></div>
-            <div><label for="globe-layer">Connection type</label><select id="globe-layer"><option value="">All connection types</option></select></div>
+            <div class="layer-control">
+              <div class="layer-control-header">
+                <span class="control-label" id="globe-layer-label">Connection layers</span>
+                <button type="button" id="globe-layers-all" class="layer-reset-btn">All layers</button>
+              </div>
+              <div id="globe-layers" class="layer-chip-group" role="group" aria-labelledby="globe-layer-label"></div>
+            </div>
           </div>
           <div id="globe-legend" aria-label="Line color legend"></div>
           <p class="comparison-note">Agreement and contradiction require separately reviewed comparisons. None are recorded in this snapshot.</p>

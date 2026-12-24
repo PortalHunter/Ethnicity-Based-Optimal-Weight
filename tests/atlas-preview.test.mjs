@@ -820,6 +820,157 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     await driver.pressKey('+', 'Equal', 187);
     await driver.pressKey('Home', 'Home', 36);
 
+    // T6.3: Multi-layer toggle chips, zoom-adaptive decluttering, direct node click & deep-link URLs
+    await driver.evaluate(() => {
+      document.getElementById('globe-focus').value = '';
+      document.getElementById('globe-focus').dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await driver.waitFor(() => document.getElementById('endpoint-detail').hidden === true);
+
+    // Multi-layer chips render with role="group" and aria-pressed
+    const chipsInit = await driver.evaluate(() => {
+      const group = document.getElementById('globe-layers');
+      const chips = [...document.querySelectorAll('#globe-layers .layer-chip')];
+      return {
+        role: group?.getAttribute('role'),
+        count: chips.length,
+        allPressed: chips.every((c) => c.getAttribute('aria-pressed') === 'true'),
+        keys: chips.map((c) => c.dataset.layer),
+        allBtnDisabled: document.getElementById('globe-layers-all')?.disabled,
+      };
+    });
+    assert.equal(chipsInit.role, 'group');
+    assert.equal(chipsInit.count, 8, 'Expected 7 connection layers + lineage chip');
+    assert.equal(chipsInit.allPressed, true);
+    assert.ok(chipsInit.keys.includes('authority'));
+    assert.ok(chipsInit.keys.includes('cooperation'));
+    assert.ok(chipsInit.keys.includes('lineage'));
+    assert.equal(chipsInit.allBtnDisabled, true);
+
+    // Zoom-adaptive edge decluttering: zooming in reveals strictly more drawn edges
+    const overviewCount = await driver.evaluate(() => globalThis.AtlasGlobeState().drawnEdgeCount);
+    assert.ok(overviewCount > 0 && overviewCount < 652, `Expected capped overview edge count, got ${overviewCount}`);
+    await driver.evaluate(() => {
+      for (let i = 0; i < 6; i++) document.getElementById('globe-zoom-in').click();
+    });
+    await driver.waitFor((base) => globalThis.AtlasGlobeState().drawnEdgeCount > base, overviewCount);
+    const zoomedState = await driver.evaluate(() => globalThis.AtlasGlobeState());
+    assert.ok(
+      zoomedState.drawnEdgeCount > overviewCount,
+      `Expected zoom-in to reveal more edges: overview=${overviewCount}, zoomed=${zoomedState.drawnEdgeCount}`
+    );
+    console.log(`[atlas-preview] Zoom decluttering: overview=${overviewCount} → zoomed(${zoomedState.zoom.toFixed(2)}×)=${zoomedState.drawnEdgeCount}`);
+    await driver.evaluate(() => document.getElementById('globe-reset').click());
+
+    // Toggle multiple layers off simultaneously and verify URL sync + active state
+    await driver.evaluate(() => {
+      document.querySelector('#globe-layers .layer-chip[data-layer="coverage"]').click();
+      document.querySelector('#globe-layers .layer-chip[data-layer="membership"]').click();
+      document.querySelector('#globe-layers .layer-chip[data-layer="research"]').click();
+    });
+    await driver.waitFor(() => !globalThis.AtlasGlobeState().activeLayers.includes('coverage'));
+    const multiToggle = await driver.evaluate(() => ({
+      activeLayers: globalThis.AtlasGlobeState().activeLayers,
+      search: location.search,
+      allBtnDisabled: document.getElementById('globe-layers-all')?.disabled,
+      matchedEdgeCount: globalThis.AtlasGlobeState().matchedEdgeCount,
+    }));
+    assert.equal(multiToggle.allBtnDisabled, false);
+    assert.ok(!multiToggle.activeLayers.includes('coverage'));
+    assert.ok(!multiToggle.activeLayers.includes('membership'));
+    assert.ok(!multiToggle.activeLayers.includes('research'));
+    assert.ok(multiToggle.activeLayers.includes('authority'));
+    assert.ok(multiToggle.activeLayers.includes('cooperation'));
+    assert.ok(multiToggle.activeLayers.includes('lineage'));
+    assert.match(multiToggle.search, /layers=/);
+    assert.ok(multiToggle.matchedEdgeCount < 754, 'Filtering out 3 layers must reduce matched edges');
+
+    // Reset all layers
+    await driver.evaluate(() => document.getElementById('globe-layers-all').click());
+    await driver.waitFor(() => globalThis.AtlasGlobeState().activeLayers.length === 8);
+
+    // Direct Canvas click on a visible node (D:WHO projected onto current canvas)
+    await driver.evaluate(() => {
+      const f = document.getElementById('globe-focus');
+      f.value = '';
+      f.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    // Orient globe to Geneva (D:WHO) so it is right at canvas center
+    await driver.evaluate(() => {
+      const f = document.getElementById('globe-focus');
+      f.value = 'D:WHO';
+      f.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await new Promise((r) => setTimeout(r, 120));
+    await driver.evaluate(() => {
+      const st = globalThis.AtlasGlobeState();
+      // Pause animation so node stays centered
+      if (st.playing) document.getElementById('globe-play-toggle').click();
+      // Clear focus via UI button without moving camera
+      document.querySelector('#endpoint-detail .endpoint-clear-btn')?.click();
+    });
+    await driver.waitFor(() => document.getElementById('endpoint-detail').hidden === true);
+    const clickResult = await driver.evaluate(() => {
+      const c = document.getElementById('globe-canvas');
+      const r = c.getBoundingClientRect();
+      const [lon, lat] = globalThis.AtlasGlobeData.nodes['D:WHO'].position;
+      const st = globalThis.AtlasGlobeState();
+      const RAD = Math.PI / 180;
+      const a = lon * RAD, b = lat * RAD;
+      const x0 = Math.cos(b) * Math.sin(a), y0 = Math.sin(b), z0 = Math.cos(b) * Math.cos(a);
+      const yaw = st.lon * RAD, pitch = st.lat * RAD;
+      const sy = Math.sin(yaw), cyaw = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch);
+      const radius = Math.min(r.width * 0.42, r.height * 0.405) * st.zoom;
+      const rotatedDepth = sy * x0 + cyaw * z0;
+      const px = r.left + r.width / 2 + radius * (cyaw * x0 - sy * z0);
+      const py = r.top + r.height * 0.47 - radius * (cp * y0 - sp * rotatedDepth);
+      c.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 7, button: 0, clientX: px, clientY: py, bubbles: true }));
+      c.dispatchEvent(new PointerEvent('pointerup', { pointerId: 7, button: 0, clientX: px, clientY: py, bubbles: true }));
+      return { focus: globalThis.AtlasGlobeState().focus, nodeHitCount: globalThis.AtlasGlobeState().nodeHitCount };
+    });
+    assert.ok(clickResult.nodeHitCount > 0, 'Expected visible nodes registered for hit-testing');
+    assert.equal(clickResult.focus, 'D:WHO', 'Direct Canvas click on D:WHO should focus D:WHO');
+    assert.equal(await driver.evaluate(() => document.getElementById('endpoint-detail').hidden), false);
+    assert.match(await driver.evaluate(() => location.search), /focus=D%3AWHO|focus=D:WHO/);
+
+    // Shareable deep-link URL restores focus, layers, lineage, and condition on initial load
+    await driver.goto(`${origin}${BASE_PREFIX}/atlas/?focus=D:WHO&layers=authority,cooperation,lineage&lineage=borrowed_who_us_eu&condition=dyslipidemia`);
+    await driver.waitFor(() => (
+      document.getElementById('area-total')?.textContent === '248'
+      && /1 reviewed provenance records/.test(document.getElementById('lineage-status').textContent)
+    ));
+    const deepLink = await driver.evaluate(() => ({
+      focus: document.getElementById('globe-focus').value,
+      endpointHidden: document.getElementById('endpoint-detail').hidden,
+      endpointText: document.getElementById('endpoint-detail').textContent,
+      activeLayers: globalThis.AtlasGlobeState().activeLayers,
+      lineagePressed: document.getElementById('lineage-borrowed').getAttribute('aria-pressed'),
+      lineageCondition: document.getElementById('globe-lineage-condition').value,
+      dirCondition: document.getElementById('condition').value,
+      dirLineage: document.getElementById('lineage').value,
+      coveragePressed: document.querySelector('#globe-layers .layer-chip[data-layer="coverage"]').getAttribute('aria-pressed'),
+      authorityPressed: document.querySelector('#globe-layers .layer-chip[data-layer="authority"]').getAttribute('aria-pressed'),
+      lineageChipPressed: document.querySelector('#globe-layers .layer-chip[data-layer="lineage"]').getAttribute('aria-pressed'),
+    }));
+    assert.equal(deepLink.focus, 'D:WHO');
+    assert.equal(deepLink.endpointHidden, false);
+    assert.match(deepLink.endpointText, /Geneva, Switzerland/);
+    assert.deepEqual([...deepLink.activeLayers].sort(), ['authority', 'cooperation', 'lineage']);
+    assert.equal(deepLink.coveragePressed, 'false');
+    assert.equal(deepLink.authorityPressed, 'true');
+    assert.equal(deepLink.lineageChipPressed, 'true');
+    assert.equal(deepLink.lineagePressed, 'true');
+    assert.equal(deepLink.lineageCondition, 'dyslipidemia');
+    assert.equal(deepLink.dirCondition, 'high_chol');
+    assert.equal(deepLink.dirLineage, 'borrowed_who_us_eu');
+
+    // Return to clean /atlas/ for directory tests
+    await driver.goto(`${origin}${BASE_PREFIX}/atlas/`);
+    await driver.waitFor(() => (
+      document.getElementById('area-total')?.textContent === '248'
+      && document.getElementById('entity-total')?.textContent === '661'
+    ));
+
     // Directory search, journal filter, coverage view & modal dialog
     await driver.evaluate(() => {
       const q = document.getElementById('query');

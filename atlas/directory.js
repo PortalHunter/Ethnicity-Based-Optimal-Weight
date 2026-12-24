@@ -574,6 +574,22 @@
     if (get('next').disabled) get('previous').focus();
   });
   dialog.addEventListener('close', () => openButton?.focus());
+  try {
+    const params = new URLSearchParams(location.search);
+    const rawCond = params.get('condition');
+    if (rawCond) {
+      const dirCond = toDirCondition(rawCond);
+      if (Object.hasOwn(data.conditions, dirCond)) {
+        get('condition').value = dirCond;
+      }
+    }
+    const rawLineage = params.get('lineage');
+    if (rawLineage && allowedLineageTypes.has(rawLineage)) {
+      get('lineage').value = rawLineage;
+    }
+  } catch {
+    // Ignore URL parsing errors on restricted origins
+  }
   setView(mode);
 
   fetch('../data/atlas-lineage.json', { cache: 'no-store' })

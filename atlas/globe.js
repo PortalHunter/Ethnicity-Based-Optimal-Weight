@@ -40,7 +40,8 @@
   const initial = { lon: -13, lat: 26, zoom: 1 };
   const view = { ...initial };
   const focus = get('globe-focus');
-  const filter = get('globe-layer');
+  const layerGroup = get('globe-layers');
+  const layersAllBtn = get('globe-layers-all');
   const indexList = get('connection-list');
   const detail = get('connection-detail');
   const endpointDetail = get('endpoint-detail');
@@ -54,10 +55,18 @@
   const lineageDetail = get('lineage-detail');
   const lineagePrev = get('lineage-prev');
   const lineageNext = get('lineage-next');
+  const allLayerKeys = [...Object.keys(layers), 'lineage'];
+  const layerChipMeta = {
+    ...layers,
+    lineage: { name: 'Guideline lineage', color: '#34d399', dash: [6, 3] },
+  };
+  const layerChipButtons = new Map();
+  const activeLayers = new Set(allLayerKeys);
   const PAGE_SIZE = 8;
   const LINEAGE_PAGE_SIZE = 6;
   const RAD = Math.PI / 180;
   const AUTO_ROTATE_DEG_PER_SEC = 4.2;
+  const isHttpOrigin = location.protocol === 'http:' || location.protocol === 'https:';
   const motionQuery = typeof window.matchMedia === 'function'
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
     : null;
@@ -69,12 +78,15 @@
   let flyAnim = null;
   let matched = [];
   let drawn = [];
+  let mappableCount = 0;
+  let lastDeclutterZoomBucket = -1;
   let selected = '';
   let hovered = '';
+  let hoveredNode = '';
   let page = 0;
   let frame = 0;
   let hitLines = [];
-  let hitOffices = [];
+  let hitNodes = [];
   let hitLineage = [];
   let lineageLoaded = false;
   let lineageFailed = false;
@@ -384,6 +396,7 @@
       view.lon = lon;
       view.lat = Math.max(-87, Math.min(87, lat));
       view.zoom = flyAnim.fromZoom + (flyAnim.toZoom - flyAnim.fromZoom) * eased;
+      refreshDrawnEdges(false);
       if (elapsed >= 1) flyAnim = null;
     }
     lastFrameMs = nowMs;
@@ -473,9 +486,11 @@
     ctx.globalAlpha = 1;
 
     hitLines = [];
-    hitOffices = [];
+    hitNodes = [];
     hitLineage = [];
-    const visibleNodes = new Set(!focus.value && !filter.value ? officeIds : []);
+    const showAllEdgeLayers = activeLayers.size >= allLayerKeys.length
+      || Object.keys(layers).every((k) => activeLayers.has(k));
+    const visibleNodes = new Set(!focus.value && showAllEdgeLayers ? officeIds : []);
     if (points[focus.value]) visibleNodes.add(focus.value);
     const selectedEdge = matched.find((edge) => edge.id === selected);
     const baseEdges = drawn.filter((edge) => edge.id !== selected);
@@ -570,29 +585,34 @@
     ctx.globalAlpha = 1;
 
     // Curved guideline-lineage arcs from reference centers to adopting countries
-    const visibleLineageIds = new Set(lineageMatched.map((item) => item.export_id));
-    for (const arc of lineageArcs) {
-      if (!visibleLineageIds.has(arc.exportId)) continue;
-      const isSelected = selectedLineageId === arc.exportId;
-      ctx.save();
-      ctx.setLineDash(arc.lineageType === 'borrowed_who_us_eu' ? [7, 4] : [4, 4]);
-      ctx.strokeStyle = arc.color;
-      ctx.lineWidth = isSelected ? 2.6 : 1.7;
-      ctx.globalAlpha = isSelected ? 0.98 : selectedLineageId ? 0.3 : 0.78;
-      polyline(arc.vertices);
-      ctx.setLineDash([]);
-      const progress = (activePulseTime * (isSelected ? 0.34 : 0.24) + arc.seed) % 1;
-      drawPulse(arc.vertices, arc.color, progress, isSelected ? 1 : 0.85);
-      const originPt = project(arc.fromVec);
-      if (originPt[2] > .025 && originPt[0] >= 0 && originPt[0] <= width && originPt[1] >= 0 && originPt[1] <= height) {
-        ctx.globalAlpha = isSelected ? 0.92 : 0.65;
+    const showLineageLayer = activeLayers.has('lineage');
+    const visibleLineageIds = showLineageLayer
+      ? new Set(lineageMatched.map((item) => item.export_id))
+      : new Set();
+    if (showLineageLayer) {
+      for (const arc of lineageArcs) {
+        if (!visibleLineageIds.has(arc.exportId)) continue;
+        const isSelected = selectedLineageId === arc.exportId;
+        ctx.save();
+        ctx.setLineDash(arc.lineageType === 'borrowed_who_us_eu' ? [7, 4] : [4, 4]);
         ctx.strokeStyle = arc.color;
-        ctx.lineWidth = 1.25;
-        ctx.beginPath();
-        ctx.arc(originPt[0], originPt[1], 7.5, 0, 2 * Math.PI);
-        ctx.stroke();
+        ctx.lineWidth = isSelected ? 2.6 : 1.7;
+        ctx.globalAlpha = isSelected ? 0.98 : selectedLineageId ? 0.3 : 0.78;
+        polyline(arc.vertices);
+        ctx.setLineDash([]);
+        const progress = (activePulseTime * (isSelected ? 0.34 : 0.24) + arc.seed) % 1;
+        drawPulse(arc.vertices, arc.color, progress, isSelected ? 1 : 0.85);
+        const originPt = project(arc.fromVec);
+        if (originPt[2] > .025 && originPt[0] >= 0 && originPt[0] <= width && originPt[1] >= 0 && originPt[1] <= height) {
+          ctx.globalAlpha = isSelected ? 0.92 : 0.65;
+          ctx.strokeStyle = arc.color;
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.arc(originPt[0], originPt[1], 7.5, 0, 2 * Math.PI);
+          ctx.stroke();
+        }
+        ctx.restore();
       }
-      ctx.restore();
     }
 
     const labels = [];
@@ -600,35 +620,36 @@
       const [x, y, depth] = project(points[id]);
       if (depth <= .025 || x < 0 || x > width || y < 0 || y > height) continue;
       const hub = Boolean(data.nodes[id].precision);
-      if (hub) hitOffices.push({ id, x, y });
+      hitNodes.push({ id, x, y, hub, radius: hub ? 10 : 7.5 });
       const active = focus.value === id || selectedEdge?.left === id || selectedEdge?.right === id;
-      if (active || hub) {
+      const isHovered = hoveredNode === id;
+      if (active || hub || isHovered) {
         const pulsePhase = prefersReducedMotion ? 0.35 : ((animTimeSec * 0.55 + (edgePhaseSeed(id))) % 1);
         const beaconR = (active ? 7.5 : 5.5) + pulsePhase * (active ? 11 : 7.5);
-        ctx.globalAlpha = (1 - pulsePhase) * (active ? 0.62 : 0.34);
-        ctx.strokeStyle = active ? '#f7d891' : '#59e9f4';
-        ctx.lineWidth = active ? 1.5 : 1.05;
+        ctx.globalAlpha = (1 - pulsePhase) * (active ? 0.62 : isHovered ? 0.55 : 0.34);
+        ctx.strokeStyle = active || isHovered ? '#f7d891' : '#59e9f4';
+        ctx.lineWidth = active || isHovered ? 1.5 : 1.05;
         ctx.beginPath();
         ctx.arc(x, y, beaconR, 0, 2 * Math.PI);
         ctx.stroke();
         ctx.globalAlpha = 1;
       }
       ctx.beginPath();
-      ctx.arc(x, y, active ? 4.8 : hub ? 3.25 : 2.05, 0, 2 * Math.PI);
-      ctx.fillStyle = active ? '#fff4d0' : hub ? '#9bf5ff' : '#bde5ee';
+      ctx.arc(x, y, active ? 4.8 : isHovered ? 4 : hub ? 3.25 : 2.3, 0, 2 * Math.PI);
+      ctx.fillStyle = active ? '#fff4d0' : isHovered ? '#ffeaa7' : hub ? '#9bf5ff' : '#bde5ee';
       ctx.fill();
-      if (active || hub) {
+      if (active || hub || isHovered) {
         ctx.beginPath();
-        ctx.arc(x, y, active ? 8 : 6.5, 0, 2 * Math.PI);
-        ctx.strokeStyle = active ? '#f7d891' : '#70c7df';
+        ctx.arc(x, y, active ? 8 : isHovered ? 7.2 : 6.5, 0, 2 * Math.PI);
+        ctx.strokeStyle = active || isHovered ? '#f7d891' : '#70c7df';
         ctx.lineWidth = 1;
         ctx.stroke();
       }
-      if (active) labels.push({ id, x, y });
+      if (active || isHovered) labels.push({ id, x, y });
     }
 
     // Draw guideline provenance overlay markers
-    const markersToDraw = lineageMatched.filter((item) => item.vec);
+    const markersToDraw = showLineageLayer ? lineageMatched.filter((item) => item.vec) : [];
     const seenCoordCounts = new Map();
     for (const item of markersToDraw) {
       const coordKey = item.longitude + ',' + item.latitude;
@@ -768,8 +789,17 @@
     endpointDetail.hidden = !focus.value;
     if (!focus.value) return;
     const node = data.nodes[focus.value];
-    const heading = el('h3', node.title);
-    endpointDetail.append(heading);
+    if (!node) return;
+    const headRow = el('div', '', 'endpoint-detail-head');
+    headRow.append(el('h3', node.title));
+    const clearBtn = el('button', 'Clear focus', 'endpoint-clear-btn');
+    clearBtn.type = 'button';
+    clearBtn.addEventListener('click', () => {
+      focus.value = '';
+      updateFilters();
+    });
+    headRow.append(clearBtn);
+    endpointDetail.append(headRow);
     const badgeRow = el('p', '', 'badge-row');
     badgeRow.append(precisionBadge(node.precision || (node.position ? 'interpolated' : 'list-only')));
     endpointDetail.append(badgeRow, el('p', node.location, 'detail-locations'));
@@ -782,13 +812,22 @@
     }
   }
 
-  function selectEndpoint(id) {
+  function selectEndpoint(id, options = {}) {
+    if (!Object.hasOwn(data.nodes, id)) return;
     focus.value = id;
-    filter.value = '';
-    view.zoom = Math.min(view.zoom, 1.6);
-    center(id);
-    updateFilters();
-    focus.focus({ preventScroll: true });
+    const targetZoom = Math.min(view.zoom, 1.6);
+    if (options.immediate && data.nodes[id]?.position) {
+      cancelFly();
+      const [lon, lat] = data.nodes[id].position;
+      view.lon = wrapLon(lon);
+      view.lat = Math.max(-87, Math.min(87, lat));
+      view.zoom = targetZoom;
+    } else {
+      view.zoom = targetZoom;
+      center(id);
+    }
+    updateFilters({ skipSync: options.skipSync });
+    if (!options.silentFocus) focus.focus({ preventScroll: true });
   }
 
   function showEdge(edge, moveGlobe) {
@@ -902,10 +941,11 @@
     lineageNext.disabled = (lineagePage + 1) * LINEAGE_PAGE_SIZE >= lineageMatched.length;
   }
 
-  function updateLineageView() {
+  function updateLineageView(options = {}) {
     for (const btn of lineageButtons) {
       btn.setAttribute('aria-pressed', String(btn.dataset.lineage === activeLineage));
     }
+    if (!options.skipSync) syncUrlState();
     if (!lineageLoaded) {
       lineageMatched = [];
       renderLineageList();
@@ -964,11 +1004,172 @@
     next.disabled = (page + 1) * PAGE_SIZE >= matched.length;
   }
 
-  function updateFilters() {
+  function zoomEdgeCap(baseCap, zoomLevel) {
+    if (zoomLevel >= 4.5) return Infinity;
+    if (zoomLevel <= 1.15) return baseCap;
+    return Math.round(baseCap * Math.pow(zoomLevel / 1.1, 1.85));
+  }
+
+  function declutterZoomBucket(zoomLevel) {
+    if (zoomLevel <= 1.15) return 0;
+    if (zoomLevel >= 4.5) return 100;
+    return Math.round(zoomLevel * 4);
+  }
+
+  function edgeDepthScore(edge) {
+    const yaw = view.lon * RAD;
+    const pitch = view.lat * RAD;
+    const sy = Math.sin(yaw), cyaw = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch);
+    const depthOf = (v) => {
+      const rotatedDepth = sy * v[0] + cyaw * v[2];
+      return sp * v[1] + cp * rotatedDepth;
+    };
+    const dl = points[edge.left] ? depthOf(points[edge.left]) : -1;
+    const dr = points[edge.right] ? depthOf(points[edge.right]) : -1;
+    return Math.max(dl, dr);
+  }
+
+  function edgePriority(edge) {
+    const kindWeight = edge.kind === 'authority' ? 3 : edge.kind === 'office' ? 2 : edge.kind === 'organization' ? 2 : 1;
+    const leftSite = data.nodes[edge.left]?.precision === 'site' || data.nodes[edge.left]?.precision === 'street' ? 1 : 0;
+    const rightSite = data.nodes[edge.right]?.precision === 'site' || data.nodes[edge.right]?.precision === 'street' ? 1 : 0;
+    return kindWeight + leftSite + rightSite;
+  }
+
+  function computeDrawnEdges(mapped) {
+    const useFrontFilter = view.zoom > 1.15 && !focus.value;
+    return Object.entries(layers).flatMap(([kind, layer]) => {
+      const group = mapped.filter((edge) => edge.kind === kind);
+      const cap = zoomEdgeCap(layer.cap, view.zoom);
+      if (focus.value || group.length <= cap) return group;
+      if (!useFrontFilter) {
+        return Array.from({ length: cap }, (_, i) => group[Math.floor(i * group.length / cap)]);
+      }
+      const inView = [];
+      const behind = [];
+      for (const edge of group) {
+        const score = edgeDepthScore(edge);
+        if (score > .02) inView.push({ edge, score, prio: edgePriority(edge) });
+        else behind.push(edge);
+      }
+      inView.sort((a, b) => (b.prio - a.prio) || (b.score - a.score));
+      const picked = inView.slice(0, cap).map((entry) => entry.edge);
+      if (picked.length < cap && behind.length) {
+        const remaining = cap - picked.length;
+        for (let i = 0; i < Math.min(remaining, behind.length); i++) {
+          picked.push(behind[Math.floor(i * behind.length / remaining)]);
+        }
+      }
+      return picked;
+    });
+  }
+
+  function updateGlobeCount() {
+    get('globe-count').textContent = mappableCount + ' mappable · ' +
+      (matched.length - mappableCount) + ' list only' +
+      (mappableCount > drawn.length
+        ? ' · ' + drawn.length + ' shown at ' + view.zoom.toFixed(1) + '× zoom'
+        : '');
+  }
+
+  function refreshDrawnEdges(force = false) {
+    const bucket = declutterZoomBucket(view.zoom);
+    if (!force && bucket === lastDeclutterZoomBucket) return;
+    lastDeclutterZoomBucket = bucket;
+    const mapped = matched.filter(mappable);
+    mappableCount = mapped.length;
+    drawn = computeDrawnEdges(mapped);
+    updateGlobeCount();
+  }
+
+  function updateLayerChips() {
+    for (const [key, btn] of layerChipButtons) {
+      btn.setAttribute('aria-pressed', String(activeLayers.has(key)));
+    }
+    if (layersAllBtn) {
+      const allActive = allLayerKeys.every((key) => activeLayers.has(key));
+      layersAllBtn.disabled = allActive;
+      layersAllBtn.setAttribute('aria-pressed', String(allActive));
+    }
+  }
+
+  function toggleLayer(key) {
+    if (!allLayerKeys.includes(key)) return;
+    if (activeLayers.has(key)) activeLayers.delete(key);
+    else activeLayers.add(key);
+    updateLayerChips();
+    updateFilters();
+  }
+
+  function readUrlState() {
+    const params = new URLSearchParams(location.search);
+    const result = {};
+    const rawFocus = params.get('focus');
+    if (rawFocus && Object.hasOwn(data.nodes, rawFocus)) result.focus = rawFocus;
+    const rawLayers = params.get('layers');
+    if (rawLayers !== null) {
+      const parsed = rawLayers.split(',').map((s) => s.trim()).filter((k) => allLayerKeys.includes(k));
+      if (parsed.length) result.layers = new Set(parsed);
+    }
+    const rawLineage = params.get('lineage');
+    if (rawLineage && (rawLineage === 'all' || allowedLineageTypes.has(rawLineage))) {
+      result.lineage = rawLineage;
+    }
+    const rawCond = params.get('condition');
+    if (rawCond && Object.hasOwn(conditionLabels, rawCond)) {
+      result.condition = rawCond;
+    }
+    return result;
+  }
+
+  function syncUrlState() {
+    if (!isHttpOrigin) return;
+    try {
+      const params = new URLSearchParams(location.search);
+      if (focus.value) params.set('focus', focus.value);
+      else params.delete('focus');
+      const allActive = allLayerKeys.every((k) => activeLayers.has(k));
+      if (allActive) params.delete('layers');
+      else params.set('layers', [...activeLayers].join(','));
+      if (activeLineage && activeLineage !== 'all') params.set('lineage', activeLineage);
+      else params.delete('lineage');
+      if (lineageCondition.value) params.set('condition', lineageCondition.value);
+      else params.delete('condition');
+      const qs = params.toString();
+      const nextUrl = location.pathname + (qs ? '?' + qs : '') + location.hash;
+      if (nextUrl !== location.pathname + location.search + location.hash) {
+        history.replaceState(null, '', nextUrl);
+      }
+    } catch {
+      // Ignore History API restrictions (e.g. file:// origins)
+    }
+  }
+
+  function applyUrlState(state) {
+    if (state.layers) {
+      activeLayers.clear();
+      for (const k of state.layers) activeLayers.add(k);
+    } else {
+      activeLayers.clear();
+      for (const k of allLayerKeys) activeLayers.add(k);
+    }
+    updateLayerChips();
+    activeLineage = state.lineage || 'all';
+    lineageCondition.value = state.condition || '';
+    if (state.focus && Object.hasOwn(data.nodes, state.focus)) {
+      selectEndpoint(state.focus, { immediate: true, skipSync: true, silentFocus: true });
+    } else {
+      focus.value = '';
+      updateFilters({ skipSync: true });
+    }
+    updateLineageView({ skipSync: true });
+  }
+
+  function updateFilters(options = {}) {
     selected = '';
     hovered = '';
     page = 0;
-    matched = data.edges.filter((edge) => (!filter.value || edge.kind === filter.value) &&
+    matched = data.edges.filter((edge) => activeLayers.has(edge.kind) &&
       (!focus.value || edge.left === focus.value || edge.right === focus.value));
     if (focus.value) {
       const rank = (edge) => edge.kind === 'organization' && edge.left === focus.value ? 0
@@ -977,19 +1178,17 @@
     } else {
       matched.sort((a, b) => Number(Boolean(mappable(b))) - Number(Boolean(mappable(a))));
     }
-    const mapped = matched.filter(mappable);
-    drawn = Object.entries(layers).flatMap(([kind, layer]) => {
-      const group = mapped.filter((edge) => edge.kind === kind);
-      if (focus.value || group.length <= layer.cap) return group;
-      return Array.from({ length: layer.cap }, (_, i) => group[Math.floor(i * group.length / layer.cap)]);
-    });
-    get('globe-count').textContent = mapped.length + ' mappable · ' +
-      (matched.length - mapped.length) + ' list only' +
-      (mapped.length > drawn.length ? ' · ' + drawn.length + ' drawn in the overview' : '');
+    refreshDrawnEdges(true);
     showEndpoint();
     detail.replaceChildren(el('p', 'Select a connection to see its source.'));
     renderList();
+    if (!options.skipSync) syncUrlState();
     schedule();
+  }
+
+  function canvasCoords(event) {
+    const rect = canvas.getBoundingClientRect();
+    return [event.clientX - rect.left, event.clientY - rect.top];
   }
 
   function nearest(x, y) {
@@ -1010,8 +1209,20 @@
     return id;
   }
 
-  function nearbyOffice(x, y) {
-    return hitOffices.find((office) => Math.hypot(office.x - x, office.y - y) < 6);
+  function nearbyNode(x, y) {
+    let best = null;
+    let bestScore = Infinity;
+    for (const node of hitNodes) {
+      const dist = Math.hypot(node.x - x, node.y - y);
+      if (dist <= node.radius) {
+        const score = node.hub ? dist - 2 : dist;
+        if (score < bestScore) {
+          bestScore = score;
+          best = node;
+        }
+      }
+    }
+    return best;
   }
 
   function nearbyLineage(x, y) {
@@ -1021,6 +1232,7 @@
   function zoom(scale) {
     cancelFly();
     view.zoom = Math.max(.65, Math.min(32, view.zoom * scale));
+    refreshDrawnEdges(false);
     schedule();
   }
 
@@ -1029,12 +1241,35 @@
   }
 
   for (const [key, layer] of Object.entries(layers)) {
-    filter.add(new Option(layer.name, key));
     const chip = el('span', '', 'legend-item ' + key);
     const swatch = el('span', '', 'legend-swatch');
     swatch.setAttribute('aria-hidden', 'true');
     chip.append(swatch, layer.name);
     get('globe-legend').append(chip);
+  }
+
+  if (layerGroup) {
+    for (const key of allLayerKeys) {
+      const meta = layerChipMeta[key];
+      const btn = el('button', '', 'layer-chip ' + key);
+      btn.type = 'button';
+      btn.dataset.layer = key;
+      btn.setAttribute('aria-pressed', 'true');
+      const swatch = el('span', '', 'legend-swatch');
+      swatch.setAttribute('aria-hidden', 'true');
+      btn.append(swatch, el('span', meta.name, 'layer-chip-label'));
+      btn.addEventListener('click', () => toggleLayer(key));
+      layerGroup.append(btn);
+      layerChipButtons.set(key, btn);
+    }
+  }
+  if (layersAllBtn) {
+    layersAllBtn.addEventListener('click', () => {
+      activeLayers.clear();
+      for (const k of allLayerKeys) activeLayers.add(k);
+      updateLayerChips();
+      updateFilters();
+    });
   }
 
   const options = Object.entries(data.nodes).sort((a, b) => a[1].title.localeCompare(b[1].title));
@@ -1046,7 +1281,9 @@
     }
     updateFilters();
   });
-  filter.addEventListener('change', updateFilters);
+  window.addEventListener('popstate', () => {
+    applyUrlState(readUrlState());
+  });
   previous.addEventListener('click', () => { page -= 1; renderList(); if (previous.disabled) next.focus(); });
   next.addEventListener('click', () => { page += 1; renderList(); if (next.disabled) previous.focus(); });
   lineagePrev.addEventListener('click', () => {
@@ -1124,17 +1361,26 @@
     cancelFly();
     if (!pointers.size) dragged = false;
     pointers.set(event.pointerId, [event.clientX, event.clientY, event.clientX, event.clientY]);
-    canvas.setPointerCapture(event.pointerId);
+    try {
+      canvas.setPointerCapture(event.pointerId);
+    } catch {
+      // Ignore synthetic pointer events without an active OS pointer ID
+    }
     canvas.focus({ preventScroll: true });
   });
   canvas.addEventListener('pointermove', (event) => {
     const point = pointers.get(event.pointerId);
     if (!point) {
-      const id = nearest(event.offsetX, event.offsetY);
-      const hasHit = Boolean(id || nearbyOffice(event.offsetX, event.offsetY) || nearbyLineage(event.offsetX, event.offsetY));
+      const [lx, ly] = canvasCoords(event);
+      const lineageHit = activeLayers.has('lineage') ? nearbyLineage(lx, ly) : null;
+      const nodeHit = nearbyNode(lx, ly);
+      const id = nearest(lx, ly);
+      const hasHit = Boolean(lineageHit || nodeHit || id);
       canvas.style.cursor = hasHit ? 'pointer' : 'grab';
-      if (hovered !== id) {
+      const nextHoverNode = nodeHit ? nodeHit.id : '';
+      if (hovered !== id || hoveredNode !== nextHoverNode) {
         hovered = id;
+        hoveredNode = nextHoverNode;
         schedule();
       }
       return;
@@ -1164,27 +1410,33 @@
   canvas.addEventListener('pointerup', (event) => {
     const held = pointers.delete(event.pointerId);
     if (held && !dragged && !pointers.size) {
-      const lineageHit = nearbyLineage(event.offsetX, event.offsetY);
+      const [lx, ly] = canvasCoords(event);
+      const lineageHit = activeLayers.has('lineage') ? nearbyLineage(lx, ly) : null;
       if (lineageHit) {
         const item = lineageMatched.find((entry) => entry.export_id === lineageHit.id);
         if (item) {
-          showLineageDetail(item, false);
+          showLineageDetail(item, true);
           return;
         }
       }
-      const office = nearbyOffice(event.offsetX, event.offsetY);
-      if (office) {
-        selectEndpoint(office.id);
+      const nodeHit = nearbyNode(lx, ly);
+      if (nodeHit) {
+        selectEndpoint(nodeHit.id);
         return;
       }
-      const id = nearest(event.offsetX, event.offsetY);
+      const id = nearest(lx, ly);
       const edge = matched.find((item) => item.id === id);
       if (edge) showEdge(edge, false);
     }
   });
   canvas.addEventListener('pointercancel', (event) => pointers.delete(event.pointerId));
   canvas.addEventListener('lostpointercapture', (event) => pointers.delete(event.pointerId));
-  canvas.addEventListener('pointerleave', () => { hovered = ''; canvas.style.cursor = ''; schedule(); });
+  canvas.addEventListener('pointerleave', () => {
+    hovered = '';
+    hoveredNode = '';
+    canvas.style.cursor = '';
+    schedule();
+  });
   globalThis.AtlasGlobeState = () => ({
     lon: view.lon,
     lat: view.lat,
@@ -1193,13 +1445,21 @@
     reducedMotion: prefersReducedMotion,
     transitioning: Boolean(flyAnim),
     lineageArcCount: lineageArcs.length,
+    activeLayers: [...activeLayers],
+    activeLineage,
+    lineageCondition: lineageCondition.value,
+    focus: focus.value,
+    drawnEdgeCount: drawn.length,
+    matchedEdgeCount: matched.length,
+    mappableEdgeCount: mappableCount,
+    selectedEdge: selected,
+    nodeHitCount: hitNodes.length,
     rafTicks,
   });
 
   new ResizeObserver(schedule).observe(canvas);
-  updateFilters();
+  applyUrlState(readUrlState());
 
-  const isHttpOrigin = location.protocol === 'http:' || location.protocol === 'https:';
   if (isHttpOrigin) {
     fetch('../data/atlas-lineage.json', { cache: 'no-store' })
       .then((res) => {
@@ -1221,7 +1481,7 @@
         });
         lineageArcs = buildLineageArcs(lineageItems);
         lineageLoaded = true;
-        updateLineageView();
+        updateLineageView({ skipSync: true });
       })
       .catch(() => {
         lineageFailed = true;
