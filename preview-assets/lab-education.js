@@ -10,7 +10,20 @@
     lab: ['MedlinePlus: Understanding Laboratory Results', 'https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/'],
     low: ['CDC: Low Blood Sugar', 'https://www.cdc.gov/diabetes/about/low-blood-sugar-hypoglycemia.html'],
     potassium: ['National Kidney Foundation: Potassium', 'https://www.kidney.org/kidney-topics/hyperkalemia-high-potassium'],
-    kdigo: ['KDIGO 2024: CKD Evaluation (eGFR and Urine ACR)', 'https://doi.org/10.1016/j.kint.2023.10.016']
+    kdigo: ['KDIGO 2024: CKD Evaluation (eGFR and Urine ACR)', 'https://doi.org/10.1016/j.kint.2023.10.016'],
+    acrGout: ['ACR 2020: Guideline for the Management of Gout', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10563586/'],
+    easlIron: ['EASL 2022: Haemochromatosis Clinical Practice Guideline', 'https://doi.org/10.1016/j.jhep.2022.03.033'],
+    niddkIron: ['NIDDK: Hemochromatosis (Eating, Diet, & Nutrition)', 'https://www.niddk.nih.gov/health-information/liver-disease/hemochromatosis/eating-diet-nutrition'],
+    acgCeliac: ['ACG 2023: Guidelines on Diagnosis and Management of Celiac Disease', 'https://pubmed.ncbi.nlm.nih.gov/36602836/'],
+    easLpa: ['EAS 2022: Lipoprotein(a) Consensus Statement', 'https://academic.oup.com/eurheartj/article/43/39/3925/6670882'],
+    acc26Erratum: ['ACC/AHA 2026 Dyslipidemia Guideline (June 2026 Correction)', 'https://doi.org/10.1161/CIR.0000000000001457'],
+    aasldLiver: ['AASLD 2023: NAFLD Practice Guidance', 'https://doi.org/10.1097/HEP.0000000000000323'],
+    easlLiver: ['EASL-EASD-EASO 2024: MASLD Clinical Practice Guidelines', 'https://doi.org/10.1016/j.jhep.2024.04.031'],
+    ataThyroid: ['American Thyroid Association: Thyroid Function Tests', 'https://www.thyroid.org/thyroid-function-tests/'],
+    niceB12: ['NICE NG239 (2024): Vitamin B12 Deficiency', 'https://www.nice.org.uk/guidance/ng239/chapter/recommendations'],
+    odsFolate: ['NIH ODS: Folate Fact Sheet (Health Professionals)', 'https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/'],
+    odsIron: ['NIH ODS: Iron Fact Sheet (Health Professionals)', 'https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/'],
+    agaIda: ['AGA 2020: Gastrointestinal Evaluation of Iron Deficiency Anemia', 'https://gastro.org/clinical-guidance/gastrointestinal-evaluation-of-iron-deficiency-anemia/']
   };
   var MARKERS = {
     a1c: {name: 'Hemoglobin A1c', units: ['%', 'mmol/mol']},
@@ -22,6 +35,18 @@
     potassium: {name: 'Potassium (safety/context only)', units: ['mmol/L', 'mEq/L']},
     egfr: {name: 'Reported eGFR (kidney context only)', units: ['mL/min/1.73 m²']},
     uacr: {name: 'Urine albumin-to-creatinine ratio (kidney context only)', units: ['mg/g', 'mg/mmol']},
+    alt: {name: 'ALT (alanine aminotransferase, liver context only)', units: ['U/L', 'IU/L']},
+    apob: {name: 'ApoB (apolipoprotein B, lipid context only)', units: ['mg/dL', 'g/L']},
+    ast: {name: 'AST (aspartate aminotransferase, liver context only)', units: ['U/L', 'IU/L']},
+    ferritin: {name: 'Ferritin (iron storage context only)', units: ['ng/mL', 'µg/L']},
+    folate: {name: 'Folate (serum/RBC, micronutrient context only)', units: ['ng/mL', 'nmol/L']},
+    iron: {name: 'Serum iron (micronutrient/anemia context only)', units: ['µg/dL', 'µmol/L']},
+    lpa: {name: 'Lipoprotein(a) [Lp(a)] (lipid context only)', units: ['nmol/L', 'mg/dL']},
+    tsat: {name: 'Transferrin saturation (TSAT, iron context only)', units: ['%']},
+    tsh: {name: 'TSH (thyroid-stimulating hormone, thyroid context only)', units: ['mIU/L', 'µIU/mL']},
+    ttg_iga: {name: 'tTG-IgA (celiac serology context only)', units: ['U/mL', 'AU/mL', 'units']},
+    uric_acid: {name: 'Uric acid (urate, gout context only)', units: ['mg/dL', 'µmol/L']},
+    b12: {name: 'Vitamin B12 (micronutrient context only)', units: ['pg/mL', 'ng/L', 'pmol/L']},
     other: {name: 'Another test (explanation not yet supported)', units: ['mg/dL', 'mmol/L', '%', 'g/dL', 'U/L', 'mEq/L', 'other / not listed']}
   };
   var MARKER_OPTIONS = [
@@ -34,6 +59,18 @@
     ['potassium', 'Potassium (safety/context)'],
     ['egfr', 'Reported eGFR (kidney context)'],
     ['uacr', 'Urine albumin-to-creatinine ratio (kidney context)'],
+    ['alt', 'ALT (liver enzyme context)'],
+    ['apob', 'ApoB (lipid particle context)'],
+    ['ast', 'AST (liver enzyme context)'],
+    ['ferritin', 'Ferritin (iron context)'],
+    ['folate', 'Folate (micronutrient context)'],
+    ['iron', 'Iron (serum micronutrient context)'],
+    ['lpa', 'Lipoprotein(a) / Lp(a) (lipid context)'],
+    ['tsat', 'Transferrin saturation / TSAT (iron context)'],
+    ['tsh', 'TSH (thyroid context)'],
+    ['ttg_iga', 'tTG-IgA (celiac serology context)'],
+    ['uric_acid', 'Uric acid (gout context)'],
+    ['b12', 'Vitamin B12 (micronutrient context)'],
     ['other', 'Another test (not yet interpreted)']
   ];
   function isCatchAllLabel(label) {
@@ -218,6 +255,90 @@
     if (record.marker === 'hdl' || record.marker === 'total') {
       return {text: 'Total cholesterol and HDL are most meaningful alongside other lipid measurements and overall cardiovascular risk. A single flag does not justify a specific diet or an attempt to raise HDL directly.', source: 'acc'};
     }
+    if (record.marker === 'uric_acid') {
+      return {
+        text: 'Uric acid (urate) reference ranges vary by lab, sex and assay method. An isolated high uric acid result does not diagnose gout and is not by itself a reason to start strict purine restriction or urate-lowering medication. Discuss symptoms, joint history, kidney function, medicines and hydration with a clinician.',
+        source: 'acrGout'
+      };
+    }
+    if (record.marker === 'ferritin') {
+      if (record.flag === 'high') {
+        return {
+          text: 'Ferritin reflects stored iron but also rises with inflammation, liver conditions, infection and metabolic factors. High ferritin alone does not diagnose hemochromatosis or prove iron overload; transferrin saturation (TSAT) and clinical evaluation are needed. Reference ranges vary by lab. Discuss with a clinician before changing iron intake or supplements.',
+          source: 'easlIron'
+        };
+      }
+      if (record.flag === 'low') {
+        return {
+          text: 'Low ferritin can point toward low iron stores, though interpretation depends on anemia status, inflammation and kidney health, and reference ranges vary by lab. Do not start iron supplements or high-dose iron changes without discussing the cause and full blood count with a clinician.',
+          source: 'agaIda'
+        };
+      }
+      return {
+        text: 'Ferritin reference ranges vary by lab and clinical context; inflammation, liver disease and chronic kidney disease can alter interpretation. An unflagged or unsure result is not a diagnosis of iron sufficiency or overload. Discuss with a clinician alongside transferrin saturation and CBC results.',
+        source: 'easlIron'
+      };
+    }
+    if (record.marker === 'tsat') {
+      return {
+        text: 'Transferrin saturation (TSAT) estimates how much iron is bound to transferrin and is interpreted alongside ferritin, CBC and clinical history. Fasting status, recent iron supplements and inflammation can affect results, and reference ranges vary by lab. High or low TSAT alone does not diagnose hemochromatosis or iron deficiency; discuss with a clinician.',
+        source: 'easlIron'
+      };
+    }
+    if (record.marker === 'ttg_iga') {
+      return {
+        text: 'Tissue transglutaminase IgA (tTG-IgA) is a common screening blood test for celiac disease, not a stand-alone diagnosis. Reference ranges vary by lab. Because total IgA deficiency can cause a false-negative tTG-IgA result, and avoiding gluten before testing can lower antibodies, discuss total IgA status and whether you were eating gluten regularly before the blood draw with a clinician. Do not start a strict gluten-free diet for diagnostic reasons before discussing confirmatory testing.',
+        source: 'acgCeliac'
+      };
+    }
+    if (record.marker === 'apob') {
+      return {
+        text: 'Apolipoprotein B (ApoB) measures the number of atherogenic lipid particles and can add context alongside LDL cholesterol, non-HDL cholesterol and triglycerides (note that the June 2026 ACC/AHA correction updated the triglyceride example for ApoB context to >=150 mg/dL). Reference ranges vary by lab, and ApoB should not be estimated from an unvalidated formula. Discuss your overall cardiovascular risk and any medication decisions with a clinician.',
+        source: 'acc26Erratum'
+      };
+    }
+    if (record.marker === 'lpa') {
+      return {
+        text: 'Lipoprotein(a), or Lp(a), is a largely inherited lipid particle that can add cardiovascular risk context. Standard lifestyle changes do not reliably lower Lp(a). Units matter: mg/dL and nmol/L cannot be reliably converted with a single multiplier, and reference ranges vary by lab and assay. Average Lp(a) levels differ across populations (including higher median values reported in some South Asian cohorts), but ancestry cannot estimate your individual result or set an ancestry-adjusted cutoff. Discuss a measured Lp(a) result with a clinician.',
+        source: 'easLpa'
+      };
+    }
+    if (record.marker === 'alt') {
+      return {
+        text: 'ALT is a liver enzyme whose reference range varies by lab and sex. Mild elevations can occur with metabolic liver conditions (such as MASLD), medications, alcohol, viral hepatitis, exercise or other causes, while normal ALT does not rule out significant liver fibrosis or disease. An isolated value does not diagnose liver disease. Discuss repeat testing, AST, platelets and overall metabolic risk with a clinician.',
+        source: 'aasldLiver'
+      };
+    }
+    if (record.marker === 'ast') {
+      return {
+        text: 'AST is found in the liver as well as muscle, heart and other tissues, so reference ranges vary by lab and elevations are nonspecific. Recent intense exercise, medications, alcohol or liver conditions can raise AST, and normal AST does not exclude liver disease. Discuss with a clinician alongside ALT and other liver or metabolic tests.',
+        source: 'easlLiver'
+      };
+    }
+    if (record.marker === 'tsh') {
+      return {
+        text: 'Thyroid-stimulating hormone (TSH) helps evaluate thyroid function, but reference ranges vary by lab, age and pregnancy status. Biotin supplements, acute illness, medications and time of day can affect results, and TSH alone does not capture every thyroid pattern without free T4 or clinical context. This educational note never adjusts your calculated ideal weight. Discuss thyroid results and symptoms with a clinician.',
+        source: 'ataThyroid'
+      };
+    }
+    if (record.marker === 'b12') {
+      return {
+        text: 'Vitamin B12 reference ranges vary by lab and assay. Low or borderline B12 can matter even without anemia or large red blood cells, and factors such as dietary pattern, absorption, metformin, acid-suppressing medicines or prior GI surgery can affect levels. Do not self-diagnose deficiency or start high-dose therapy without discussing symptoms and confirmatory testing with a clinician.',
+        source: 'niceB12'
+      };
+    }
+    if (record.marker === 'folate') {
+      return {
+        text: 'Folate (serum or red blood cell) reference ranges vary by lab and assay. Levels can reflect recent intake, malabsorption, medications, alcohol or pregnancy needs, and folate is commonly interpreted alongside vitamin B12 and a complete blood count. Discuss abnormal or uncertain flags with a clinician before starting high-dose folic acid supplements, since folic acid can mask signs of B12 deficiency.',
+        source: 'odsFolate'
+      };
+    }
+    if (record.marker === 'iron') {
+      return {
+        text: 'Serum iron fluctuates substantially across the day, after meals, with inflammation and with recent supplements, and reference ranges vary by lab. Serum iron alone does not diagnose iron deficiency or iron overload; clinicians interpret it alongside ferritin, transferrin saturation (TSAT), total iron-binding capacity and CBC. Discuss with a clinician before taking iron supplements, which can be harmful if iron stores are already high.',
+        source: 'odsIron'
+      };
+    }
     return {text: 'This marker is not yet supported for individualized nutrition education. Keep its original report and discuss the abnormal or uncertain flag with the ordering clinician. No diagnosis or diet recommendation is generated.', source: 'lab'};
   }
   // These are prompts, not conclusions drawn from a patient's value or a care plan.
@@ -232,6 +353,17 @@
     if (record.marker === 'potassium') return 'Does this result need prompt rechecking, especially considering sample handling, kidney function and medicines?';
     if (record.marker === 'egfr') return 'Should we also review urine ACR, past kidney tests and the equation or method used to report this result?';
     if (record.marker === 'uacr') return 'Should an unexpected urine ACR be confirmed using a first-morning sample and reviewed alongside eGFR and earlier tests?';
+    if (record.marker === 'uric_acid') return 'Do I have any joint symptoms, gout history or kidney findings that change how this uric acid value should be interpreted?';
+    if (record.marker === 'ferritin') return 'Should this ferritin result be interpreted alongside transferrin saturation (TSAT), CBC, markers of inflammation and liver tests?';
+    if (record.marker === 'tsat') return 'Was this sample fasting, and how does TSAT compare with my ferritin, CBC and family history?';
+    if (record.marker === 'ttg_iga') return 'Was total IgA measured alongside tTG-IgA, and does my recent gluten intake affect whether confirmatory testing is needed?';
+    if (record.marker === 'apob') return 'How does this ApoB result fit with my LDL-C, non-HDL-C, triglycerides and overall cardiovascular risk?';
+    if (record.marker === 'lpa') return 'Which assay unit was used (nmol/L or mg/dL), and how does Lp(a) fit into my long-term cardiovascular risk discussion?';
+    if (record.marker === 'alt' || record.marker === 'ast') return 'Should these liver enzymes be repeated or reviewed with medications, alcohol use, metabolic risk factors or a fibrosis screening score such as FIB-4?';
+    if (record.marker === 'tsh') return 'Do my symptoms, medications (including biotin), age or pregnancy status call for checking free T4 or repeating TSH?';
+    if (record.marker === 'b12') return 'Could my diet, medications or absorption affect vitamin B12, and are symptoms or follow-up markers (such as MMA or homocysteine) relevant?';
+    if (record.marker === 'folate') return 'How should this folate result be reviewed together with my vitamin B12 level, complete blood count and any medications?';
+    if (record.marker === 'iron') return 'Should we review ferritin, transferrin saturation (TSAT) and a CBC together rather than interpreting serum iron alone?';
     return 'What does this exact test measure, and what further clinical information is needed to interpret the reported flag?';
   }
   function generalFoodExamples(record) {
@@ -351,6 +483,13 @@
       }
       if (r.marker === 'egfr') {
         paragraph(box, 'Ancestry and kidney testing: KDIGO recommends an eGFR calculation without a race factor. This tool does not calculate eGFR from ancestry.', 'lab-ancestry');
+      }
+      if (r.marker === 'ferritin' || r.marker === 'tsat') {
+        paragraph(box, 'Ancestry and iron testing: hereditary hemochromatosis risk varies across populations, but ancestry is not an HFE genotype. Do not change iron intake or take iron supplements based on ancestry or a single lab value alone.', 'lab-ancestry');
+        if (r.flag === 'high') appendSource(box, 'niddkIron');
+      }
+      if (r.marker === 'lpa') {
+        paragraph(box, 'Ancestry and Lp(a): population-level Lp(a) distributions differ across ancestry groups, including higher median levels reported in some South Asian cohorts, but ancestry alone cannot predict an individual value or replace a measured result.', 'lab-ancestry');
       }
       if (r.marker === 'glucose' && r.fasting !== 'yes') {
         paragraph(box, 'Fasting status was not confirmed; this is not interpreted as a fasting laboratory result.');
