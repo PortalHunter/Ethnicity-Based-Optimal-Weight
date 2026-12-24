@@ -90,7 +90,7 @@ test('summary shows frame, cut-off, limits and mixed-ancestry basis; ranges unch
     assert.equal(await value(), 'Experimental model cutoff: 153 lb (69.0 kg)');
     assert.equal(await txt('#bufRange'), 'at most 153 lb (69.0 kg) (BMI 21.9)', 'detailed section unchanged');
     assert.match(await txt('#basisModelCutoff'), /Experimental model cutoff: 153 lb \(69\.0 kg\) is the weight at BMI 21\.9 .*experimental diabetes buffer model\. It has not been validated as a personal weight target\./);
-    assert.match(await txt('#basisCutoff'), /diabetes cap BMI 21\.9 applied/);
+    assert.match(await txt('#basisCutoff'), /Experimental BMI 21\.9 cap applied/);
     assert.match(await txt('#basisLimit'), /Diabetes cap: the whole range was above BMI 21\.9, so the result is a ceiling at that cap/);
 
     // Diabetes with a standard-cut-off background: no cap, so none is reported.
