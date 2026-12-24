@@ -119,13 +119,15 @@ test('Globe connections have unique identifiers, public citations and valid endp
     used.add(right);
     if (nodes[left].position && nodes[right].position) mappable++;
   }
-  assert.equal(mappable, 370);
-  assert.equal(edges.length - mappable, 384);
+  assert.ok(mappable / edges.length >= 0.85, `Expected >=85% mappable edges, got ${mappable}/${edges.length}`);
+  assert.equal(mappable, 652);
+  assert.equal(edges.length - mappable, 102);
   assert.ok(Object.keys(nodes).every((key) => used.has(key) || nodes[key].precision));
   const position = ([lon, lat]) => {
     assert.ok(Number.isFinite(lon) && Math.abs(lon) <= 180);
     assert.ok(Number.isFinite(lat) && Math.abs(lat) <= 90);
   };
+  let verifiedAuthorityNodes = 0;
   for (const [key, node] of Object.entries(nodes)) {
     assert.ok(!node.title.includes('translated_by_reviewer'), key);
     if (node.position) position(node.position);
@@ -137,9 +139,19 @@ test('Globe connections have unique identifiers, public citations and valid endp
       if (['site', 'street'].includes(node.precision)) {
         assert.ok(node.address);
         publicHttps(node.coordinateSource);
-      } else assert.equal(node.coordinateSource, undefined);
+      } else if (node.coordinateSource !== undefined) {
+        publicHttps(node.coordinateSource);
+      }
+      if (key.startsWith('A:') && node.position && node.coordinateSource) {
+        publicHttps(node.coordinateSource);
+        verifiedAuthorityNodes++;
+      }
     }
   }
+  assert.ok(
+    verifiedAuthorityNodes >= 220,
+    `Expected >=220 A:* authority nodes with coordinates + HTTPS coordinateSource, got ${verifiedAuthorityNodes}`
+  );
   dots.forEach(position);
   coasts.forEach((ring) => ring.forEach(position));
 });
@@ -234,7 +246,7 @@ test('Distilled journals.json is valid and /atlas/ contains zero internal agent 
 
   const officeCsv = readFileSync(new URL('../atlas/office-locations.csv', import.meta.url), 'utf8').trim();
   const officeLines = officeCsv.split(/\r?\n/);
-  assert.equal(officeLines.length, 32);
+  assert.equal(officeLines.length, 292);
 
   const forbidden = [
     'Ethni' + 'cy',
@@ -621,7 +633,7 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
       };
     });
     assert.ok(desktopInit.canvasWidth > 200 && desktopInit.canvasHeight > 200);
-    assert.match(desktopInit.globeCount, /370 mappable.*384 list only/);
+    assert.match(desktopInit.globeCount, /652 mappable.*102 list only/);
     assert.equal(desktopInit.legendCount, 7);
     assert.match(desktopInit.snapshotTag, /Pinned snapshot 71c2a92/);
     assert.ok(desktopInit.navLinks.some((l) => l.href === '../index.html'));
