@@ -455,6 +455,7 @@ async function createCdpDriver(chromePath) {
   }
 
   await send('Page.enable');
+  await send('Page.bringToFront');
   await send('Runtime.enable');
   await send('Network.enable');
 
@@ -528,6 +529,12 @@ async function createCdpDriver(chromePath) {
     });
   }
 
+  async function setReducedMotion(enabled) {
+    await send('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: enabled ? 'reduce' : 'no-preference' }],
+    });
+  }
+
   async function pressKey(key, code, keyCode) {
     const params = { type: 'keyDown', key, code, windowsVirtualKeyCode: keyCode };
     if (key.length === 1) {
@@ -554,6 +561,7 @@ async function createCdpDriver(chromePath) {
     goto,
     waitFor,
     setViewport,
+    setReducedMotion,
     pressKey,
     close,
   };
@@ -587,6 +595,9 @@ async function createPuppeteerDriver(puppeteerMod, chromePath) {
     goto: (url) => page.goto(url, { waitUntil: 'load' }),
     waitFor: (fn, arg, timeoutMs = 8000) => page.waitForFunction(fn, { timeout: timeoutMs }, arg),
     setViewport: (width, height) => page.setViewport({ width, height, isMobile: width <= 600 }),
+    setReducedMotion: (enabled) => page.emulateMediaFeatures([
+      { name: 'prefers-reduced-motion', value: enabled ? 'reduce' : 'no-preference' },
+    ]),
     pressKey: (key) => page.keyboard.press(key),
     close: () => browser.close(),
   };
@@ -640,6 +651,78 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     assert.ok(desktopInit.navLinks.some((l) => l.href === '../bridge/'));
     assert.ok(desktopInit.navLinks.some((l) => l.href === 'index.html' && l.current === 'page'));
     assert.ok(desktopInit.navLinks.some((l) => l.href === '../research-preview.html'));
+
+    // Revolving globe: auto-rotation, Play/Pause toggle, rAF cadence & auto-pause on focus/interaction
+    const playBtnInit = await driver.evaluate(() => {
+      const btn = document.getElementById('globe-play-toggle');
+      return {
+        exists: Boolean(btn),
+        ariaPressed: btn?.getAttribute('aria-pressed'),
+        text: btn?.textContent?.trim(),
+        state: globalThis.AtlasGlobeState?.(),
+      };
+    });
+    assert.equal(playBtnInit.exists, true, 'Missing #globe-play-toggle button');
+    assert.equal(playBtnInit.ariaPressed, 'true', 'Globe should start playing without reduced motion');
+    assert.equal(playBtnInit.state.playing, true);
+    assert.equal(playBtnInit.state.reducedMotion, false);
+
+    // Measure continuous rAF cadence and longitude advancement over ~800ms
+    const rotStart = await driver.evaluate(() => ({ ...globalThis.AtlasGlobeState(), t: performance.now() }));
+    await new Promise((r) => setTimeout(r, 800));
+    const rotEnd = await driver.evaluate(() => ({ ...globalThis.AtlasGlobeState(), t: performance.now() }));
+    const dtSec = Math.max(0.001, (rotEnd.t - rotStart.t) / 1000);
+    const frameDelta = rotEnd.rafTicks - rotStart.rafTicks;
+    const measuredFps = frameDelta / dtSec;
+    const lonDelta = Math.abs(rotEnd.lon - rotStart.lon);
+    assert.ok(frameDelta >= 5, `Expected continuous rAF ticks while playing, got ${frameDelta} frames in ${dtSec.toFixed(2)}s`);
+    assert.ok(lonDelta > 0.25, `Expected auto-rotation longitude to advance, got delta=${lonDelta.toFixed(4)}`);
+    console.log(`[atlas-preview] Auto-rotation check: ${frameDelta} frames / ${dtSec.toFixed(2)}s (~${measuredFps.toFixed(1)} fps), lon Δ=${lonDelta.toFixed(2)}°`);
+
+    // Pause button stops rotation and updates aria-pressed
+    await driver.evaluate(() => document.getElementById('globe-play-toggle').click());
+    await driver.waitFor(() => document.getElementById('globe-play-toggle').getAttribute('aria-pressed') === 'false');
+    const pausedStart = await driver.evaluate(() => globalThis.AtlasGlobeState());
+    await new Promise((r) => setTimeout(r, 300));
+    const pausedEnd = await driver.evaluate(() => globalThis.AtlasGlobeState());
+    assert.equal(pausedEnd.playing, false);
+    assert.ok(Math.abs(pausedEnd.lon - pausedStart.lon) < 0.01, `Paused globe should not rotate, got delta=${pausedEnd.lon - pausedStart.lon}`);
+
+    // Resume via Play button, then verify canvas focus auto-pauses immediately
+    await driver.evaluate(() => document.getElementById('globe-play-toggle').click());
+    await driver.waitFor(() => document.getElementById('globe-play-toggle').getAttribute('aria-pressed') === 'true');
+    await driver.evaluate(() => {
+      const c = document.getElementById('globe-canvas');
+      c.focus();
+      if (document.activeElement === c && document.getElementById('globe-play-toggle').getAttribute('aria-pressed') === 'true') {
+        c.dispatchEvent(new FocusEvent('focus'));
+      }
+    });
+    await driver.waitFor(() => document.getElementById('globe-play-toggle').getAttribute('aria-pressed') === 'false');
+    assert.equal(await driver.evaluate(() => globalThis.AtlasGlobeState().playing), false);
+
+    // Resume via Play button, then verify pointer drag auto-pauses immediately
+    await driver.evaluate(() => document.getElementById('globe-play-toggle').click());
+    await driver.waitFor(() => document.getElementById('globe-play-toggle').getAttribute('aria-pressed') === 'true');
+    await driver.evaluate(() => {
+      const c = document.getElementById('globe-canvas');
+      const r = c.getBoundingClientRect();
+      const x = r.left + r.width / 2;
+      const y = r.top + r.height / 2;
+      c.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 1, button: 0, clientX: x, clientY: y, bubbles: true }));
+      c.dispatchEvent(new PointerEvent('pointermove', { pointerId: 1, button: 0, clientX: x + 28, clientY: y + 6, bubbles: true }));
+      c.dispatchEvent(new PointerEvent('pointerup', { pointerId: 1, button: 0, clientX: x + 28, clientY: y + 6, bubbles: true }));
+    });
+    await driver.waitFor(() => document.getElementById('globe-play-toggle').getAttribute('aria-pressed') === 'false');
+    assert.equal(await driver.evaluate(() => globalThis.AtlasGlobeState().playing), false);
+
+    // Verify guideline-lineage arcs load from local ../data/atlas-lineage.json
+    await driver.waitFor(() => /13 reviewed provenance records/.test(document.getElementById('lineage-status').textContent));
+    const lineageArcCount = await driver.evaluate(() => globalThis.AtlasGlobeState().lineageArcCount);
+    assert.ok(lineageArcCount >= 3, `Expected >=3 curved guideline-lineage arcs, got ${lineageArcCount}`);
+
+    // Reset focus off canvas for remaining checks
+    await driver.evaluate(() => document.getElementById('globe-canvas').blur());
 
     await driver.evaluate(() => {
       document.querySelector('#connection-list button').click();
@@ -866,6 +949,23 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     );
     assert.ok(mobileSnap.canvasWidth > 200);
     assert.ok(mobileSnap.rows > 0);
+
+    // Reduced-motion static fallback verification
+    await driver.setReducedMotion(true);
+    await driver.setViewport(1280, 850);
+    await driver.goto(`${origin}${BASE_PREFIX}/atlas/`);
+    await driver.waitFor(() => document.getElementById('area-total')?.textContent === '248');
+    const rmStart = await driver.evaluate(() => ({
+      ariaPressed: document.getElementById('globe-play-toggle')?.getAttribute('aria-pressed'),
+      state: globalThis.AtlasGlobeState?.(),
+    }));
+    assert.equal(rmStart.ariaPressed, 'false', 'Reduced motion must start paused');
+    assert.equal(rmStart.state.reducedMotion, true);
+    assert.equal(rmStart.state.playing, false);
+    await new Promise((r) => setTimeout(r, 300));
+    const rmEnd = await driver.evaluate(() => globalThis.AtlasGlobeState());
+    assert.equal(rmEnd.lon, rmStart.state.lon, 'Reduced motion must not auto-rotate');
+    assert.ok(rmEnd.rafTicks - rmStart.state.rafTicks <= 2, 'Reduced motion must not run continuous rAF loop');
 
     // Strictly zero errors and zero external runtime network fetches
     assert.deepEqual(driver.pageErrors, [], `Page errors: ${driver.pageErrors.join('; ')}`);
