@@ -218,9 +218,20 @@ test('real-browser hostile editing: stale results, unit controls, mobile overflo
         get('waistClear').click();
         if(get('waist').value!==''||!visible()) errors.push('Clear waist did not recover result');
         return {errors,viewportWidth:document.documentElement.clientWidth,
-          scrollWidth:document.documentElement.scrollWidth,hasFatal:!!document.querySelector('.fatal:not([hidden])'),
-          imageLoaded:get('wristGuideImage').complete&&get('wristGuideImage').naturalWidth>0};
+          scrollWidth:document.documentElement.scrollWidth,hasFatal:!!document.querySelector('.fatal:not([hidden])')};
       });
+      await page.$eval('#wristGuideImage', async (img) => {
+        img.scrollIntoView({ behavior: 'instant', block: 'center' });
+        if (!img.complete) {
+          await new Promise((resolve) => {
+            const done = () => resolve();
+            img.addEventListener('load', done, { once: true });
+            img.addEventListener('error', done, { once: true });
+            setTimeout(done, 5000);
+          });
+        }
+      });
+      summary.imageLoaded = await page.$eval('#wristGuideImage', (img) => img.complete && img.naturalWidth > 0);
       assert.deepEqual(summary.errors,[],'Hostile field-edit cases at width '+viewport.width);
       assert.ok(summary.scrollWidth<=summary.viewportWidth+2,'Horizontal overflow at '+viewport.width+': '+JSON.stringify(summary));
       assert.equal(summary.hasFatal,false,'Fatal error at '+viewport.width);

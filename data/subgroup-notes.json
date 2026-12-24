@@ -1,0 +1,1143 @@
+{
+  "schema_version": "1.0.0",
+  "display_only": true,
+  "affects_calculations": false,
+  "note": "Display-only subgroup epidemiology, guideline-context, and explicit evidence-gap notes for all 62 calculator subgroups. Never modifies BMI or weight calculations.",
+  "counts": {
+    "total": 62,
+    "cited_context": 43,
+    "evidence_gap": 19
+  },
+  "subgroups": {
+    "eu_scandi": {
+      "key": "eu_scandi",
+      "label": "Scandinavian (Norwegian, Swedish, Danish)",
+      "parent": "european",
+      "region": "europe",
+      "region_label": "Europe",
+      "basis_status": "cited_context",
+      "category": "Inherited-condition evidence",
+      "summary": "Northern European HFE variants are relevant to investigating iron overload when family history, symptoms or blood tests suggest it. Heritage alone is not a diagnosis.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "GeneReviews: HFE-Related Hemochromatosis, northern European ancestry.",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK1440/"
+        }
+      ]
+    },
+    "eu_finn": {
+      "key": "eu_finn",
+      "label": "Finnish",
+      "parent": "european",
+      "region": "europe",
+      "region_label": "Europe",
+      "basis_status": "cited_context",
+      "category": "Founder-population evidence",
+      "summary": "Finnish disease heritage includes rare founder-enriched conditions. The relevant screening question depends on personal or family history, not a different ideal weight.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "The Finnish genetic heritage in 2022: founder variants and inherited disease.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9637267/"
+        }
+      ]
+    },
+    "eu_brit": {
+      "key": "eu_brit",
+      "label": "British / Irish",
+      "parent": "european",
+      "region": "europe",
+      "region_label": "Europe",
+      "basis_status": "cited_context",
+      "category": "Inherited-condition evidence",
+      "summary": "HFE-associated iron overload is more common in some northern European populations. Iron studies and family history are more informative than ancestry alone.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "GeneReviews: HFE-Related Hemochromatosis, northern European ancestry.",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK1440/"
+        }
+      ]
+    },
+    "eu_west": {
+      "key": "eu_west",
+      "label": "Western / Central European",
+      "parent": "european",
+      "region": "europe",
+      "region_label": "Europe",
+      "basis_status": "cited_context",
+      "category": "Epidemiology / guideline context",
+      "summary": "In EPIC-InterAct (340,234 adults across 8 European countries), combined high BMI and elevated waist circumference strongly predicted incident type 2 diabetes, while SCORE2 showed 10-year CVD risk varies substantially by European country of residence rather than ancestry alone.",
+      "gap_note": "No separately validated Western/Central European BMI or waist threshold exists; standard WHO/ADA cutoffs and country-level clinical risk scores apply.",
+      "sources": [
+        {
+          "title": "EPIC-InterAct Consortium. BMI, waist circumference and incident type 2 diabetes. Diabetologia 2012 (PMID 22679397).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22679397/"
+        },
+        {
+          "title": "SCORE2 working group and ESC Cardiovascular risk collaboration. Eur Heart J 2021 (DOI 10.1093/eurheartj/ehab309).",
+          "url": "https://doi.org/10.1093/eurheartj/ehab309"
+        }
+      ]
+    },
+    "eu_east": {
+      "key": "eu_east",
+      "label": "Eastern European / Baltic",
+      "parent": "european",
+      "region": "europe",
+      "region_label": "Europe",
+      "basis_status": "cited_context",
+      "category": "Epidemiology / guideline context",
+      "summary": "SCORE2 (ESC) documents higher calibrated 10-year cardiovascular risk regions across parts of Eastern Europe and the Baltics compared with low-risk Western European countries under identical risk-factor values, reflecting geographic incidence and environmental context rather than an inherited metabolic threshold.",
+      "gap_note": "No separately validated Eastern European or Baltic BMI/WHtR cutoff exists; standard WHO/ADA cutoffs and local clinical risk calculators apply.",
+      "sources": [
+        {
+          "title": "SCORE2 working group and ESC Cardiovascular risk collaboration. Eur Heart J 2021 (DOI 10.1093/eurheartj/ehab309).",
+          "url": "https://doi.org/10.1093/eurheartj/ehab309"
+        },
+        {
+          "title": "WHO. Obesity and overweight — fact sheet (adult BMI classification).",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight"
+        }
+      ]
+    },
+    "eu_medit": {
+      "key": "eu_medit",
+      "label": "Southern European / Mediterranean",
+      "parent": "european",
+      "region": "europe",
+      "region_label": "Europe",
+      "basis_status": "cited_context",
+      "category": "Inherited-condition evidence",
+      "summary": "Thalassemia is documented in Mediterranean populations and many other regions. Unexplained anemia warrants clinician-led evaluation, not automatic iron supplementation.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "CDC: Thalassemia inheritance, screening and population distribution.",
+          "url": "https://www.cdc.gov/thalassemia/about/"
+        },
+        {
+          "title": "ACOG. Universal Hemoglobinopathy Testing, 2022; ancestry is a poor genetic proxy.",
+          "url": "https://www.acog.org/clinical/clinical-guidance/practice-advisory/articles/2022/08/hemoglobinopathies-in-pregnancy"
+        }
+      ]
+    },
+    "eu_balkan": {
+      "key": "eu_balkan",
+      "label": "Balkan / Southeastern European",
+      "parent": "european",
+      "region": "europe",
+      "region_label": "Europe",
+      "basis_status": "cited_context",
+      "category": "Population evidence",
+      "summary": "Inherited hemoglobin disorders occur in some Mediterranean and neighboring populations; appropriate screening should be based on medical context.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "CDC: Thalassemia inheritance, screening and population distribution.",
+          "url": "https://www.cdc.gov/thalassemia/about/"
+        },
+        {
+          "title": "ACOG. Universal Hemoglobinopathy Testing, 2022; ancestry is a poor genetic proxy.",
+          "url": "https://www.acog.org/clinical/clinical-guidance/practice-advisory/articles/2022/08/hemoglobinopathies-in-pregnancy"
+        }
+      ]
+    },
+    "af_west": {
+      "key": "af_west",
+      "label": "West African",
+      "parent": "african",
+      "region": "africa",
+      "region_label": "Sub-Saharan Africa / African diaspora",
+      "basis_status": "cited_context",
+      "category": "Genetic association",
+      "summary": "APOL1 kidney-risk variants occur in some West African populations. Individual risk cannot be determined without clinical and, when appropriate, genetic information.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "National Kidney Foundation: APOL1-Mediated Kidney Disease.",
+          "url": "https://www.kidney.org/kidney-topics/apol1-mediated-kidney-disease-amkd"
+        }
+      ]
+    },
+    "af_central": {
+      "key": "af_central",
+      "label": "Central African",
+      "parent": "african",
+      "region": "africa",
+      "region_label": "Sub-Saharan Africa / African diaspora",
+      "basis_status": "cited_context",
+      "category": "Genetic association",
+      "summary": "APOL1-associated kidney risk is documented in some Central African ancestry populations; personal kidney measures and family history are more useful for care.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "National Kidney Foundation: APOL1-Mediated Kidney Disease.",
+          "url": "https://www.kidney.org/kidney-topics/apol1-mediated-kidney-disease-amkd"
+        }
+      ]
+    },
+    "af_east": {
+      "key": "af_east",
+      "label": "East African / Horn of Africa",
+      "parent": "african",
+      "region": "africa",
+      "region_label": "Sub-Saharan Africa / African diaspora",
+      "basis_status": "evidence_gap",
+      "category": "Evidence gap",
+      "summary": "Broad UK NICE NG246 guidance applies lower adult BMI screening thresholds (23/27.5) to Black African groups, while US ADA 2026 standards retain standard cutoffs (25/30). No validated East African or Horn-of-Africa-specific BMI or WHtR threshold is established.",
+      "gap_note": "Evidence gap: regional cohorts across East Africa and the Horn of Africa vary widely by urbanization and nutrition transition; subgroup-specific clinical thresholds are absent.",
+      "sources": [
+        {
+          "title": "NICE guideline NG246. Overweight and obesity management: identifying and assessing overweight, obesity and central adiposity (recs 1.9.10-1.9.15, 2022 wording).",
+          "url": "https://www.nice.org.uk/guidance/ng246/chapter/identifying-and-assessing-overweight-obesity-and-central-adiposity"
+        },
+        {
+          "title": "American Diabetes Association. 8. Obesity and Weight Management for the Prevention and Treatment of Diabetes: Standards of Care in Diabetes-2026. Diabetes Care.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690172/"
+        }
+      ]
+    },
+    "af_south": {
+      "key": "af_south",
+      "label": "Southern African",
+      "parent": "african",
+      "region": "africa",
+      "region_label": "Sub-Saharan Africa / African diaspora",
+      "basis_status": "evidence_gap",
+      "category": "Evidence gap",
+      "summary": "Broad UK NICE NG246 guidance applies lower adult BMI screening thresholds (23/27.5) to Black African groups, while US ADA 2026 standards retain standard cutoffs (25/30). No validated Southern African subgroup-specific BMI or WHtR threshold is established.",
+      "gap_note": "Evidence gap: cardiometabolic risk in Southern Africa is shaped by urbanization, HIV/antiretroviral exposure, and socioeconomic context; subgroup-specific optimal BMI cutoffs are absent.",
+      "sources": [
+        {
+          "title": "NICE guideline NG246. Overweight and obesity management: identifying and assessing overweight, obesity and central adiposity (recs 1.9.10-1.9.15, 2022 wording).",
+          "url": "https://www.nice.org.uk/guidance/ng246/chapter/identifying-and-assessing-overweight-obesity-and-central-adiposity"
+        },
+        {
+          "title": "American Diabetes Association. 8. Obesity and Weight Management for the Prevention and Treatment of Diabetes: Standards of Care in Diabetes-2026. Diabetes Care.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690172/"
+        }
+      ]
+    },
+    "af_american": {
+      "key": "af_american",
+      "label": "African American",
+      "parent": "african",
+      "region": "africa",
+      "region_label": "Sub-Saharan Africa / African diaspora",
+      "basis_status": "cited_context",
+      "category": "Population epidemiology",
+      "summary": "Blood pressure, kidney disease and diabetes deserve assessment using personal measurements and family history; broad population averages are not diagnoses.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "Koyama et al. Cardiometabolic diseases among racial and ethnic subgroups. CDC MMWR 2024.",
+          "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7303a1.htm"
+        },
+        {
+          "title": "National Kidney Foundation: APOL1-Mediated Kidney Disease.",
+          "url": "https://www.kidney.org/kidney-topics/apol1-mediated-kidney-disease-amkd"
+        }
+      ]
+    },
+    "af_caribbean": {
+      "key": "af_caribbean",
+      "label": "Afro-Caribbean",
+      "parent": "african",
+      "region": "africa",
+      "region_label": "Sub-Saharan Africa / African diaspora",
+      "basis_status": "cited_context",
+      "category": "Population epidemiology",
+      "summary": "An English study identified different diabetes-risk-equivalent BMI values for Black Caribbean and Black African samples; these are not approved weight targets.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "Caleyachetty R, et al. Ethnicity-specific BMI cutoffs for obesity based on type 2 diabetes risk in England: a population-based cohort study. Lancet Diabetes Endocrinol. 2021;9(7):419-426.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33989535/"
+        }
+      ]
+    },
+    "ea_china": {
+      "key": "ea_china",
+      "label": "Chinese",
+      "parent": "east_asian",
+      "region": "eastasia",
+      "region_label": "East Asia",
+      "basis_status": "cited_context",
+      "category": "Population epidemiology",
+      "summary": "Diabetes risk can appear at lower BMI in Chinese ancestry populations; the existing Asian BMI action points remain unchanged here.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "Caleyachetty R, et al. Ethnicity-specific BMI cutoffs for obesity based on type 2 diabetes risk in England: a population-based cohort study. Lancet Diabetes Endocrinol. 2021;9(7):419-426.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33989535/"
+        },
+        {
+          "title": "NICE guideline NG246. Overweight and obesity management: identifying and assessing overweight, obesity and central adiposity (recs 1.9.10-1.9.15, 2022 wording).",
+          "url": "https://www.nice.org.uk/guidance/ng246/chapter/identifying-and-assessing-overweight-obesity-and-central-adiposity"
+        }
+      ]
+    },
+    "ea_japan": {
+      "key": "ea_japan",
+      "label": "Japanese",
+      "parent": "east_asian",
+      "region": "eastasia",
+      "region_label": "East Asia",
+      "basis_status": "cited_context",
+      "category": "Population epidemiology",
+      "summary": "Diabetes prevalence varies across US East Asian subgroups. Ancestry alone cannot guide a different weight formula or rule out screening.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "Koyama et al. Cardiometabolic diseases among racial and ethnic subgroups. CDC MMWR 2024.",
+          "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7303a1.htm"
+        }
+      ]
+    },
+    "ea_korea": {
+      "key": "ea_korea",
+      "label": "Korean",
+      "parent": "east_asian",
+      "region": "eastasia",
+      "region_label": "East Asia",
+      "basis_status": "cited_context",
+      "category": "Population epidemiology",
+      "summary": "US population studies report differences in cardiometabolic prevalence across East Asian subgroups; clinical measurements should guide individual care.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "Koyama et al. Cardiometabolic diseases among racial and ethnic subgroups. CDC MMWR 2024.",
+          "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7303a1.htm"
+        }
+      ]
+    },
+    "ea_other": {
+      "key": "ea_other",
+      "label": "Other East Asian (including Mongolian / Tibetan)",
+      "parent": "east_asian",
+      "region": "eastasia",
+      "region_label": "East Asia",
+      "basis_status": "evidence_gap",
+      "category": "Evidence gap",
+      "summary": "WHO 2004 proposed public-health action points at BMI 23 and 27.5 across Asian populations while emphasizing that no single common cutoff fits every Asian subgroup. Peer-reviewed thresholds specific to Mongolian, Tibetan, or other East Asian populations are absent.",
+      "gap_note": "Evidence gap: altitude, body-composition diversity, and limited cohort representation mean no separately validated BMI or WHtR threshold exists for this subgroup.",
+      "sources": [
+        {
+          "title": "WHO Expert Consultation. Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies. Lancet. 2004;363(9403):157-163.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14726171/"
+        }
+      ]
+    },
+    "sa_india": {
+      "key": "sa_india",
+      "label": "Indian",
+      "parent": "south_asian",
+      "region": "southasia",
+      "region_label": "South Asia",
+      "basis_status": "cited_context",
+      "category": "Population epidemiology",
+      "summary": "South Asian diabetes risk is often observed at BMI below international action points. Individual glucose and clinical findings matter more than an estimated subgroup risk.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "Caleyachetty R, et al. Ethnicity-specific BMI cutoffs for obesity based on type 2 diabetes risk in England: a population-based cohort study. Lancet Diabetes Endocrinol. 2021;9(7):419-426.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33989535/"
+        },
+        {
+          "title": "NICE guideline NG246. Overweight and obesity management: identifying and assessing overweight, obesity and central adiposity (recs 1.9.10-1.9.15, 2022 wording).",
+          "url": "https://www.nice.org.uk/guidance/ng246/chapter/identifying-and-assessing-overweight-obesity-and-central-adiposity"
+        }
+      ]
+    },
+    "sa_pakistan": {
+      "key": "sa_pakistan",
+      "label": "Pakistani",
+      "parent": "south_asian",
+      "region": "southasia",
+      "region_label": "South Asia",
+      "basis_status": "cited_context",
+      "category": "Population epidemiology",
+      "summary": "English diabetes cohorts document risk at lower BMI among Pakistani and other South Asian adults. No new subgroup-specific weight threshold is assumed.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "Caleyachetty R, et al. Ethnicity-specific BMI cutoffs for obesity based on type 2 diabetes risk in England: a population-based cohort study. Lancet Diabetes Endocrinol. 2021;9(7):419-426.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33989535/"
+        }
+      ]
+    },
+    "sa_bangladesh": {
+      "key": "sa_bangladesh",
+      "label": "Bangladeshi",
+      "parent": "south_asian",
+      "region": "southasia",
+      "region_label": "South Asia",
+      "basis_status": "cited_context",
+      "category": "Population epidemiology",
+      "summary": "An English cohort observed particularly low diabetes-risk-equivalent BMI among Bangladeshi adults. This is not a validated ideal weight or screening cutoff.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "Caleyachetty R, et al. Ethnicity-specific BMI cutoffs for obesity based on type 2 diabetes risk in England: a population-based cohort study. Lancet Diabetes Endocrinol. 2021;9(7):419-426.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33989535/"
+        }
+      ]
+    },
+    "sa_srilanka": {
+      "key": "sa_srilanka",
+      "label": "Sri Lankan / Tamil",
+      "parent": "south_asian",
+      "region": "southasia",
+      "region_label": "South Asia",
+      "basis_status": "cited_context",
+      "category": "Population epidemiology",
+      "summary": "South Asian subgroup differences in diabetes risk have been reported in England. They do not establish a separate ideal-weight formula.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "Caleyachetty R, et al. Ethnicity-specific BMI cutoffs for obesity based on type 2 diabetes risk in England: a population-based cohort study. Lancet Diabetes Endocrinol. 2021;9(7):419-426.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33989535/"
+        }
+      ]
+    },
+    "sa_nepal": {
+      "key": "sa_nepal",
+      "label": "Nepali",
+      "parent": "south_asian",
+      "region": "southasia",
+      "region_label": "South Asia",
+      "basis_status": "cited_context",
+      "category": "Population epidemiology",
+      "summary": "Nepali adults were included in research on ethnic diabetes-risk equivalence; no new BMI threshold is introduced.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "Caleyachetty R, et al. Ethnicity-specific BMI cutoffs for obesity based on type 2 diabetes risk in England: a population-based cohort study. Lancet Diabetes Endocrinol. 2021;9(7):419-426.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33989535/"
+        }
+      ]
+    },
+    "sa_other": {
+      "key": "sa_other",
+      "label": "Other South Asian",
+      "parent": "south_asian",
+      "region": "southasia",
+      "region_label": "South Asia",
+      "basis_status": "cited_context",
+      "category": "Epidemiology / guideline context",
+      "summary": "WHO 2004 expert consultation and England EHR cohort data (Caleyachetty et al., 2021) document elevated type 2 diabetes risk at lower BMI levels across aggregated South Asian populations compared with White European reference groups.",
+      "gap_note": "Evidence gap: aggregated South Asian estimates do not supply separately validated thresholds for smaller or distinct South Asian subgroups not enumerated above.",
+      "sources": [
+        {
+          "title": "Caleyachetty R, et al. Ethnicity-specific BMI cutoffs for obesity based on type 2 diabetes risk in England: a population-based cohort study. Lancet Diabetes Endocrinol. 2021;9(7):419-426.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33989535/"
+        },
+        {
+          "title": "WHO Expert Consultation. Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies. Lancet. 2004;363(9403):157-163.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14726171/"
+        }
+      ]
+    },
+    "sea_philippines": {
+      "key": "sea_philippines",
+      "label": "Filipino",
+      "parent": "se_asian",
+      "region": "southeastasia",
+      "region_label": "Southeast Asia",
+      "basis_status": "cited_context",
+      "category": "Population epidemiology",
+      "summary": "A US CDC survey estimated diagnosed diabetes in 15.2% of Filipino adults versus 6.3% of Vietnamese adults, adjusted for age, sex and year. These are group averages.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "Koyama et al. Cardiometabolic diseases among racial and ethnic subgroups. CDC MMWR 2024.",
+          "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7303a1.htm"
+        }
+      ]
+    },
+    "sea_vietnam": {
+      "key": "sea_vietnam",
+      "label": "Vietnamese",
+      "parent": "se_asian",
+      "region": "southeastasia",
+      "region_label": "Southeast Asia",
+      "basis_status": "cited_context",
+      "category": "Population epidemiology",
+      "summary": "US CDC surveys reported a lower diagnosed-diabetes prevalence for Vietnamese than Filipino adults. This does not eliminate any individual need for diabetes screening.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "Koyama et al. Cardiometabolic diseases among racial and ethnic subgroups. CDC MMWR 2024.",
+          "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7303a1.htm"
+        }
+      ]
+    },
+    "sea_thai": {
+      "key": "sea_thai",
+      "label": "Thai",
+      "parent": "se_asian",
+      "region": "southeastasia",
+      "region_label": "Southeast Asia",
+      "basis_status": "cited_context",
+      "category": "Epidemiology / guideline context",
+      "summary": "A large prospective Thai adult cohort (Papier et al., BMC Public Health 2017) found type 2 diabetes risk rising across the conventional normal BMI range and supported a lower BMI action point around 22 for diabetes-risk screening in Thai adults.",
+      "gap_note": "Cohort action point only: does not establish a personal ideal body weight or replace clinician-guided screening.",
+      "sources": [
+        {
+          "title": "Papier K, D'Este C, Bain C, et al. Body mass index and type 2 diabetes in Thai adults: defining risk thresholds and population impacts. BMC Public Health. 2017;17(1):707.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28915801/"
+        },
+        {
+          "title": "WHO Expert Consultation. Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies. Lancet. 2004;363(9403):157-163.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14726171/"
+        }
+      ]
+    },
+    "sea_cambodia": {
+      "key": "sea_cambodia",
+      "label": "Cambodian",
+      "parent": "se_asian",
+      "region": "southeastasia",
+      "region_label": "Southeast Asia",
+      "basis_status": "evidence_gap",
+      "category": "Evidence gap",
+      "summary": "WHO 2004 describes lower-BMI cardiometabolic action points (23/27.5) for Asian populations generally, but no peer-reviewed BMI or WHtR threshold validated specifically for Cambodian adults is currently established in the repository evidence base.",
+      "gap_note": "Evidence gap: Cambodian-specific prospective cardiometabolic threshold studies are lacking; broad Asian screening context and individual clinical labs take priority.",
+      "sources": [
+        {
+          "title": "WHO Expert Consultation. Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies. Lancet. 2004;363(9403):157-163.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14726171/"
+        }
+      ]
+    },
+    "sea_lao": {
+      "key": "sea_lao",
+      "label": "Lao / Hmong",
+      "parent": "se_asian",
+      "region": "southeastasia",
+      "region_label": "Southeast Asia",
+      "basis_status": "evidence_gap",
+      "category": "Evidence gap",
+      "summary": "WHO 2004 describes lower-BMI cardiometabolic action points (23/27.5) for Asian populations generally, but no peer-reviewed BMI or WHtR threshold validated specifically for Lao or Hmong adults is currently established in the repository evidence base.",
+      "gap_note": "Evidence gap: Lao and Hmong communities are frequently aggregated or absent in large longitudinal cohorts; subgroup-specific clinical thresholds do not exist.",
+      "sources": [
+        {
+          "title": "WHO Expert Consultation. Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies. Lancet. 2004;363(9403):157-163.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14726171/"
+        }
+      ]
+    },
+    "sea_indomalay": {
+      "key": "sea_indomalay",
+      "label": "Indonesian / Malaysian",
+      "parent": "se_asian",
+      "region": "southeastasia",
+      "region_label": "Southeast Asia",
+      "basis_status": "cited_context",
+      "category": "Epidemiology / guideline context",
+      "summary": "Asia Pacific Cohort Studies Collaboration data and WHO 2004 consultation document rising diabetes risk below BMI 25 across Asia-Pacific populations, supporting regional lower-BMI screening action points (23/27.5) rather than a universal cutoff.",
+      "gap_note": "Evidence gap: aggregated Asia-Pacific estimates do not yield separate validated cutoffs for distinct Indonesian and Malaysian ethnic subgroups.",
+      "sources": [
+        {
+          "title": "Asia Pacific Cohort Studies Collaboration. Body mass index and risk of diabetes mellitus in the Asia-Pacific region. Asia Pac J Clin Nutr. 2006;15(2):127-133.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16672195/"
+        },
+        {
+          "title": "WHO Expert Consultation. Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies. Lancet. 2004;363(9403):157-163.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14726171/"
+        }
+      ]
+    },
+    "sea_other": {
+      "key": "sea_other",
+      "label": "Other Southeast Asian",
+      "parent": "se_asian",
+      "region": "southeastasia",
+      "region_label": "Southeast Asia",
+      "basis_status": "evidence_gap",
+      "category": "Evidence gap",
+      "summary": "WHO 2004 identifies public-health action points at BMI 23 and 27.5 for Asian populations broadly, noting substantial heterogeneity among subgroups. No separately validated BMI or WHtR threshold exists for unenumerated Southeast Asian populations.",
+      "gap_note": "Evidence gap: limited subgroup-specific prospective data prevent setting a tailored threshold; rely on direct glycemic/lipid labs and clinician evaluation.",
+      "sources": [
+        {
+          "title": "WHO Expert Consultation. Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies. Lancet. 2004;363(9403):157-163.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14726171/"
+        }
+      ]
+    },
+    "me_gulf": {
+      "key": "me_gulf",
+      "label": "Arabian Peninsula / Gulf Arab",
+      "parent": "middle_eastern",
+      "region": "mena",
+      "region_label": "Middle East / North Africa",
+      "basis_status": "cited_context",
+      "category": "Inherited-condition evidence",
+      "summary": "Familial Mediterranean fever occurs in some Arab families; symptoms and family history, not heritage alone, guide evaluation.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "GeneReviews: Familial Mediterranean Fever, MEFV and population epidemiology.",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK1227/"
+        }
+      ]
+    },
+    "me_levant": {
+      "key": "me_levant",
+      "label": "Levantine Arab",
+      "parent": "middle_eastern",
+      "region": "mena",
+      "region_label": "Middle East / North Africa",
+      "basis_status": "cited_context",
+      "category": "Epidemiology / guideline context",
+      "summary": "UK NICE NG246 applies lower adult BMI screening thresholds (23/27.5) to Middle Eastern backgrounds, and England EHR data (Caleyachetty et al., 2021) reported diabetes-equivalent BMI around 26.6 in aggregated Arab adults, whereas US ADA 2026 retains standard thresholds (25/30).",
+      "gap_note": "Evidence gap: broad Arab/Middle Eastern groupings do not provide separately validated thresholds for Levantine populations specifically.",
+      "sources": [
+        {
+          "title": "NICE guideline NG246. Overweight and obesity management: identifying and assessing overweight, obesity and central adiposity (recs 1.9.10-1.9.15, 2022 wording).",
+          "url": "https://www.nice.org.uk/guidance/ng246/chapter/identifying-and-assessing-overweight-obesity-and-central-adiposity"
+        },
+        {
+          "title": "Caleyachetty R, et al. Ethnicity-specific BMI cutoffs for obesity based on type 2 diabetes risk in England: a population-based cohort study. Lancet Diabetes Endocrinol. 2021;9(7):419-426.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33989535/"
+        }
+      ]
+    },
+    "me_iran": {
+      "key": "me_iran",
+      "label": "Iranian / Persian",
+      "parent": "middle_eastern",
+      "region": "mena",
+      "region_label": "Middle East / North Africa",
+      "basis_status": "evidence_gap",
+      "category": "Evidence gap",
+      "summary": "UK NICE NG246 includes Middle Eastern adults in its lower BMI screening category (23/27.5), while US ADA 2026 uses standard BMI/waist cutoffs (25/30). No separately validated Iranian/Persian-specific BMI or WHtR cutoff is currently verified in the repository.",
+      "gap_note": "Evidence gap: jurisdictional guidelines diverge and Iranian/Persian-specific prospective clinical threshold validation remains an open review item.",
+      "sources": [
+        {
+          "title": "NICE guideline NG246. Overweight and obesity management: identifying and assessing overweight, obesity and central adiposity (recs 1.9.10-1.9.15, 2022 wording).",
+          "url": "https://www.nice.org.uk/guidance/ng246/chapter/identifying-and-assessing-overweight-obesity-and-central-adiposity"
+        },
+        {
+          "title": "American Diabetes Association. 8. Obesity and Weight Management for the Prevention and Treatment of Diabetes: Standards of Care in Diabetes-2026. Diabetes Care.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690172/"
+        }
+      ]
+    },
+    "me_turkey": {
+      "key": "me_turkey",
+      "label": "Turkish / Anatolian",
+      "parent": "middle_eastern",
+      "region": "mena",
+      "region_label": "Middle East / North Africa",
+      "basis_status": "cited_context",
+      "category": "Inherited-condition evidence",
+      "summary": "Familial Mediterranean fever and thalassemia are documented in some Turkish populations. Medical assessment and carrier screening depend on clinical context.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "GeneReviews: Familial Mediterranean Fever, MEFV and population epidemiology.",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK1227/"
+        },
+        {
+          "title": "CDC: Thalassemia inheritance, screening and population distribution.",
+          "url": "https://www.cdc.gov/thalassemia/about/"
+        }
+      ]
+    },
+    "me_armenia": {
+      "key": "me_armenia",
+      "label": "Armenian / Caucasus",
+      "parent": "middle_eastern",
+      "region": "mena",
+      "region_label": "Middle East / North Africa",
+      "basis_status": "cited_context",
+      "category": "Inherited-condition evidence",
+      "summary": "Familial Mediterranean fever has increased prevalence in Armenian families; a confirmed diagnosis depends on symptoms and molecular findings.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "GeneReviews: Familial Mediterranean Fever, MEFV and population epidemiology.",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK1227/"
+        }
+      ]
+    },
+    "me_northafrica": {
+      "key": "me_northafrica",
+      "label": "North African (Maghrebi Arab / Amazigh)",
+      "parent": "middle_eastern",
+      "region": "mena",
+      "region_label": "Middle East / North Africa",
+      "basis_status": "cited_context",
+      "category": "Inherited-condition evidence",
+      "summary": "Hemoglobin disorders and familial Mediterranean fever occur in some North African communities. No different BMI threshold is validated here.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "GeneReviews: Familial Mediterranean Fever, MEFV and population epidemiology.",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK1227/"
+        },
+        {
+          "title": "CDC: Thalassemia inheritance, screening and population distribution.",
+          "url": "https://www.cdc.gov/thalassemia/about/"
+        }
+      ]
+    },
+    "lat_mexico": {
+      "key": "lat_mexico",
+      "label": "Mexican / Mexican American",
+      "parent": "hispanic",
+      "region": "latino",
+      "region_label": "Hispanic / Latino heritage",
+      "basis_status": "cited_context",
+      "category": "Population epidemiology",
+      "summary": "Hispanic and Latino subgroups differ in US cardiometabolic disease prevalence; identity does not reliably identify genetic ancestry or personal risk.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "Koyama et al. Cardiometabolic diseases among racial and ethnic subgroups. CDC MMWR 2024.",
+          "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7303a1.htm"
+        }
+      ]
+    },
+    "lat_puerto": {
+      "key": "lat_puerto",
+      "label": "Puerto Rican",
+      "parent": "hispanic",
+      "region": "latino",
+      "region_label": "Hispanic / Latino heritage",
+      "basis_status": "cited_context",
+      "category": "Population epidemiology",
+      "summary": "US CDC reports found differences in coronary heart disease prevalence among Puerto Rican and Cuban adults. These do not imply an ancestry-specific ideal-weight formula.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "Koyama et al. Cardiometabolic diseases among racial and ethnic subgroups. CDC MMWR 2024.",
+          "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7303a1.htm"
+        }
+      ]
+    },
+    "lat_cuba": {
+      "key": "lat_cuba",
+      "label": "Cuban",
+      "parent": "hispanic",
+      "region": "latino",
+      "region_label": "Hispanic / Latino heritage",
+      "basis_status": "cited_context",
+      "category": "Population epidemiology",
+      "summary": "US CDC reports found differences in coronary heart disease prevalence among Cuban and Puerto Rican adults. These are group statistics, not personal probabilities.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "Koyama et al. Cardiometabolic diseases among racial and ethnic subgroups. CDC MMWR 2024.",
+          "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7303a1.htm"
+        }
+      ]
+    },
+    "lat_dominican": {
+      "key": "lat_dominican",
+      "label": "Dominican",
+      "parent": "hispanic",
+      "region": "latino",
+      "region_label": "Hispanic / Latino heritage",
+      "basis_status": "cited_context",
+      "category": "Epidemiology / guideline context",
+      "summary": "In the US HCHS/SOL multicenter study (16,385 analyzed adults), weighted baseline diabetes prevalence was 18.1% (95% CI 16.21–20.13) among Dominican adults, compared with 16.9% overall across Hispanic/Latino subgroups—illustrating substantial within-group heterogeneity.",
+      "gap_note": "Observational prevalence only: US urban heritage data are confounded by age, duration of residence, and SES and do not establish a subgroup-specific BMI cutoff.",
+      "sources": [
+        {
+          "title": "Schneiderman et al. Prevalence of diabetes among Hispanics/Latinos from diverse backgrounds: HCHS/SOL. Diabetes Care 2014 (DOI 10.2337/dc13-2939).",
+          "url": "https://doi.org/10.2337/dc13-2939"
+        }
+      ]
+    },
+    "lat_central": {
+      "key": "lat_central",
+      "label": "Central American",
+      "parent": "hispanic",
+      "region": "latino",
+      "region_label": "Hispanic / Latino heritage",
+      "basis_status": "cited_context",
+      "category": "Epidemiology / guideline context",
+      "summary": "In the US HCHS/SOL multicenter study, weighted baseline diabetes prevalence was 17.7% (95% CI 15.36–20.22) among Central American adults—reflecting wide heterogeneity within Hispanic/Latino populations.",
+      "gap_note": "Observational prevalence only: no validated Central American-specific BMI or WHtR cutoff exists; standard WHO/ADA cutoffs and individual labs apply.",
+      "sources": [
+        {
+          "title": "Schneiderman et al. Prevalence of diabetes among Hispanics/Latinos from diverse backgrounds: HCHS/SOL. Diabetes Care 2014 (DOI 10.2337/dc13-2939).",
+          "url": "https://doi.org/10.2337/dc13-2939"
+        }
+      ]
+    },
+    "lat_south": {
+      "key": "lat_south",
+      "label": "South American",
+      "parent": "hispanic",
+      "region": "latino",
+      "region_label": "Hispanic / Latino heritage",
+      "basis_status": "cited_context",
+      "category": "Epidemiology / guideline context",
+      "summary": "In US HCHS/SOL data, weighted baseline diabetes prevalence was 10.2% (95% CI 8.36–12.29) among South American adults, while CARMELA (11,550 adults across 7 Latin American cities) showed wide urban variation in obesity (18–27%) and diabetes (4–9%).",
+      "gap_note": "Observational context only: urban samples do not represent all South American nations or establish a subgroup-specific BMI/WHtR threshold.",
+      "sources": [
+        {
+          "title": "Schneiderman et al. Prevalence of diabetes among Hispanics/Latinos from diverse backgrounds: HCHS/SOL. Diabetes Care 2014 (DOI 10.2337/dc13-2939).",
+          "url": "https://doi.org/10.2337/dc13-2939"
+        },
+        {
+          "title": "Schargrodsky et al. CARMELA: assessment of cardiovascular risk in seven Latin American cities. Am J Med 2008 (DOI 10.1016/j.amjmed.2007.08.038).",
+          "url": "https://doi.org/10.1016/j.amjmed.2007.08.038"
+        }
+      ]
+    },
+    "lat_other": {
+      "key": "lat_other",
+      "label": "Other Hispanic / Latino",
+      "parent": "hispanic",
+      "region": "latino",
+      "region_label": "Hispanic / Latino heritage",
+      "basis_status": "evidence_gap",
+      "category": "Evidence gap",
+      "summary": "Hispanic/Latino cardiometabolic risk varies markedly across national-origin and geographic groups, as shown in HCHS/SOL and CARMELA. No validated BMI or WHtR threshold exists for unenumerated Hispanic/Latino subgroups.",
+      "gap_note": "Evidence gap: broad pan-ethnic labels mask wide environmental and socioeconomic differences; use individual clinical measurements and ADA/WHO screening guidance.",
+      "sources": [
+        {
+          "title": "Schneiderman et al. HCHS/SOL diabetes prevalence. Diabetes Care 2014 (DOI 10.2337/dc13-2939).",
+          "url": "https://doi.org/10.2337/dc13-2939"
+        }
+      ]
+    },
+    "ind_us": {
+      "key": "ind_us",
+      "label": "American Indian / Native American (US)",
+      "parent": "native_american",
+      "region": "indigenous",
+      "region_label": "Indigenous Americas / Arctic",
+      "basis_status": "evidence_gap",
+      "category": "Evidence gap",
+      "summary": "No separately validated BMI or WHtR cutoff exists for American Indian / Native American (US) populations. Standard WHO/ADA adult screening cutoffs apply alongside family history, metabolic labs, and community-informed clinical care.",
+      "gap_note": "Evidence gap: Tribal Nations represent diverse histories, environments, and genetics; generalized ancestry thresholds are neither validated nor appropriate.",
+      "sources": [
+        {
+          "title": "WHO. Obesity and overweight - fact sheet (adult BMI classification).",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight"
+        },
+        {
+          "title": "American Diabetes Association. 8. Obesity and Weight Management for the Prevention and Treatment of Diabetes: Standards of Care in Diabetes-2026. Diabetes Care.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690172/"
+        }
+      ]
+    },
+    "ind_firstnations": {
+      "key": "ind_firstnations",
+      "label": "First Nations (Canada)",
+      "parent": "native_american",
+      "region": "indigenous",
+      "region_label": "Indigenous Americas / Arctic",
+      "basis_status": "evidence_gap",
+      "category": "Evidence gap",
+      "summary": "No separately validated BMI or WHtR threshold exists for First Nations populations in Canada. Standard adult screening categories should be interpreted with clinical measurements and local healthcare guidance.",
+      "gap_note": "Evidence gap: peer-reviewed prospective BMI/WHtR threshold validation specific to First Nations communities is absent in the repository evidence base.",
+      "sources": [
+        {
+          "title": "WHO. Obesity and overweight - fact sheet (adult BMI classification).",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight"
+        }
+      ]
+    },
+    "ind_greenland": {
+      "key": "ind_greenland",
+      "label": "Greenlandic Inuit",
+      "parent": "native_american",
+      "region": "indigenous",
+      "region_label": "Indigenous Americas / Arctic",
+      "basis_status": "cited_context",
+      "category": "Genotype-specific evidence",
+      "summary": "A TBC1D4 variant was linked to greater type 2 diabetes risk in Greenlandic people carrying two copies. This does not establish your genotype or a different BMI cutoff.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "Moltke et al. Greenlandic TBC1D4 variant and diabetes risk. Nature 2014.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25043022/"
+        }
+      ]
+    },
+    "ind_caninuit": {
+      "key": "ind_caninuit",
+      "label": "Canadian Inuit",
+      "parent": "native_american",
+      "region": "indigenous",
+      "region_label": "Indigenous Americas / Arctic",
+      "basis_status": "cited_context",
+      "category": "Genotype-specific evidence",
+      "summary": "A CPT1A Arctic variant can affect fasting tolerance in some infants with certain genotypes. This is primarily a newborn/pediatric issue, not an adult diet recommendation.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "GeneReviews: CPT1A deficiency, Arctic variant, infant fasting tolerance.",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK1527/"
+        }
+      ]
+    },
+    "ind_inupiat": {
+      "key": "ind_inupiat",
+      "label": "Iñupiat / Yup'ik (Alaska)",
+      "parent": "native_american",
+      "region": "indigenous",
+      "region_label": "Indigenous Americas / Arctic",
+      "basis_status": "cited_context",
+      "category": "Genotype-specific evidence",
+      "summary": "Some Alaska Native infant populations have elevated frequency of a CPT1A Arctic variant relevant to newborn screening. Ancestry alone cannot establish the genotype.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "GeneReviews: CPT1A deficiency, Arctic variant, infant fasting tolerance.",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK1527/"
+        }
+      ]
+    },
+    "ind_alaska": {
+      "key": "ind_alaska",
+      "label": "Other Alaska Native peoples",
+      "parent": "native_american",
+      "region": "indigenous",
+      "region_label": "Indigenous Americas / Arctic",
+      "basis_status": "evidence_gap",
+      "category": "Evidence gap",
+      "summary": "Distinct from Arctic Inuit-specific variant studies (CPT1A/TBC1D4), no separately validated BMI or WHtR threshold exists for other Alaska Native peoples.",
+      "gap_note": "Evidence gap: Alaska Native populations are diverse; subgroup-specific anthropometric cutoffs are not established.",
+      "sources": [
+        {
+          "title": "WHO. Obesity and overweight - fact sheet (adult BMI classification).",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight"
+        }
+      ]
+    },
+    "ind_meso": {
+      "key": "ind_meso",
+      "label": "Mesoamerican Indigenous",
+      "parent": "native_american",
+      "region": "indigenous",
+      "region_label": "Indigenous Americas / Arctic",
+      "basis_status": "evidence_gap",
+      "category": "Evidence gap",
+      "summary": "Large-scale Mexican cohort analyses (Mexico City Prospective Study) highlight strong relationships between central adiposity, socioeconomic factors, and diabetes, but do not define a validated BMI or WHtR cutoff for Mesoamerican Indigenous populations.",
+      "gap_note": "Evidence gap: observational associations cannot separate environmental/SES factors from inherited risk or establish an Indigenous-specific threshold.",
+      "sources": [
+        {
+          "title": "Alegre-Díaz et al. General and central adiposity and mortality in Mexico City. Lancet Diabetes Endocrinol 2019 (PMID 31404923).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31404923/"
+        }
+      ]
+    },
+    "ind_andean": {
+      "key": "ind_andean",
+      "label": "Andean Indigenous",
+      "parent": "native_american",
+      "region": "indigenous",
+      "region_label": "Indigenous Americas / Arctic",
+      "basis_status": "cited_context",
+      "category": "Epidemiology / guideline context",
+      "summary": "In the Peruvian CRONICAS cohort (n=3,088 across Lima, Tumbes, and Puno), 43.1% of adults with a standard normal BMI (18.5–24.9) had two or more metabolic abnormalities—showing BMI alone may miss cardiometabolic risk.",
+      "gap_note": "Evidence gap: cross-sectional baseline findings highlight BMI limitations across altitude and urbanization gradients but do not validate lower BMI cutoffs.",
+      "sources": [
+        {
+          "title": "Benziger et al. Metabolic abnormalities in normal-weight Peruvian adults: CRONICAS Cohort. PLoS One 2015 (DOI 10.1371/journal.pone.0138968).",
+          "url": "https://doi.org/10.1371/journal.pone.0138968"
+        }
+      ]
+    },
+    "ind_south": {
+      "key": "ind_south",
+      "label": "Other South American Indigenous",
+      "parent": "native_american",
+      "region": "indigenous",
+      "region_label": "Indigenous Americas / Arctic",
+      "basis_status": "evidence_gap",
+      "category": "Evidence gap",
+      "summary": "No separately validated BMI or WHtR threshold exists for other South American Indigenous populations. Standard WHO/ADA screening cutoffs and direct cardiometabolic lab assessment apply.",
+      "gap_note": "Evidence gap: diverse South American Indigenous communities are underrepresented in prospective anthropometric validation cohorts.",
+      "sources": [
+        {
+          "title": "WHO. Obesity and overweight - fact sheet (adult BMI classification).",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight"
+        }
+      ]
+    },
+    "pi_hawaii": {
+      "key": "pi_hawaii",
+      "label": "Native Hawaiian",
+      "parent": "pacific",
+      "region": "pacific",
+      "region_label": "Pacific Islands / Māori",
+      "basis_status": "evidence_gap",
+      "category": "Evidence gap",
+      "summary": "Body-composition research in Polynesian populations (Swinburn et al., 1999) notes differences in lean-to-fat mass ratios at a given BMI compared with European-origin samples, but no validated Native Hawaiian-specific clinical BMI cutoff is established.",
+      "gap_note": "Evidence gap: population body-composition averages do not authorize raising or lowering individual BMI targets; rely on waist, labs, and clinician review.",
+      "sources": [
+        {
+          "title": "Swinburn BA, Ley SJ, Carmichael HE, Plank LD. Body size and composition in Polynesians. Int J Obes Relat Metab Disord. 1999;23(11):1178-1183.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10578208/"
+        }
+      ]
+    },
+    "pi_samoa": {
+      "key": "pi_samoa",
+      "label": "Samoan",
+      "parent": "pacific",
+      "region": "pacific",
+      "region_label": "Pacific Islands / Māori",
+      "basis_status": "cited_context",
+      "category": "Genetic association",
+      "summary": "CREBRF variation in Samoan cohorts was associated with higher BMI but lower odds of diabetes, illustrating why BMI is not an individual metabolic diagnosis.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "Minster et al. CREBRF and body mass index in Samoan populations. Nature Genetics 2016.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27455349/"
+        },
+        {
+          "title": "CREBRF variants, diabetes and glucose in Polynesian populations. 2022.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35144939/"
+        }
+      ]
+    },
+    "pi_tonga": {
+      "key": "pi_tonga",
+      "label": "Tongan",
+      "parent": "pacific",
+      "region": "pacific",
+      "region_label": "Pacific Islands / Māori",
+      "basis_status": "evidence_gap",
+      "category": "Evidence gap",
+      "summary": "Polynesian body-composition research (Swinburn et al., 1999) shows higher average lean mass at a given BMI compared with European-origin groups, but no separately validated Tongan-specific clinical BMI or WHtR threshold is established.",
+      "gap_note": "Evidence gap: subgroup-specific prospective outcome validation for Tongan adults is absent; use standard screening alongside clinical measurements.",
+      "sources": [
+        {
+          "title": "Swinburn BA, Ley SJ, Carmichael HE, Plank LD. Body size and composition in Polynesians. Int J Obes Relat Metab Disord. 1999;23(11):1178-1183.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10578208/"
+        }
+      ]
+    },
+    "pi_maori": {
+      "key": "pi_maori",
+      "label": "Māori",
+      "parent": "pacific",
+      "region": "pacific",
+      "region_label": "Pacific Islands / Māori",
+      "basis_status": "cited_context",
+      "category": "Body-composition evidence",
+      "summary": "Research on Polynesian and Māori body composition shows BMI can misrepresent fat mass relative to some European reference groups. Waist and lab values add context.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "Swinburn BA, Ley SJ, Carmichael HE, Plank LD. Body size and composition in Polynesians. Int J Obes Relat Metab Disord. 1999;23(11):1178-1183.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10578208/"
+        }
+      ]
+    },
+    "pi_fiji": {
+      "key": "pi_fiji",
+      "label": "Fijian",
+      "parent": "pacific",
+      "region": "pacific",
+      "region_label": "Pacific Islands / Māori",
+      "basis_status": "evidence_gap",
+      "category": "Evidence gap",
+      "summary": "No separately validated BMI or WHtR threshold exists for Fijian adults (who include diverse Melanesian iTaukei and Indo-Fijian ancestries with distinct cardiometabolic risk profiles).",
+      "gap_note": "Evidence gap: broad national/regional labels combine distinct ancestral and environmental groups; individual clinical assessment takes priority.",
+      "sources": [
+        {
+          "title": "WHO. Obesity and overweight - fact sheet (adult BMI classification).",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight"
+        }
+      ]
+    },
+    "pi_chamorro": {
+      "key": "pi_chamorro",
+      "label": "Chamorro / Guamanian",
+      "parent": "pacific",
+      "region": "pacific",
+      "region_label": "Pacific Islands / Māori",
+      "basis_status": "evidence_gap",
+      "category": "Evidence gap",
+      "summary": "No separately validated BMI or WHtR threshold exists for Chamorro / Guamanian populations. Standard WHO/ADA adult screening categories apply alongside individual metabolic screening.",
+      "gap_note": "Evidence gap: prospective anthropometric cutoff studies specific to Chamorro / Guamanian adults are absent in the repository evidence base.",
+      "sources": [
+        {
+          "title": "WHO. Obesity and overweight - fact sheet (adult BMI classification).",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight"
+        }
+      ]
+    },
+    "pi_marshall": {
+      "key": "pi_marshall",
+      "label": "Marshallese / other Micronesian",
+      "parent": "pacific",
+      "region": "pacific",
+      "region_label": "Pacific Islands / Māori",
+      "basis_status": "evidence_gap",
+      "category": "Evidence gap",
+      "summary": "No separately validated BMI or WHtR threshold exists for Marshallese or other Micronesian populations. Standard WHO/ADA screening cutoffs and direct glycemic/lipid testing apply.",
+      "gap_note": "Evidence gap: despite documented cardiometabolic disparities, validated Micronesian-specific BMI/WHtR thresholds are absent in the repository evidence base.",
+      "sources": [
+        {
+          "title": "WHO. Obesity and overweight - fact sheet (adult BMI classification).",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight"
+        }
+      ]
+    },
+    "pi_other": {
+      "key": "pi_other",
+      "label": "Other Polynesian / Micronesian / Melanesian",
+      "parent": "pacific",
+      "region": "pacific",
+      "region_label": "Pacific Islands / Māori",
+      "basis_status": "evidence_gap",
+      "category": "Evidence gap",
+      "summary": "Polynesian, Micronesian, and Melanesian populations encompass wide genetic and body-composition diversity. No single validated subgroup BMI or WHtR threshold exists for unenumerated Pacific Islander groups.",
+      "gap_note": "Evidence gap: avoid extrapolating findings from one Pacific population (e.g., Samoan or Māori) to all Pacific Islander subgroups.",
+      "sources": [
+        {
+          "title": "Swinburn BA, Ley SJ, Carmichael HE, Plank LD. Body size and composition in Polynesians. Int J Obes Relat Metab Disord. 1999;23(11):1178-1183.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10578208/"
+        }
+      ]
+    },
+    "au_aboriginal": {
+      "key": "au_aboriginal",
+      "label": "Aboriginal Australian",
+      "parent": "australian_indigenous",
+      "region": "australia",
+      "region_label": "Aboriginal Australian / Torres Strait Islander",
+      "basis_status": "cited_context",
+      "category": "Population health survey",
+      "summary": "A 2022–24 Australian First Nations survey identified important diabetes and nutrition findings; the figures combine social and clinical influences and are not genetic predictions.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "Australian Bureau of Statistics. Aboriginal and Torres Strait Islander Health Measures Survey 2022-24.",
+          "url": "https://www.abs.gov.au/statistics/people/aboriginal-and-torres-strait-islander-peoples/national-aboriginal-and-torres-strait-islander-health-measures-survey/2022-24"
+        }
+      ]
+    },
+    "au_torres": {
+      "key": "au_torres",
+      "label": "Torres Strait Islander",
+      "parent": "australian_indigenous",
+      "region": "australia",
+      "region_label": "Aboriginal Australian / Torres Strait Islander",
+      "basis_status": "cited_context",
+      "category": "Population health survey",
+      "summary": "Australian First Nations survey findings justify attention to cardiometabolic health, but combined data must not be mislabeled as Torres Strait Islander genetic risk.",
+      "gap_note": "Population context only: does not establish a separate individual BMI or weight target beyond standard guideline screening.",
+      "sources": [
+        {
+          "title": "Australian Bureau of Statistics. Aboriginal and Torres Strait Islander Health Measures Survey 2022-24.",
+          "url": "https://www.abs.gov.au/statistics/people/aboriginal-and-torres-strait-islander-peoples/national-aboriginal-and-torres-strait-islander-health-measures-survey/2022-24"
+        }
+      ]
+    }
+  }
+}
