@@ -92,7 +92,10 @@ async function withSession(fn) {
         evaluate: (f, arg) => page.evaluate(f, arg),
         click: (sel) => page.click(sel),
         select: (sel, val) => page.select(sel, val),
-        type: (sel, val) => page.type(sel, val),
+        type: async (sel, val) => {
+          await page.$eval(sel, (el) => { el.value = ''; });
+          if (val !== '') await page.type(sel, val);
+        },
         text: (sel) => page.$eval(sel, (e) => e.textContent),
         hidden: (sel) => page.$eval(sel, (e) => e.hidden),
         prop: (sel, name) => page.$eval(sel, (e, n) => e[n], name),
