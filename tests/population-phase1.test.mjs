@@ -80,4 +80,33 @@ for (const id of ['singleRegion','singleDetail','mixRegion1','mixDetail1',
 }
 assert.match(html, /setupPopulationRow\('single', 'ancestry'\)/);
 assert.match(html, /Population-informed health information/);
-console.log(`Phase 1 OK: ${checked} subgroup pairs have identical clinical calculations to their parents; citations, form, and mixed-ancestry checks pass.`);
+
+// Wave 2 T7.3: display-only subgroup-notes.json covers all 62/62 subgroups with valid schema.
+const subgroupNotes = JSON.parse(
+  readFileSync(new URL('../data/subgroup-notes.json', import.meta.url), 'utf8')
+);
+assert.equal(subgroupNotes.display_only, true);
+assert.equal(subgroupNotes.affects_calculations, false);
+assert.equal(Object.keys(subgroupNotes.subgroups).length, 62);
+let citedCount = 0;
+let gapCount = 0;
+for (const { key, parent } of all) {
+  const entry = subgroupNotes.subgroups[key];
+  assert.ok(entry, `Missing subgroup-notes.json entry for ${key}`);
+  assert.equal(entry.key, key);
+  assert.equal(entry.parent, parent);
+  assert.ok(['cited_context', 'evidence_gap'].includes(entry.basis_status), `Invalid basis_status for ${key}`);
+  assert.ok(typeof entry.summary === 'string' && entry.summary.trim().length > 20, `Empty summary for ${key}`);
+  assert.ok(typeof entry.gap_note === 'string' && entry.gap_note.trim().length > 10, `Empty gap_note for ${key}`);
+  assert.ok(Array.isArray(entry.sources) && entry.sources.length >= 1, `Missing sources for ${key}`);
+  for (const s of entry.sources) {
+    assert.ok(typeof s.url === 'string' && /^https:\/\/[^\s]+$/i.test(s.url), `Invalid source URL for ${key}: ${s.url}`);
+  }
+  if (entry.basis_status === 'cited_context') citedCount++;
+  else gapCount++;
+}
+assert.equal(subgroupNotes.counts.total, 62);
+assert.equal(subgroupNotes.counts.cited_context, citedCount);
+assert.equal(subgroupNotes.counts.evidence_gap, gapCount);
+
+console.log(`Phase 1 OK: ${checked} subgroup pairs have identical clinical calculations to their parents; subgroup-notes.json (${citedCount} cited, ${gapCount} gap = 62/62), citations, form, and mixed-ancestry checks pass.`);

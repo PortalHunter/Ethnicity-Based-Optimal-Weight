@@ -6,6 +6,7 @@
 
   var APPROVED_STATUS = 'APPROVED_SCOPED';
   var GUIDELINES_URL = './data/country-guidelines.json';
+  var SUBGROUP_NOTES_URL = './data/subgroup-notes.json';
   var ATLAS_SCRIPT_URL = './atlas/data.js';
 
   var CONDITION_TO_GUIDELINE = {
@@ -90,6 +91,7 @@
   };
 
   var guidelinesPromise = null;
+  var subgroupNotesPromise = null;
   var atlasPromise = null;
   var lastRenderSeq = 0;
 
@@ -306,12 +308,88 @@
     return results.slice(0, 6);
   }
 
-  function renderPanel(panel, matchedGuidelines, matchedAuthorities, countries, conditions, hasLoaded) {
+  function loadSubgroupNotes() {
+    if (subgroupNotesPromise) return subgroupNotesPromise;
+    if (globalThis.AncestrySubgroupNotesOverride && typeof globalThis.AncestrySubgroupNotesOverride === 'object') {
+      subgroupNotesPromise = Promise.resolve(globalThis.AncestrySubgroupNotesOverride);
+      return subgroupNotesPromise;
+    }
+    if (!canSameOriginFetch() || typeof fetch !== 'function') {
+      subgroupNotesPromise = Promise.resolve(null);
+      return subgroupNotesPromise;
+    }
+    subgroupNotesPromise = fetch(SUBGROUP_NOTES_URL, { credentials: 'same-origin' })
+      .then(function (res) {
+        if (!res || !res.ok) return null;
+        return res.json().then(function (payload) {
+          return payload && typeof payload === 'object' && payload.subgroups && typeof payload.subgroups === 'object'
+            ? payload.subgroups
+            : null;
+        });
+      })
+      .catch(function () {
+        return null;
+      });
+    return subgroupNotesPromise;
+  }
+
+  function matchSubgroupNotes(notesMap, values) {
+    if (!notesMap || typeof notesMap !== 'object') return [];
+    var list = values && Array.isArray(values.ancestries) ? values.ancestries : [];
+    var seen = {};
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var key = list[i] && list[i].key;
+      if (!key || seen[key] || !notesMap[key]) continue;
+      seen[key] = true;
+      out.push(notesMap[key]);
+    }
+    return out;
+  }
+
+  function renderSubgroupNotesHtml(matchedNotes) {
+    if (!matchedNotes || !matchedNotes.length) return '';
+    var html = '<div class="subgroup-notes-block" id="subgroupNotesBlock">' +
+      '<h4>Selected subgroup evidence status &amp; notes <small>(display-only · does not alter weight calculations)</small></h4>';
+    for (var i = 0; i < matchedNotes.length; i++) {
+      var n = matchedNotes[i];
+      var isGap = n.basis_status === 'evidence_gap';
+      var pillClass = isGap ? 'subgroup-pill subgroup-pill-gap' : 'subgroup-pill subgroup-pill-cited';
+      var pillText = isGap ? 'Evidence gap' : 'Cited context';
+      html += '<article class="subgroup-note-card" data-subgroup-key="' + esc(n.key) + '" data-basis-status="' + esc(n.basis_status) + '">' +
+        '<div class="subgroup-note-head">' +
+        '<span class="' + pillClass + '">' + pillText + '</span>' +
+        '<strong>' + esc(n.label) + '</strong>' +
+        '</div>' +
+        '<p>' + esc(n.summary) + '</p>' +
+        (n.gap_note ? '<p class="subgroup-note-gap"><strong>Scope / limit:</strong> ' + esc(n.gap_note) + '</p>' : '');
+      var srcs = Array.isArray(n.sources) ? n.sources : [];
+      if (srcs.length) {
+        var links = [];
+        for (var s = 0; s < srcs.length; s++) {
+          var u = safeHttpsUrl(srcs[s] && srcs[s].url);
+          if (u) {
+            links.push('<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(srcs[s].title || 'Source') + '</a>');
+          }
+        }
+        if (links.length) {
+          html += '<p class="subgroup-note-sources"><strong>Sources:</strong> ' + links.join(' · ') + '</p>';
+        }
+      }
+      html += '</article>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function renderPanel(panel, matchedGuidelines, matchedAuthorities, matchedSubgroupNotes, countries, conditions, hasLoaded) {
     var html = '<div class="context-bridge-head">' +
       '<p class="eyebrow">Clinical context · Approved scoped comparisons</p>' +
       '<h3 id="homelandGuidelinesTitle">Homeland Clinical Guidelines &amp; Local Authorities for Your Selections</h3>' +
       '<p class="context-bridge-note">Educational comparisons between US clinical screening defaults and approved homeland guidelines (<code>APPROVED_SCOPED</code> only). These are separate from the exploratory frame heuristic above and do not constitute a diagnosis or individualized medical order.</p>' +
       '</div>';
+
+    html += renderSubgroupNotesHtml(matchedSubgroupNotes);
 
     if (matchedGuidelines.length) {
       html += '<div class="bridge-card-grid">';
@@ -392,18 +470,20 @@
     var countries = getSelectedCountries(values, heritageProfile);
     var conditions = getSelectedConditions(values);
 
-    return Promise.all([loadGuidelines(), loadAtlasData()])
+    return Promise.all([loadGuidelines(), loadAtlasData(), loadSubgroupNotes()])
       .then(function (loaded) {
         if (seq !== lastRenderSeq) return;
         var approvedItems = loaded[0];
         var atlasData = loaded[1];
+        var subgroupNotesMap = loaded[2];
         var matchedG = matchGuidelines(approvedItems, countries, conditions);
         var matchedA = matchAtlasAuthorities(atlasData, countries, conditions);
-        renderPanel(panel, matchedG, matchedA, countries, conditions, true);
+        var matchedN = matchSubgroupNotes(subgroupNotesMap, values);
+        renderPanel(panel, matchedG, matchedA, matchedN, countries, conditions, true);
       })
       .catch(function () {
         if (seq !== lastRenderSeq) return;
-        renderPanel(panel, [], [], countries, conditions, true);
+        renderPanel(panel, [], [], [], countries, conditions, true);
       });
   }
 
@@ -431,6 +511,7 @@
     getSelectedConditions: getSelectedConditions,
     matchGuidelines: matchGuidelines,
     matchAtlasAuthorities: matchAtlasAuthorities,
+    matchSubgroupNotes: matchSubgroupNotes,
     update: update,
     clear: clear
   };

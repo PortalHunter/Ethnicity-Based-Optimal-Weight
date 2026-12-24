@@ -126,14 +126,14 @@
     if (!s.formulas) frame += ' (not used at your height: the formulas start at 5 ft)';
     items.push('<li id="basisFrame">Frame size: ' + frame + '.</li>');
     var cutoff = 'Ancestry cut-off: healthy BMI ' + bmiTxt(b.lowBmi) + ' to <strong>' + bmiTxt(b.highBmi) + '</strong>, from the ' + esc(g.name);
-    if (r.buffered) cutoff += '; diabetes cap <strong>BMI ' + bmiTxt(r.buffered.capBmi) + '</strong> applied (type 2 diabetes / prediabetes / family history selected)';
+    if (r.buffered) cutoff += ' <span class="basis-mode-tag basis-mode-experimental">Experimental BMI ' + bmiTxt(r.buffered.capBmi) + ' cap</span> applied (not guideline-validated; triggered by the single checkbox grouping diagnosed type 2 diabetes, prediabetes, and family history)';
     items.push('<li id="basisCutoff">' + cutoff + '.</li>');
     if (r.cutoffMode === 'identify' && v.cutoffMode === 'identify' && v.ancestries.length > 1) {
       var picked = v.ancestries.filter(function (a) { return a.key === v.identifyWith; })[0];
       var chosen = $('identifyWith').dataset.user === '1';
-      items.push('<li id="basisMix">Mixed ancestry: cut-offs use <strong>' + esc(E.ANCESTRIES[v.identifyWith].label) + '</strong> (' + (chosen ? 'the background you chose' : 'largest share') + (picked ? ', ' + picked.pct + '%' : '') + ').</li>');
+      items.push('<li id="basisMix"><span class="basis-mode-tag basis-mode-guideline">Guideline default</span> Mixed ancestry: cut-offs use <strong>' + esc(E.ANCESTRIES[v.identifyWith].label) + '</strong> (' + (chosen ? 'the background you chose' : 'largest share') + (picked ? ', ' + picked.pct + '%' : '') + ').</li>');
     } else if (r.cutoffMode === 'blend' && v.ancestries.length > 1) {
-      items.push('<li id="basisMix">Mixed ancestry: cut-offs blend ' + v.ancestries.map(function (a) { return '<strong>' + esc(E.ANCESTRIES[a.key].label) + '</strong> ' + a.pct + '%'; }).join(' + ') + ' by percentage.</li>');
+      items.push('<li id="basisMix"><span class="basis-mode-tag basis-mode-experimental">Experimental blend</span> Mixed ancestry: cut-offs blend ' + v.ancestries.map(function (a) { return '<strong>' + esc(E.ANCESTRIES[a.key].label) + '</strong> ' + a.pct + '%'; }).join(' + ') + ' by percentage (not guideline-based).</li>');
     }
     var lim;
     if (!s.formulas) lim = 'No formula limit applies: below 5 ft the range is your healthy BMI range itself.';
@@ -546,7 +546,9 @@
     var quick = '<div class="primary-result" id="quickRange"><p class="eyebrow">Experimental range estimate</p><div class="value">' + primaryLabel + '</div>' +
       '<p class="range-answer" id="rangeAnswer">Your current weight updates the BMI shown below. Your estimated range can stay the same. Waist and age update the notes, not the range.</p>' +
       '<div class="dual-band-badge" id="dualBandBadge" role="note" aria-label="Guideline Screening Band vs. Exploratory Frame Heuristic">' +
-      '<div class="band-row band-guideline"><span class="band-pill band-pill-guideline">Guideline Screening Band</span><span><strong>Guideline BMI / Waist Band:</strong> ' + fmtRange(r.band.lowKg, r.band.highKg, unit) + ' <span class="band-note">(established WHO/NICE/ADA population screening thresholds)</span></span></div>' +
+      '<div class="band-row band-guideline"><span class="band-pill band-pill-guideline">Guideline Screening Band</span><span><strong>Guideline BMI / Waist Band:</strong> ' + fmtRange(r.band.lowKg, r.band.highKg, unit) + ' <span class="band-note">(established WHO/NICE/ADA population screening thresholds' + (r.cutoffMode === 'blend' && v.ancestries.length > 1 ? ' — <em>using experimental percentage blend below</em>' : '; guideline default') + ')</span></span></div>' +
+      (r.cutoffMode === 'blend' && v.ancestries.length > 1 ? '<div class="band-row band-experimental" id="experimentalBlendRow"><span class="band-pill band-pill-experimental">Experimental Blend</span><span><strong>Mixed-Ancestry Percentage Blend:</strong> not guideline-based (ADA 2026 advises selecting the background you identify with instead).</span></div>' : '') +
+      (r.buffered ? '<div class="band-row band-experimental" id="experimentalDiabetesCapRow"><span class="band-pill band-pill-experimental">Experimental BMI ' + bmiTxt(r.buffered.capBmi) + ' Cap</span><span><strong>Diabetes-History Cap:</strong> unvalidated calculator heuristic triggered by the single checkbox grouping diagnosed Type 2 diabetes, prediabetes, and family history.</span></div>' : '') +
       '<div class="band-row band-heuristic"><span class="band-pill band-pill-heuristic">Exploratory Frame Heuristic</span><span><strong>Frame-Adjusted Sub-Range:</strong> ' + primaryLabel + ' <span class="band-note">(exploratory skeletal heuristic from Grant/MetLife + classic IBW overlap \u2014 not established metabolic/energetic research)</span></span></div></div>' +
       '<div class="metrics"><div class="metric"><small>BMI-based screening reference</small><strong>' + fmtRange(r.band.lowKg, r.band.highKg, unit) + '</strong></div>' +
       '<div class="metric"><small>Current BMI · ' + esc(r.bmiClass.label) + '</small><strong>' + r.bmiClass.bmiShown.toFixed(1) + ' kg/m²</strong></div></div>' +

@@ -345,6 +345,26 @@ test('integrated site: ancestry selection, research, mixed ancestry, context-bri
     assert.ok(bridgeState.links.includes('./bridge/'), 'Expected relative link to ./bridge/');
     assert.ok(bridgeState.links.includes('./atlas/'), 'Expected relative link to ./atlas/');
 
+    // T7.3: Verify subgroup notes rendering + diabetes checkbox scope hint + experimental BMI 22 cap label
+    const t73DiabetesState = await session.evaluate(() => {
+      const hint = document.querySelector('#diabetesScopeHint')?.textContent || '';
+      const subCard = document.querySelector('#subgroupNotesBlock .subgroup-note-card[data-subgroup-key="ea_korea"]');
+      const capRow = document.querySelector('#experimentalDiabetesCapRow')?.textContent || '';
+      const basisCutoff = document.querySelector('#basisCutoff')?.textContent || '';
+      return {
+        hint,
+        hasSubCard: !!subCard,
+        subStatus: subCard?.getAttribute('data-basis-status') || '',
+        capRow,
+        basisCutoff
+      };
+    });
+    assert.match(t73DiabetesState.hint, /diagnosed Type 2 diabetes, prediabetes, and family history/i);
+    assert.equal(t73DiabetesState.hasSubCard, true, 'Expected Korean subgroup note card in #subgroupNotesBlock');
+    assert.equal(t73DiabetesState.subStatus, 'cited_context');
+    assert.match(t73DiabetesState.capRow, /Experimental BMI 21\.9 Cap/);
+    assert.match(t73DiabetesState.basisCutoff, /Experimental BMI 21\.9 cap/);
+
     // Verify relative links resolve HTTP 200 on the same origin
     for (const rel of ['./bridge/', './atlas/']) {
       const resp = await fetch(new URL(rel, `${origin}/index.html`).href);
@@ -408,6 +428,38 @@ test('integrated site: ancestry selection, research, mixed ancestry, context-bri
     assert.ok(await session.evaluate(() => document.querySelector('#mixTotal').textContent.includes('100%')));
     await session.select('#heritageProfile', 'frenchcanadian');
     assert.match(await session.evaluate(() => document.querySelector('#results').textContent), /French Canadians|familial hypercholesterolemia/);
+
+    // T7.3: Verify guideline default vs experimental percentage-blend distinction in mixed ancestry
+    assert.match(await session.evaluate(() => document.querySelector('#basisMix')?.textContent || ''), /Guideline default/);
+    await session.click('input[name="cutoffMode"][value="blend"]');
+    await session.click('#calcBtn');
+    const blendState = await session.evaluate(() => ({
+      blendRow: document.querySelector('#experimentalBlendRow')?.textContent || '',
+      basisMix: document.querySelector('#basisMix')?.textContent || ''
+    }));
+    assert.match(blendState.blendRow, /Experimental Blend/);
+    assert.match(blendState.basisMix, /Experimental blend/);
+
+    // T7.3: Verify evidence-gap fallback subgroup renders transparently
+    await session.click('input[name="ancestryMode"][value="single"]');
+    await session.select('#singleRegion', 'southeastasia');
+    await session.select('#singleDetail', 'sea_cambodia');
+    await session.click('#calcBtn');
+    await session.evaluate(async () => {
+      const deadline = Date.now() + 5000;
+      while (Date.now() < deadline) {
+        const card = document.querySelector('#subgroupNotesBlock .subgroup-note-card[data-subgroup-key="sea_cambodia"]');
+        if (card) return true;
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      throw new Error('Timed out waiting for sea_cambodia evidence-gap card');
+    });
+    const gapCardState = await session.evaluate(() => {
+      const card = document.querySelector('#subgroupNotesBlock .subgroup-note-card[data-subgroup-key="sea_cambodia"]');
+      return { status: card?.getAttribute('data-basis-status') || '', text: card?.textContent || '' };
+    });
+    assert.equal(gapCardState.status, 'evidence_gap');
+    assert.match(gapCardState.text, /Evidence gap/);
 
     // Verify 0 external requests and 0 console/page errors
     const externalRequests = session.requests.filter((u) => /^https?:\/\//i.test(u) && !u.startsWith(origin));
