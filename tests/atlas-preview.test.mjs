@@ -119,13 +119,15 @@ test('Globe connections have unique identifiers, public citations and valid endp
     used.add(right);
     if (nodes[left].position && nodes[right].position) mappable++;
   }
-  assert.equal(mappable, 370);
-  assert.equal(edges.length - mappable, 384);
+  assert.ok(mappable / edges.length >= 0.85, `Expected >=85% mappable edges, got ${mappable}/${edges.length}`);
+  assert.equal(mappable, 652);
+  assert.equal(edges.length - mappable, 102);
   assert.ok(Object.keys(nodes).every((key) => used.has(key) || nodes[key].precision));
   const position = ([lon, lat]) => {
     assert.ok(Number.isFinite(lon) && Math.abs(lon) <= 180);
     assert.ok(Number.isFinite(lat) && Math.abs(lat) <= 90);
   };
+  let verifiedAuthorityNodes = 0;
   for (const [key, node] of Object.entries(nodes)) {
     assert.ok(!node.title.includes('translated_by_reviewer'), key);
     if (node.position) position(node.position);
@@ -137,9 +139,19 @@ test('Globe connections have unique identifiers, public citations and valid endp
       if (['site', 'street'].includes(node.precision)) {
         assert.ok(node.address);
         publicHttps(node.coordinateSource);
-      } else assert.equal(node.coordinateSource, undefined);
+      } else if (node.coordinateSource !== undefined) {
+        publicHttps(node.coordinateSource);
+      }
+      if (key.startsWith('A:') && node.position && node.coordinateSource) {
+        publicHttps(node.coordinateSource);
+        verifiedAuthorityNodes++;
+      }
     }
   }
+  assert.ok(
+    verifiedAuthorityNodes >= 220,
+    `Expected >=220 A:* authority nodes with coordinates + HTTPS coordinateSource, got ${verifiedAuthorityNodes}`
+  );
   dots.forEach(position);
   coasts.forEach((ring) => ring.forEach(position));
 });
@@ -234,7 +246,7 @@ test('Distilled journals.json is valid and /atlas/ contains zero internal agent 
 
   const officeCsv = readFileSync(new URL('../atlas/office-locations.csv', import.meta.url), 'utf8').trim();
   const officeLines = officeCsv.split(/\r?\n/);
-  assert.equal(officeLines.length, 32);
+  assert.equal(officeLines.length, 292);
 
   const forbidden = [
     'Ethni' + 'cy',
@@ -443,6 +455,7 @@ async function createCdpDriver(chromePath) {
   }
 
   await send('Page.enable');
+  await send('Page.bringToFront');
   await send('Runtime.enable');
   await send('Network.enable');
 
@@ -516,6 +529,12 @@ async function createCdpDriver(chromePath) {
     });
   }
 
+  async function setReducedMotion(enabled) {
+    await send('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: enabled ? 'reduce' : 'no-preference' }],
+    });
+  }
+
   async function pressKey(key, code, keyCode) {
     const params = { type: 'keyDown', key, code, windowsVirtualKeyCode: keyCode };
     if (key.length === 1) {
@@ -542,6 +561,7 @@ async function createCdpDriver(chromePath) {
     goto,
     waitFor,
     setViewport,
+    setReducedMotion,
     pressKey,
     close,
   };
@@ -575,6 +595,9 @@ async function createPuppeteerDriver(puppeteerMod, chromePath) {
     goto: (url) => page.goto(url, { waitUntil: 'load' }),
     waitFor: (fn, arg, timeoutMs = 8000) => page.waitForFunction(fn, { timeout: timeoutMs }, arg),
     setViewport: (width, height) => page.setViewport({ width, height, isMobile: width <= 600 }),
+    setReducedMotion: (enabled) => page.emulateMediaFeatures([
+      { name: 'prefers-reduced-motion', value: enabled ? 'reduce' : 'no-preference' },
+    ]),
     pressKey: (key) => page.keyboard.press(key),
     close: () => browser.close(),
   };
@@ -621,13 +644,85 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
       };
     });
     assert.ok(desktopInit.canvasWidth > 200 && desktopInit.canvasHeight > 200);
-    assert.match(desktopInit.globeCount, /370 mappable.*384 list only/);
+    assert.match(desktopInit.globeCount, /652 mappable.*102 list only/);
     assert.equal(desktopInit.legendCount, 7);
     assert.match(desktopInit.snapshotTag, /Pinned snapshot 71c2a92/);
     assert.ok(desktopInit.navLinks.some((l) => l.href === '../index.html'));
     assert.ok(desktopInit.navLinks.some((l) => l.href === '../bridge/'));
     assert.ok(desktopInit.navLinks.some((l) => l.href === 'index.html' && l.current === 'page'));
     assert.ok(desktopInit.navLinks.some((l) => l.href === '../research-preview.html'));
+
+    // Revolving globe: auto-rotation, Play/Pause toggle, rAF cadence & auto-pause on focus/interaction
+    const playBtnInit = await driver.evaluate(() => {
+      const btn = document.getElementById('globe-play-toggle');
+      return {
+        exists: Boolean(btn),
+        ariaPressed: btn?.getAttribute('aria-pressed'),
+        text: btn?.textContent?.trim(),
+        state: globalThis.AtlasGlobeState?.(),
+      };
+    });
+    assert.equal(playBtnInit.exists, true, 'Missing #globe-play-toggle button');
+    assert.equal(playBtnInit.ariaPressed, 'true', 'Globe should start playing without reduced motion');
+    assert.equal(playBtnInit.state.playing, true);
+    assert.equal(playBtnInit.state.reducedMotion, false);
+
+    // Measure continuous rAF cadence and longitude advancement over ~800ms
+    const rotStart = await driver.evaluate(() => ({ ...globalThis.AtlasGlobeState(), t: performance.now() }));
+    await new Promise((r) => setTimeout(r, 800));
+    const rotEnd = await driver.evaluate(() => ({ ...globalThis.AtlasGlobeState(), t: performance.now() }));
+    const dtSec = Math.max(0.001, (rotEnd.t - rotStart.t) / 1000);
+    const frameDelta = rotEnd.rafTicks - rotStart.rafTicks;
+    const measuredFps = frameDelta / dtSec;
+    const lonDelta = Math.abs(rotEnd.lon - rotStart.lon);
+    assert.ok(frameDelta >= 5, `Expected continuous rAF ticks while playing, got ${frameDelta} frames in ${dtSec.toFixed(2)}s`);
+    assert.ok(lonDelta > 0.25, `Expected auto-rotation longitude to advance, got delta=${lonDelta.toFixed(4)}`);
+    console.log(`[atlas-preview] Auto-rotation check: ${frameDelta} frames / ${dtSec.toFixed(2)}s (~${measuredFps.toFixed(1)} fps), lon Δ=${lonDelta.toFixed(2)}°`);
+
+    // Pause button stops rotation and updates aria-pressed
+    await driver.evaluate(() => document.getElementById('globe-play-toggle').click());
+    await driver.waitFor(() => document.getElementById('globe-play-toggle').getAttribute('aria-pressed') === 'false');
+    const pausedStart = await driver.evaluate(() => globalThis.AtlasGlobeState());
+    await new Promise((r) => setTimeout(r, 300));
+    const pausedEnd = await driver.evaluate(() => globalThis.AtlasGlobeState());
+    assert.equal(pausedEnd.playing, false);
+    assert.ok(Math.abs(pausedEnd.lon - pausedStart.lon) < 0.01, `Paused globe should not rotate, got delta=${pausedEnd.lon - pausedStart.lon}`);
+
+    // Resume via Play button, then verify canvas focus auto-pauses immediately
+    await driver.evaluate(() => document.getElementById('globe-play-toggle').click());
+    await driver.waitFor(() => document.getElementById('globe-play-toggle').getAttribute('aria-pressed') === 'true');
+    await driver.evaluate(() => {
+      const c = document.getElementById('globe-canvas');
+      c.focus();
+      if (document.activeElement === c && document.getElementById('globe-play-toggle').getAttribute('aria-pressed') === 'true') {
+        c.dispatchEvent(new FocusEvent('focus'));
+      }
+    });
+    await driver.waitFor(() => document.getElementById('globe-play-toggle').getAttribute('aria-pressed') === 'false');
+    assert.equal(await driver.evaluate(() => globalThis.AtlasGlobeState().playing), false);
+
+    // Resume via Play button, then verify pointer drag auto-pauses immediately
+    await driver.evaluate(() => document.getElementById('globe-play-toggle').click());
+    await driver.waitFor(() => document.getElementById('globe-play-toggle').getAttribute('aria-pressed') === 'true');
+    await driver.evaluate(() => {
+      const c = document.getElementById('globe-canvas');
+      const r = c.getBoundingClientRect();
+      const x = r.left + r.width / 2;
+      const y = r.top + r.height / 2;
+      c.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 1, button: 0, clientX: x, clientY: y, bubbles: true }));
+      c.dispatchEvent(new PointerEvent('pointermove', { pointerId: 1, button: 0, clientX: x + 28, clientY: y + 6, bubbles: true }));
+      c.dispatchEvent(new PointerEvent('pointerup', { pointerId: 1, button: 0, clientX: x + 28, clientY: y + 6, bubbles: true }));
+    });
+    await driver.waitFor(() => document.getElementById('globe-play-toggle').getAttribute('aria-pressed') === 'false');
+    assert.equal(await driver.evaluate(() => globalThis.AtlasGlobeState().playing), false);
+
+    // Verify guideline-lineage arcs load from local ../data/atlas-lineage.json
+    await driver.waitFor(() => /13 reviewed provenance records/.test(document.getElementById('lineage-status').textContent));
+    const lineageArcCount = await driver.evaluate(() => globalThis.AtlasGlobeState().lineageArcCount);
+    assert.ok(lineageArcCount >= 3, `Expected >=3 curved guideline-lineage arcs, got ${lineageArcCount}`);
+
+    // Reset focus off canvas for remaining checks
+    await driver.evaluate(() => document.getElementById('globe-canvas').blur());
 
     await driver.evaluate(() => {
       document.querySelector('#connection-list button').click();
@@ -724,6 +819,157 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     await driver.pressKey('ArrowRight', 'ArrowRight', 39);
     await driver.pressKey('+', 'Equal', 187);
     await driver.pressKey('Home', 'Home', 36);
+
+    // T6.3: Multi-layer toggle chips, zoom-adaptive decluttering, direct node click & deep-link URLs
+    await driver.evaluate(() => {
+      document.getElementById('globe-focus').value = '';
+      document.getElementById('globe-focus').dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await driver.waitFor(() => document.getElementById('endpoint-detail').hidden === true);
+
+    // Multi-layer chips render with role="group" and aria-pressed
+    const chipsInit = await driver.evaluate(() => {
+      const group = document.getElementById('globe-layers');
+      const chips = [...document.querySelectorAll('#globe-layers .layer-chip')];
+      return {
+        role: group?.getAttribute('role'),
+        count: chips.length,
+        allPressed: chips.every((c) => c.getAttribute('aria-pressed') === 'true'),
+        keys: chips.map((c) => c.dataset.layer),
+        allBtnDisabled: document.getElementById('globe-layers-all')?.disabled,
+      };
+    });
+    assert.equal(chipsInit.role, 'group');
+    assert.equal(chipsInit.count, 8, 'Expected 7 connection layers + lineage chip');
+    assert.equal(chipsInit.allPressed, true);
+    assert.ok(chipsInit.keys.includes('authority'));
+    assert.ok(chipsInit.keys.includes('cooperation'));
+    assert.ok(chipsInit.keys.includes('lineage'));
+    assert.equal(chipsInit.allBtnDisabled, true);
+
+    // Zoom-adaptive edge decluttering: zooming in reveals strictly more drawn edges
+    const overviewCount = await driver.evaluate(() => globalThis.AtlasGlobeState().drawnEdgeCount);
+    assert.ok(overviewCount > 0 && overviewCount < 652, `Expected capped overview edge count, got ${overviewCount}`);
+    await driver.evaluate(() => {
+      for (let i = 0; i < 6; i++) document.getElementById('globe-zoom-in').click();
+    });
+    await driver.waitFor((base) => globalThis.AtlasGlobeState().drawnEdgeCount > base, overviewCount);
+    const zoomedState = await driver.evaluate(() => globalThis.AtlasGlobeState());
+    assert.ok(
+      zoomedState.drawnEdgeCount > overviewCount,
+      `Expected zoom-in to reveal more edges: overview=${overviewCount}, zoomed=${zoomedState.drawnEdgeCount}`
+    );
+    console.log(`[atlas-preview] Zoom decluttering: overview=${overviewCount} → zoomed(${zoomedState.zoom.toFixed(2)}×)=${zoomedState.drawnEdgeCount}`);
+    await driver.evaluate(() => document.getElementById('globe-reset').click());
+
+    // Toggle multiple layers off simultaneously and verify URL sync + active state
+    await driver.evaluate(() => {
+      document.querySelector('#globe-layers .layer-chip[data-layer="coverage"]').click();
+      document.querySelector('#globe-layers .layer-chip[data-layer="membership"]').click();
+      document.querySelector('#globe-layers .layer-chip[data-layer="research"]').click();
+    });
+    await driver.waitFor(() => !globalThis.AtlasGlobeState().activeLayers.includes('coverage'));
+    const multiToggle = await driver.evaluate(() => ({
+      activeLayers: globalThis.AtlasGlobeState().activeLayers,
+      search: location.search,
+      allBtnDisabled: document.getElementById('globe-layers-all')?.disabled,
+      matchedEdgeCount: globalThis.AtlasGlobeState().matchedEdgeCount,
+    }));
+    assert.equal(multiToggle.allBtnDisabled, false);
+    assert.ok(!multiToggle.activeLayers.includes('coverage'));
+    assert.ok(!multiToggle.activeLayers.includes('membership'));
+    assert.ok(!multiToggle.activeLayers.includes('research'));
+    assert.ok(multiToggle.activeLayers.includes('authority'));
+    assert.ok(multiToggle.activeLayers.includes('cooperation'));
+    assert.ok(multiToggle.activeLayers.includes('lineage'));
+    assert.match(multiToggle.search, /layers=/);
+    assert.ok(multiToggle.matchedEdgeCount < 754, 'Filtering out 3 layers must reduce matched edges');
+
+    // Reset all layers
+    await driver.evaluate(() => document.getElementById('globe-layers-all').click());
+    await driver.waitFor(() => globalThis.AtlasGlobeState().activeLayers.length === 8);
+
+    // Direct Canvas click on a visible node (D:WHO projected onto current canvas)
+    await driver.evaluate(() => {
+      const f = document.getElementById('globe-focus');
+      f.value = '';
+      f.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    // Orient globe to Geneva (D:WHO) so it is right at canvas center
+    await driver.evaluate(() => {
+      const f = document.getElementById('globe-focus');
+      f.value = 'D:WHO';
+      f.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await new Promise((r) => setTimeout(r, 120));
+    await driver.evaluate(() => {
+      const st = globalThis.AtlasGlobeState();
+      // Pause animation so node stays centered
+      if (st.playing) document.getElementById('globe-play-toggle').click();
+      // Clear focus via UI button without moving camera
+      document.querySelector('#endpoint-detail .endpoint-clear-btn')?.click();
+    });
+    await driver.waitFor(() => document.getElementById('endpoint-detail').hidden === true);
+    const clickResult = await driver.evaluate(() => {
+      const c = document.getElementById('globe-canvas');
+      const r = c.getBoundingClientRect();
+      const [lon, lat] = globalThis.AtlasGlobeData.nodes['D:WHO'].position;
+      const st = globalThis.AtlasGlobeState();
+      const RAD = Math.PI / 180;
+      const a = lon * RAD, b = lat * RAD;
+      const x0 = Math.cos(b) * Math.sin(a), y0 = Math.sin(b), z0 = Math.cos(b) * Math.cos(a);
+      const yaw = st.lon * RAD, pitch = st.lat * RAD;
+      const sy = Math.sin(yaw), cyaw = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch);
+      const radius = Math.min(r.width * 0.42, r.height * 0.405) * st.zoom;
+      const rotatedDepth = sy * x0 + cyaw * z0;
+      const px = r.left + r.width / 2 + radius * (cyaw * x0 - sy * z0);
+      const py = r.top + r.height * 0.47 - radius * (cp * y0 - sp * rotatedDepth);
+      c.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 7, button: 0, clientX: px, clientY: py, bubbles: true }));
+      c.dispatchEvent(new PointerEvent('pointerup', { pointerId: 7, button: 0, clientX: px, clientY: py, bubbles: true }));
+      return { focus: globalThis.AtlasGlobeState().focus, nodeHitCount: globalThis.AtlasGlobeState().nodeHitCount };
+    });
+    assert.ok(clickResult.nodeHitCount > 0, 'Expected visible nodes registered for hit-testing');
+    assert.equal(clickResult.focus, 'D:WHO', 'Direct Canvas click on D:WHO should focus D:WHO');
+    assert.equal(await driver.evaluate(() => document.getElementById('endpoint-detail').hidden), false);
+    assert.match(await driver.evaluate(() => location.search), /focus=D%3AWHO|focus=D:WHO/);
+
+    // Shareable deep-link URL restores focus, layers, lineage, and condition on initial load
+    await driver.goto(`${origin}${BASE_PREFIX}/atlas/?focus=D:WHO&layers=authority,cooperation,lineage&lineage=borrowed_who_us_eu&condition=dyslipidemia`);
+    await driver.waitFor(() => (
+      document.getElementById('area-total')?.textContent === '248'
+      && /1 reviewed provenance records/.test(document.getElementById('lineage-status').textContent)
+    ));
+    const deepLink = await driver.evaluate(() => ({
+      focus: document.getElementById('globe-focus').value,
+      endpointHidden: document.getElementById('endpoint-detail').hidden,
+      endpointText: document.getElementById('endpoint-detail').textContent,
+      activeLayers: globalThis.AtlasGlobeState().activeLayers,
+      lineagePressed: document.getElementById('lineage-borrowed').getAttribute('aria-pressed'),
+      lineageCondition: document.getElementById('globe-lineage-condition').value,
+      dirCondition: document.getElementById('condition').value,
+      dirLineage: document.getElementById('lineage').value,
+      coveragePressed: document.querySelector('#globe-layers .layer-chip[data-layer="coverage"]').getAttribute('aria-pressed'),
+      authorityPressed: document.querySelector('#globe-layers .layer-chip[data-layer="authority"]').getAttribute('aria-pressed'),
+      lineageChipPressed: document.querySelector('#globe-layers .layer-chip[data-layer="lineage"]').getAttribute('aria-pressed'),
+    }));
+    assert.equal(deepLink.focus, 'D:WHO');
+    assert.equal(deepLink.endpointHidden, false);
+    assert.match(deepLink.endpointText, /Geneva, Switzerland/);
+    assert.deepEqual([...deepLink.activeLayers].sort(), ['authority', 'cooperation', 'lineage']);
+    assert.equal(deepLink.coveragePressed, 'false');
+    assert.equal(deepLink.authorityPressed, 'true');
+    assert.equal(deepLink.lineageChipPressed, 'true');
+    assert.equal(deepLink.lineagePressed, 'true');
+    assert.equal(deepLink.lineageCondition, 'dyslipidemia');
+    assert.equal(deepLink.dirCondition, 'high_chol');
+    assert.equal(deepLink.dirLineage, 'borrowed_who_us_eu');
+
+    // Return to clean /atlas/ for directory tests
+    await driver.goto(`${origin}${BASE_PREFIX}/atlas/`);
+    await driver.waitFor(() => (
+      document.getElementById('area-total')?.textContent === '248'
+      && document.getElementById('entity-total')?.textContent === '661'
+    ));
 
     // Directory search, journal filter, coverage view & modal dialog
     await driver.evaluate(() => {
@@ -854,6 +1100,23 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     );
     assert.ok(mobileSnap.canvasWidth > 200);
     assert.ok(mobileSnap.rows > 0);
+
+    // Reduced-motion static fallback verification
+    await driver.setReducedMotion(true);
+    await driver.setViewport(1280, 850);
+    await driver.goto(`${origin}${BASE_PREFIX}/atlas/`);
+    await driver.waitFor(() => document.getElementById('area-total')?.textContent === '248');
+    const rmStart = await driver.evaluate(() => ({
+      ariaPressed: document.getElementById('globe-play-toggle')?.getAttribute('aria-pressed'),
+      state: globalThis.AtlasGlobeState?.(),
+    }));
+    assert.equal(rmStart.ariaPressed, 'false', 'Reduced motion must start paused');
+    assert.equal(rmStart.state.reducedMotion, true);
+    assert.equal(rmStart.state.playing, false);
+    await new Promise((r) => setTimeout(r, 300));
+    const rmEnd = await driver.evaluate(() => globalThis.AtlasGlobeState());
+    assert.equal(rmEnd.lon, rmStart.state.lon, 'Reduced motion must not auto-rotate');
+    assert.ok(rmEnd.rafTicks - rmStart.state.rafTicks <= 2, 'Reduced motion must not run continuous rAF loop');
 
     // Strictly zero errors and zero external runtime network fetches
     assert.deepEqual(driver.pageErrors, [], `Page errors: ${driver.pageErrors.join('; ')}`);
