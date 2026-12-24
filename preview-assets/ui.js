@@ -385,6 +385,7 @@
         errBox.innerHTML = '<strong>Please fix the following:</strong><ul>' + res.errors.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>';
         errBox.hidden = false;
         out.style.display = 'none'; out.innerHTML = ''; $('personalSummary').hidden = true; $('resultsEmpty').hidden = true;   // never leave stale results on screen
+        if (window.AncestryContextBridge && typeof window.AncestryContextBridge.clear === 'function') window.AncestryContextBridge.clear();
         lastValues = lastResult = null;
         if (userClicked) { errBox.scrollIntoView({ block: 'center' }); errBox.focus(); }
         return false;
@@ -394,7 +395,10 @@
       lastValues = res.values; lastUnit = res.unitOverrides.weight || raw.weightUnit;
       lastResult = E.calculate(res.values);
       render(res, lastResult, lastUnit); $('resultsEmpty').hidden = true; $('personalSummary').hidden = false;
-       return true;
+      if (window.AncestryContextBridge && typeof window.AncestryContextBridge.update === 'function') {
+        window.AncestryContextBridge.update(res.values, lastResult, $('heritageProfile') ? $('heritageProfile').value : 'none');
+      }
+      return true;
     } catch (err) {
       lastValues = lastResult = null;
       $('personalSummary').hidden = false;

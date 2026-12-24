@@ -181,6 +181,52 @@ input,select,button{border:1px solid #d2d2d7;border-radius:12px;padding:12px 14p
 .lab-food{background:#f0f8f3;border-left:3px solid #58866a;padding:11px 12px;border-radius:8px}
 @media(max-width:720px){.lab-grid,.lab-actions{grid-template-columns:1fr}.lab-entry{padding:14px}}
 </style>
+<style id="context-bridge-style">
+.print-actions{display:flex;justify-content:flex-end;margin:0 0 14px}
+.print-summary-btn{width:auto;min-height:40px;padding:9px 16px;margin:0;background:#fff;color:#0b4f8c;border:1px solid #b8d8f8;border-radius:999px;font-size:14px;font-weight:650;cursor:pointer}
+.print-summary-btn:hover{background:#eef5ff}
+#homelandGuidelinesPanel{margin-top:22px;padding:24px;background:#fff;border:1px solid #dce4ef;border-radius:20px}
+.context-bridge-head .eyebrow{margin:0 0 4px}
+.context-bridge-head h3{margin:0 0 8px;font-size:21px;letter-spacing:-.02em}
+.context-bridge-note,.context-bridge-empty,.context-bridge-links{font-size:14px;color:#52525b;margin:8px 0 0}
+.bridge-card-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:16px 0}
+.bridge-card{border:1px solid #e2e8f0;border-left:4px solid #0b4f8c;border-radius:14px;padding:16px 18px;background:#f9fbfe;overflow-wrap:anywhere}
+.bridge-card-top{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:6px}
+.bridge-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.02em}
+.bridge-pill-approved{background:#e6f4ea;color:#135d32;border:1px solid #b7dfc3}
+.bridge-meta{font-size:13px;color:#4b5563;font-weight:600}
+.bridge-card h4{margin:4px 0 10px;font-size:17px}
+.bridge-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0;font-size:14px;line-height:1.45}
+.bridge-compare>div{background:#fff;border:1px solid #e5e9f0;border-radius:10px;padding:10px 12px}
+.bridge-why,.bridge-questions{font-size:14px;line-height:1.45;margin:10px 0 0}
+.bridge-questions ul{margin:6px 0 0;padding-left:20px}
+.bridge-scope{font-size:12.5px;color:#64748b;margin:10px 0 0}
+.atlas-authority-block{margin-top:16px;padding-top:14px;border-top:1px solid #e5e9f0}
+.atlas-authority-block h4{margin:0 0 8px;font-size:16px}
+.atlas-authority-list{margin:0;padding-left:20px;font-size:14px;line-height:1.55}
+.atlas-local,.atlas-meta{color:#52525b}
+.context-bridge-links{margin-top:14px;padding-top:12px;border-top:1px solid #eef2f6}
+@media(max-width:720px){#homelandGuidelinesPanel{padding:18px}.bridge-compare{grid-template-columns:1fr}.print-actions{justify-content:stretch}.print-summary-btn{width:100%}}
+@media print{
+  @page{margin:0.55in}
+  body{background:#fff!important;color:#000!important;font-size:11pt;line-height:1.4}
+  .topbar,.hero,#calculator,.notes-panel,.footer,.print-actions,#labDetails>summary,#labForm,#labErrors,#dietEvidenceDetails,.result-details,#researchPreviewNotice,#jsNotice,.wrist-guide{display:none!important}
+  body>main{max-width:none;padding:0;margin:0}
+  #personalSummary{display:block!important;background:#fff!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 14pt!important}
+  #personalSummary[hidden]{display:none!important}
+  #personalSummary>h2{font-size:18pt;margin:0 0 6pt}
+  .primary-result,#homelandGuidelinesPanel,.bridge-card,.dual-band-badge,.metric,.lab-result-card{background:#fff!important;box-shadow:none!important;border-color:#999!important;break-inside:avoid;page-break-inside:avoid}
+  .primary-result{padding:12pt;margin:8pt 0}
+  #homelandGuidelinesPanel{padding:12pt;margin:10pt 0}
+  .bridge-compare{grid-template-columns:1fr 1fr}
+  #labPanel{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;background:#fff!important}
+  #labPanel>h2,#labPanel>.intro,#labPanel .lab-help,#labPanel .lab-safety{display:none!important}
+  #labDetails{border:0!important;padding:0!important;margin:0!important}
+  #labOutput:not([hidden]){display:block!important;border-top:1px solid #999;padding-top:10pt}
+  #labOutput[hidden]{display:none!important}
+  a{color:#000!important;text-decoration:underline}
+}
+</style>
 </head>
 <body>
 <div class="topbar"><strong>Ancestry Health</strong><nav aria-label="Site navigation"><a href="#calculator">Calculator</a><a href="#personalSummary">Results</a><a href="bridge/">Guideline Bridge</a><a href="atlas/">World Atlas</a><a href="folklore/">Folklore</a><a href="research-preview.html">Research sources</a><a href="https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/issues/new/choose" target="_blank" rel="noopener noreferrer">Contribute</a></nav></div>
@@ -353,7 +399,7 @@ input,select,button{border:1px solid #d2d2d7;border-radius:12px;padding:12px 14p
 <div id="errors" role="alert" tabindex="-1" hidden></div>
 <button type="submit" id="calcBtn">See my weight-range estimate</button>
 </form></section>
-<section id="personalSummary" aria-labelledby="summaryTitle" hidden><p class="eyebrow">Your personalized estimate</p><h2 id="summaryTitle">Your ancestry &amp; health-condition weight estimate</h2><p class="intro">An experimental estimate, not a clinically validated medical target.</p><div id="resultsEmpty" hidden></div><div id="results" aria-live="polite"></div></section>
+<section id="personalSummary" aria-labelledby="summaryTitle" hidden><div class="print-actions"><button type="button" id="printSummaryBtn" class="print-summary-btn">Print Clinician Visit Summary</button></div><p class="eyebrow">Your personalized estimate</p><h2 id="summaryTitle">Your ancestry &amp; health-condition weight estimate</h2><p class="intro">An experimental estimate, not a clinically validated medical target.</p><div id="resultsEmpty" hidden></div><div id="results" aria-live="polite"></div><div id="homelandGuidelinesPanel" aria-live="polite" hidden></div></section>
 <section id="labPanel" class="input-panel lab-panel" aria-labelledby="labTitle">
   <h2 id="labTitle">Optional Lab Results &amp; Nutrition Guidance</h2>
   <p class="intro">Choose whether to add reported lab results for evidence-linked explanations, general food-pattern ideas when appropriate, and questions to discuss with your clinician. Your ideal-weight calculation never changes.</p>
@@ -453,5 +499,6 @@ input,select,button{border:1px solid #d2d2d7;border-radius:12px;padding:12px 14p
 </section></main><footer class="footer"><a href="bridge/">Guideline Bridge</a> · <a href="atlas/">World Atlas</a> · <a href="folklore/">Folklore</a> · <a href="research-preview.html">Research sources</a> · <a href="optimal_body_weight_calculator-9.html">Classic calculator</a> · <a href="https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/issues/new/choose" target="_blank" rel="noopener noreferrer">Submit research or feedback</a></footer><script id="calc-core" src="preview-assets/core.js"></script>
 <script id="calc-ui" src="preview-assets/ui.js"></script>
 <script id="lab-education" src="preview-assets/lab-education.js"></script>
+<script id="context-bridge" src="preview-assets/context-bridge.js"></script>
 </body>
 </html>
