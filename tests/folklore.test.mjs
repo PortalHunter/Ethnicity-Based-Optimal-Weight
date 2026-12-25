@@ -766,6 +766,77 @@ test('folklore showcase: cross-links, pagination, domain/language provenance, co
       assert.ok(!check.bodyText.includes('SHOULD_NOT_RENDER_HTTP'));
       assert.ok(!check.bodyText.includes('SHOULD_NOT_RENDER_ONE_ATT'));
       assert.ok(check.summary.includes('4 records excluded'));
+      const mapCount = await driver.evaluate(() => globalThis.FolkloreMap?.getState()?.clusterCount);
+      assert.equal(mapCount, EXPECTED_TOTAL);
+    });
+
+    await t.test('antique parchment map: dual projection, similarity family chips, HUD links, comparator bridge & mobile 390x844', async () => {
+      await driver.setViewport(1280, 900);
+      await driver.goto(`${origin}${BASE_PREFIX}/folklore/`);
+      await driver.waitFor((expected) => globalThis.FolkloreMap?.getState()?.clusterCount === expected, EXPECTED_TOTAL);
+
+      const initMap = await driver.evaluate(() => {
+        const s = globalThis.FolkloreMap.getState();
+        const c = document.getElementById('folkloreMapCanvas');
+        return { ...s, hasCanvas: !!c, cw: c?.width || 0, ch: c?.height || 0 };
+      });
+      assert.equal(initMap.mode, 'map');
+      assert.equal(initMap.clusterCount, EXPECTED_TOTAL);
+      assert.ok(initMap.arcCount >= 40, `Expected >= 40 cross-cultural arcs, got ${initMap.arcCount}`);
+      assert.ok(initMap.cw > 0 && initMap.ch > 0);
+
+      // Toggle to Antique Globe mode and back to Antique Map
+      await driver.evaluate(() => document.getElementById('mapModeGlobe').click());
+      await driver.waitFor(() => globalThis.FolkloreMap.getState().mode === 'globe');
+      const globeMode = await driver.evaluate(() => ({
+        mode: globalThis.FolkloreMap.getState().mode,
+        pauseHidden: document.getElementById('mapPauseBtn')?.hidden
+      }));
+      assert.equal(globeMode.mode, 'globe');
+      assert.equal(globeMode.pauseHidden, false);
+      await driver.evaluate(() => document.getElementById('mapModeFlat').click());
+      await driver.waitFor(() => globalThis.FolkloreMap.getState().mode === 'map');
+
+      // Filter by similarity family chip
+      await driver.evaluate(() => document.querySelector('#mapFamilyChips [data-family="geoscience_gas"]').click());
+      const famState = await driver.evaluate(() => globalThis.FolkloreMap.getState());
+      assert.equal(famState.activeFamily, 'geoscience_gas');
+      assert.ok(famState.visibleArcCount > 0 && famState.visibleArcCount < famState.arcCount);
+
+      // Select Hierapolis/Delphi via keyboard locator -> HUD shows cross-cultural links -> Compare side-by-side
+      await driver.evaluate(() => {
+        const sel = document.getElementById('mapClusterSelect');
+        sel.value = 'hierapolis-delphi-pneuma-volcanic-vents';
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      await driver.waitFor(() => document.querySelectorAll('#folkloreMapHud .map-link-row').length >= 1);
+      const hudCheck = await driver.evaluate(() => ({
+        text: document.getElementById('folkloreMapHud')?.textContent || '',
+        links: document.querySelectorAll('#folkloreMapHud .map-link-row').length
+      }));
+      assert.match(hudCheck.text, /Hierapolis/i);
+      assert.ok(hudCheck.links >= 1);
+
+      await driver.evaluate(() => document.querySelector('#folkloreMapHud .map-compare-btn').click());
+      const cmpCheck = await driver.evaluate(() => ({
+        a: document.getElementById('compareSelectA')?.value,
+        b: document.getElementById('compareSelectB')?.value
+      }));
+      assert.equal(cmpCheck.a, 'hierapolis-delphi-pneuma-volcanic-vents');
+      assert.ok(cmpCheck.b && cmpCheck.b !== cmpCheck.a);
+
+      // Mobile 390x844 zero horizontal overflow with map & HUD open
+      await driver.setViewport(390, 844);
+      await driver.waitFor(() => true);
+      const mobileOverflow = await driver.evaluate(() => ({
+        scrollW: document.documentElement.scrollWidth,
+        innerW: window.innerWidth
+      }));
+      assert.ok(
+        mobileOverflow.scrollW <= mobileOverflow.innerW + 1,
+        `Mobile map overflow: scrollWidth=${mobileOverflow.scrollW} > innerWidth=${mobileOverflow.innerW}`
+      );
+      await driver.setViewport(1280, 900);
     });
 
     await t.test('zero external runtime fetches and zero console/page/HTTP errors', async () => {

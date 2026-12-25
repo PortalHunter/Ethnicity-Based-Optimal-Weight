@@ -1265,6 +1265,431 @@ main {
   }
 }
 
+/* === Antique Parchment Cartographic World Map === */
+.map-panel {
+  background: linear-gradient(180deg, #faf2e2 0%, #f3e6cc 100%);
+  border: 1.5px solid #b9996b;
+  box-shadow: 0 10px 30px rgba(74, 49, 28, 0.12), inset 0 0 0 1px rgba(255, 248, 230, 0.7);
+  color: #352314;
+}
+
+.map-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.map-heading-group {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.map-eyebrow {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7c5228;
+}
+
+.map-heading {
+  margin: 0 0 6px;
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  font-size: 1.45rem;
+  line-height: 1.22;
+  color: #2f1d0e;
+}
+
+.map-subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #5b4027;
+}
+
+.map-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-mode-toggle {
+  display: inline-flex;
+  border: 1px solid #9f7c4f;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #fdf6e7;
+}
+
+.map-ctrl-btn {
+  appearance: none;
+  border: 1px solid #9f7c4f;
+  background: #fdf6e7;
+  color: #3b2615;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  min-height: 36px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.map-mode-toggle .map-ctrl-btn {
+  border: 0;
+  border-radius: 0;
+  padding: 6px 13px;
+}
+
+.map-ctrl-icon {
+  min-width: 36px;
+  padding: 6px 10px;
+  font-size: 15px;
+}
+
+.map-ctrl-btn:hover {
+  background: #ead5af;
+}
+
+.map-ctrl-btn[aria-pressed="true"] {
+  background: #4b311d;
+  color: #fdf6e7;
+}
+
+.map-ctrl-btn:focus-visible,
+.map-family-chip:focus-visible,
+.map-cluster-select:focus-visible,
+.map-action-btn:focus-visible,
+.map-compare-btn:focus-visible,
+.map-focus-btn:focus-visible {
+  outline: 2px solid #9b3b1e;
+  outline-offset: 2px;
+}
+
+.map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.map-family-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.map-family-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  appearance: none;
+  border: 1px solid #b8986c;
+  background: rgba(253, 248, 236, 0.88);
+  color: #3b2615;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  min-height: 32px;
+}
+
+.map-family-chip:hover {
+  background: #efe0c1;
+}
+
+.map-family-chip[aria-pressed="true"] {
+  background: #4b311d;
+  border-color: #352111;
+  color: #fdf6e7;
+}
+
+.map-swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(59, 37, 20, 0.45);
+  flex-shrink: 0;
+}
+
+.map-locator-wrap {
+  flex: 0 1 280px;
+  min-width: 0;
+}
+
+.map-cluster-select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 12.5px;
+  color: #352314;
+  background: #fdf8ec;
+  border: 1px solid #9f7c4f;
+  border-radius: 10px;
+  text-overflow: ellipsis;
+}
+
+.map-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 14px;
+  align-items: start;
+}
+
+.map-canvas-wrap {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #a88656;
+  background: #ead8b5;
+  box-shadow: inset 0 2px 12px rgba(74, 49, 28, 0.14);
+}
+
+#folkloreMapCanvas {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.map-hud {
+  background: #fdf8ec;
+  border: 1px solid #a88656;
+  box-shadow: inset 0 0 0 3px #fdf8ec, inset 0 0 0 4px rgba(139, 105, 68, 0.45);
+  border-radius: 14px;
+  padding: 15px 16px;
+  max-height: 520px;
+  overflow-y: auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.map-hud-empty {
+  color: #4d3520;
+}
+
+.map-hud-kicker {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8a5624;
+}
+
+.map-hud-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.map-hud-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.map-hud-badge.is-signal {
+  background: #f0dfd1;
+  color: #7c2e16;
+  border: 1px solid #c99982;
+}
+
+.map-hud-badge.is-control {
+  background: #ece7dc;
+  color: #4d4438;
+  border: 1px dashed #8a7f6d;
+}
+
+.map-hud-close {
+  border: 1px solid #b8986c;
+  background: #f6ebd5;
+  color: #3b2615;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.map-hud-title {
+  margin: 0 0 6px;
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  font-size: 1.05rem;
+  line-height: 1.28;
+  color: #2c1a0c;
+}
+
+.map-hud-meta {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b4c2d;
+}
+
+.map-hud-desc {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: #432e1b;
+}
+
+.map-action-btn {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 38px;
+  margin-bottom: 12px;
+}
+
+.map-action-btn.is-primary {
+  background: #4b311d;
+  color: #fdf6e7;
+  border: 1px solid #352111;
+}
+
+.map-action-btn.is-primary:hover {
+  background: #634024;
+}
+
+.map-hud-links-heading {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b4c2d;
+  border-top: 1px solid rgba(139, 105, 68, 0.35);
+  padding-top: 10px;
+}
+
+.map-link-row {
+  border: 1px solid #d5be96;
+  background: #faf2e0;
+  border-radius: 10px;
+  padding: 9px 10px;
+  margin-bottom: 8px;
+}
+
+.map-link-top {
+  margin-bottom: 4px;
+}
+
+.map-link-tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid #9b3b1e;
+  background: #fdf8ec;
+}
+
+.map-link-title {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: #2f1d0e;
+  margin-bottom: 4px;
+}
+
+.map-link-note {
+  margin: 0 0 7px;
+  font-size: 11.8px;
+  line-height: 1.42;
+  color: #533a22;
+}
+
+.map-link-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.map-compare-btn,
+.map-focus-btn {
+  appearance: none;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 30px;
+}
+
+.map-compare-btn {
+  background: #4b311d;
+  color: #fdf6e7;
+  border: 1px solid #352111;
+}
+
+.map-focus-btn {
+  background: #fdf8ec;
+  color: #3b2615;
+  border: 1px solid #a88656;
+}
+
+.cluster-map-btn {
+  margin-left: 6px;
+}
+
+@media (max-width: 1020px) {
+  .map-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .map-hud {
+    max-height: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .map-heading {
+    font-size: 1.2rem;
+  }
+
+  .map-locator-wrap {
+    flex: 1 1 100%;
+  }
+
+  .map-ctrl-btn {
+    min-height: 40px;
+  }
+
+  .map-family-chip {
+    font-size: 11.5px;
+  }
+}
+
 @media print {
   .no-print {
     display: none !important;
