@@ -105,6 +105,178 @@
     'slavic-baltic-koltun-plica-and-pallor-lore': 'm49:616',
     'circumpolar-arctic-pibloktoq-and-polar-liver-lore': 'm49:304',
   };
+  const FOLKLORE_CLUSTER_ID_RE = /^[a-z0-9][a-z0-9_-]{1,63}$/;
+  const FOLKLORE_REGION_M49_ALIASES = [
+    [/\bpapua\s+new\s+guinea\b/i, 'm49:598'],
+    [/\bnew\s+zealand\b|\baotearoa\b|\bm[aā]ori\b/i, 'm49:554'],
+    [/\bsouth\s+africa\b/i, 'm49:710'],
+    [/\bsouth\s+sudan\b/i, 'm49:728'],
+    [/\bsaudi\s+arabia\b|\barabia(?:n)?\b/i, 'm49:682'],
+    [/\bdominican\s+republic\b/i, 'm49:214'],
+    [/\bdemocratic\s+republic\s+of\s+the\s+congo\b|\bdrc\b|\bzaire\b/i, 'm49:180'],
+    [/\bcentral\s+african\s+republic\b/i, 'm49:140'],
+    [/\bequatorial\s+guinea\b/i, 'm49:226'],
+    [/\bsierra\s+leone\b/i, 'm49:694'],
+    [/\bburkina\s+faso\b/i, 'm49:854'],
+    [/\bc[oô]te\s+d['’]ivoire\b|\bivory\s+coast\b/i, 'm49:384'],
+    [/\bsri\s+lanka\b|\bceylon\b/i, 'm49:144'],
+    [/\bcosta\s+rica\b/i, 'm49:188'],
+    [/\bel\s+salvador\b/i, 'm49:222'],
+    [/\bpuerto\s+rico\b/i, 'm49:630'],
+    [/\btrinidad\b/i, 'm49:780'],
+    [/\bsolomon\s+islands\b/i, 'm49:090'],
+    [/\bfrench\s+polynesia\b|\btahiti\b/i, 'm49:258'],
+    [/\bnew\s+caledonia\b/i, 'm49:540'],
+    [/\bnorth\s+macedonia\b/i, 'm49:807'],
+    [/\bbosnia\b/i, 'm49:070'],
+    [/\bunited\s+kingdom\b|\bgreat\s+britain\b|\bbritain\b|\bengland\b|\bscotland\b|\bwales\b|\bcornwall\b/i, 'm49:826'],
+    [/\bunited\s+states\b|\bu\.?s\.?a\.?\b|\balaska\b|\bhawai['ʻ]?i\b|\bappalachia\b|\bnew\s+england\b|\blouisiana\b/i, 'm49:840'],
+    [/\bsouth\s+korea\b|\brepublic\s+of\s+korea\b|\bkorea\b|\bjoseon\b/i, 'm49:410'],
+    [/\bjapan\b|\bokinawa\b|\bhokkaido\b|\bkyoto\b|\bedo\b/i, 'm49:392'],
+    [/\bchina\b|\btibet(?:an)?\b|\byunnan\b|\bsichuan\b|\btaiwan\b|\bhong\s+kong\b/i, 'm49:156'],
+    [/\bindia\b|\bbengal\b|\bkerala\b|\bpunjab\b|\btamil\b|\bassam\b|\bgujarat\b|\bmaharashtra\b|\bdeccan\b/i, 'm49:356'],
+    [/\bturkey\b|\bt[uü]rkiye\b|\banatolia\b|\bpontus\b|\bblack\s+sea\b|\bistanbul\b/i, 'm49:792'],
+    [/\bgreece\b|\bgreek\b|\bdelphi\b|\bcrete\b|\bpeloponnese\b|\bmagna\s+graecia\b/i, 'm49:300'],
+    [/\bitaly\b|\bsicily\b|\bsardinia\b|\bapulia\b|\bpuglia\b|\bnaples\b|\bcampania\b|\babruzzo\b|\bvenice\b|\brome\b|\broman\b|\btuscany\b/i, 'm49:380'],
+    [/\bfrance\b|\balsace\b|\bstrasbourg\b|\bbrittany\b|\bprovence\b|\bparis\b|\bnormandy\b/i, 'm49:250'],
+    [/\bireland\b|\birish\b|\bleitrim\b|\bcork\b|\bgalway\b|\bkerry\b|\bdublin\b/i, 'm49:372'],
+    [/\bpoland\b|\bpolish\b|\bpodlachia\b|\bkrak[oó]w\b/i, 'm49:616'],
+    [/\bcameroon\b|\bnyos\b|\bmonoun\b/i, 'm49:120'],
+    [/\bnigeria\b|\byoruba\b|\bigbo\b|\bhausa\b/i, 'm49:566'],
+    [/\bmadagascar\b|\bmalagasy\b/i, 'm49:450'],
+    [/\bperu\b|\bandes\b|\bandean\b|\bcusco\b|\bcerro\s+de\s+pasco\b/i, 'm49:604'],
+    [/\bmexico\b|\bmesoamerica\b|\byucat[aá]n\b|\boaxaca\b|\bchiapas\b|\baztec\b|\bnahua\b/i, 'm49:484'],
+    [/\bhaiti\b|\bhaitian\b/i, 'm49:332'],
+    [/\bbrazil\b|\bbahia\b|\bamazon(?:ia|as)?\b/i, 'm49:076'],
+    [/\bargentina\b|\bpatagonia\b/i, 'm49:032'],
+    [/\baustralia\b|\btasmania\b|\bqueensland\b|\btorres\s+strait\b/i, 'm49:036'],
+    [/\bguam\b|\bmariana\b/i, 'm49:316'],
+    [/\bindonesia\b|\bjava\b|\bbali\b|\bsumatra\b|\bsulawesi\b|\bborneo\b|\bmaluku\b|\bflores\b/i, 'm49:360'],
+    [/\bvietnam\b|\bviet\s+nam\b/i, 'm49:704'],
+    [/\bnorway\b|\bnorse\b|\bs[aá]pmi\b|\bfinnmark\b/i, 'm49:578'],
+    [/\bfinland\b|\bfinnish\b|\bkarelia\b|\blapland\b/i, 'm49:246'],
+    [/\brussia\b|\brussian\b|\bsiberia\b|\bkamchatka\b|\byakut\b|\bchukchi\b/i, 'm49:643'],
+    [/\begypt\b|\bnile\b/i, 'm49:818'],
+    [/\biran\b|\bpersia(?:n)?\b/i, 'm49:364'],
+    [/\bmorocco\b|\bmaghreb\b/i, 'm49:504'],
+    [/\bkazakhstan\b|\bkazakh\b/i, 'm49:398'],
+    [/\bphilippines\b|\bluzon\b|\bmindanao\b|\bvisayas\b|\btagalog\b/i, 'm49:608'],
+    [/\bthailand\b|\bisan\b|\bsiam\b/i, 'm49:764'],
+    [/\bgermany\b|\bbavaria\b|\bmecklenburg\b|\brhineland\b|\bharz\b|\bsaxony\b/i, 'm49:276'],
+    [/\bspain\b|\basturias\b|\bandalusia\b|\bcatalonia\b|\bbasque\b/i, 'm49:724'],
+    [/\bportugal\b|\bazores\b/i, 'm49:620'],
+    [/\bnetherlands\b|\bdutch\b|\bholland\b/i, 'm49:528'],
+    [/\bbelgium\b|\bflanders\b/i, 'm49:056'],
+    [/\bswitzerland\b|\bswiss\b|\balps\b|\balpine\b/i, 'm49:756'],
+    [/\baustria\b|\btyrol\b|\bstyria\b/i, 'm49:040'],
+    [/\bsweden\b|\bswedish\b/i, 'm49:752'],
+    [/\bdenmark\b|\bdanish\b/i, 'm49:208'],
+    [/\biceland\b|\bicelandic\b/i, 'm49:352'],
+    [/\bczechia\b|\bczech\b|\bbohemia\b/i, 'm49:203'],
+    [/\bslovakia\b/i, 'm49:703'],
+    [/\bhungary\b|\bhungarian\b/i, 'm49:348'],
+    [/\bromania\b|\btransylvania\b/i, 'm49:642'],
+    [/\bbulgaria\b/i, 'm49:100'],
+    [/\bserbia\b|\bbalkans\b/i, 'm49:688'],
+    [/\bcroatia\b/i, 'm49:191'],
+    [/\bslovenia\b/i, 'm49:705'],
+    [/\balbania\b/i, 'm49:008'],
+    [/\bukraine\b|\bcarpathian\b/i, 'm49:804'],
+    [/\bbelarus\b|\bbelarusian\b/i, 'm49:112'],
+    [/\blithuania\b|\bvilnius\b|\bbaltic\b/i, 'm49:440'],
+    [/\blatvia\b/i, 'm49:428'],
+    [/\bestonia\b/i, 'm49:233'],
+    [/\bcyprus\b/i, 'm49:196'],
+    [/\bmalta\b/i, 'm49:470'],
+    [/\bgeorgia\b|\bcaucasus\b/i, 'm49:268'],
+    [/\barmenia\b/i, 'm49:051'],
+    [/\bazerbaijan\b/i, 'm49:031'],
+    [/\bisrael\b|\blevant\b|\bpalestine\b/i, 'm49:376'],
+    [/\blebanon\b/i, 'm49:422'],
+    [/\bsyria\b/i, 'm49:760'],
+    [/\bjordan\b/i, 'm49:400'],
+    [/\biraq\b|\bmesopotamia\b|\bbabylon\b/i, 'm49:368'],
+    [/\byemen\b/i, 'm49:887'],
+    [/\boman\b/i, 'm49:512'],
+    [/\bafghanistan\b/i, 'm49:004'],
+    [/\bpakistan\b|\bsindh\b/i, 'm49:586'],
+    [/\bbangladesh\b/i, 'm49:050'],
+    [/\bnepal\b|\bhimalaya\b/i, 'm49:524'],
+    [/\bbhutan\b/i, 'm49:064'],
+    [/\bmyanmar\b|\bburma\b/i, 'm49:104'],
+    [/\bcambodia\b|\bkhmer\b/i, 'm49:116'],
+    [/\blaos\b|\blao\b/i, 'm49:418'],
+    [/\bmalaysia\b|\bmalaya\b|\bsarawak\b|\bsabah\b/i, 'm49:458'],
+    [/\bsingapore\b/i, 'm49:702'],
+    [/\bmongolia\b/i, 'm49:496'],
+    [/\buzbekistan\b/i, 'm49:860'],
+    [/\bkyrgyzstan\b/i, 'm49:417'],
+    [/\btajikistan\b/i, 'm49:762'],
+    [/\bethiopia\b|\bhorn\s+of\s+africa\b|\babyssinia\b/i, 'm49:231'],
+    [/\bkenya\b|\beast\s+africa\b/i, 'm49:404'],
+    [/\btanzania\b|\bzanzibar\b/i, 'm49:834'],
+    [/\buganda\b/i, 'm49:800'],
+    [/\bsudan\b|\bnubia\b/i, 'm49:729'],
+    [/\bsomalia\b/i, 'm49:706'],
+    [/\bghana\b|\bashanti\b/i, 'm49:288'],
+    [/\bsenegal\b/i, 'm49:686'],
+    [/\bmali\b|\bdogon\b/i, 'm49:466'],
+    [/\bniger\b/i, 'm49:562'],
+    [/\bbenin\b|\bdahomey\b/i, 'm49:204'],
+    [/\btogo\b/i, 'm49:768'],
+    [/\bguinea\b/i, 'm49:324'],
+    [/\bliberia\b/i, 'm49:430'],
+    [/\bcongo\b/i, 'm49:178'],
+    [/\bangola\b/i, 'm49:024'],
+    [/\bzambia\b/i, 'm49:894'],
+    [/\bzimbabwe\b|\bshona\b/i, 'm49:716'],
+    [/\bnamibia\b|\bkalahari\b/i, 'm49:516'],
+    [/\bbotswana\b/i, 'm49:072'],
+    [/\bmozambique\b/i, 'm49:508'],
+    [/\bmalawi\b/i, 'm49:454'],
+    [/\balgeria\b/i, 'm49:012'],
+    [/\btunisia\b/i, 'm49:788'],
+    [/\blibya\b/i, 'm49:434'],
+    [/\bcanada\b|\bquebec\b|\bst\.\s*lawrence\b|\binuit\b|\bcanadian\s+arctic\b/i, 'm49:124'],
+    [/\bgreenland\b|\bcircumpolar\b|\barctic\b/i, 'm49:304'],
+    [/\bguatemala\b|\bmaya\b/i, 'm49:320'],
+    [/\bhonduras\b/i, 'm49:340'],
+    [/\bnicaragua\b/i, 'm49:558'],
+    [/\bpanama\b/i, 'm49:591'],
+    [/\bcuba\b/i, 'm49:192'],
+    [/\bjamaica\b|\bcaribbean\b/i, 'm49:388'],
+    [/\bbarbados\b/i, 'm49:052'],
+    [/\bcolombia\b/i, 'm49:170'],
+    [/\bvenezuela\b/i, 'm49:862'],
+    [/\becuador\b/i, 'm49:218'],
+    [/\bbolivia\b|\baltiplano\b/i, 'm49:068'],
+    [/\bchile\b|\bmapuche\b|\brapa\s+nui\b/i, 'm49:152'],
+    [/\bparaguay\b/i, 'm49:600'],
+    [/\buruguay\b/i, 'm49:858'],
+    [/\bvanuatu\b|\bmelanesia\b/i, 'm49:548'],
+    [/\bfiji\b/i, 'm49:242'],
+    [/\btonga\b/i, 'm49:776'],
+    [/\bsamoa\b|\bpolynesia\b|\boceania\b|\bpacific\b/i, 'm49:882'],
+  ];
+  const FOLKLORE_MACRO_REGION_M49 = [
+    [/\bwest\s+africa\b/i, 'm49:566'],
+    [/\bsouthern\s+africa\b|\bsub-saharan\s+africa\b/i, 'm49:710'],
+    [/\bnorth\s+africa\b/i, 'm49:818'],
+    [/\bsouth\s+asia\b/i, 'm49:356'],
+    [/\beast\s+asia\b/i, 'm49:156'],
+    [/\bsoutheast\s+asia\b/i, 'm49:360'],
+    [/\bcentral\s+asia\b|\beurasian\s+steppe\b/i, 'm49:398'],
+    [/\bmediterranean\b/i, 'm49:300'],
+    [/\bwestern\s+europe\b/i, 'm49:250'],
+    [/\bnorthern\s+europe\b|\bscandinavia\b/i, 'm49:578'],
+    [/\beastern\s+europe\b/i, 'm49:616'],
+    [/\bmiddle\s+east\b/i, 'm49:364'],
+    [/\blatin\s+america\b|\bsouth\s+america\b/i, 'm49:604'],
+    [/\beurope(?:an)?\b/i, 'm49:276'],
+    [/\bafrica(?:n)?\b/i, 'm49:404'],
+    [/\basia(?:n)?\b/i, 'm49:356'],
+    [/\bamerica(?:s|n)?\b/i, 'm49:840'],
+  ];
   const isHttpOrigin = location.protocol === 'http:' || location.protocol === 'https:';
   const motionQuery = typeof window.matchMedia === 'function'
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -155,8 +327,65 @@
 
   const areasByIso = new Map((atlasData?.areas || []).map((area) => [area.iso, area]));
   const areasByCode = new Map((atlasData?.areas || []).map((area) => [area.code, area]));
+  const areasByName = new Map();
+  for (const area of (atlasData?.areas || [])) {
+    const m49Key = 'm49:' + area.code;
+    if (!data.nodes[m49Key]?.position) continue;
+    const raw = String(area.name || '').trim().toLowerCase();
+    if (raw) areasByName.set(raw, m49Key);
+    const stripped = raw.replace(/\s*\([^)]*\)\s*/g, '').trim();
+    if (stripped && !areasByName.has(stripped)) areasByName.set(stripped, m49Key);
+  }
   const institutionsById = new Map((atlasData?.institutions || []).map((inst) => [inst.id, inst]));
   const folkloreByAreaCode = new Map();
+
+  function resolveFolkloreM49(item) {
+    if (!item || typeof item !== 'object') return '';
+    if (item.cluster_id && Object.hasOwn(FOLKLORE_CLUSTER_M49, item.cluster_id)) {
+      const mapped = FOLKLORE_CLUSTER_M49[item.cluster_id];
+      if (data.nodes[mapped]?.position) return mapped;
+    }
+    if (typeof item.primary_m49 === 'string' && /^m49:\d{3}$/.test(item.primary_m49) && data.nodes[item.primary_m49]?.position) {
+      return item.primary_m49;
+    }
+    const candidates = [];
+    if (Array.isArray(item.regions)) {
+      for (const r of item.regions) {
+        if (typeof r === 'string' && r.trim()) candidates.push(r.trim());
+      }
+    }
+    if (Array.isArray(item.attestations)) {
+      for (const att of item.attestations) {
+        if (att && typeof att.region === 'string' && att.region.trim()) candidates.push(att.region.trim());
+      }
+    }
+    // Pass 1: exact UN M49 area name match across all regions and attestations
+    for (const candidate of candidates) {
+      const lower = candidate.toLowerCase();
+      if (areasByName.has(lower)) return areasByName.get(lower);
+      const parts = lower.split(/[\/,;()&]+/).map((s) => s.trim()).filter(Boolean);
+      for (const part of parts) {
+        if (areasByName.has(part)) return areasByName.get(part);
+      }
+    }
+    // Pass 2: specific country / subregion alias match
+    for (const candidate of candidates) {
+      for (const [pattern, m49Key] of FOLKLORE_REGION_M49_ALIASES) {
+        if (pattern.test(candidate) && data.nodes[m49Key]?.position) {
+          return m49Key;
+        }
+      }
+    }
+    // Pass 3: broad macro-region fallback
+    for (const candidate of candidates) {
+      for (const [pattern, m49Key] of FOLKLORE_MACRO_REGION_M49) {
+        if (pattern.test(candidate) && data.nodes[m49Key]?.position) {
+          return m49Key;
+        }
+      }
+    }
+    return '';
+  }
   const adjacency = new Map();
   for (const edge of data.edges) {
     if (!adjacency.has(edge.left)) adjacency.set(edge.left, []);
@@ -578,33 +807,72 @@
     if (!item || typeof item !== 'object') return false;
     if (item.approval_status !== 'APPROVED_SCOPED') return false;
     if (item.care_stewardship?.indigenous_restricted !== false) return false;
-    if (!item.cluster_id || !Object.hasOwn(FOLKLORE_CLUSTER_M49, item.cluster_id)) return false;
+    if (typeof item.cluster_id !== 'string' || !FOLKLORE_CLUSTER_ID_RE.test(item.cluster_id)) return false;
     if (!isSafeHttps(item.source_url)) return false;
-    return true;
+    return Boolean(resolveFolkloreM49(item));
   }
 
-  function drawFolkloreDiamond(x, y, active, pulsePhase) {
-    const r = active ? 8.2 : 6.2;
+  function drawFolkloreDiamond(x, y, active, pulsePhase, compact = false) {
+    const r = active ? 8.2 : compact ? 4.5 : 6.0;
     const outerColor = active ? '#fde68a' : '#fbbf24';
     const ringColor = active ? '#e9d5ff' : '#c084fc';
     ctx.save();
-    // Pulsing aura ring
-    const haloR = r + 3.5 + pulsePhase * (active ? 10 : 7);
-    ctx.globalAlpha = (1 - pulsePhase) * (active ? 0.72 : 0.45);
-    ctx.strokeStyle = ringColor;
-    ctx.lineWidth = active ? 1.8 : 1.25;
-    ctx.beginPath();
-    ctx.moveTo(x, y - haloR);
-    ctx.lineTo(x + haloR, y);
-    ctx.lineTo(x, y + haloR);
-    ctx.lineTo(x - haloR, y);
-    ctx.closePath();
-    ctx.stroke();
 
-    // Filled diamond
+    if (active) {
+      // Animated pulsing aura ring + crisp glow ONLY for active/hovered pin (60fps safe)
+      const haloR = r + 3.5 + pulsePhase * 10;
+      ctx.globalAlpha = (1 - pulsePhase) * 0.72;
+      ctx.strokeStyle = ringColor;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(x, y - haloR);
+      ctx.lineTo(x + haloR, y);
+      ctx.lineTo(x, y + haloR);
+      ctx.lineTo(x - haloR, y);
+      ctx.closePath();
+      ctx.stroke();
+    } else if (!compact) {
+      // Lightweight translucent outer halo ring (zero shadowBlur Gaussian cost)
+      const haloR = r + 3.2 + pulsePhase * 5.5;
+      ctx.globalAlpha = (1 - pulsePhase) * 0.36;
+      ctx.strokeStyle = ringColor;
+      ctx.lineWidth = 1.15;
+      ctx.beginPath();
+      ctx.moveTo(x, y - haloR);
+      ctx.lineTo(x + haloR, y);
+      ctx.lineTo(x, y + haloR);
+      ctx.lineTo(x - haloR, y);
+      ctx.closePath();
+      ctx.stroke();
+
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.28)';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(x, y - (r + 1.8));
+      ctx.lineTo(x + (r + 1.8), y);
+      ctx.lineTo(x, y + (r + 1.8));
+      ctx.lineTo(x - (r + 1.8), y);
+      ctx.closePath();
+      ctx.stroke();
+    } else {
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.28)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(x, y - (r + 1.4));
+      ctx.lineTo(x + (r + 1.4), y);
+      ctx.lineTo(x, y + (r + 1.4));
+      ctx.lineTo(x - (r + 1.4), y);
+      ctx.closePath();
+      ctx.stroke();
+    }
+
+    // Filled diamond (shadowBlur strictly reserved for active === true)
     ctx.globalAlpha = active ? 1 : 0.92;
-    ctx.shadowBlur = active ? 16 : 9;
-    ctx.shadowColor = active ? '#c084fc' : '#fbbf24';
+    if (active) {
+      ctx.shadowBlur = 16;
+      ctx.shadowColor = '#c084fc';
+    }
     ctx.fillStyle = outerColor;
     ctx.beginPath();
     ctx.moveTo(x, y - r);
@@ -615,9 +883,9 @@
     ctx.fill();
 
     // Inner violet facet
-    ctx.shadowBlur = 0;
+    if (active) ctx.shadowBlur = 0;
     ctx.strokeStyle = ringColor;
-    ctx.lineWidth = active ? 1.8 : 1.3;
+    ctx.lineWidth = active ? 1.8 : compact ? 1.0 : 1.25;
     ctx.stroke();
     const ir = r * 0.42;
     ctx.fillStyle = '#c084fc';
@@ -889,11 +1157,41 @@
       const bQs = bridgeParams.toString();
       bridgeLink.href = '../bridge/' + (bQs ? '?' + bQs : '');
 
-      const matchedFolk = areaCode ? folkloreByAreaCode.get(areaCode) : null;
-      const folkLink = el('a', 'Explore Folk Tales', 'agency-hud-crosslink');
-      folkLink.href = matchedFolk
-        ? '../folklore/#' + encodeURIComponent(matchedFolk.cluster_id)
-        : '../folklore/';
+      const matchedFolkList = areaCode ? (folkloreByAreaCode.get(areaCode) || []) : [];
+      const folkLink = el(
+        'a',
+        matchedFolkList.length > 1
+          ? 'Explore Folk Tales (' + matchedFolkList.length + ')'
+          : 'Explore Folk Tales',
+        'agency-hud-crosslink'
+      );
+      if (matchedFolkList.length > 1) {
+        const regionCounts = new Map();
+        for (const cluster of matchedFolkList) {
+          for (const r of (cluster.regions || [])) {
+            if (typeof r === 'string' && r.trim()) {
+              regionCounts.set(r.trim(), (regionCounts.get(r.trim()) || 0) + 1);
+            }
+          }
+        }
+        const areaNameLower = (area?.name || '').toLowerCase();
+        let bestRegion = '';
+        let bestScore = -1;
+        for (const [reg, count] of regionCounts.entries()) {
+          const score = count * 10 + (areaNameLower && reg.toLowerCase().includes(areaNameLower) ? 5 : 0);
+          if (score > bestScore) {
+            bestScore = score;
+            bestRegion = reg;
+          }
+        }
+        folkLink.href = bestRegion
+          ? '../folklore/?region=' + encodeURIComponent(bestRegion)
+          : '../folklore/';
+      } else if (matchedFolkList.length === 1) {
+        folkLink.href = '../folklore/#' + encodeURIComponent(matchedFolkList[0].cluster_id);
+      } else {
+        folkLink.href = '../folklore/';
+      }
 
       const calcLink = el('a', 'Back to Calculator', 'agency-hud-crosslink');
       calcLink.href = '../index.html';
@@ -1376,16 +1674,24 @@
       hitLineage.push({ id: item.export_id, x, y, radius: item.isUnknownArea ? 7 : 10 });
     }
 
-    // Draw Folk Tales cultural-heritage markers (amber/violet pulsing diamonds)
+    // Draw Folk Tales cultural-heritage markers (amber/violet diamonds, zoom-decluttered at scale)
     if (folkloreEnabled && folkloreItems.length) {
+      const lowZoomDeclutter = view.zoom < 1.35 && folkloreItems.length > 30;
+      const renderedPerArea = lowZoomDeclutter ? new Map() : null;
       for (const item of folkloreItems) {
         if (!item.vec) continue;
+        const active = selectedFolkloreId === item.cluster_id || hoveredFolklore === item.cluster_id;
+        if (lowZoomDeclutter && !active) {
+          const seen = renderedPerArea.get(item.m49Key) || 0;
+          if (seen >= 2) continue;
+          renderedPerArea.set(item.m49Key, seen + 1);
+        }
         const [fx, fy, depth] = project(item.vec);
         if (depth <= .025 || fx < 0 || fx > width || fy < 0 || fy > height) continue;
-        const active = selectedFolkloreId === item.cluster_id || hoveredFolklore === item.cluster_id;
+        const compactPin = lowZoomDeclutter && !active;
         const pulsePhase = prefersReducedMotion ? 0.3 : ((animTimeSec * 0.65 + item.seed) % 1);
-        drawFolkloreDiamond(fx, fy, active, pulsePhase);
-        hitFolklore.push({ id: item.cluster_id, x: fx, y: fy, radius: 12 });
+        drawFolkloreDiamond(fx, fy, active, pulsePhase, compactPin);
+        hitFolklore.push({ id: item.cluster_id, x: fx, y: fy, radius: compactPin ? 9 : 12 });
       }
     }
 
@@ -1905,7 +2211,7 @@
     const rawSingleLayer = params.get('layer');
     if (rawSingleLayer === 'folklore') result.folklore = true;
     const rawFolklore = params.get('folklore');
-    if (rawFolklore && Object.hasOwn(FOLKLORE_CLUSTER_M49, rawFolklore)) {
+    if (rawFolklore && FOLKLORE_CLUSTER_ID_RE.test(rawFolklore)) {
       result.folkloreCluster = rawFolklore;
       result.folklore = true;
     }
@@ -1989,7 +2295,10 @@
           skipSync: true,
         });
       } else {
-        const areaNode = data.nodes[FOLKLORE_CLUSTER_M49[state.folkloreCluster]];
+        const mappedM49 = Object.hasOwn(FOLKLORE_CLUSTER_M49, state.folkloreCluster)
+          ? FOLKLORE_CLUSTER_M49[state.folkloreCluster]
+          : '';
+        const areaNode = mappedM49 ? data.nodes[mappedM49] : null;
         if (areaNode?.position && !bootTarget) {
           bootTarget = { lon: areaNode.position[0], lat: areaNode.position[1], zoom: 1.85 };
         }
@@ -2402,14 +2711,15 @@
           throw new Error('Invalid or unapproved folklore bundle');
         }
         const pinCounts = new Map();
+        folkloreByAreaCode.clear();
         folkloreItems = payload.items.filter(validateFolkloreItem).map((item) => {
-          const m49Key = FOLKLORE_CLUSTER_M49[item.cluster_id];
+          const m49Key = resolveFolkloreM49(item);
           const areaCode = m49Key.slice(4);
           const node = data.nodes[m49Key];
           const count = pinCounts.get(m49Key) || 0;
           pinCounts.set(m49Key, count + 1);
-          const offsetAngle = count * 2.1;
-          const offsetDeg = count ? 1.85 : 0;
+          const offsetAngle = count * 2.39996;
+          const offsetDeg = count ? 1.15 + 0.55 * Math.sqrt(count) : 0;
           const baseLon = Array.isArray(node?.position) ? node.position[0] : undefined;
           const baseLat = Array.isArray(node?.position) ? node.position[1] : undefined;
           const lon = baseLon !== undefined ? wrapLon(baseLon + Math.cos(offsetAngle) * offsetDeg) : undefined;
@@ -2418,12 +2728,14 @@
             ...item,
             m49Key,
             areaCode,
+            areaIndex: count,
             lon,
             lat,
             vec: lon !== undefined && lat !== undefined ? sphere([lon, lat]) : null,
             seed: edgePhaseSeed(item.cluster_id),
           };
-          if (!folkloreByAreaCode.has(areaCode)) folkloreByAreaCode.set(areaCode, enriched);
+          if (!folkloreByAreaCode.has(areaCode)) folkloreByAreaCode.set(areaCode, []);
+          folkloreByAreaCode.get(areaCode).push(enriched);
           return enriched;
         });
         folkloreLoaded = true;
