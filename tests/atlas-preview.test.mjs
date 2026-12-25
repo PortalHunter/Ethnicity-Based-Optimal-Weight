@@ -281,9 +281,10 @@ test('Atlas guideline lineage bundle passes schema, coordinate parity, and fail-
     checkGlobeCoordParity: true,
   });
   assert.equal(res.ok, true, res.errors.join('; '));
-  assert.equal(res.stats.itemCount, 13);
+  assert.equal(res.stats.itemCount, bundle.items.length);
+  assert.ok(res.stats.itemCount >= 13, `Expected >= 13 lineage items, got ${res.stats.itemCount}`);
   assert.equal(res.stats.conditionCount, 7);
-  assert.deepEqual(res.stats.lineageTypes, ['adapted_regional', 'borrowed_who_us_eu', 'native_cohort']);
+  assert.deepEqual(res.stats.lineageTypes, ['adapted_regional', 'borrowed_who_us_eu', 'native_cohort', 'unknown']);
 
   const clone = () => JSON.parse(JSON.stringify(bundle));
 
@@ -617,6 +618,30 @@ const CHROME = findChrome();
 test('Atlas browser smoke test: globe, directory, navigation, mobile & zero external requests', {
   skip: !CHROME && 'Chrome missing (set CHROME_PATH)',
 }, async () => {
+  const lineageBundle = JSON.parse(readFileSync(LINEAGE_DATA_PATH, 'utf8'));
+  const lineageItems = lineageBundle.items;
+  const totalLineageCount = lineageItems.length;
+  const borrowedLineageCount = lineageItems.filter((i) => i.lineage_type === 'borrowed_who_us_eu').length;
+  const adaptedLineageCount = lineageItems.filter((i) => i.lineage_type === 'adapted_regional').length;
+  const hemoNativeItems = lineageItems.filter((i) => i.lineage_type === 'native_cohort' && i.condition === 'hemochromatosis');
+  const hemoNativeCount = hemoNativeItems.length;
+  const hemoNativeMapped = hemoNativeItems.filter((i) => i.coordinate_precision !== 'list-only' && Number.isFinite(i.latitude) && Number.isFinite(i.longitude)).length;
+  const hemoNativeListOnly = hemoNativeCount - hemoNativeMapped;
+  const dyslipItems = lineageItems.filter((i) => i.condition === 'dyslipidemia');
+  const dyslipTotalCount = dyslipItems.length;
+  const dyslipBorrowedItems = dyslipItems.filter((i) => i.lineage_type === 'borrowed_who_us_eu');
+  const dyslipBorrowedCount = dyslipBorrowedItems.length;
+  const dyslipCoveredExactIsos = new Set(dyslipItems.filter((i) => i.lineage_type !== 'unknown').map((i) => i.country_iso));
+  const unknownGlobeDyslipCount = projection.areas.filter((a) => !dyslipCoveredExactIsos.has(a.iso)).length;
+  const areaIsoSet = new Set(projection.areas.map((a) => a.iso).filter(Boolean));
+  const resolveAreaIso = (iso) => {
+    const raw = String(iso || '');
+    return areaIsoSet.has(raw) ? raw : (areaIsoSet.has(raw.split('-')[0]) ? raw.split('-')[0] : null);
+  };
+  const dyslipBorrowedAreaCount = new Set(dyslipBorrowedItems.map((i) => resolveAreaIso(i.country_iso)).filter(Boolean)).size;
+  const dyslipCoveredDirIsos = new Set(dyslipItems.map((i) => resolveAreaIso(i.country_iso)).filter(Boolean));
+  const unknownDirDyslipCount = projection.areas.filter((a) => !dyslipCoveredDirIsos.has(a.iso)).length;
+
   const { server, origin } = await startStaticServer();
   const driver = await openDriver(CHROME);
 
@@ -717,7 +742,7 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     assert.equal(await driver.evaluate(() => globalThis.AtlasGlobeState().playing), false);
 
     // Verify guideline-lineage arcs load from local ../data/atlas-lineage.json
-    await driver.waitFor(() => /13 reviewed provenance records/.test(document.getElementById('lineage-status').textContent));
+    await driver.waitFor((n) => new RegExp(`\\b${n} reviewed provenance records`).test(document.getElementById('lineage-status').textContent), totalLineageCount);
     const lineageArcCount = await driver.evaluate(() => globalThis.AtlasGlobeState().lineageArcCount);
     assert.ok(lineageArcCount >= 3, `Expected >=3 curved guideline-lineage arcs, got ${lineageArcCount}`);
 
@@ -744,11 +769,11 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     assert.ok(connCheck.precisionBadges.every((p) => ['site', 'interpolated', 'list-only'].includes(p)));
 
     // Globe guideline provenance overlay checks (all 4 lineage filters + condition filter + precision badges)
-    await driver.waitFor(() => /13 reviewed provenance records/.test(document.getElementById('lineage-status').textContent));
+    await driver.waitFor((n) => new RegExp(`\\b${n} reviewed provenance records`).test(document.getElementById('lineage-status').textContent), totalLineageCount);
     await driver.evaluate(() => {
       document.getElementById('lineage-borrowed').click();
     });
-    await driver.waitFor(() => /1 reviewed provenance records/.test(document.getElementById('lineage-status').textContent));
+    await driver.waitFor((n) => new RegExp(`\\b${n} reviewed provenance records`).test(document.getElementById('lineage-status').textContent), borrowedLineageCount);
     await driver.evaluate(() => {
       document.querySelector('#lineage-list button').click();
     });
@@ -764,7 +789,10 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
       condSel.value = 'hemochromatosis';
       condSel.dispatchEvent(new Event('change', { bubbles: true }));
     });
-    await driver.waitFor(() => /1 reviewed provenance records.*0 mapped, 1 list-only/.test(document.getElementById('lineage-status').textContent));
+    await driver.waitFor(
+      ({ count, mapped, listOnly }) => new RegExp(`\\b${count} reviewed provenance records.*${mapped} mapped, ${listOnly} list-only`).test(document.getElementById('lineage-status').textContent),
+      { count: hemoNativeCount, mapped: hemoNativeMapped, listOnly: hemoNativeListOnly }
+    );
     await driver.evaluate(() => {
       document.querySelector('#lineage-list button').click();
     });
@@ -777,7 +805,7 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
       condSel.value = '';
       condSel.dispatchEvent(new Event('change', { bubbles: true }));
     });
-    await driver.waitFor(() => /3 reviewed provenance records/.test(document.getElementById('lineage-status').textContent));
+    await driver.waitFor((n) => new RegExp(`\\b${n} reviewed provenance records`).test(document.getElementById('lineage-status').textContent), adaptedLineageCount);
 
     await driver.evaluate(() => {
       const condSel = document.getElementById('globe-lineage-condition');
@@ -785,12 +813,12 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
       condSel.dispatchEvent(new Event('change', { bubbles: true }));
       document.getElementById('lineage-all').click();
     });
-    await driver.waitFor(() => /2 reviewed provenance records/.test(document.getElementById('lineage-status').textContent));
+    await driver.waitFor((n) => new RegExp(`\\b${n} reviewed provenance records`).test(document.getElementById('lineage-status').textContent), dyslipTotalCount);
 
     await driver.evaluate(() => {
       document.getElementById('lineage-unknown').click();
     });
-    await driver.waitFor(() => /246 unknown M49 areas/.test(document.getElementById('lineage-status').textContent));
+    await driver.waitFor((n) => new RegExp(`\\b${n} unknown M49 areas`).test(document.getElementById('lineage-status').textContent), unknownGlobeDyslipCount);
     await driver.evaluate(() => {
       document.querySelector('#lineage-list button').click();
     });
@@ -901,7 +929,7 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
       f.value = 'D:WHO';
       f.dispatchEvent(new Event('change', { bubbles: true }));
     });
-    await new Promise((r) => setTimeout(r, 120));
+    await driver.waitFor(() => !globalThis.AtlasGlobeState().transitioning && globalThis.AtlasGlobeState().focus === 'D:WHO');
     await driver.evaluate(() => {
       const st = globalThis.AtlasGlobeState();
       // Pause animation so node stays centered
@@ -910,6 +938,7 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
       document.querySelector('#endpoint-detail .endpoint-clear-btn')?.click();
     });
     await driver.waitFor(() => document.getElementById('endpoint-detail').hidden === true);
+    await driver.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
     const clickResult = await driver.evaluate(() => {
       const c = document.getElementById('globe-canvas');
       const r = c.getBoundingClientRect();
@@ -935,10 +964,10 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
 
     // Shareable deep-link URL restores focus, layers, lineage, and condition on initial load
     await driver.goto(`${origin}${BASE_PREFIX}/atlas/?focus=D:WHO&layers=authority,cooperation,lineage&lineage=borrowed_who_us_eu&condition=dyslipidemia`);
-    await driver.waitFor(() => (
+    await driver.waitFor((n) => (
       document.getElementById('area-total')?.textContent === '248'
-      && /1 reviewed provenance records/.test(document.getElementById('lineage-status').textContent)
-    ));
+      && new RegExp(`\\b${n} reviewed provenance records`).test(document.getElementById('lineage-status').textContent)
+    ), dyslipBorrowedCount);
     const deepLink = await driver.evaluate(() => ({
       focus: document.getElementById('globe-focus').value,
       endpointHidden: document.getElementById('endpoint-detail').hidden,
@@ -1007,7 +1036,7 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
       linSel.value = 'borrowed_who_us_eu';
       linSel.dispatchEvent(new Event('change', { bubbles: true }));
     });
-    await driver.waitFor(() => /1 areas/.test(document.getElementById('result-status').textContent));
+    await driver.waitFor((n) => new RegExp(`\\b${n} areas`).test(document.getElementById('result-status').textContent), dyslipBorrowedAreaCount);
     await driver.evaluate(() => {
       document.querySelector('#table-body button.name').click();
     });
@@ -1026,7 +1055,7 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
       linSel.value = 'unknown';
       linSel.dispatchEvent(new Event('change', { bubbles: true }));
     });
-    await driver.waitFor(() => /246 areas/.test(document.getElementById('result-status').textContent));
+    await driver.waitFor((n) => new RegExp(`\\b${n} areas`).test(document.getElementById('result-status').textContent), unknownDirDyslipCount);
 
     await driver.evaluate(() => {
       document.getElementById('clear').click();

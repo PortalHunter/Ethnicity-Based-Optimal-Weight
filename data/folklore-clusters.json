@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "pillar": "folklore",
-  "generated_at": "2026-12-23T19:45:00Z",
+  "generated_at": "2026-12-25T04:09:13Z",
   "approval_policy": "APPROVED_SCOPED_ONLY",
   "approval_status": "APPROVED_SCOPED",
   "item_count": 12,
@@ -54,12 +54,12 @@
         "attribution_note": "Metadata and brief paraphrases anchored to open-access PubMed/PMC clinical-historical reviews; zero copyrighted full texts or living-informant PII included."
       },
       "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice, diagnosis, or ancestry-based risk scoring.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3404490/",
       "negative_controls": [
         "Nonfatal sleep-paralysis traditions (Alpdrücken, Batibat, Pisadeira) must not be equated with fatal SUNDS or ventricular arrhythmia."
       ],
       "related_conditions": [],
-      "uncertainty_note": "Published clinical syntheses summarize heterogeneous cases over decades; vernacular labels cannot establish cause of death without autopsy and electrophysiological evidence.",
-      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3404490/"
+      "uncertainty_note": "Published clinical syntheses summarize heterogeneous cases over decades; vernacular labels cannot establish cause of death without autopsy and electrophysiological evidence."
     },
     {
       "export_id": "SEED-FOLKLORE-002",
@@ -116,13 +116,13 @@
         "attribution_note": "Links to public archival German legend witnesses (Sagenarchiv) and open-access PMC studies; brief paraphrase only with no copyrighted full texts or living-informant PII."
       },
       "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice or a personal sleep-disorder diagnosis.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5013036/",
       "negative_controls": [
         "Nonfatal sleep-paralysis accounts must not be conflated with fatal nocturnal cardiac arrhythmia (SUNDS).",
         "Printed legend variants compiled by one editor do not count as independent clinical observations."
       ],
       "related_conditions": [],
-      "uncertainty_note": "Historical legend collections rarely record original narrators, sleep stage, or spontaneous recovery timing; phenomenological resemblance does not prove identical underlying events.",
-      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5013036/"
+      "uncertainty_note": "Historical legend collections rarely record original narrators, sleep stage, or spontaneous recovery timing; phenomenological resemblance does not prove identical underlying events."
     },
     {
       "export_id": "SEED-FOLKLORE-003",
@@ -172,12 +172,12 @@
         "attribution_note": "Summary metadata citing PubMed and open-access PMC literature; zero copyrighted full texts or living-informant PII included."
       },
       "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice or a substitute for clinical G6PD testing.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9864644/",
       "negative_controls": [
         "Symbolic dietary prohibitions in ancient philosophical schools can arise for purely religious, political, or social-boundary reasons without any underlying genetic trigger."
       ],
       "related_conditions": [],
-      "uncertainty_note": "No primary contemporary text from Pythagoras survives; retrospective links between classical philosophical taboos and G6PD deficiency remain plausible hypotheses rather than established historical causation.",
-      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9864644/"
+      "uncertainty_note": "No primary contemporary text from Pythagoras survives; retrospective links between classical philosophical taboos and G6PD deficiency remain plausible hypotheses rather than established historical causation."
     },
     {
       "export_id": "SEED-FOLKLORE-004",
@@ -227,14 +227,14 @@
         "attribution_note": "Summary metadata and brief paraphrases from open-access PMC evolutionary-genetics and archaeological studies; zero restricted oral texts or living-informant PII."
       },
       "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice and does not determine individual lactose tolerance from ancestry.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2672153/",
       "negative_controls": [
         "Widespread dairying pottery residues predated high-frequency lactase-persistence alleles by millennia, showing milk traditions alone do not prove genetic persistence."
       ],
       "related_conditions": [
         "lactose"
       ],
-      "uncertainty_note": "Ancestry or pastoralist heritage never predicts an individual's symptoms; clinical lactose intolerance depends on genotype, microbiome, fermentation, and dose.",
-      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2672153/"
+      "uncertainty_note": "Ancestry or pastoralist heritage never predicts an individual's symptoms; clinical lactose intolerance depends on genotype, microbiome, fermentation, and dose."
     },
     {
       "export_id": "SEED-FOLKLORE-005",
@@ -284,12 +284,12 @@
         "attribution_note": "Metadata and brief paraphrases referencing open-access PMC and PubMed historical-nutrition papers; zero copyrighted full texts or PII included."
       },
       "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice or a dietary prescription.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3725862/",
       "negative_controls": [
         "Early germ-theory hypotheses and miasma attributions persisted despite dietary clues, illustrating how plausible competing models coexist during historical discovery."
       ],
       "related_conditions": [],
-      "uncertainty_note": "Historical ration trials lacked modern blinding and biochemical assays; early Japanese and Dutch observers initially attributed benefits to total protein or rice toxins before thiamine was isolated.",
-      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3725862/"
+      "uncertainty_note": "Historical ration trials lacked modern blinding and biochemical assays; early Japanese and Dutch observers initially attributed benefits to total protein or rice toxins before thiamine was isolated."
     },
     {
       "export_id": "SEED-FOLKLORE-006",
@@ -339,12 +339,12 @@
         "attribution_note": "Summary metadata citing published ethnobotanical and medical-history literature (PMC/PubMed); acknowledges St. Lawrence Iroquoian knowledge without reproducing restricted oral texts."
       },
       "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice. Never forage or consume wild evergreen infusions.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2647905/",
       "negative_controls": [
         "Many competing 18th-century naval antiscorbutics (vinegar, seawater, sulfuric elixir, boiled rob) had no antiscorbutic benefit despite strong contemporary advocacy."
       ],
       "related_conditions": [],
-      "uncertainty_note": "Exact botanical identity of 1536 anneda remains discussed among botanists and historians, and Cartier's account reflects a single outsider chronicle.",
-      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2647905/"
+      "uncertainty_note": "Exact botanical identity of 1536 anneda remains discussed among botanists and historians, and Cartier's account reflects a single outsider chronicle."
     },
     {
       "export_id": "SEED-FOLKLORE-007",
@@ -388,12 +388,12 @@
         "attribution_note": "Metadata and brief paraphrases from PubMed-indexed nutrition history and clinical reviews; zero copyrighted full texts or living-informant PII."
       },
       "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice or a substitute for balanced clinical nutrition.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/3998856/",
       "negative_controls": [
         "Food-processing customs do not automatically explain regional disease differences when economic inequality and dietary variety differ dramatically."
       ],
       "related_conditions": [],
-      "uncertainty_note": "Historical food-composition estimates depend on retrospective diet reconstruction; alkali treatment acted alongside legumes and varied staples rather than in isolation.",
-      "source_url": "https://pubmed.ncbi.nlm.nih.gov/3998856/"
+      "uncertainty_note": "Historical food-composition estimates depend on retrospective diet reconstruction; alkali treatment acted alongside legumes and varied staples rather than in isolation."
     },
     {
       "export_id": "SEED-FOLKLORE-008",
@@ -443,14 +443,14 @@
         "attribution_note": "Summary metadata citing open-access PMC and PubMed hematology studies; zero stigmatizing generalizations or living-informant PII."
       },
       "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice or a diagnostic rule for any ancestry group.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1382882/",
       "negative_controls": [
         "Traditional clay-pot fermentation without iron leaching does not carry the same ferrous iron load, underscoring why vessel material matters more than cultural label."
       ],
       "related_conditions": [
         "hemochromatosis"
       ],
-      "uncertainty_note": "Iron overload in Southern Africa reflects interacting vessel chemistry, lifetime intake, inflammation, and polygenic modifiers rather than a single universal inherited condition.",
-      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1382882/"
+      "uncertainty_note": "Iron overload in Southern Africa reflects interacting vessel chemistry, lifetime intake, inflammation, and polygenic modifiers rather than a single universal inherited condition."
     },
     {
       "export_id": "SEED-FOLKLORE-009",
@@ -500,14 +500,14 @@
         "attribution_note": "Summary metadata from open-access PMC and PubMed historical/genetic reviews; treats Māori and Pacific health equity context respectfully without restricted oral texts."
       },
       "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice or a substitute for serum urate testing and clinician care.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3226106/",
       "negative_controls": [
         "Georgian caricature tropes conflate moral satire with etiology and serve as a counter-example against taking literary blame narratives literally."
       ],
       "related_conditions": [
         "gout"
       ],
-      "uncertainty_note": "Skeletal lesions cannot capture acute flares without bone erosion, and modern gout risk reflects complex gene-by-environment interactions rather than diet or ancestry alone.",
-      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3226106/"
+      "uncertainty_note": "Skeletal lesions cannot capture acute flares without bone erosion, and modern gout risk reflects complex gene-by-environment interactions rather than diet or ancestry alone."
     },
     {
       "export_id": "SEED-FOLKLORE-010",
@@ -556,12 +556,12 @@
         "attribution_note": "Summary metadata and brief paraphrases from open-access PMC physiological and genomic studies; no restricted sacred texts or living-informant PII."
       },
       "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice for high-altitude travel or chronic mountain sickness.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10857371/",
       "negative_controls": [
         "Geological 'ore-vapor' metaphors reflect pre-modern chemistry vocabulary rather than verified toxic gas plumes on mountain passes."
       ],
       "related_conditions": [],
-      "uncertainty_note": "High-altitude adaptation involves distinct genetic architectures in Andean and Tibetan populations; historical soroche accounts cannot separate hypoxia from cold, dehydration, or fatigue.",
-      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10857371/"
+      "uncertainty_note": "High-altitude adaptation involves distinct genetic architectures in Andean and Tibetan populations; historical soroche accounts cannot separate hypoxia from cold, dehydration, or fatigue."
     },
     {
       "export_id": "SEED-FOLKLORE-011",
@@ -616,12 +616,12 @@
         "attribution_note": "Links to the National Folklore Collection, UCD (Dúchas) respecting collection-specific reuse terms (link-only metadata and brief paraphrases); zero full manuscript copies or living-informant PII."
       },
       "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice and cannot diagnose epilepsy or syncope from archival wording.",
+      "source_url": "https://www.duchas.ie/en/cbes/5008921/4966729/5107665",
       "negative_controls": [
         "Holy-well miracle and saint-patronage stories are devotional genres and must not be scored as clinical evidence of seizure remission."
       ],
       "related_conditions": [],
-      "uncertainty_note": "Brief school-collection entries lack witness medical confirmation and original Gaelic/English phrasing requires archival review before drawing any terminology conclusions.",
-      "source_url": "https://www.duchas.ie/en/cbes/5008921/4966729/5107665"
+      "uncertainty_note": "Brief school-collection entries lack witness medical confirmation and original Gaelic/English phrasing requires archival review before drawing any terminology conclusions."
     },
     {
       "export_id": "SEED-FOLKLORE-012",
@@ -678,14 +678,14 @@
         "attribution_note": "Links to public-domain Project Gutenberg bibliographic editions with brief non-verbatim summaries; flags Furness 1899 colonial framing and excludes living-informant PII."
       },
       "non_clinical_disclaimer": "Exploratory cultural and historical negative control only; not medical advice and contains zero clinical evidence.",
+      "source_url": "https://www.gutenberg.org/ebooks/16157",
       "negative_controls": [
         "Ibong Adarna enchanted birdsong cure (fictional romance plot).",
         "Gamong three-day spirit revival (legendary narrative, not medical resuscitation).",
         "ATU 2 stumpy-tail bear ice-fishing fable (talking-animal literary control)."
       ],
       "related_conditions": [],
-      "uncertainty_note": "Edition dates and transmission chains vary across Tagalog corrido prints and European fable translations; similarity in print never equates to independent witnessing.",
-      "source_url": "https://www.gutenberg.org/ebooks/16157"
+      "uncertainty_note": "Edition dates and transmission chains vary across Tagalog corrido prints and European fable translations; similarity in print never equates to independent witnessing."
     }
   ]
 }

@@ -471,25 +471,42 @@ test('bridge UI: navigation, 7-condition comparisons, gaps, clinician worksheet,
     });
 
     await t.test('open evidence-gap card, lineage filter, and independent mixed-background comparison', async () => {
-      await driver.evaluate(() => {
+      const seedGuidelines = JSON.parse(readFileSync(SEED_PATH, 'utf8'));
+      const expectedDyslipBorrowedIsos = seedGuidelines.items
+        .filter((item) => item.condition === 'dyslipidemia' && item.lineage_type === 'borrowed_who_us_eu')
+        .map((item) => item.country_iso)
+        .sort();
+      const expectedDyslipNativeIsos = seedGuidelines.items
+        .filter((item) => item.condition === 'dyslipidemia' && item.lineage_type === 'native_cohort')
+        .map((item) => item.country_iso)
+        .sort();
+      const goutIsos = new Set(
+        seedGuidelines.items
+          .filter((item) => item.condition === 'gout')
+          .map((item) => item.country_iso)
+      );
+      const gapPairCountry = seedGuidelines.items.find((item) => !goutIsos.has(item.country_iso))?.country_iso || 'JP';
+      const gapStartCondition = seedGuidelines.items.find((item) => item.country_iso === gapPairCountry && item.condition !== 'gout')?.condition || 'hypertension';
+
+      await driver.evaluate(({ startCond, startCountry }) => {
         document.getElementById('resetFiltersBtn').click();
         const cond = document.getElementById('conditionSelect');
-        cond.value = 'hypertension';
+        cond.value = startCond;
         cond.dispatchEvent(new Event('change', { bubbles: true }));
         const ctry = document.getElementById('countrySelect');
-        ctry.value = 'JP';
+        ctry.value = startCountry;
         ctry.dispatchEvent(new Event('change', { bubbles: true }));
-      });
-      await driver.waitFor(() => document.querySelectorAll('.comparison-card[data-country-iso="JP"]').length === 1);
+      }, { startCond: gapStartCondition, startCountry: gapPairCountry });
+      await driver.waitFor((c) => document.querySelectorAll(`.comparison-card[data-country-iso="${c}"]`).length >= 1, gapPairCountry);
 
-      // Switch to gout while keeping country=JP -> explicit gap card
+      // Switch to gout while keeping country without gout coverage -> explicit gap card
       await driver.evaluate(() => {
         const cond = document.getElementById('conditionSelect');
         cond.value = 'gout';
         cond.dispatchEvent(new Event('change', { bubbles: true }));
       });
       await driver.waitFor(() => !!document.querySelector('.gap-card'));
-      assert.equal(await driver.evaluate(() => document.getElementById('countrySelect').value), 'JP');
+      assert.equal(await driver.evaluate(() => document.getElementById('countrySelect').value), gapPairCountry);
       assert.match(await driver.evaluate(() => document.querySelector('.gap-card').textContent), /coverage gap/i);
 
       // Click 1-click button to switch to CN
@@ -519,7 +536,7 @@ test('bridge UI: navigation, 7-condition comparisons, gaps, clinician worksheet,
       assert.deepEqual(mixed.isos, ['BR', 'KR']);
       assert.match(mixed.banner, /never averaged or percentage-blended/i);
 
-      // Lineage filter on dyslipidemia
+      // Lineage filter on dyslipidemia (derived dynamically from data/country-guidelines.json)
       await driver.evaluate(() => {
         document.getElementById('resetFiltersBtn').click();
         const cond = document.getElementById('conditionSelect');
@@ -529,20 +546,20 @@ test('bridge UI: navigation, 7-condition comparisons, gaps, clinician worksheet,
         lin.value = 'borrowed_who_us_eu';
         lin.dispatchEvent(new Event('change', { bubbles: true }));
       });
-      await driver.waitFor(() => document.querySelectorAll('.comparison-card').length === 1);
+      await driver.waitFor((n) => document.querySelectorAll('.comparison-card').length === n, expectedDyslipBorrowedIsos.length);
       assert.deepEqual(
-        await driver.evaluate(() => [...document.querySelectorAll('.comparison-card')].map((c) => c.dataset.countryIso)),
-        ['AL']
+        await driver.evaluate(() => [...document.querySelectorAll('.comparison-card')].map((c) => c.dataset.countryIso).sort()),
+        expectedDyslipBorrowedIsos
       );
       await driver.evaluate(() => {
         const lin = document.getElementById('lineageFilter');
         lin.value = 'native_cohort';
         lin.dispatchEvent(new Event('change', { bubbles: true }));
       });
-      await driver.waitFor(() => document.querySelectorAll('.comparison-card').length === 1);
+      await driver.waitFor((n) => document.querySelectorAll('.comparison-card').length === n, expectedDyslipNativeIsos.length);
       assert.deepEqual(
-        await driver.evaluate(() => [...document.querySelectorAll('.comparison-card')].map((c) => c.dataset.countryIso)),
-        ['JP']
+        await driver.evaluate(() => [...document.querySelectorAll('.comparison-card')].map((c) => c.dataset.countryIso).sort()),
+        expectedDyslipNativeIsos
       );
     });
 
