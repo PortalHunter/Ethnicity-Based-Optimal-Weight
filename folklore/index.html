@@ -8,6 +8,8 @@
   <title>Cultural Folklore &amp; Historical Health Signals | Ancestry Health</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="folklore.css">
+  <script src="../atlas/globe-data.js" defer></script>
+  <script src="folklore-map.js" defer></script>
   <script src="folklore.js" defer></script>
 </head>
 <body>
@@ -65,6 +67,43 @@
       <div class="stat-card">
         <span class="stat-value" id="statControls">—</span>
         <span class="stat-label">Negative-control clusters</span>
+      </div>
+    </section>
+
+    <section id="folkloreMapSection" class="panel map-panel" aria-labelledby="folkloreMapHeading">
+      <div class="map-header">
+        <div class="map-heading-group">
+          <p class="map-eyebrow">Old-World Cartographic View · Cross-Cultural Parallel Network</p>
+          <h2 id="folkloreMapHeading" class="map-heading">Atlas of World Folklore &amp; Parallel Signals</h2>
+          <p class="map-subtitle">Curved sepia and mineral-ink arcs highlight parallel motifs or proposed modern scientific hypotheses across cultures — exploratory comparison only, never clinical equivalence or diagnosis.</p>
+        </div>
+        <div class="map-controls no-print" role="group" aria-label="Map projection and navigation controls">
+          <div class="map-mode-toggle" role="group" aria-label="Projection mode">
+            <button type="button" id="mapModeFlat" class="map-ctrl-btn" aria-pressed="true">Antique Map</button>
+            <button type="button" id="mapModeGlobe" class="map-ctrl-btn" aria-pressed="false">Antique Globe</button>
+          </div>
+          <button type="button" id="mapZoomIn" class="map-ctrl-btn map-ctrl-icon" aria-label="Zoom in map">+</button>
+          <button type="button" id="mapZoomOut" class="map-ctrl-btn map-ctrl-icon" aria-label="Zoom out map">−</button>
+          <button type="button" id="mapPauseBtn" class="map-ctrl-btn" aria-pressed="false" hidden>Pause</button>
+          <button type="button" id="mapResetBtn" class="map-ctrl-btn">Reset view</button>
+        </div>
+      </div>
+
+      <div class="map-toolbar no-print">
+        <div id="mapFamilyChips" class="map-family-chips" role="group" aria-label="Cross-cultural similarity families"></div>
+        <div class="map-locator-wrap">
+          <label for="mapClusterSelect" class="sr-only">Locate a folklore cluster on the parchment map</label>
+          <select id="mapClusterSelect" class="map-cluster-select">
+            <option value="">Locate any cluster on map…</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="map-stage">
+        <div class="map-canvas-wrap">
+          <canvas id="folkloreMapCanvas" role="img" aria-label="Interactive antique parchment world map displaying approved folklore clusters and cross-cultural similarity arcs"></canvas>
+        </div>
+        <aside id="folkloreMapHud" class="map-hud" aria-live="polite" aria-label="Selected folklore cluster and cross-cultural links"></aside>
       </div>
     </section>
 

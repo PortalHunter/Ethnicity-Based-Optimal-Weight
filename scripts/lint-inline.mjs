@@ -15,7 +15,7 @@ for (const file of ['optimal_body_weight_calculator-9.html', 'index.html', 'rese
 
 
 // The live site keeps its scripts in preview-assets/; parse those as shipped too.
-for (const file of ['preview-assets/guard.js', 'preview-assets/core.js', 'preview-assets/ui.js', 'bridge/bridge.js', 'atlas/data.js', 'atlas/globe-data.js', 'atlas/directory.js', 'atlas/globe.js', 'folklore/folklore.js']) {
+for (const file of ['preview-assets/guard.js', 'preview-assets/core.js', 'preview-assets/ui.js', 'bridge/bridge.js', 'atlas/data.js', 'atlas/globe-data.js', 'atlas/directory.js', 'atlas/globe.js', 'folklore/folklore-map.js', 'folklore/folklore.js']) {
   const code = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
   assert.doesNotMatch(code, /\bdebugger\s*;/, 'Unexpected debugger in ' + file);
   new Script(code, { filename: file });

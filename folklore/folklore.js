@@ -1643,6 +1643,19 @@
     var globeLink = el('a', 'cluster-globe-link', 'View on Globe');
     globeLink.href = buildGlobeUrl(item);
     cross.appendChild(globeLink);
+    var mapBtn = el('button', 'btn-secondary btn-compact cluster-map-btn', 'Locate on Parchment Map');
+    mapBtn.type = 'button';
+    mapBtn.addEventListener('click', function () {
+      if (window.FolkloreMap && typeof window.FolkloreMap.focusCluster === 'function') {
+        window.FolkloreMap.focusCluster(item.cluster_id);
+        var mapEl = $('folkloreMapSection');
+        if (mapEl && typeof mapEl.scrollIntoView === 'function') {
+          var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          mapEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+        }
+      }
+    });
+    cross.appendChild(mapBtn);
     card.appendChild(cross);
 
     var footer = el('div', 'cluster-footer');
@@ -1897,6 +1910,36 @@
     syncDensityToggle();
     renderComparator();
     renderClusters();
+    if (window.FolkloreMap && typeof window.FolkloreMap.update === 'function') {
+      var filteredList = state.items.filter(matchesFilters);
+      var filteredSet = new Set();
+      filteredList.forEach(function (it) { filteredSet.add(it.cluster_id); });
+      window.FolkloreMap.update({
+        items: state.items,
+        filteredIds: filteredSet,
+        getPrimaryM49: getPrimaryM49,
+        domainLabels: DOMAIN_LABELS,
+        onCompare: function (idA, idB) {
+          state.compareA = idA;
+          state.compareB = idB;
+          state.compareExplicit = true;
+          state.compareUseFiltered = false;
+          if ($('compareUseFilteredToggle')) $('compareUseFilteredToggle').checked = false;
+          if ($('compareSelectA')) $('compareSelectA').value = idA;
+          if ($('compareSelectB')) $('compareSelectB').value = idB;
+          renderComparator();
+          syncUrlState();
+          var cmpEl = $('comparatorSection');
+          if (cmpEl && typeof cmpEl.scrollIntoView === 'function') {
+            var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            cmpEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+          }
+        },
+        onFocusCluster: function (cid) {
+          focusClusterById(cid);
+        }
+      });
+    }
   }
 
   function applyInitialParams() {
@@ -2068,6 +2111,9 @@
     if ($('paginationBar')) {
       clearNode($('paginationBar'));
       $('paginationBar').hidden = true;
+    }
+    if (window.FolkloreMap && typeof window.FolkloreMap.update === 'function') {
+      window.FolkloreMap.update({ items: [], filteredIds: new Set() });
     }
   }
 
