@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
   "pillar": "folklore",
-  "generated_at": "2026-12-25T04:09:13Z",
+  "generated_at": "2026-12-25T05:00:00Z",
   "approval_policy": "APPROVED_SCOPED_ONLY",
   "approval_status": "APPROVED_SCOPED",
-  "item_count": 12,
+  "item_count": 22,
   "items": [
     {
       "export_id": "SEED-FOLKLORE-001",
@@ -686,6 +686,573 @@
       ],
       "related_conditions": [],
       "uncertainty_note": "Edition dates and transmission chains vary across Tagalog corrido prints and European fable translations; similarity in print never equates to independent witnessing."
+    },
+    {
+      "alternative_nonmedical_explanations": [
+        "Dietary sugar and carbohydrate fermentation or residue on clothing and soil attracting insects independently of glycosuria.",
+        "Literary systematization and mnemonic classification in Sanskrit medical compendia grouping diverse urinary, renal, and wasting signs under a broad umbrella category."
+      ],
+      "approval_status": "APPROVED_SCOPED",
+      "attestations": [
+        {
+          "label": "Frank (1957) historical analysis of Charaka, Sushruta, and Vagbhata on Madhumeha",
+          "date_or_period": "c. 2nd century BCE - 2nd century CE textual strata (scholarly analysis 1957 CE)",
+          "region": "India / South Asia",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/13381732/"
+        },
+        {
+          "label": "Guddoye & Vyas (2013) review of Charaka and Sushruta Samhita references to Madhumeha",
+          "date_or_period": "c. 1st millennium BCE - early centuries CE compendia (scholarly review 2013 CE)",
+          "region": "India / Sri Lanka / South Asia",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3821245/"
+        },
+        {
+          "label": "Sharma & Chandola (2011) Prameha-Madhumeha correlation study",
+          "date_or_period": "Classical Ayurvedic compendia (comparative correlation study 2011 CE)",
+          "region": "South Asia",
+          "source_url": "https://doi.org/10.1089/acm.2010.0397"
+        }
+      ],
+      "biomedical_hypothesis": "Historical descriptions of sweet, ant-attracting urine, polyuria, polydipsia, and divergent lean early-onset versus heavier lifestyle-associated wasting phenotypes are hypothesized in medical history literature to correspond partly to glycosuria and diabetes mellitus (including type 1 and type 2 presentations) alongside other metabolic or renal disorders.",
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Paraphrased strictly from public scholarly secondary literature and historical metadata on classical South Asian Ayurvedic compendia; no proprietary manuscripts or restricted community protocols reproduced."
+      },
+      "cluster_id": "south-asian-madhumeha-honey-urine-lore",
+      "export_id": "SEED-FOLKLORE-013",
+      "narrative_explanation": "Classical Sanskrit medical treatises categorize twenty Prameha urinary disorders by humoral (dosha) balance, framing Madhumeha (\"honey-urine\") as a chronic Vata-predominant state in which bodily essences deplete through sweet, astringent urine linked to constitution, heredity (beeja dosha), and lifestyle factors.",
+      "negative_controls": [
+        "Sweet-smelling urine or insect attraction from non-diabetic metabolic, urinary, or environmental causes (such as fructosuria, galactosuria, or external sugar contamination).",
+        "Polyuria caused by diabetes insipidus, chronic kidney disease, or high fluid intake without elevated blood glucose."
+      ],
+      "non_clinical_disclaimer": "Cultural and historical medical heritage metadata only; this entry is not medical advice, diagnosis, or a clinical treatment recommendation.",
+      "practice_or_remedy": "Classical compendia describe non-pharmacological lifestyle emphases including structured physical exertion, dietary moderation with barley-based regimens, avoidance of prolonged daytime sleep, and traditional multi-herb preparations documented strictly as historical cultural practices.",
+      "regions": [
+        "India",
+        "Sri Lanka",
+        "South Asia"
+      ],
+      "related_conditions": [
+        "diabetes"
+      ],
+      "reported_experience": "Historical South Asian texts record individuals experiencing persistent excessive thirst, frequent passage of turbid or sweet-tasting urine observed to attract ants and insects, progressive bodily wasting, or constitutional predisposition across generations.",
+      "reviewed_at": "2026-12-25T05:00:00Z",
+      "reviewed_by": "PortalHunter",
+      "scope_note": "Non-clinical cultural heritage and history-of-medicine metadata summarizing public scholarly discussions of Madhumeha in classical South Asian Ayurvedic treatises.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/13381732/",
+      "title": "South Asian Madhumeha (\"Honey-Urine\") Classical Texts and Metabolic Lore",
+      "uncertainty_note": "Retrospective mapping of ancient Prameha subtypes onto modern diabetes mellitus is inherently approximate; classical treatises span centuries of oral redaction and composite authorship, and overlapping urinary or wasting syndromes cannot be definitively separated without biochemical records."
+    },
+    {
+      "alternative_nonmedical_explanations": [
+        "Environmental goitrogens in inland mountain water or brassica-heavy diets, alongside benign neck masses such as lymphadenitis, cysts, or infectious scrofula grouped under Ying.",
+        "Polyuria and thirst secondary to febrile illnesses, hot-climate dehydration, or renal concentrating defects rather than hyperglycemia."
+      ],
+      "approval_status": "APPROVED_SCOPED",
+      "attestations": [
+        {
+          "label": "Lee & Chiu (2021) review of ancient Chinese goiter (Ying) and seaweed decoction history",
+          "date_or_period": "4th century CE Zhouhou Beiji Fang (Jin Dynasty; medical history review 2021 CE)",
+          "region": "China / East Asia",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12965988/"
+        },
+        {
+          "label": "UNESCO Memory of the World Register entry for Donguibogam (1613 CE)",
+          "date_or_period": "1613 CE Donguibogam (Joseon Dynasty; UNESCO Memory of the World inscription 2009",
+          "region": "Korea / East Asia",
+          "source_url": "https://www.unesco.org/en/memory-world/donguibogam-principles-and-practice-eastern-medicine"
+        },
+        {
+          "label": "Ko et al. (2022) study on Donguibogam Sogal (wasting-thirst) formula context",
+          "date_or_period": "1613 CE Donguibogam Sogal chapter formula (network pharmacology study 2022 CE)",
+          "region": "Korea / East Asia",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/36049411/"
+        }
+      ],
+      "biomedical_hypothesis": "Scholarly literature hypothesizes that historical Xiao Ke / Sogal descriptions reflect hyperglycemic wasting and osmotic diuresis seen in diabetes mellitus, while ancient East Asian observations linking inland water/mountain environments and neck swellings (Ying) to empirical relief with marine algae align with dietary iodine deficiency and thyroid goiter pathophysiology.",
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Compiled from public UNESCO Memory of the World heritage metadata and peer-reviewed biomedical history literature; no copyrighted translations or clinical prescribing protocols included."
+      },
+      "cluster_id": "east-asian-xiao-ke-and-seaweed-ying-lore",
+      "export_id": "SEED-FOLKLORE-014",
+      "narrative_explanation": "East Asian medical classics explain Xiao Ke (Korean: Sogal, \"wasting-thirst\") through Yin deficiency and internal dryness-heat across upper, middle, and lower bodily regions, while Ying (neck swellings/goiter) is attributed in Jin Dynasty and Joseon formularies to Qi stagnation, phlegm accumulation, emotional strain, and regional water or mountain environments.",
+      "negative_controls": [
+        "Neck masses caused by tuberculous lymphadenitis, thyroglossal duct cysts, or thyroid neoplasms unrelated to iodine deficiency.",
+        "Excess iodine intake from concentrated seaweeds inducing thyroid dysfunction (Jod-Basedow or Wolff-Chaikoff effects) rather than resolving goiter."
+      ],
+      "non_clinical_disclaimer": "Cultural heritage and medical history reference only; not intended as medical advice, diagnostic guidance, or treatment recommendation.",
+      "practice_or_remedy": "Historical formularies such as the 4th-century CE Zhouhou Beiji Fang record marine algae (Haizao / Sargassum) and kelp preparations for Ying neck swellings, while the 1613 CE Donguibogam catalogs botanical decoctions and lifestyle regimens for Sogal; all are noted strictly as archival practices without prescriptive use.",
+      "regions": [
+        "China",
+        "Korea",
+        "East Asia"
+      ],
+      "related_conditions": [
+        "diabetes"
+      ],
+      "reported_experience": "Classical East Asian medical records describe two recurring symptom clusters: severe, unquenchable thirst, polyphagia, frequent urination, and emaciation (Xiao Ke / Sogal), and visible anterior neck enlargements (Ying) noted especially in inland or mountainous communities.",
+      "reviewed_at": "2026-12-25T05:00:00Z",
+      "reviewed_by": "PortalHunter",
+      "scope_note": "Non-clinical cultural heritage metadata documenting classical Chinese and Korean medical-folklore concepts of Xiao Ke / Sogal and seaweed-associated Ying (goiter).",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12965988/",
+      "title": "East Asian Xiao Ke (Sogal) and Seaweed-Treated Ying (Goiter) Historical Lore",
+      "uncertainty_note": "Historical disease categories such as Xiao Ke and Ying encompass heterogeneous etiologies; classical texts lack laboratory biomarkers, and modern biochemical or network-pharmacology studies on traditional formulas remain exploratory rather than definitive clinical validation."
+    },
+    {
+      "alternative_nonmedical_explanations": [
+        "High historical childhood mortality in West Africa driven by severe malaria, bacterial sepsis, malnutrition, and non-hemoglobinopathy congenital disorders.",
+        "Narrative and cosmological frameworks serving social bereavement, maternal grief mediation, and lineage continuity independent of any single biological etiology."
+      ],
+      "approval_status": "APPROVED_SCOPED",
+      "attestations": [
+        {
+          "label": "Nzewi (2001) study of malevolent ogbanje beliefs and sickle cell disease in Nigeria",
+          "date_or_period": "Pre-20th century West African oral tradition (ethnographic and hematological stu",
+          "region": "Nigeria / West Africa",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/11286364/"
+        },
+        {
+          "label": "Ameh et al. (2012) review noting Abiku, Ogbanje, and Sankara-jimi vernacular context in Nigeria",
+          "date_or_period": "Pre-1910 CE West African vernacular nomenclature (ethnobotanical review 2012 CE)",
+          "region": "Nigeria / Ghana / West Africa",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3502758/"
+        }
+      ],
+      "biomedical_hypothesis": "Medical anthropology and hematology literature hypothesize that a substantial proportion of historical Ogbanje and Abiku narratives reflect unrecognized homozygous sickle cell disease (HbSS) and severe childhood hemolytic anemia in malaria-endemic West Africa, where recurrent painful vaso-occlusive crises, dactylitis, and early sibling deaths occurred before hemoglobin electrophoresis became available.",
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Public scholarly paraphrase respecting West African Igbo, Yoruba, and Ghanaian cultural traditions; focuses strictly on published ethnomedical and anthropological scholarship without sensationalism or stigmatizing framing."
+      },
+      "cluster_id": "west-african-ogbanje-abiku-recurrent-crisis-lore",
+      "export_id": "SEED-FOLKLORE-015",
+      "narrative_explanation": "In Igbo (Ogbanje) and Yoruba (Abiku) cosmologies, and related Ghanaian spirit-child traditions, recurrent illness and early childhood loss within a family are interpreted as a wandering spirit child bound to a cycle of repeated birth, brief earthly stay, and premature return to the spirit realm.",
+      "negative_controls": [
+        "Severe childhood anemia and recurrent crises caused by G6PD deficiency, alpha/beta thalassemia, or Plasmodium falciparum malaria rather than HbSS.",
+        "Recurrent infant mortality stemming from neonatal tetanus, diarrheal dehydration, or maternal-fetal infections unrelated to inherited hemoglobin variants."
+      ],
+      "non_clinical_disclaimer": "Cultural and medical-anthropological heritage summary only; does not constitute medical advice, genetic counseling, or clinical diagnostic guidance.",
+      "practice_or_remedy": "Historical ethnographic accounts describe protective naming practices, ritual appeasement, scarification or symbolic bodily markings, and community-based herbal supportive care intended to persuade the child to remain; described solely as historical cultural practices without clinical endorsement.",
+      "regions": [
+        "Nigeria",
+        "Ghana",
+        "West Africa"
+      ],
+      "related_conditions": [],
+      "reported_experience": "Ethnographic and historical accounts report children suffering recurrent episodes of acute bone or joint pain, swelling, chronic pallor, failure to thrive, and repeated early childhood deaths occurring across consecutive siblings in the same household.",
+      "reviewed_at": "2026-12-25T05:00:00Z",
+      "reviewed_by": "PortalHunter",
+      "scope_note": "Non-clinical cultural heritage metadata examining published anthropological and medical-history scholarship on West African Ogbanje and Abiku narratives alongside childhood anemia differentials.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/11286364/",
+      "title": "West African Ogbanje and Abiku Recurrent Childhood Crisis Narratives",
+      "uncertainty_note": "Cultural spirit-child classifications encompass diverse social, spiritual, and medical causes of pediatric morbidity; while a 2001 Nigerian study found high hemoglobinopathy concordance in a cohort labeled malevolent ogbanje, retrospective attribution cannot distinguish HbSS from malaria or other childhood anemias in historical accounts."
+    },
+    {
+      "alternative_nonmedical_explanations": [
+        "Gastrointestinal distress or parasitic symptoms caused by unrelated helminths, protozoa, or bacterial foodborne pathogens from raw meat handling.",
+        "Cultural symbolism and social status associated with ceremonial raw-beef dishes (tere siga) persisting independently of biomedical parasite awareness."
+      ],
+      "approval_status": "APPROVED_SCOPED",
+      "attestations": [
+        {
+          "label": "Assefa et al. (2010) ethnomedicinal study of Hagenia abyssinica (kosso) in rural Ethiopia",
+          "date_or_period": "17th-18th century CE historical records (ethnobotanical field survey 2010 CE)",
+          "region": "Ethiopia / Horn of Africa",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2928236/"
+        },
+        {
+          "label": "Desta (1995) study of Ethiopian traditional taenicidal plants including Hagenia abyssinica",
+          "date_or_period": "1995 CE ethnopharmacological toxicity and taenicidal evaluation",
+          "region": "Ethiopia",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/7739224/"
+        },
+        {
+          "label": "Shi et al. (2025) review of Hagenia abyssinica pharmacology and optic nerve toxicity caveats",
+          "date_or_period": "2025 CE phytochemical, pharmacological, and toxicological review",
+          "region": "Ethiopia / East Africa",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12242435/"
+        },
+        {
+          "label": "PLoS ONE (2025) acute and sub-acute toxicity evaluation of Hagenia abyssinica flower extracts",
+          "date_or_period": "2025 CE acute and sub-acute rodent hepatotoxicity and safety evaluation",
+          "region": "Ethiopia",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11856396/"
+        }
+      ],
+      "biomedical_hypothesis": "Parasitological and pharmacological literature contextualizes the Ethiopian kosso cycle as an ecological link between raw beef consumption harboring Cysticercus bovis larvae and Taenia saginata intestinal infection, noting that phloroglucinol derivatives (kosins) in Hagenia abyssinica exhibit taenicidal and purgative activity alongside narrow safety margins and documented risks of optic nerve/retinal degeneration at high exposures, while preclinical hepatic enzyme and histopathology studies investigate potential hepatotoxic thresholds.",
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Based strictly on open-access ethnobotanical, historical, and toxicological peer-reviewed publications; honors Ethiopian cultural heritage while documenting published safety caveats without extracting or prescribing traditional recipes."
+      },
+      "cluster_id": "ethiopian-kosso-raw-beef-vermifuge-tradition",
+      "export_id": "SEED-FOLKLORE-016",
+      "narrative_explanation": "In Ethiopian highland tradition, the Amharic term \"kosso\" intertwines three concepts—the tapeworm affliction, the Afromontane tree Hagenia abyssinica, and its dried female flower preparation—reflecting an established cultural expectation of periodic purgation following raw beef (tere siga) consumption.",
+      "negative_controls": [
+        "Visual impairment or optic neuropathy resulting from nutritional deficiencies, ethambutol/methanol exposure, or infectious etiologies rather than plant kosins.",
+        "Acute gastroenteritis from Salmonella, Escherichia coli, or Campylobacter in raw meat rather than cestode infection."
+      ],
+      "non_clinical_disclaimer": "Ethnobotanical and toxicological heritage metadata only; not medical advice, and crude Hagenia abyssinica preparations carry documented toxicity risks.",
+      "practice_or_remedy": "Traditional Ethiopian accounts describe periodic consumption of infusions or macerations prepared from dried female Hagenia abyssinica inflorescences as a purgative vermifuge after raw beef meals; documented strictly as historical ethnobotanical practice with zero dosing or prescriptive guidance.",
+      "regions": [
+        "Ethiopia",
+        "Horn of Africa"
+      ],
+      "related_conditions": [],
+      "reported_experience": "Historical and ethnographic accounts from the Ethiopian highlands describe recurring abdominal discomfort and passage of white segmented worms among communities regularly consuming raw beef delicacies (tere siga), alongside occasional visual disturbances or severe gastrointestinal purging following intensive herbal self-treatment.",
+      "reviewed_at": "2026-12-25T05:00:00Z",
+      "reviewed_by": "PortalHunter",
+      "scope_note": "Non-clinical ethnobotanical heritage metadata summarizing Ethiopian kosso and raw-beef (tere siga) traditions alongside published parasitological and toxicological caveats.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2928236/",
+      "title": "Ethiopian Kosso (Hagenia abyssinica) and Raw-Beef Vermifuge Tradition",
+      "uncertainty_note": "Traditional plant potency varies widely by harvest region, storage, and preparation; while high-dose ocular/optic nerve toxicity is documented in animal and clinical reports, preclinical rodent sub-acute liver enzyme studies (ALT, AST, ALP) show dose-dependent boundaries that do not fully establish safe human thresholds for crude extracts."
+    },
+    {
+      "alternative_nonmedical_explanations": [
+        "Symbolic rite-of-passage framing in agrarian communities where adolescent hematuria was normalized as male maturation rather than acute pathology.",
+        "Cautionary oral storytelling around Nile sirens (such as El Naddaha) functioning to deter solitary nocturnal travel near swift currents and deep canals."
+      ],
+      "approval_status": "APPROVED_SCOPED",
+      "attestations": [
+        {
+          "label": "Epidemiology of Schistosomiasis in Egypt: Travel through Time (Ebers Papyrus 'aaa' & mummified evidence)",
+          "date_or_period": "c. 1550 BCE (Ebers Papyrus) to 2013 CE",
+          "region": "Egypt & Nile Basin",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/25685449/"
+        },
+        {
+          "label": "Urinary schistosomiasis in ancient Egypt (paleopathology & ancient Nile papyri review)",
+          "date_or_period": "Antiquity (c. 1500 BCE) & 1910 CE",
+          "region": "Egypt & North Africa",
+          "source_url": "https://doi.org/10.1016/j.nephro.2009.06.001"
+        },
+        {
+          "label": "Prevalence and clinical manifestations of urogenital schistosomiasis in White Nile River basin, Sudan",
+          "date_or_period": "2011 CE",
+          "region": "Sudan (Nile Basin)",
+          "source_url": "https://doi.org/10.1186/1756-3305-4-14"
+        }
+      ],
+      "biomedical_hypothesis": "Paleopathological and epidemiological evidence supports the hypothesis that ancient Nile Valley descriptions of 'aaa' hematuria frequently reflected endemic urogenital schistosomiasis (Schistosoma haematobium) transmitted via freshwater Bulinus snails in perennial irrigation canals; folk water-avoidance taboos may incidentally align with reduced cercarial exposure, though ancient texts also conflated multiple urological conditions.",
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Brief metadata paraphrase synthesized from peer-reviewed medical history, paleoparasitology, and public regional folklore scholarship concerning Nile Valley traditions."
+      },
+      "cluster_id": "nile-levant-aaa-hematuria-water-spirit-lore",
+      "export_id": "SEED-FOLKLORE-017",
+      "narrative_explanation": "Ancient Egyptian medical papyri (including the Ebers, Berlin, and Hearst papyri) attributed urinary bleeding ('aaa') to internal worms, poison, or supernatural agency, while later Nile Valley oral traditions personified river and canal hazards through water spirits such as El Naddaha ('The Caller') luring villagers into dangerous waters.",
+      "negative_controls": [
+        "Non-parasitic causes of hematuria (such as renal calculi, trauma, or bacterial cystitis) that share the same gross urinary sign without freshwater trematode involvement.",
+        "Drowning incidents and nocturnal riverbank accidents explained by water-spirit narratives without any infectious etiology."
+      ],
+      "non_clinical_disclaimer": "For cultural heritage and scholarly reference only; not medical advice, diagnosis, or clinical guidance.",
+      "practice_or_remedy": "Historical papyrus records documented external and internal preparations incorporating honey, botanicals, and antimony compounds, whereas rural folk custom emphasized social warnings against lingering alone beside irrigation canals and riverbanks after dusk.",
+      "regions": [
+        "Egypt",
+        "Sudan (Nile Basin)",
+        "Levant",
+        "North Africa"
+      ],
+      "reported_experience": "Historical texts and rural Nile Valley accounts describe visible blood in the urine (terminal hematuria), pelvic discomfort, and generalized fatigue among agricultural workers and youths frequently wading in river channels and irrigation canals.",
+      "reviewed_at": "2026-12-25T05:00:00Z",
+      "reviewed_by": "PortalHunter",
+      "scope_note": "Non-clinical cultural heritage and medical-history record summarizing ancient Egyptian papyrus references to 'aaa' hematuria and Nile Basin water-spirit folklore alongside parasitological context.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/25685449/",
+      "title": "Ancient Egyptian 'AAA' Hematuria Papyri & Nile Water-Spirit Folklore vs. Schistosoma haematobium",
+      "uncertainty_note": "Philologists continue to debate whether the hieroglyphic term 'aaa' in pharaonic papyri denoted urinary schistosomiasis specifically or a broader category of hematuria and toxic afflictions, and oral water-spirit legends span diverse periods without exact dating."
+    },
+    {
+      "alternative_nonmedical_explanations": [
+        "Gastronomic and seasonal culinary pairing traditions designed around palatability, preservation, and agricultural availability rather than vascular physiology.",
+        "Interpersonal conflict resolution and social-envy regulation through Chashm-Zakhm / nazar narratives that externalize acute distress onto envious glances."
+      ],
+      "approval_status": "APPROVED_SCOPED",
+      "attestations": [
+        {
+          "label": "Hypertension From the Perspective of Iranian Traditional Medicine (Avicenna's Canon & Imtila)",
+          "date_or_period": "Medieval (11th century CE Canon) & 2014 CE",
+          "region": "Iran",
+          "source_url": "https://doi.org/10.5812/ircmj.16449"
+        },
+        {
+          "label": "Diet and Food in Iranian Traditional Medicine: Hot-Cold Mizaj Temperament Balance",
+          "date_or_period": "2014 CE",
+          "region": "Iran & Levant",
+          "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4316934/"
+        },
+        {
+          "label": "Illness causal beliefs in Turkish immigrants (nazar / evil eye & somatic-psychosocial attribution)",
+          "date_or_period": "2007 CE",
+          "region": "Turkey",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/17645806/"
+        }
+      ],
+      "biomedical_hypothesis": "Researchers hypothesize that classical humoral classifications such as Imtila (plethora/fluid accumulation) and 'hot' or 'dry' vascular dystemperament partially overlap conceptually with arterial hypertension, while Sard-o-Garm food-pairing customs and Chashm-Zakhm attributions provide cultural context around dietary sodium, metabolic load, and psychosocial stress responses without constituting biomedical validation of humoral theory.",
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Brief metadata paraphrase drawn from peer-reviewed scholarship on Traditional Persian Medicine, Greco-Islamic humoralism, and cross-cultural Mediterranean/Middle Eastern health beliefs."
+      },
+      "cluster_id": "persian-anatolian-sard-o-garm-humoral-diet-lore",
+      "export_id": "SEED-FOLKLORE-018",
+      "narrative_explanation": "Traditional Persian and Anatolian-Levantine humoral frameworks interpret bodily malaise, flushing, and head pressure as imbalances of hot-cold temperament (Sard-o-Garm / Mizaj) or fluid plethora (Imtila), while folk narratives attribute abrupt somatic or emotional distress to Chashm-Zakhm / nazar (the wounding or envious eye).",
+      "negative_controls": [
+        "Essential hypertension occurring in individuals following strictly neutral or balanced traditional diets due to genetic, renal, or age-related vascular factors.",
+        "Acute somatic anxiety or migraine episodes attributed to nazar without elevated arterial blood pressure."
+      ],
+      "non_clinical_disclaimer": "For cultural heritage and scholarly reference only; not medical advice, diagnosis, or clinical guidance.",
+      "practice_or_remedy": "Cultural dietary traditions pair foods categorized as 'hot' and 'cold' by season and constitution to preserve equilibrium, alongside protective social customs such as blue-eye amulets (nazar boncugu), verbal blessings, or herbal smoke rituals to avert envious glances.",
+      "regions": [
+        "Iran",
+        "Turkey",
+        "Levant",
+        "Maghreb"
+      ],
+      "reported_experience": "Ethnographic and traditional medical accounts describe sudden facial flushing, pounding headaches, palpitations, fatigue, and postprandial heaviness following heavy, salty, or 'hot-natured' meals or socially tense public encounters.",
+      "reviewed_at": "2026-12-25T05:00:00Z",
+      "reviewed_by": "PortalHunter",
+      "scope_note": "Non-clinical cultural heritage record documenting Sard-o-Garm (hot-cold humoral dietary balance) and Chashm-Zakhm / nazar narratives across Iranian, Anatolian, Levantine, and Maghrebi traditions.",
+      "source_url": "https://doi.org/10.5812/ircmj.16449",
+      "title": "Persian-Anatolian Sard-o-Garm Humoral Diet & Chashm-Zakhm Narratives vs. Metabolic & Stress Context",
+      "uncertainty_note": "Historical humoral categories (Imtila, Mizaj) map imperfectly onto modern hemodynamic diagnoses, and regional food classifications vary across Iranian, Turkish, Levantine, and Maghrebi households."
+    },
+    {
+      "alternative_nonmedical_explanations": [
+        "Food-safety and seasonal scarcity dynamics during lean harvest periods prompting consumption of immature windfall fruit despite established culinary taboos.",
+        "Post-colonial and rural moralizing narratives framing illness as a consequence of impatience or disregarding ancestral agricultural timing."
+      ],
+      "approval_status": "APPROVED_SCOPED",
+      "attestations": [
+        {
+          "label": "Hypoglycin A and B isolated from Blighia sapida (unripe ackee & Jamaican vomiting sickness)",
+          "date_or_period": "1955 CE",
+          "region": "Jamaica",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/14387602/"
+        },
+        {
+          "label": "Ackee fruit poisoning: an outbreak investigation in Haiti 2000-2001 and literature review",
+          "date_or_period": "2000-2006 CE",
+          "region": "Haiti",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/16742050/"
+        },
+        {
+          "label": "Toxic Hypoglycemic Syndrome -- Jamaica, 1989-1991 (CDC MMWR epidemiological report)",
+          "date_or_period": "1989-1992 CE",
+          "region": "Jamaica & Caribbean Basin",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/1731182/"
+        }
+      ],
+      "biomedical_hypothesis": "Toxicological and biochemical studies establish that unripe Blighia sapida arils contain high concentrations of hypoglycin A, whose metabolite methylenecyclopropylacetic acid-CoA inhibits mitochondrial fatty-acid beta-oxidation and gluconeogenesis, precipitating profound hypoglycemia and acute encephalopathy; the traditional 'smiling pod' culinary rule corresponds contextually to natural ripening when aril hypoglycin A declines sharply.",
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Brief metadata paraphrase synthesized from published biochemical, epidemiological, and ethnobotanical records on Caribbean Blighia sapida culinary traditions and toxic hypoglycemic syndrome."
+      },
+      "cluster_id": "caribbean-ackee-smiling-pod-vomiting-sickness-lore",
+      "export_id": "SEED-FOLKLORE-019",
+      "narrative_explanation": "Caribbean oral agricultural lore warns that an unopened ackee pod (Blighia sapida) retains harmful qualities and must never be forced open, explaining 'vomiting sickness' as the consequence of violating natural ripening signs before the pod opens or 'smiles' on the tree.",
+      "negative_controls": [
+        "Viral or bacterial acute gastroenteritis outbreaks causing repetitive vomiting without hypoglycemia or Blighia sapida ingestion.",
+        "Reye-like metabolic syndromes or hereditary fatty-acid oxidation disorders presenting with hypoketotic hypoglycemia independent of ackee consumption."
+      ],
+      "non_clinical_disclaimer": "For cultural heritage and scholarly reference only; not medical advice, diagnosis, or clinical guidance.",
+      "practice_or_remedy": "Traditional Caribbean harvesting and culinary custom restricts gathering to pods that have split open naturally on the tree, discarding seeds, inner membranes, and cooking water while strictly avoiding immature closed fruit.",
+      "regions": [
+        "Jamaica",
+        "Haiti",
+        "Caribbean Basin"
+      ],
+      "reported_experience": "Historical outbreak reports and Caribbean community accounts describe abrupt, repetitive vomiting beginning hours after a meal, followed rapidly by profound weakness, lethargy, confusion, seizures, and coma, especially among young children.",
+      "reviewed_at": "2026-12-25T05:00:00Z",
+      "reviewed_by": "PortalHunter",
+      "scope_note": "Non-clinical cultural heritage and ethnobotanical record documenting the Caribbean 'smiling pod' ackee ripening taboo and 'vomiting sickness' lore alongside toxicological context.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/14387602/",
+      "title": "Caribbean Ackee ('Smiling Pod') Culinary Taboo & Vomiting Sickness Lore vs. Hypoglycin A Encephalopathy",
+      "uncertainty_note": "Historical case counts before modern organic-acid and hypoglycin A assays likely conflated ackee toxicity with infectious gastroenteritis or malnutrition-related hypoglycemia, and toxin levels vary across cultivars and harvest conditions."
+    },
+    {
+      "alternative_nonmedical_explanations": [
+        "Ceremonial reciprocity, rank affirmation, and peacemaking hospitality rituals across Melanesian and Polynesian communities",
+        "Agronomic cultivar selection distinguishing daily-drinking noble landraces from tudei or ceremonial varieties over centuries of vegetative propagation"
+      ],
+      "approval_status": "APPROVED_SCOPED",
+      "attestations": [
+        {
+          "label": "FAO & WHO (2016) — Kava: a review of the safety of traditional and recreational beverage consumption",
+          "date_or_period": "2016 CE (synthesizing historical Pacific practices from pre-contact antiquity to",
+          "region": "Melanesia & Polynesia (Vanuatu, Fiji, Tonga)",
+          "source_url": "https://openknowledge.fao.org/items/ddb51a21-1451-4b4f-9c29-eaab9af1131b"
+        },
+        {
+          "label": "Teschke, Sarris & Lebot (2011) — Kava hepatotoxicity solution: A six-point plan for new kava standardization (Phytomedicine)",
+          "date_or_period": "2011 CE",
+          "region": "Vanuatu & Western Pacific",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/21112196/"
+        },
+        {
+          "label": "Wang et al. (2021) — Biological Activity, Hepatotoxicity, and Structure-Activity Relationship of Kavalactones and Flavokavins (Evid Based Complement Alternat Med)",
+          "date_or_period": "2021 CE",
+          "region": "Oceania & Global",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8405297/"
+        }
+      ],
+      "biomedical_hypothesis": "Pharmacological studies hypothesize that kavalactones modulate GABA-A receptors and voltage-gated ion channels while exhibiting low aqueous solubility. Toxicology reviews hypothesize that rare herb-induced liver injury linked to commercial supplements in the late 1990s-2000s reflected organic-solvent extraction, inclusion of aerial stems/leaves containing alkaloids such as pipermethystine, higher flavokavain B levels in non-noble cultivars, or CYP450 drug interactions rather than moderate traditional aqueous root preparations.",
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Brief scholarly paraphrase grounded in publicly accessible FAO/WHO technical reviews and peer-reviewed ethnobotanical and pharmacological literature on Pacific kava traditions; no restricted ceremonial texts reproduced."
+      },
+      "cluster_id": "melanesian-polynesian-noble-kava-preparation-lore",
+      "export_id": "SEED-FOLKLORE-020",
+      "narrative_explanation": "Oral and ethnobotanical traditions classify kava plants into named 'noble' versus 'two-day' (tudei) or wild cultivars, holding that only peeled underground roots and rhizomes of noble lines belong in communal bowls, whereas stems, leaves, bark scrapings, and non-noble varieties carry harsh or lingering effects unsuitable for ordinary gatherings.",
+      "negative_controls": [
+        "Western commercial acetone or ethanol kava dietary supplement capsules linked to idiosyncratic hepatotoxicity",
+        "Improper inclusion of Piper methysticum aerial stems and leaves or mold-contaminated raw material in non-traditional exports"
+      ],
+      "non_clinical_disclaimer": "Cultural heritage and ethnobotanical metadata only; not medical advice, safety clearance, or clinical guidance on kava consumption.",
+      "practice_or_remedy": "Historical Pacific preparation involved pounding, grating, or kneading peeled underground roots and rhizomes of noble Piper methysticum cultivars in cold or ambient water and straining the suspension through plant fibers into shared coconut-shell vessels.",
+      "regions": [
+        "Vanuatu",
+        "Fiji",
+        "Tonga",
+        "Polynesia"
+      ],
+      "related_conditions": [],
+      "reported_experience": "Participants in Melanesian and Polynesian kava gatherings historically described calm sociability, mild oral numbness, muscle relaxation, and, with chronic heavy intake, reversible scaly dry skin (kani / kava dermopathy).",
+      "reviewed_at": "2026-12-25T05:00:00Z",
+      "reviewed_by": "PortalHunter",
+      "scope_note": "Non-clinical cultural heritage and ethnobotanical record summarizing publicly documented Pacific Island noble kava preparation traditions alongside published toxicological hypotheses.",
+      "source_url": "https://openknowledge.fao.org/items/ddb51a21-1451-4b4f-9c29-eaab9af1131b",
+      "title": "Melanesian & Polynesian Noble Kava Root-vs-Aerial-Part Preparation Lore",
+      "uncertainty_note": "Historical safety comparisons rely on observational epidemiology and retrospective case-series reviews; idiosyncratic metabolic susceptibility, co-ingested alcohol or medications, cultivar misidentification, and storage mycotoxins remain active confounders."
+    },
+    {
+      "alternative_nonmedical_explanations": [
+        "Social, hygienic, and poverty-linked barriers to hair washing and combing during prolonged winter confinement or illness in rural 17th-19th century households",
+        "Symbolic apotropaic and ritual boundary-making practices among folk healers (szeptunki) translating somatic distress into an externalized visible object"
+      ],
+      "approval_status": "APPROVED_SCOPED",
+      "attestations": [
+        {
+          "label": "Sakalauskaitė-Juodeikienė, Jatužis & Kaubrys (2018) — Plica polonica: from national plague to death of the disease in nineteenth-century Vilnius (Indian J Dermatol Venereol Leprol)",
+          "date_or_period": "19th century CE (published 2018 CE)",
+          "region": "Poland, Lithuania & Baltic Europe",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/29798937/"
+        },
+        {
+          "label": "Valodzina (2014) — Plica Polonica in Belarusian Beliefs and Incantations (Incantatio)",
+          "date_or_period": "19th-21st century CE (published 2014 CE)",
+          "region": "Belarus, Poland & Eastern Europe",
+          "source_url": "https://doi.org/10.7592/Incantatio2014_Valodzina"
+        },
+        {
+          "label": "Kaur et al. (2016) — Plica Polonica After Use of Shampoo (Int J Trichology)",
+          "date_or_period": "2016 CE",
+          "region": "Global clinical dermatology reference",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4830177/"
+        },
+        {
+          "label": "Olcese & Siri (2026) — Women, Whispered Prayers, and Traditional Healing Practices in Podlachia: A Critical Synthesis of the Szeptunki Tradition (Histories)",
+          "date_or_period": "2026 CE (synthesizing 19th-21st century CE ethnography)",
+          "region": "Podlachia, Poland & Eastern European borderlands",
+          "source_url": "https://doi.org/10.3390/histories6030057"
+        }
+      ],
+      "biomedical_hypothesis": "Modern dermatology and hematology attribute plica polonica (plica neuropathica) to irreversible mechanical felting of hair shafts aggravated by surfactant/electrostatic effects, neglect, or scalp exudates from bacterial, fungal, or ectoparasitic disease. Co-occurring pallor and weakness in historical accounts may reflect chronic iron-deficiency anemia from severe pediculosis capitis blood loss, malnutrition, or concurrent systemic illness rather than internal 'poison' draining into hair.",
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Publicly accessible historical medical historiography, Belarusian/Polish folklore scholarship, and clinical dermatology case literature paraphrased for non-clinical cultural heritage indexing."
+      },
+      "cluster_id": "slavic-baltic-koltun-plica-and-pallor-lore",
+      "export_id": "SEED-FOLKLORE-021",
+      "narrative_explanation": "Slavic and Baltic folk etiologies—echoed in 17th-19th century European medical theories—interpreted kołtun (kaltūnas / kautun) as a protective vessel or living spirit-bound affliction into which corrupted humors, rheumatic pains (gościec), or blood disorders evacuated safely away from eyes, brain, and vital organs.",
+      "negative_controls": [
+        "Acute surfactant-induced electrostatic hair felting (bird's-nest hair) occurring abruptly after washing without folk or humoral etiology",
+        "Isolated nutritional or hereditary anemias causing pallor without scalp matting or ectoparasitic infestation"
+      ],
+      "non_clinical_disclaimer": "Historical folklore and medical-history summary only; not medical advice, dermatological diagnosis, or hematological assessment.",
+      "practice_or_remedy": "Traditional custom forbade cutting or combing a formed kołtun out of fear of blindness, convulsions, madness, or death; instead, folk healers (such as Podlachian szeptunki) performed whispered prayers, blessings, or wool/herb rituals until the mass could be ritually detached or shed naturally.",
+      "regions": [
+        "Poland",
+        "Ukraine",
+        "Baltic Europe",
+        "Balkans"
+      ],
+      "related_conditions": [],
+      "reported_experience": "Historical chronicles and rural accounts from Poland, Lithuania, Belarus, Ukraine, and neighboring regions described dense, foul-smelling, irreversibly matted hair plaits (kołtun / plica polonica) often accompanied by chronic scalp itching, joint aches, weakness, and marked skin pallor.",
+      "reviewed_at": "2026-12-25T05:00:00Z",
+      "reviewed_by": "PortalHunter",
+      "scope_note": "Non-clinical cultural heritage and medical-history record examining Slavic and Baltic kołtun (plica polonica) folklore alongside historical and modern clinical differentials.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/29798937/",
+      "title": "Slavic & Baltic Kołtun (Plica Polonica) and Historical Pallor Folk Etiologies",
+      "uncertainty_note": "Retrospective attribution of pallor or systemic illness in 17th-19th century kołtun records cannot distinguish among chronic pediculosis, nutritional iron deficiency, infectious disease, or psychiatric comorbidity without contemporaneous laboratory records."
+    },
+    {
+      "alternative_nonmedical_explanations": [
+        "Colonial-era misinterpretation, phonetic mistranscription, and pathologization of Indigenous distress amid explorer-era social disruption and exploitation (Lyle Dick, 1995)",
+        "Situational panic, grief, sleep deprivation, or acute interpersonal trauma conflated under an exoticized psychiatric catchall category"
+      ],
+      "approval_status": "APPROVED_SCOPED",
+      "attestations": [
+        {
+          "label": "Landy (1985) — Pibloktoq (hysteria) and Inuit nutrition: possible implication of hypervitaminosis A (Soc Sci Med)",
+          "date_or_period": "1985 CE (reviewing late-19th to 20th century CE accounts)",
+          "region": "Greenland, Canadian Arctic & Circumpolar North",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/4049004/"
+        },
+        {
+          "label": "Rodahl & Moore (1943) — The vitamin A content and toxicity of bear and seal liver (Biochem J)",
+          "date_or_period": "1943 CE",
+          "region": "Arctic / Polar exploration toxicology",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1257872/"
+        },
+        {
+          "label": "Dick (1995) — 'Pibloktoq' (Arctic Hysteria): A Construction of European-Inuit Relations? (Arctic Anthropology)",
+          "date_or_period": "1995 CE (re-examining 1890s-1910s CE expedition records)",
+          "region": "Northwest Greenland & Canadian Arctic",
+          "source_url": "https://www.jstor.org/stable/40316385"
+        },
+        {
+          "label": "Wallace & Ackerman (1960) — An Interdisciplinary Approach to Mental Disorder among the Polar Eskimos of Northwest Greenland (Anthropologica)",
+          "date_or_period": "1960 CE",
+          "region": "Northwest Greenland",
+          "source_url": "https://www.jstor.org/stable/25604472"
+        }
+      ],
+      "biomedical_hypothesis": "Biomedical hypotheses have explored acute or chronic hypervitaminosis A (retinol toxicity from consuming polar bear or bearded seal liver) as a trigger for headache, vomiting, skin desquamation, and neuropsychiatric symptoms, alongside seasonal vitamin D deficiency and hypocalcemic tetany during prolonged polar darkness. Contemporary medical anthropology also emphasizes that colonial observer bias likely conflated diverse physiological and social events into a single contested label.",
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Publicly published historical exploration records, nutritional toxicology studies, and peer-reviewed anthropological critiques; no sacred or restricted Indigenous ceremonial knowledge included."
+      },
+      "cluster_id": "circumpolar-arctic-pibloktoq-and-polar-liver-lore",
+      "export_id": "SEED-FOLKLORE-022",
+      "narrative_explanation": "Circumpolar Indigenous foodways treated polar bear and certain seal livers as dangerous or taboo organs reserved from human consumption, while late-19th and early-20th century European and American explorers framed observed behavioral episodes among Inuit companions as an exotic 'Arctic hysteria' (pibloktoq).",
+      "negative_controls": [
+        "Acute polar bear liver poisoning in non-Indigenous Arctic expedition members producing headache, nausea, and skin peeling without 'pibloktoq' classification",
+        "Normal culturally patterned grief or stress reactions mislabeled by outside observers lacking fluency in Inuktun or local dialects"
+      ],
+      "non_clinical_disclaimer": "Historical anthropology and nutritional toxicology metadata only; not medical advice, psychiatric diagnosis, or dietary guidance.",
+      "practice_or_remedy": "Traditional Arctic hunting norms excluded polar bear and bearded seal livers from human meals (often discarding them or keeping them away from dogs as well), while historical bystanders during reported pibloktoq episodes typically restrained individuals from wandering onto sea ice until episodes subsided.",
+      "regions": [
+        "Greenland",
+        "Canadian Arctic",
+        "Alaska",
+        "Siberia"
+      ],
+      "related_conditions": [],
+      "reported_experience": "Late-19th and early-20th century Arctic expedition journals described transient episodes labeled 'pibloktoq' involving sudden agitation, shouting, fleeing into snow, tearing clothing, and subsequent amnesia, alongside separate explorer accounts of acute illness after eating polar bear liver.",
+      "reviewed_at": "2026-12-25T05:00:00Z",
+      "reviewed_by": "PortalHunter",
+      "scope_note": "Non-clinical historical and anthropological record covering explorer-era pibloktoq accounts, circumpolar polar-bear liver avoidance lore, hypervitaminosis A research, and postcolonial critique.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/4049004/",
+      "title": "Circumpolar Arctic Pibloktoq Accounts & Polar-Bear Liver Avoidance Lore",
+      "uncertainty_note": "Primary accounts of pibloktoq are sparse (~25 historical reports), mediated by non-Indigenous translators and colonial power asymmetries, and lack biochemical assays linking specific episodes to retinol toxicity or hypocalcemia."
     }
   ]
 }

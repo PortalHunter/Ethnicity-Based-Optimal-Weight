@@ -13,6 +13,31 @@
     hemochromatosis: 'Hemochromatosis'
   };
 
+  var CLUSTER_PRIMARY_M49 = {
+    'bangungot-lai-tai-pokkuri-nocturnal-death': 'm49:608',
+    'alpdrucken-batibat-pisadeira-sleep-pressure': 'm49:276',
+    'pythagorean-mediterranean-fava-bean-g6pd': 'm49:300',
+    'pastoralist-milk-traditions-lactase-persistence': 'm49:404',
+    'polished-rice-kakke-beriberi-thiamine': 'm49:392',
+    'winter-evergreen-anneda-scurvy-ascorbate': 'm49:124',
+    'mesoamerican-nixtamal-maize-vs-pellagra': 'm49:484',
+    'southern-african-iron-brewing-ferroportin': 'm49:716',
+    'podagra-king-disease-lore-vs-urate-genetics': 'm49:554',
+    'andean-soroche-mountain-lore-hypoxia-epas1': 'm49:604',
+    'irish-falling-sickness-holy-well-lexicon': 'm49:372',
+    'literary-magical-cure-and-animal-fable-controls': 'm49:578',
+    'south-asian-madhumeha-honey-urine-lore': 'm49:356',
+    'east-asian-xiao-ke-and-seaweed-ying-lore': 'm49:156',
+    'west-african-ogbanje-abiku-recurrent-crisis-lore': 'm49:566',
+    'ethiopian-kosso-raw-beef-vermifuge-tradition': 'm49:231',
+    'nile-levant-aaa-hematuria-water-spirit-lore': 'm49:818',
+    'persian-anatolian-sard-o-garm-humoral-diet-lore': 'm49:364',
+    'caribbean-ackee-smiling-pod-vomiting-sickness-lore': 'm49:388',
+    'melanesian-polynesian-noble-kava-preparation-lore': 'm49:548',
+    'slavic-baltic-koltun-plica-and-pallor-lore': 'm49:616',
+    'circumpolar-arctic-pibloktoq-and-polar-liver-lore': 'm49:304'
+  };
+
   var VALID_ROLES = ['all', 'signal', 'control', 'bridge_linked'];
   var REQUIRED_STRINGS = [
     'cluster_id',
@@ -431,19 +456,19 @@
     attSection.appendChild(timeline);
     card.appendChild(attSection);
 
+    var cross = el('div', 'cluster-crosslinks no-print');
     if (Array.isArray(item.related_conditions) && item.related_conditions.length > 0) {
-      var cross = el('div', 'cluster-crosslinks no-print');
       cross.appendChild(el('span', 'crosslink-note', 'Related clinical education (separate track):'));
       item.related_conditions.forEach(function (cond) {
         var bridgeLink = el('a', '', (CONDITION_LABELS[cond] || cond) + ' in Guideline Bridge');
         bridgeLink.href = '../bridge/?condition=' + encodeURIComponent(cond);
         cross.appendChild(bridgeLink);
       });
-      var atlasLink = el('a', '', 'World Atlas');
-      atlasLink.href = '../atlas/';
-      cross.appendChild(atlasLink);
-      card.appendChild(cross);
     }
+    var globeLink = el('a', 'cluster-globe-link', 'View on Globe');
+    globeLink.href = buildGlobeUrl(item.cluster_id);
+    cross.appendChild(globeLink);
+    card.appendChild(cross);
 
     var footer = el('div', 'cluster-footer');
     var careP = el('div');
@@ -486,6 +511,85 @@
     filtered.forEach(function (item) {
       container.appendChild(buildClusterCard(item));
     });
+  }
+
+  function buildGlobeUrl(clusterId) {
+    var m49 = Object.prototype.hasOwnProperty.call(CLUSTER_PRIMARY_M49, clusterId)
+      ? CLUSTER_PRIMARY_M49[clusterId]
+      : '';
+    if (m49) {
+      return '../atlas/?focus=' + m49 + '&layer=folklore&folklore=' + encodeURIComponent(clusterId);
+    }
+    return '../atlas/?layer=folklore&folklore=' + encodeURIComponent(clusterId);
+  }
+
+  function parseHashClusterId() {
+    var raw = window.location.hash || '';
+    if (!raw || raw === '#') return '';
+    var val = raw.charAt(0) === '#' ? raw.slice(1) : raw;
+    try {
+      val = decodeURIComponent(val);
+    } catch (ignore) {
+      // Keep raw hash fragment if percent-encoding is malformed.
+    }
+    val = val.trim();
+    if (!val) return '';
+    if (val.indexOf('cluster-') === 0) {
+      val = val.slice('cluster-'.length);
+    }
+    return val;
+  }
+
+  function resolveDeepLinkClusterId(preferHash) {
+    var params = new URLSearchParams(window.location.search);
+    var queryCluster = params.get('cluster');
+    if (queryCluster) queryCluster = queryCluster.trim();
+    var hashCluster = parseHashClusterId();
+    if (preferHash) {
+      return hashCluster || queryCluster || '';
+    }
+    return queryCluster || hashCluster || '';
+  }
+
+  function focusClusterById(rawId) {
+    if (!isNonEmptyString(rawId)) return;
+    var item = findCluster(rawId.trim());
+    if (!item) return;
+
+    if (!matchesFilters(item)) {
+      state.role = 'all';
+      state.region = 'ALL';
+      state.condition = 'ALL';
+      state.query = '';
+      var searchInput = $('searchInput');
+      var regionSelect = $('regionSelect');
+      var conditionSelect = $('conditionSelect');
+      if (searchInput) searchInput.value = '';
+      if (regionSelect) regionSelect.value = 'ALL';
+      if (conditionSelect) conditionSelect.value = 'ALL';
+      syncRoleChips();
+      renderClusters();
+    }
+
+    var target = document.getElementById('cluster-' + item.cluster_id);
+    if (!target) return;
+
+    var prevFocused = document.querySelectorAll('.cluster-card-focused');
+    for (var i = 0; i < prevFocused.length; i++) {
+      prevFocused[i].classList.remove('cluster-card-focused');
+    }
+    target.classList.add('cluster-card-focused');
+
+    var prefersReduced = false;
+    if (typeof window.matchMedia === 'function') {
+      prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+    if (typeof target.scrollIntoView === 'function') {
+      target.scrollIntoView({
+        behavior: prefersReduced ? 'auto' : 'smooth',
+        block: 'start'
+      });
+    }
   }
 
   function renderAll() {
@@ -575,6 +679,13 @@
         renderComparator();
       }
     });
+
+    window.addEventListener('hashchange', function () {
+      var targetId = resolveDeepLinkClusterId(true);
+      if (targetId) {
+        focusClusterById(targetId);
+      }
+    });
   }
 
   function showLoadError(message) {
@@ -618,13 +729,9 @@
     $('searchInput').value = state.query;
     renderAll();
 
-    var params = new URLSearchParams(window.location.search);
-    var focusCluster = params.get('cluster');
+    var focusCluster = resolveDeepLinkClusterId(false);
     if (focusCluster) {
-      var target = document.getElementById('cluster-' + focusCluster);
-      if (target && typeof target.scrollIntoView === 'function') {
-        target.scrollIntoView({ block: 'start' });
-      }
+      focusClusterById(focusCluster);
     }
   }
 

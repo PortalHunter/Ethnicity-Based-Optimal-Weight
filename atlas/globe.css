@@ -27,7 +27,8 @@
 .globe-panel-header { display: flex; gap: .7rem; align-items: center; justify-content: space-between; padding: 1rem 1.2rem; border-bottom: 1px solid #234054; }
 .globe-panel-header h2 { font-size: 1.2rem; }
 #globe-count { font-size: .82rem; color: #afc7da; margin: .23rem 0 0; }
-.view-tools, .connection-pages { display: flex; gap: .28rem; }
+.view-tools, .connection-pages { display: flex; flex-wrap: wrap; gap: .28rem; }
+#globe-replay-boot { font-size: .78rem; padding: .38rem .58rem; white-space: nowrap; }
 #globe-play-toggle { display: inline-flex; align-items: center; gap: .36rem; min-width: 4.55rem; justify-content: center; }
 #globe-play-toggle::before { content: ''; width: .45rem; height: .45rem; border-radius: 999px; background: #64748b; flex: none; }
 #globe-play-toggle[aria-pressed=true] { border-color: #46a8be; background: #143347; }
@@ -171,4 +172,308 @@
 
 @media (max-width: 560px) {
   .lineage-bar { padding-inline: .75rem; }
+}
+
+/* Folk Tales Layer Toggle (outside #globe-layers) */
+.folklore-toggle-wrap { display: flex; align-items: flex-end; }
+.folklore-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  height: 34px;
+  padding: .25rem .72rem;
+  font-size: .79rem;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid #6b4e1e;
+  background: #1a1625;
+  color: #e9d8fd;
+  white-space: nowrap;
+  transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.folklore-toggle-btn[aria-pressed=true] {
+  background: #2b1d3d;
+  border-color: #fbbf24;
+  color: #fff6db;
+  box-shadow: 0 0 10px #c084fc44;
+}
+.folklore-toggle-btn:hover:not(:disabled) {
+  background: #35234b;
+  border-color: #fde68a;
+}
+.folklore-swatch {
+  width: .58rem;
+  height: .58rem;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #fbbf24 0%, #c084fc 100%);
+  border: 1px solid #fff3c4;
+  display: inline-block;
+  flex: none;
+}
+
+/* Ingress Prime 3-Phase Boot HUD Telemetry Strip */
+.boot-hud {
+  position: absolute;
+  top: .85rem;
+  left: .85rem;
+  right: .85rem;
+  max-width: 500px;
+  z-index: 6;
+  background: rgba(6, 20, 34, 0.88);
+  border: 1px solid rgba(89, 233, 244, 0.52);
+  border-left: 3px solid #59e9f4;
+  border-radius: 8px;
+  padding: .58rem .78rem;
+  box-shadow: 0 0 22px rgba(89, 233, 244, 0.18), 0 8px 24px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  pointer-events: auto;
+  transition: opacity .35s ease, transform .35s ease;
+}
+.boot-hud.boot-hud--collapsing {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+}
+.boot-hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+}
+.boot-phase-label {
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #7ef4ff;
+}
+.boot-skip-btn {
+  padding: .16rem .58rem;
+  font-size: .72rem;
+  border-radius: 999px;
+  border-color: #46a8be;
+  background: #0d2a3d;
+  color: #eaf8fc;
+  flex: none;
+}
+.boot-progress-track {
+  height: 3px;
+  background: rgba(89, 233, 244, 0.18);
+  border-radius: 999px;
+  margin: .42rem 0 .38rem;
+  overflow: hidden;
+}
+.boot-progress-bar {
+  display: block;
+  height: 100%;
+  width: 12%;
+  background: linear-gradient(90deg, #59e9f4, #9bf5ff, #fbbf24);
+  border-radius: 999px;
+  transition: width .5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.boot-hud.phase-1 .boot-progress-bar { width: 34%; }
+.boot-hud.phase-2 .boot-progress-bar { width: 78%; }
+.boot-hud.phase-3 .boot-progress-bar { width: 100%; }
+.boot-telemetry {
+  margin: 0;
+  font-size: .72rem;
+  color: #c2e5f2;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.38;
+}
+
+/* Floating / Docked Interactive Agency & Folk Tales HUD Card */
+.agency-hud {
+  position: absolute;
+  left: .85rem;
+  bottom: 3.1rem;
+  width: min(350px, calc(100% - 1.7rem));
+  max-height: min(62%, 390px);
+  overflow-y: auto;
+  z-index: 5;
+  background: rgba(7, 21, 35, 0.92);
+  border: 1px solid rgba(105, 233, 242, 0.45);
+  border-left: 3px solid #59e9f4;
+  border-radius: 10px;
+  padding: .7rem .82rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52), 0 0 18px rgba(89, 233, 244, 0.14);
+  backdrop-filter: blur(7px);
+  color: #eaf8fc;
+  font-size: .78rem;
+  line-height: 1.4;
+}
+.agency-hud.agency-hud--folklore {
+  border-color: rgba(251, 191, 36, 0.55);
+  border-left-color: #c084fc;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52), 0 0 18px rgba(192, 132, 252, 0.18);
+}
+.agency-hud-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.agency-hud-title {
+  margin: 0;
+  font-size: .92rem;
+  font-weight: 700;
+  color: #f4fcff;
+  line-height: 1.25;
+}
+.agency-hud-close {
+  padding: .1rem .44rem;
+  font-size: .72rem;
+  border-radius: 999px;
+  flex: none;
+}
+.agency-hud-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .28rem;
+  margin: .34rem 0;
+}
+.hud-kind-badge {
+  display: inline-block;
+  padding: .1rem .42rem;
+  border-radius: .3rem;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  background: #103247;
+  color: #8bf5ed;
+  border: 1px solid #358099;
+}
+.hud-kind-badge.folklore {
+  background: #311d42;
+  color: #fde68a;
+  border-color: #c084fc;
+}
+.hud-preview-badge {
+  display: inline-block;
+  padding: .1rem .38rem;
+  border-radius: .3rem;
+  font-size: .66rem;
+  background: #182b3b;
+  color: #b4d2e4;
+  border: 1px dashed #4f7088;
+}
+.agency-hud-meta {
+  margin: .22rem 0;
+  color: #b8d3e3;
+  font-size: .74rem;
+}
+.agency-hud-note {
+  margin: .3rem 0;
+  color: #f4e4b5;
+  background: rgba(63, 46, 14, 0.45);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 6px;
+  padding: .28rem .46rem;
+  font-size: .71rem;
+}
+.agency-hud-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .26rem .62rem;
+  margin: .36rem 0;
+  font-size: .74rem;
+}
+.agency-hud-links a { color: #8ff3f5; }
+.agency-hud--folklore .agency-hud-links a { color: #fde68a; }
+.agency-hud-hops-label {
+  margin: .42rem 0 .22rem;
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: #93c4d8;
+}
+.agency-hud-hops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .26rem;
+}
+.agency-hud-hop-btn {
+  padding: .18rem .44rem;
+  font-size: .7rem;
+  border-radius: 5px;
+  background: #102a3d;
+  border-color: #365f78;
+  color: #e2f5fc;
+  text-align: left;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.agency-hud-crosslinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  margin-top: .48rem;
+  padding-top: .42rem;
+  border-top: 1px solid rgba(99, 148, 173, 0.3);
+}
+.agency-hud-crosslink {
+  display: inline-block;
+  padding: .18rem .48rem;
+  font-size: .7rem;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid #3c7089;
+  background: #0d2536;
+  color: #bdf7fb;
+  text-decoration: none;
+}
+.agency-hud-crosslink:hover {
+  background: #173c54;
+  text-decoration: none;
+}
+
+@media (max-width: 820px) {
+  .globe-stage {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  #globe-canvas {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(320px, 64vw, 440px);
+    flex: none;
+  }
+  .boot-hud {
+    top: .55rem;
+    left: .55rem;
+    right: .55rem;
+    max-width: none;
+  }
+  .agency-hud {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    max-height: none;
+    border-radius: 0;
+    border-left: 3px solid #59e9f4;
+    border-right: 0;
+    border-bottom: 0;
+    box-shadow: none;
+  }
+  .agency-hud.agency-hud--folklore {
+    border-left-color: #c084fc;
+    box-shadow: none;
+  }
+  .globe-keys, .globe-note {
+    position: static;
+    padding: .2rem .75rem;
+    text-shadow: none;
+  }
+  .globe-note { padding-bottom: .5rem; }
+}
+@media (max-width: 560px) {
+  .folklore-toggle-wrap { width: 100%; }
+  .folklore-toggle-btn { width: auto; }
+  .view-tools { width: 100%; }
 }

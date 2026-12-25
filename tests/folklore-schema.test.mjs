@@ -200,7 +200,7 @@ function sampleResearchDossier() {
   };
 }
 
-test('live folklore directory hygiene, 6-entity research schema, and curated 12-cluster bundle pass', () => {
+test('live folklore directory hygiene, 6-entity research schema, and curated 22-cluster bundle pass', () => {
   const hygiene = checkFolkloreDirectoryHygiene(FOLKLORE_DIR_PATH);
   assert.equal(hygiene.ok, true, hygiene.errors.join('\n'));
   for (const entity of REQUIRED_RESEARCH_ENTITIES) {
@@ -210,9 +210,14 @@ test('live folklore directory hygiene, 6-entity research schema, and curated 12-
     requireCuratedClusterRange: true
   });
   assert.equal(res.ok, true, res.errors.join('\n'));
-  assert.equal(res.stats.itemCount, 12);
+  assert.equal(res.stats.itemCount, 22);
+  const totalAttestations = clusterBundle.items.reduce(
+    (sum, item) => sum + item.attestations.length,
+    0
+  );
+  assert.equal(totalAttestations, 70);
 
-  const expectedIds = [
+  const requiredIds = [
     'bangungot-lai-tai-pokkuri-nocturnal-death',
     'alpdrucken-batibat-pisadeira-sleep-pressure',
     'pythagorean-mediterranean-fava-bean-g6pd',
@@ -227,7 +232,10 @@ test('live folklore directory hygiene, 6-entity research schema, and curated 12-
     'literary-magical-cure-and-animal-fable-controls'
   ];
   const actualIds = clusterBundle.items.map((item) => item.cluster_id);
-  assert.deepEqual(actualIds, expectedIds);
+  for (const id of requiredIds) {
+    assert.ok(actualIds.includes(id), `Missing curated cluster ${id}`);
+  }
+  assert.equal(new Set(actualIds).size, 22);
 
   for (const item of clusterBundle.items) {
     assert.ok(item.attestations.length >= 2, `${item.cluster_id} needs >= 2 dated attestations`);
