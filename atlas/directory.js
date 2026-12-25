@@ -610,7 +610,7 @@
       ));
       lineageByAreaCode = new Map();
       for (const item of lineageItems) {
-        const area = areasByIso.get(item.country_iso);
+        const area = areasByIso.get(item.country_iso) || areasByIso.get(String(item.country_iso || '').split('-')[0]);
         if (!area) continue;
         if (!lineageByAreaCode.has(area.code)) lineageByAreaCode.set(area.code, []);
         lineageByAreaCode.get(area.code).push(item);

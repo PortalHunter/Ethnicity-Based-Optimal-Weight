@@ -18,7 +18,8 @@ function clone(obj) {
 test('seed country-guidelines.json passes strict Draft 2020-12 schema and 7-condition coverage', () => {
   const res = validateCountryGuidelinesBundle(seedBundle, schema, { requireFullSeedCoverage: true });
   assert.equal(res.ok, true, res.errors.join('\n'));
-  assert.equal(res.stats.itemCount, 13);
+  assert.equal(res.stats.itemCount, seedBundle.items.length);
+  assert.ok(res.stats.itemCount >= 13, `Expected >= 13 guideline items, got ${res.stats.itemCount}`);
   assert.equal(res.stats.conditionCount, 7);
   assert.deepEqual(res.stats.conditionsCovered, [...SEVEN_CONDITIONS].sort());
   assert.ok(res.stats.countryCount >= 5);

@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
   "pillar": "bridge",
-  "generated_at": "2026-12-23T15:25:00Z",
+  "generated_at": "2026-12-25T04:09:13Z",
   "approval_policy": "APPROVED_SCOPED_ONLY",
   "approval_status": "APPROVED_SCOPED",
-  "item_count": 13,
+  "item_count": 28,
   "us_baselines": {
     "diabetes": {
       "condition_label": "Type 2 diabetes & screening",
@@ -84,6 +84,8 @@
         "Would combining fasting plasma glucose and HbA1c give clearer context than a single screening test?",
         "How often should I repeat screening if my current glucose and HbA1c results are within range?"
       ],
+      "lineage_type": "native_cohort",
+      "source_url": "https://doi.org/10.4093/dmj.2025.0978",
       "external_pgx_links": [
         {
           "source": "WHO",
@@ -91,8 +93,6 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/14726171/"
         }
       ],
-      "lineage_type": "native_cohort",
-      "source_url": "https://doi.org/10.4093/dmj.2025.0978",
       "citation_title": "Bridging Evidence and Practice: A Consensus Statement from the Korean Diabetes Association on Diabetes Screening, Pharmacological Treatment and Severe Diabetes",
       "evidence_quote": "Recommends risk-aligned screening from age 35 or 19 with risk factors."
     },
@@ -216,6 +216,8 @@
         "Does my personal risk profile suggest evaluating familial hypercholesterolemia or repeating a fasting lipid panel?",
         "If statin therapy is ever discussed, would baseline clinical factors or pharmacogenetic testing be relevant?"
       ],
+      "lineage_type": "native_cohort",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11150976/",
       "external_pgx_links": [
         {
           "source": "CPIC",
@@ -223,8 +225,6 @@
           "url": "https://cpicpgx.org/guidelines/cpic-guideline-for-statins/"
         }
       ],
-      "lineage_type": "native_cohort",
-      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11150976/",
       "citation_title": "Japan Atherosclerosis Society (JAS) Guidelines for Prevention of Atherosclerotic Cardiovascular Diseases 2022",
       "evidence_quote": "this guideline sets the screening threshold for Japanese as LDL-C 140 mg/dL or higher, and LDL-C 120 to 139 mg/dL as the borderline range where the influence of overlapping other risk factors should be carefully judged."
     },
@@ -273,6 +273,8 @@
         "If allopurinol is ever considered for clinical gout, should pre-treatment HLA-B*58:01 genetic testing be discussed?",
         "What serum urate target fits my specific history (first flare vs. recurrent flares or tophi) and kidney function?"
       ],
+      "lineage_type": "native_cohort",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12280528/",
       "external_pgx_links": [
         {
           "source": "CPIC",
@@ -285,8 +287,6 @@
           "url": "https://www.clinpgx.org/guideline/PA166251446"
         }
       ],
-      "lineage_type": "native_cohort",
-      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12280528/",
       "citation_title": "2024 Update of the Chinese Guidelines for the Diagnosis and Management of Hyperuricemia and Gout",
       "evidence_quote": "Furthermore, Asians have a higher risk of allergic reaction to allopurinol due to the prevalence of HLA‐B*5801, which may affect the risk–benefit ratio in the Chinese population."
     },
@@ -360,6 +360,8 @@
         "Why is a positive HLA-DQ2 or DQ8 genetic result alone insufficient to start a lifelong gluten-free diet?",
         "What nutritional deficiencies (iron, folate, vitamin B12) should be monitored if celiac disease is formally diagnosed?"
       ],
+      "lineage_type": "native_cohort",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/26729543/",
       "external_pgx_links": [
         {
           "source": "FAO",
@@ -367,8 +369,6 @@
           "url": "https://www.fao.org/nutrition/education/food-dietary-guidelines/en/"
         }
       ],
-      "lineage_type": "native_cohort",
-      "source_url": "https://pubmed.ncbi.nlm.nih.gov/26729543/",
       "citation_title": "Prevalence of Adult Celiac Disease in India: Regional Variations and Associations",
       "evidence_quote": "The prevalence correlated with wheat intake and did not reflect differences in the genetic background."
     },
@@ -421,6 +421,362 @@
       "source_url": "https://pubmed.ncbi.nlm.nih.gov/40378601/",
       "citation_title": "Iron overload is not the same everywhere: Particularities of iron-metabolism gene mutations in Brazil and a proposal for the investigation and management of iron overload in this population",
       "evidence_quote": "This study analyzed previously published genetic data obtained from Brazilian patients with iron overload and found a relevant but small prevalence of HFE C282Y/C282Y patients when compared to European populations"
+    },
+    {
+      "export_id": "DEC-000009",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "brian",
+      "reviewed_at": "2026-12-24T23:55:49.033Z",
+      "scope_note": "BC outpatient adult (>19y) clinical guidance (effective June 30, 2021); does not establish individual testing eligibility or ancestry-based screening rules outside BC practice.",
+      "condition": "hemochromatosis",
+      "country_iso": "CA-BC",
+      "cohort_description": "Adult outpatients (>19 years) in British Columbia primary-care practice.",
+      "issuer": "BC Guidelines (British Columbia Ministry of Health) — Appendix D",
+      "guideline_year": 2021,
+      "us_baseline_value": "AASLD 2011 / US clinical practice: recommends HFE genetic testing for iron-overload evaluation when transferrin saturation is >= 45% or serum ferritin is elevated in appropriate clinical contexts.",
+      "country_value": "BC 2021 guideline (Appendix D): indexes specific clinical scenarios in which genetic testing for HFE-associated hereditary hemochromatosis (HFE-HH) is not indicated.",
+      "difference_summary": "Highlights explicit non-indication scenarios for HFE genetic testing in BC outpatient adult primary care alongside standard biochemical screening.",
+      "biological_or_method_rationale": "HFE-associated hereditary hemochromatosis has incomplete penetrance and many elevated ferritin findings reflect secondary causes; defining non-indication scenarios helps avoid unnecessary genetic testing.",
+      "clinician_questions": [
+        "Given my iron panel results, do I meet criteria where HFE genetic testing is indicated or not indicated?",
+        "Could secondary factors such as inflammation, liver disease, or alcohol explain an elevated ferritin result?"
+      ],
+      "lineage_type": "adapted_regional",
+      "source_url": "https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/bc-guidelines/iron-overload",
+      "citation_title": "High Ferritin and Iron Overload – Investigation and Management (BC Guidelines, 2021)",
+      "evidence_quote": "Appendix D – Scenarios in which genetic testing for HFE-HH is not indicated (PDF, 95KB)"
+    },
+    {
+      "export_id": "DEC-000010",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "brian",
+      "reviewed_at": "2026-12-24T23:55:49.036Z",
+      "scope_note": "BC primary-care laboratory/clinical guidance for adults (>19y); operational ferritin flag thresholds vary by lab assay and jurisdiction.",
+      "condition": "hemochromatosis",
+      "country_iso": "CA-BC",
+      "cohort_description": "Adult primary-care patients (>19 years) undergoing ferritin testing in British Columbia.",
+      "issuer": "BC Guidelines (British Columbia Ministry of Health) — Appendices A & B",
+      "guideline_year": 2021,
+      "us_baseline_value": "US clinical laboratories report sex-specific ferritin reference intervals that vary by assay platform, with general clinical follow-up for persistent elevation.",
+      "country_value": "BC 2021 guideline (Appendices A and B): provides suggested laboratory thresholds for flagging abnormal ferritin results and adding interpretive comments, alongside organ-specific signs of extreme iron overload.",
+      "difference_summary": "Pairs standardized laboratory interpretive-comment flags with an organ-by-organ summary of extreme iron-overload signs for BC primary care.",
+      "biological_or_method_rationale": "Operational ferritin flag thresholds vary by lab assay and jurisdiction; interpretive comments guide primary-care clinicians toward appropriate follow-up without over-interpreting isolated elevations.",
+      "clinician_questions": [
+        "Which laboratory assay and reference range did my clinic use for ferritin, and was an interpretive comment attached?",
+        "If ferritin is elevated, should transferrin saturation or repeat testing be ordered next?"
+      ],
+      "lineage_type": "adapted_regional",
+      "source_url": "https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/bc-guidelines/iron-overload",
+      "citation_title": "High Ferritin and Iron Overload – Investigation and Management (BC Guidelines, 2021)",
+      "evidence_quote": "Appendix A – Suggested laboratory thresholds for addition of an abnormal result flag and addition of interpretive comments on ferritin testing (PDF, 91KB); Appendix B – Nonspecific signs and symptoms of extreme iron overload by organ (PDF, 91KB)"
+    },
+    {
+      "export_id": "DEC-000013",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "brian",
+      "reviewed_at": "2026-12-24T23:55:49.039Z",
+      "scope_note": "Definitional statement from Albania's 2022 primary-care guideline; educational reference only and not a standalone prescribing or risk-scoring rule.",
+      "condition": "dyslipidemia",
+      "country_iso": "AL",
+      "cohort_description": "General adult primary-care framework in Albania (2022 guideline).",
+      "issuer": "Ministry of Health and Social Protection of Albania — Lipoprotein Definitions",
+      "guideline_year": 2022,
+      "us_baseline_value": "ACC/AHA 2026: recognizes LDL-C (and apoB-containing lipoproteins) as primary atherogenic drivers alongside non-HDL-C and HDL-C context.",
+      "country_value": "Albania 2022 primary-care guideline: defines LDL-C as the primary atherogenic cholesterol fraction and HDL-C as non-atherogenic.",
+      "difference_summary": "Provides a foundational educational definition distinguishing atherogenic LDL-C from non-atherogenic HDL-C rather than a standalone prescribing or risk-scoring rule.",
+      "biological_or_method_rationale": "Educational classification reflects standard European lipidology concepts cited in the 2022 Albanian primary-care guideline; individual clinical decisions integrate total cardiovascular risk.",
+      "clinician_questions": [
+        "How do my LDL-C and HDL-C levels fit together within my overall cardiovascular risk picture?",
+        "Should my clinician also review non-HDL-C or apoB to better reflect atherogenic particle burden?"
+      ],
+      "lineage_type": "borrowed_who_us_eu",
+      "source_url": "https://oshksh.gov.al/wp-content/uploads/2022/07/Udherrefyes-Klinik-per-Kujdesin-Shendetesor-Paresor-Dislipidemia.pdf",
+      "citation_title": "Udhërrëfyes Klinik për Kujdesin Shëndetësor Parësor: Dislipidemia (Albania, 2022)",
+      "evidence_quote": "LDL kolesteroli (LDL-C): konsiderohet si kolesteroli kryesor aterogjen; HDL kolesteroli (HDL-C): konsiderohet si kolesterol joaterogjen"
+    },
+    {
+      "export_id": "DEC-000014",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "brian",
+      "reviewed_at": "2026-12-24T23:55:49.040Z",
+      "scope_note": "General adult primary-care dyslipidemia markers in Albania (2022); clinical treatment targets depend on overall cardiovascular risk rather than single lipid cutoffs or ancestry.",
+      "condition": "dyslipidemia",
+      "country_iso": "AL",
+      "cohort_description": "General adult primary-care population in Albania (2022 guideline).",
+      "issuer": "Ministry of Health and Social Protection of Albania — General Lipid Markers",
+      "guideline_year": 2022,
+      "us_baseline_value": "ACC/AHA 2026: emphasizes overall 10-year ASCVD risk estimation and severe LDL-C >= 190 mg/dL thresholds rather than single universal cutoffs for treatment.",
+      "country_value": "Albania 2022 primary-care guideline: characterizes dyslipidemia as generally including total cholesterol >= 240 mg/dL, LDL-C > 160 mg/dL, triglycerides > 200 mg/dL, or HDL-C < 40 mg/dL.",
+      "difference_summary": "Indexes broad descriptive abnormality markers for dyslipidemia in Albanian primary care, noting that treatment targets depend on overall cardiovascular risk.",
+      "biological_or_method_rationale": "Descriptive lipid marker thresholds help standardize primary-care recognition of lipid abnormalities, but clinical treatment targets depend on overall cardiovascular risk rather than single lipid cutoffs or ancestry.",
+      "clinician_questions": [
+        "How does my clinician combine total cholesterol, LDL-C, triglycerides, and HDL-C with my overall cardiovascular risk profile?",
+        "Do my lipid numbers warrant lifestyle changes, follow-up testing, or a risk-based treatment discussion?"
+      ],
+      "lineage_type": "borrowed_who_us_eu",
+      "source_url": "https://oshksh.gov.al/wp-content/uploads/2022/07/Udherrefyes-Klinik-per-Kujdesin-Shendetesor-Paresor-Dislipidemia.pdf",
+      "citation_title": "Udhërrëfyes Klinik për Kujdesin Shëndetësor Parësor: Dislipidemia (Albania, 2022)",
+      "evidence_quote": "Dislipidemitë mbulojnë një spektër të gjerë të anomalive të yndyrnave: TC >= 240 mg/dL, LDL-C > 160 mg/dL, TG > 200 mg/dL, HDL-C < 40 mg/dL"
+    },
+    {
+      "export_id": "DEC-000016",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "brian",
+      "reviewed_at": "2026-12-24T23:55:49.042Z",
+      "scope_note": "Applies specifically to homozygous familial hypercholesterolemia (a rare inherited disorder) in Japanese specialist care, not to general elevated cholesterol or ancestry-based screening.",
+      "condition": "dyslipidemia",
+      "country_iso": "JP",
+      "cohort_description": "Japanese adults with homozygous familial hypercholesterolemia (HoFH) managed in specialist care.",
+      "issuer": "Japan Atherosclerosis Society",
+      "guideline_year": 2025,
+      "us_baseline_value": "ACC/AHA 2026: addresses general ASCVD lipid management separately from rare inherited homozygous familial hypercholesterolemia specialist protocols.",
+      "country_value": "JAS June 2025 focused update: revises only the pharmacotherapy section for homozygous familial hypercholesterolemia within the 2022 adult FH clinical guideline.",
+      "difference_summary": "Scopes the 2025 JAS focused update strictly to pharmacotherapy for homozygous familial hypercholesterolemia rather than general elevated cholesterol.",
+      "biological_or_method_rationale": "Homozygous familial hypercholesterolemia is a rare inherited disorder requiring specialized pharmacotherapy distinct from routine primary-care dyslipidemia management.",
+      "clinician_questions": [
+        "Does my family history or LDL-C pattern suggest evaluation for familial hypercholesterolemia versus general elevated cholesterol?",
+        "When would a lipid specialist guideline update for homozygous FH apply to an individual patient's care?"
+      ],
+      "lineage_type": "native_cohort",
+      "source_url": "https://www.j-athero.org/jp/publications/guideline/",
+      "citation_title": "Japan Atherosclerosis Society Adult Familial Hypercholesterolemia Guideline 2022 — June 2025 Focused Update (HoFH Pharmacotherapy)",
+      "evidence_quote": "本ガイドラインは、成人家族性高コレステロール血症診療ガイドライン2022のホモ接合体に対する薬物治療の項に関して更新したものです。",
+      "claim_text": "The Japan Atherosclerosis Society issued a June 2025 focused update revising only the pharmacotherapy section for homozygous familial hypercholesterolemia within its 2022 adult FH guideline."
+    },
+    {
+      "export_id": "DEC-000030",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "brian",
+      "reviewed_at": "2026-12-25T00:13:08.768Z",
+      "scope_note": "Applies to Ghana's national healthcare delivery context (2023 1st Edition) and is not a genetic or pan-West African ancestry risk rule.",
+      "condition": "diabetes",
+      "country_iso": "GH",
+      "cohort_description": "Adults receiving diabetes care within Ghana's national healthcare delivery system.",
+      "issuer": "Ministry of Health, Republic of Ghana (2023 1st Edition)",
+      "guideline_year": 2023,
+      "us_baseline_value": "ADA Standards of Care 2026: general adult screening starts at age 35 (or earlier with BMI >= 25 kg/m2, >= 23 kg/m2 for Asian American adults) plus risk factors; HbA1c >= 6.5%, FPG >= 126 mg/dL, or 2-hour OGTT >= 200 mg/dL.",
+      "country_value": "Ghana Ministry of Health 2023 First Edition National Guidelines for the Management of Diabetes Mellitus standardize local clinical diabetes care.",
+      "difference_summary": "Represents a national healthcare delivery guideline issued specifically for Ghana rather than a genetic or pan-West African ancestry risk rule.",
+      "biological_or_method_rationale": "National ministries standardize screening and management protocols around local health-system capacity and care delivery contexts rather than ancestry labels alone.",
+      "clinician_questions": [
+        "How do local national diabetes guidelines compare with US ADA screening and management pathways for this patient's setting?",
+        "Which individual clinical risk factors and lab values—rather than regional ancestry—should guide screening and follow-up?"
+      ],
+      "lineage_type": "adapted_regional",
+      "source_url": "https://demsog.com/wp-content/uploads/2024/05/2023-Ghana-Diabetes-Guidelines.pdf",
+      "citation_title": "Republic of Ghana National Guidelines for the Management of Diabetes Mellitus, First Edition (2023)",
+      "claim_text": "Ghana's Ministry of Health published its first edition National Guidelines for the Management of Diabetes Mellitus in 2023 to standardize local diabetes care."
+    },
+    {
+      "export_id": "DEC-000031",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "brian",
+      "reviewed_at": "2026-12-25T00:13:08.769Z",
+      "scope_note": "National specialty guideline tailored to clinical practice in Pakistan; screening tools and diagnostic cutoffs depend on local healthcare context rather than ancestry alone.",
+      "condition": "diabetes",
+      "country_iso": "PK",
+      "cohort_description": "Pakistani adults screened for type 2 diabetes and cardiometabolic syndrome in local clinical practice.",
+      "issuer": "Pakistan Endocrine Society (3rd Edition, May 2023)",
+      "guideline_year": 2023,
+      "us_baseline_value": "ADA Standards of Care 2026: general adult screening starts at age 35 (or earlier with BMI >= 25 kg/m2, >= 23 kg/m2 for Asian American adults) plus risk factors; HbA1c >= 6.5%, FPG >= 126 mg/dL, or 2-hour OGTT >= 200 mg/dL.",
+      "country_value": "Pakistan Endocrine Society 3rd-edition guidelines (May 2023) outline population-based screening using the locally validated RAPID risk-scoring tool alongside FPG, OGTT, or A1C testing.",
+      "difference_summary": "Incorporates the locally validated Risk Assessment of Pakistani Individuals for Diabetes (RAPID) tool within Pakistan's clinical screening framework.",
+      "biological_or_method_rationale": "Locally validated risk-scoring tools reflect the epidemiology and healthcare delivery setting of Pakistan rather than serving as standalone ancestry-based rules.",
+      "clinician_questions": [
+        "How do locally validated screening tools such as RAPID inform risk stratification alongside standard FPG, OGTT, or A1C testing?",
+        "How should a patient's current clinical setting and personal risk factors shape screening choices?"
+      ],
+      "lineage_type": "adapted_regional",
+      "source_url": "https://pakendosociety.org/wp-content/uploads/2024/04/PES-Guidelines-Suppl-Final.pdf",
+      "citation_title": "Pakistan Endocrine Society Guidelines for Management of Type 2 Diabetes Mellitus and Cardiometabolic Syndrome, 3rd Edition (2023-05)",
+      "claim_text": "The Pakistan Endocrine Society's 3rd-edition clinical guidelines outline type 2 diabetes and cardiometabolic screening in Pakistan, including use of the locally validated RAPID risk-scoring tool alongside FPG, OGTT, or A1C."
+    },
+    {
+      "export_id": "DEC-000032",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "brian",
+      "reviewed_at": "2026-12-25T00:13:08.771Z",
+      "scope_note": "Adapted regional adult type 2 diabetes care framework for Samoa (excluding children and type 1 diabetes on the host page); reflects health-service policy rather than individual ancestry risk.",
+      "condition": "diabetes",
+      "country_iso": "WS",
+      "cohort_description": "Adults receiving type 2 diabetes management within Samoa's national health services (excluding children and type 1 diabetes on the host page).",
+      "issuer": "Samoa Ministry of Health (2024 NZSSD-Adapted Guidelines)",
+      "guideline_year": 2024,
+      "us_baseline_value": "ADA Standards of Care 2026: general adult screening starts at age 35 (or earlier with BMI >= 25 kg/m2, >= 23 kg/m2 for Asian American adults) plus risk factors; HbA1c >= 6.5%, FPG >= 126 mg/dL, or 2-hour OGTT >= 200 mg/dL.",
+      "country_value": "Samoa Ministry of Health 2024 National Diabetes Guidelines adapt and adopt the NZSSD Type 2 Diabetes Management Guidelines for local adult care.",
+      "difference_summary": "Demonstrates regional guideline adaptation from NZSSD to Samoa's health-service policy context rather than establishing an ancestry-based individual risk rule.",
+      "biological_or_method_rationale": "Cross-national guideline adaptation aligns clinical management pathways across regional health systems while relying on individual diagnostic markers for personal care.",
+      "clinician_questions": [
+        "How do regional adapted adult type 2 diabetes pathways differ from US ADA standards in screening or management?",
+        "Are individual glycemic markers and clinical history—rather than ancestry alone—driving care decisions?"
+      ],
+      "lineage_type": "adapted_regional",
+      "source_url": "https://dm-mohsamoa.nzssd.org.nz/",
+      "citation_title": "Samoa Ministry of Health National Diabetes Guidelines 2024 (adapted from NZSSD)",
+      "claim_text": "Samoa's Ministry of Health issued its 2024 National Diabetes Guidelines by adapting and adopting the New Zealand Society for the Study of Diabetes (NZSSD) Type 2 Diabetes Management Guidelines."
+    },
+    {
+      "export_id": "DEC-000037",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "brian",
+      "reviewed_at": "2026-12-25T03:00:07.684Z",
+      "scope_note": "Official Japanese clinical society guideline index page (table of contents and errata notice); applies to Japanese clinical practice and is not a universal rule for Japanese-ancestry individuals globally.",
+      "condition": "diabetes",
+      "country_iso": "JP",
+      "cohort_description": "Adults receiving diabetes screening and care under Japan Diabetes Society clinical practice guidelines.",
+      "issuer": "Japan Diabetes Society (JDS 2024 Clinical Practice Guideline Index)",
+      "guideline_year": 2024,
+      "us_baseline_value": "ADA Standards of Care 2026: general adult screening starts at age 35 (or earlier with BMI >= 25 kg/m2, >= 23 kg/m2 for Asian American adults) plus risk factors; HbA1c >= 6.5%, FPG >= 126 mg/dL, or 2-hour OGTT >= 200 mg/dL.",
+      "country_value": "Japan Diabetes Society 2024 Clinical Practice Guideline for Diabetes (updated June 12, 2024) indexes 21 chapters covering diagnosis, pharmacotherapy, dietary therapy, and complication management.",
+      "difference_summary": "National Japanese specialty-society guideline structure (21 chapters with errata notice) tailored to clinical practice in Japan rather than a universal rule for Japanese-ancestry individuals globally.",
+      "biological_or_method_rationale": "National society guidelines reflect local care delivery, dietary context, and domestic clinical studies rather than automatic ancestry-based mandates.",
+      "clinician_questions": [
+        "How do current personal glycemic markers and health history guide diabetes screening and management?",
+        "How might regional guideline recommendations differ from US ADA standards in this patient's care setting?"
+      ],
+      "lineage_type": "native_cohort",
+      "source_url": "https://www.jds.or.jp/modules/publication/index.php?content_id=40",
+      "citation_title": "Japan Diabetes Society Clinical Practice Guideline for Diabetes 2024 (updated 2024-06-12)",
+      "claim_text": "The Japan Diabetes Society published its 2024 Clinical Practice Guideline for Diabetes (updated June 12, 2024), indexing 21 chapters covering diagnosis, pharmacotherapy, dietary therapy, and complication management."
+    },
+    {
+      "export_id": "DEC-000038",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "brian",
+      "reviewed_at": "2026-12-25T03:00:07.685Z",
+      "scope_note": "US specialty society expert consensus statement (NLA 2024); summarizes clinical rationale for adjunctive apoB testing rather than establishing standalone prescribing or ancestry-specific rules.",
+      "condition": "dyslipidemia",
+      "country_iso": "US",
+      "cohort_description": "US adults undergoing ASCVD risk assessment with standard lipid panels and potential apoB/LDL-C discordance.",
+      "issuer": "National Lipid Association (NLA 2024 apoB Expert Clinical Consensus)",
+      "guideline_year": 2024,
+      "us_baseline_value": "Standard US lipid panel evaluation centers on calculated LDL-C and non-HDL-C, with ACC/AHA guidance recognizing apoB as a risk-enhancing factor in selected patients (e.g., elevated triglycerides).",
+      "country_value": "NLA 2024 Expert Clinical Consensus notes that apoB reflects total circulating atherogenic lipoprotein particle concentration and generally aligns better than LDL-C with ASCVD risk when apoB and LDL-C are discordant.",
+      "difference_summary": "Clarifies the clinical rationale for adjunctive apoB measurement in discordant lipid profiles without establishing standalone prescribing or ancestry-specific rules.",
+      "biological_or_method_rationale": "Each atherogenic lipoprotein particle carries one apoB molecule, so apoB quantifies particle concentration directly when particle cholesterol content varies.",
+      "clinician_questions": [
+        "Would measuring apoB clarify ASCVD risk when LDL-C and triglycerides or non-HDL-C appear discordant?",
+        "How should adjunctive particle-number testing fit alongside overall clinical risk assessment?"
+      ],
+      "lineage_type": "native_cohort",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/39256087/",
+      "citation_title": "Soffer et al. NLA Expert Clinical Consensus on apoB (PMID 39256087, 2024)",
+      "claim_text": "The 2024 National Lipid Association Expert Clinical Consensus states that apoB reflects total circulating atherogenic lipoprotein particle concentration and generally aligns better than LDL-C with ASCVD risk when apoB and LDL-C are discordant."
+    },
+    {
+      "export_id": "DEC-000039",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "brian",
+      "reviewed_at": "2026-12-25T04:09:10.783Z",
+      "scope_note": "Specialty gastroenterology consensus guideline developed for clinical care in Mexico; diagnostic workup and dietary management depend on individual clinical evaluation rather than ancestry alone.",
+      "condition": "lactose",
+      "country_iso": "MX",
+      "cohort_description": "Patients evaluated for lactose ingestion-related disorders in Mexican gastroenterology clinical care",
+      "issuer": "Asociacion Mexicana de Gastroenterologia (AMG)",
+      "guideline_year": 2026,
+      "us_baseline_value": "NIDDK (2024): symptom-guided evaluation and hydrogen breath testing (or elimination/rechallenge) rather than ancestry alone",
+      "country_value": "AMG (2026): lactose breath test as a sensitive noninvasive option complemented by genetic or biochemical testing and individualized lactose management",
+      "difference_summary": "The 2026 Asociacion Mexicana de Gastroenterologia guideline describes the lactose breath test as a sensitive noninvasive diagnostic option alongside genetic or biochemical testing and individualized lactose management.",
+      "biological_or_method_rationale": "Combines physiological breath testing with selective genetic or biochemical assays and individualized dietary adjustment rather than relying on genotype or ancestry alone.",
+      "clinician_questions": [
+        "Would a hydrogen breath test help distinguish lactose malabsorption from other causes of GI symptoms?",
+        "How should dietary lactose reduction or exogenous lactase be individualized to my symptoms and nutrition?"
+      ],
+      "lineage_type": "adapted_regional",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/42309860/",
+      "citation_title": "Clinical guideline of the Asociacion Mexicana de Gastroenterologia for the diagnosis and treatment of lactose ingestion-related disorders"
+    },
+    {
+      "export_id": "DEC-000040",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "brian",
+      "reviewed_at": "2026-12-25T04:09:10.798Z",
+      "scope_note": "Applies to adult inpatient and outpatient acute severe blood pressure evaluation within the Philippine healthcare context; summarizes guideline scope rather than standalone dosing or ancestry-based rules.",
+      "condition": "hypertension",
+      "country_iso": "PH",
+      "cohort_description": "Adults presenting with acute severe blood pressure elevation in Philippine inpatient and outpatient settings",
+      "issuer": "Philippine Society of Hypertension & Philippine Heart Association (PSH/PHA)",
+      "guideline_year": 2024,
+      "us_baseline_value": "AHA/ACC (2025): stage 1 hypertension 130-139/80-89 mmHg, stage 2 >= 140/90 mmHg; general target < 130/80 mmHg",
+      "country_value": "PSH/PHA (2024): executive summary indexing 11 recommendations and 4 best practice statements for acute severe blood pressure elevation",
+      "difference_summary": "The 2024 Philippine Society of Hypertension and Philippine Heart Association executive summary indexes 11 recommendations and 4 best practice statements for acute severe blood pressure elevation in Philippine clinical settings.",
+      "biological_or_method_rationale": "Frames acute severe blood pressure evaluation through national specialty-society consensus recommendations tailored to local inpatient and outpatient workflows.",
+      "clinician_questions": [
+        "What blood pressure thresholds and signs of target-organ injury trigger urgent versus routine evaluation?",
+        "Which standardized measurement protocols should confirm severe elevations before changing therapy?"
+      ],
+      "lineage_type": "native_cohort",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/41614648/",
+      "citation_title": "Executive Summary of the 2024 Philippine Clinical Practice Guidelines on the Diagnosis and Management of Acute Severe Blood Pressure Elevation"
+    },
+    {
+      "export_id": "DEC-000041",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "brian",
+      "reviewed_at": "2026-12-25T04:09:10.802Z",
+      "scope_note": "Expert consensus statement for Indian clinical practice; describes population-level clinical differences and does not establish an ancestry-only diagnostic or treatment threshold.",
+      "condition": "dyslipidemia",
+      "country_iso": "IN",
+      "cohort_description": "Adults with diabetes and cardiometabolic risk in Indian clinical practice cohorts",
+      "issuer": "Lipid Association of India (LAI)",
+      "guideline_year": 2023,
+      "us_baseline_value": "ACC/AHA (2026): global 10-year ASCVD risk estimation; LDL-C >= 190 mg/dL and/or apoB >= 140 mg/dL severe hypercholesterolemia context",
+      "country_value": "LAI (2023): reports Indian cohorts with diabetes tend to show earlier onset, higher metabolic syndrome frequency, and more prevalent ASCVD risk factors than Western cohorts",
+      "difference_summary": "A 2023 Lipid Association of India consensus statement reports that Indian cohorts with diabetes tend to show earlier onset, higher metabolic syndrome frequency, and more prevalent ASCVD risk factors than Western cohorts.",
+      "biological_or_method_rationale": "Highlights population-level differences in cardiometabolic risk clustering and age of diabetes onset to inform earlier clinical risk assessment.",
+      "clinician_questions": [
+        "Should my cardiometabolic risk factors (such as lipids, apoB, or diabetes history) be evaluated earlier than standard Western age cutoffs?",
+        "How do my individual lab values and metabolic markers shape my overall ASCVD risk profile?"
+      ],
+      "lineage_type": "adapted_regional",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/36577628/",
+      "citation_title": "Management of diabetic dyslipidemia in Indians: Expert consensus statement from the Lipid Association of India"
+    },
+    {
+      "export_id": "DEC-000042",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "brian",
+      "reviewed_at": "2026-12-25T04:09:10.805Z",
+      "scope_note": "Regional rheumatology specialty guideline across Asia, Australasia, and the Middle East; reflects non-binding advisory framing and regional care contexts rather than ancestry alone.",
+      "condition": "gout",
+      "country_iso": "LK",
+      "cohort_description": "Adults with gout and hyperuricemia across Asia, Australasia, and the Middle East (including Sri Lanka)",
+      "issuer": "Asia-Pacific League of Associations for Rheumatology (APLAR)",
+      "guideline_year": 2022,
+      "us_baseline_value": "ACR (2020): conditionally recommends against ULT for asymptomatic hyperuricemia; allopurinol first-line targeting urate < 6 mg/dL",
+      "country_value": "APLAR (2021, pub 2022-01): regional synthesis of systematic evidence and patient preferences for managing gout and hyperuricemia",
+      "difference_summary": "The 2021 APLAR clinical practice guideline synthesizes systematic evidence and regional patient preferences for managing gout and hyperuricemia across Asia, Australasia, and the Middle East.",
+      "biological_or_method_rationale": "Adapts evidence grading to regional healthcare contexts, comorbidity patterns, and patient values across Asia-Pacific and Middle Eastern populations.",
+      "clinician_questions": [
+        "How do regional gout guidelines weigh patient preferences and access when choosing urate-lowering therapy?",
+        "Is pharmacogenetic or comorbidity screening relevant before starting allopurinol?"
+      ],
+      "lineage_type": "adapted_regional",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/34931463/",
+      "citation_title": "2021 Asia-Pacific League of Associations for Rheumatology clinical practice guideline for treatment of gout (2022-01)"
+    },
+    {
+      "export_id": "DEC-000043",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "brian",
+      "reviewed_at": "2026-12-25T04:09:10.810Z",
+      "scope_note": "European pediatric gastroenterology guideline (Portuguese society translation); outlines initial serologic screening sequence in suspected pediatric celiac disease and is not an ancestry-based rule.",
+      "condition": "celiac",
+      "country_iso": "PT",
+      "cohort_description": "Pediatric patients undergoing initial serologic screening for suspected celiac disease (Portuguese translation of ESPGHAN 2020)",
+      "issuer": "ESPGHAN / Sociedade Portuguesa de Gastrenterologia Pediatrica (SPGP)",
+      "guideline_year": 2020,
+      "us_baseline_value": "ACG (2023): recommends tTG-IgA with total IgA on a gluten-containing diet as initial screening, with endoscopy/biopsy in most adults",
+      "country_value": "ESPGHAN 2020 (PT translation): advises against anti-DGP IgA/IgG for initial screening, reserving IgG-based testing for low or undetectable total IgA",
+      "difference_summary": "The Portuguese-language ESPGHAN 2020 pediatric celiac guideline advises against anti-DGP IgA/IgG for initial screening, reserving IgG-based testing for patients with low or undetectable total IgA.",
+      "biological_or_method_rationale": "Reduces false-positive initial screening by pairing tTG-IgA with total IgA first and restricting IgG-based serology to IgA-deficient patients.",
+      "clinician_questions": [
+        "Was total IgA measured alongside tTG-IgA while still on a gluten-containing diet?",
+        "If total IgA is low, which IgG-based follow-up test is appropriate?"
+      ],
+      "lineage_type": "borrowed_who_us_eu",
+      "source_url": "https://www.spgp.pt/media/1262/d-doen%C3%A7a-cel%C3%ADaca-guidelines-espghan-2020-vers%C3%A3o-portuguesa.pdf",
+      "citation_title": "ESPGHAN 2020 Pediatric Celiac Disease Guidelines (Portuguese version, SPGP)"
     }
   ]
 }
