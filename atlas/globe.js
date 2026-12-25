@@ -132,7 +132,7 @@
     [/\bunited\s+kingdom\b|\bgreat\s+britain\b|\bbritain\b|\bengland\b|\bscotland\b|\bwales\b|\bcornwall\b/i, 'm49:826'],
     [/\bunited\s+states\b|\bu\.?s\.?a\.?\b|\balaska\b|\bhawai['ʻ]?i\b|\bappalachia\b|\bnew\s+england\b|\blouisiana\b/i, 'm49:840'],
     [/\bsouth\s+korea\b|\brepublic\s+of\s+korea\b|\bkorea\b|\bjoseon\b/i, 'm49:410'],
-    [/\bjapan\b|\bokinawa\b|\bhokkaido\b|\bkyoto\b|\bedo\b/i, 'm49:392'],
+    [/\bjapan\b|\bokinawa\b|\bryukyu\b|\bhokkaido\b|\bkyoto\b|\bedo\b/i, 'm49:392'],
     [/\bchina\b|\btibet(?:an)?\b|\byunnan\b|\bsichuan\b|\btaiwan\b|\bhong\s+kong\b/i, 'm49:156'],
     [/\bindia\b|\bbengal\b|\bkerala\b|\bpunjab\b|\btamil\b|\bassam\b|\bgujarat\b|\bmaharashtra\b|\bdeccan\b/i, 'm49:356'],
     [/\bturkey\b|\bt[uü]rkiye\b|\banatolia\b|\bpontus\b|\bblack\s+sea\b|\bistanbul\b/i, 'm49:792'],
@@ -151,7 +151,7 @@
     [/\bargentina\b|\bpatagonia\b/i, 'm49:032'],
     [/\baustralia\b|\btasmania\b|\bqueensland\b|\btorres\s+strait\b/i, 'm49:036'],
     [/\bguam\b|\bmariana\b/i, 'm49:316'],
-    [/\bindonesia\b|\bjava\b|\bbali\b|\bsumatra\b|\bsulawesi\b|\bborneo\b|\bmaluku\b|\bflores\b/i, 'm49:360'],
+    [/\bindonesia\b|\bjava\b|\bbali\b|\bsumatra\b|\bsimeulue\b|\bsulawesi\b|\bborneo\b|\bmaluku\b|\bflores\b/i, 'm49:360'],
     [/\bvietnam\b|\bviet\s+nam\b/i, 'm49:704'],
     [/\bnorway\b|\bnorse\b|\bs[aá]pmi\b|\bfinnmark\b/i, 'm49:578'],
     [/\bfinland\b|\bfinnish\b|\bkarelia\b|\blapland\b/i, 'm49:246'],
@@ -202,16 +202,39 @@
     [/\bpakistan\b|\bsindh\b/i, 'm49:586'],
     [/\bbangladesh\b/i, 'm49:050'],
     [/\bnepal\b|\bhimalaya\b/i, 'm49:524'],
+    [/\bmaldives\b/i, 'm49:462'],
     [/\bbhutan\b/i, 'm49:064'],
     [/\bmyanmar\b|\bburma\b/i, 'm49:104'],
     [/\bcambodia\b|\bkhmer\b/i, 'm49:116'],
     [/\blaos\b|\blao\b/i, 'm49:418'],
     [/\bmalaysia\b|\bmalaya\b|\bsarawak\b|\bsabah\b/i, 'm49:458'],
+    [/\bbrunei\b/i, 'm49:096'],
+    [/\btimor[-_\s]?leste\b|\beast\s+timor\b/i, 'm49:626'],
     [/\bsingapore\b/i, 'm49:702'],
     [/\bmongolia\b/i, 'm49:496'],
+    [/\bturkmenistan\b/i, 'm49:795'],
     [/\buzbekistan\b/i, 'm49:860'],
     [/\bkyrgyzstan\b/i, 'm49:417'],
     [/\btajikistan\b/i, 'm49:762'],
+    [/\beritrea\b/i, 'm49:232'],
+    [/\bdjibouti\b/i, 'm49:262'],
+    [/\brwanda\b/i, 'm49:646'],
+    [/\bburundi\b/i, 'm49:108'],
+    [/\bcomoros\b/i, 'm49:174'],
+    [/\bmauritius\b/i, 'm49:480'],
+    [/\br[eé]union\b/i, 'm49:638'],
+    [/\bmauritania\b/i, 'm49:478'],
+    [/\bgambia\b/i, 'm49:270'],
+    [/\beswatini\b|\bswaziland\b/i, 'm49:748'],
+    [/\blesotho\b/i, 'm49:426'],
+    [/\bbelize\b/i, 'm49:084'],
+    [/\bguyana\b/i, 'm49:328'],
+    [/\bsuriname\b/i, 'm49:740'],
+    [/\bpalau\b/i, 'm49:585'],
+    [/\bmicronesia\b|\bfsm\b/i, 'm49:583'],
+    [/\bkiribati\b/i, 'm49:296'],
+    [/\btuvalu\b/i, 'm49:798'],
+    [/\bnauru\b/i, 'm49:520'],
     [/\bethiopia\b|\bhorn\s+of\s+africa\b|\babyssinia\b/i, 'm49:231'],
     [/\bkenya\b|\beast\s+africa\b/i, 'm49:404'],
     [/\btanzania\b|\bzanzibar\b/i, 'm49:834'],
@@ -1677,18 +1700,26 @@
     // Draw Folk Tales cultural-heritage markers (amber/violet diamonds, zoom-decluttered at scale)
     if (folkloreEnabled && folkloreItems.length) {
       const lowZoomDeclutter = view.zoom < 1.35 && folkloreItems.length > 30;
-      const renderedPerArea = lowZoomDeclutter ? new Map() : null;
+      const denseDeclutter = view.zoom < 1.55 && folkloreItems.length > 100;
+      const maxPerArea = denseDeclutter ? 1 : 2;
+      const renderedPerArea = lowZoomDeclutter || denseDeclutter ? new Map() : null;
+      const gridCells = denseDeclutter ? new Set() : null;
       for (const item of folkloreItems) {
         if (!item.vec) continue;
         const active = selectedFolkloreId === item.cluster_id || hoveredFolklore === item.cluster_id;
-        if (lowZoomDeclutter && !active) {
+        if (renderedPerArea && !active) {
           const seen = renderedPerArea.get(item.m49Key) || 0;
-          if (seen >= 2) continue;
+          if (seen >= maxPerArea) continue;
           renderedPerArea.set(item.m49Key, seen + 1);
         }
         const [fx, fy, depth] = project(item.vec);
         if (depth <= .025 || fx < 0 || fx > width || fy < 0 || fy > height) continue;
-        const compactPin = lowZoomDeclutter && !active;
+        if (gridCells && !active) {
+          const cellKey = `${Math.floor(fx / 16)},${Math.floor(fy / 16)}`;
+          if (gridCells.has(cellKey)) continue;
+          gridCells.add(cellKey);
+        }
+        const compactPin = (lowZoomDeclutter || denseDeclutter) && !active;
         const pulsePhase = prefersReducedMotion ? 0.3 : ((animTimeSec * 0.65 + item.seed) % 1);
         drawFolkloreDiamond(fx, fy, active, pulsePhase, compactPin);
         hitFolklore.push({ id: item.cluster_id, x: fx, y: fy, radius: compactPin ? 9 : 12 });

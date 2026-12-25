@@ -115,6 +115,30 @@
     { a: 'early-modern-possession-encephalitis-chorea-differential', b: 'tamil-sangam-pasalai-pallor-negative-control', family: 'negative_control_parallel', label: 'Literary-symptom caution', note: 'Negative-control parallel: poetic love-pallor conventions and convent chronicles both caution against literalistic medicalization of literary tropes.' }
   ];
 
+  /* Deterministic, explainable similarity signatures across all 10 families.
+     Used only to link distant clusters (haversineKm >= 1200) that share a motif,
+     mechanism, or historical pattern. Negative controls are strictly isolated
+     to negative_control_parallel and never cross-linked to hypothesis clusters. */
+  var SIMILARITY_SIGNATURES = [
+    { family: 'geoscience_gas', label: 'Volcanic & gas-vent parallel', terms: /\b(?:volcan(?:o|ic|ism)|caldera|fumarole|mofette|co2|carbon\s+dioxide|sulfur|sulphur|hydrogen\s+sulfide|crater\s+lake|limnic|geotherm(?:al)?|hot\s+spring|lava|earthquake|seismic|tsunami|fault\s+line|sinkhole|karst|cave\s+gas|radon|geyser)\b/gi },
+    { family: 'atmospheric_optics', label: 'Atmospheric & optics parallel', terms: /\b(?:mirage|fata\s+morgana|aurora|borealis|swamp\s+light|marsh\s+gas|methane|phosphine|will[-_\s]o['’]?-?the[-_\s]?wisp|ignis\s+fatuus|ghost\s+light|ball\s+lightning|brocken|parhelion|solar\s+halo|eclipse|optic(?:s|al)|refraction|bioluminescen|st\.\s*elmo|night\s+light)\b/gi },
+    { family: 'culinary_detox', label: 'Food detoxification parallel', terms: /\b(?:detox(?:if|ication)?|leach(?:ing)?|soak(?:ing)?|cyanogen(?:ic)?|linamarin|cassava|manioc|konzo|nixtamal|alkali|lye|wood\s+ash|ferment(?:ation|ed)?|cycad|bmAA|oxalate|raphide|aroid|taro|yam|acorn|tannin|bitter\s+(?:root|almond|cassava)|grating|washing|famine\s+food|processing\s+taboo)\b/gi },
+    { family: 'environmental_toxin', label: 'Botanical/marine toxin parallel', terms: /\b(?:toxin|toxic|poison(?:ing|ous)?|ciguatera|ciguatoxin|saxitoxin|red\s+tide|dinoflagellate|shellfish|puffer\s*fish|tetrodotoxin|fugu|grayanotoxin|mad\s+honey|rhododendron|ergot(?:ism)?|claviceps|mycotoxin|aflatoxin|mercury|cinnabar|lead\s+poison|saturnism|arsenic|fluorosis|lathyrism|grass\s+pea|datura|belladonna|henbane|hemlock|aconite|curare|strychnine|ackee|hypoglycin|kava|fava|favism|g6pd|venom|viper|scorpion|jellyfish)\b/gi },
+    { family: 'metabolic_nutrition', label: 'Metabolic & nutrition parallel', terms: /\b(?:diabet(?:es|ic)|madhumeha|xiao\s*ke|sogal|thirst|sweet\s+urine|glycosuria|lactas(?:e|e\s+persistence)|lactose|milk|dairy|pastoralist|beriberi|kakke|thiamine|pellagra|niacin|scurvy|vitamin\s+[abcd]|rickets|goiter|goitre|iodine|seaweed|kelp|thyroid|gout|podagra|urate|uric\s+acid|iron|ferroportin|hemochromatosis|anemia|anaemia|humoral|mizaj|dosha|famine|malnutrition|kwashiorkor|marasmus|celiac|gluten|salt|sodium)\b/gi },
+    { family: 'psychosocial_idiom', label: 'Distress & possession parallel', terms: /\b(?:possession|spirit\s+guild|exorcism|trance|dissociat|susto|espanto|soul\s+loss|evil\s+eye|mal\s+de\s+ojo|nazar|tarantism|tarantella|dancing\s+plague|choreomania|latah|amok|koro|dhat|hwa[-_\s]?byung|startle|idiom\s+of\s+distress|culture[-_\s]bound|psychogenic|grief|social\s+stress|cathars|ritual\s+music|mask\s+dance|zar|bori|tromba|pibloktoq|windigo|wendigo|witchcraft|curse)\b/gi },
+    { family: 'neuro_acute', label: 'Acute crisis & neuro parallel', terms: /\b(?:sleep\s+paralysis|alpdr|batibat|pisadeira|incubus|nightmare|bangungot|lai\s+tai|pokkuri|sunds|brugada|arrhythmia|sudden\s+death|epilep|seizure|falling\s+sickness|convulsion|syncope|stroke|palsy|paralys|postpartum|puerperal|delirium|fever\s+crisis|hypertrichosis|porphyria|vampire|sickle\s+cell|thalassemia|ogbanje|abiku|albinism|inherited|congenital|channelopathy|migraine|vertigo|tinnitus|aphasia)\b/gi },
+    { family: 'ecological_vector', label: 'Vector & landscape parallel', terms: /\b(?:malaria|plasmodium|mosquito|anopheles|miasma|zhangqi|nuoc\s+doc|tsetse|trypanosom|sleeping\s+sickness|river\s+blindness|onchocerc|simulium|schistosom|bilharzia|hematuria|helminth|tapeworm|taenia|guinea\s+worm|dracuncul|hookworm|filaria|elephantiasis|leishman|sandfly|plague|yersinia|cholera|typhus|leprosy|hansen|tuberculosis|rabies|anthrax|smallpox|variola|variolation|measles|yellow\s+fever|dengue|tick|lice|scabies|quarantine|sanitation|parasit)\b/gi },
+    { family: 'climate_geomyth', label: 'Climate & deep-time parallel', terms: /\b(?:altitude|hypoxia|soroche|epas1|mountain\s+sickness|heat\s*stroke|hot\s+wind|loo|arid|desert|drought|monsoon|hurricane|cyclone|typhoon|flood|inundation|sea[-_\s]level|glacier|ice\s+age|permafrost|mammoth|zud|snow\s+blindness|uv\s+glare|frostbite|hypothermia|winter|darkness|polar|kaamos|deep\s+time|oral\s+memory|geomyth|subsidence|coastal|reef|erosion|starvation)\b/gi },
+    { family: 'negative_control_parallel', label: 'Literary / fable parallel', terms: /\b(?:trickster|fable|spider|anansi|ananse|hare|sungura|coyote|fox|reynard|jackal|monkey|raven|satir|nasreddin|hodja|juha|abunuwasi|wonder\s+tale|fairy\s+tale|atu\s*\d+|magic(?:al)?\s+cure|enchanted|otherworld|time\s+dilation|changeling|elf[-_\s]shot|mythic|cosmogonic|creation\s+myth|guardian\s+spirit|legend|proverb|allegory|moral\s+tale|humor|wit|folk\s+tale|literary)\b/gi }
+  ];
+
+  var MAX_AUTO_DEGREE = 3;
+  var MIN_PARALLEL_KM = 1200;
+  var OVERVIEW_ARC_CAP = 65;
+  var FILTERED_ARC_CAP = 120;
+  var ARC_SAMPLE_STEPS = 18;
+  var HIT_GRID_SIZE = 24;
+
   // Simplified Robinson pseudocylindrical lookup (latitude 0..90 in 5-degree steps)
   var ROBINSON_TABLE = [
     [1.0000, 0.0000], [0.9986, 0.0620], [0.9954, 0.1240], [0.9900, 0.1860],
@@ -141,9 +165,18 @@
     pins: [],
     pinById: {},
     arcs: [],
+    overviewArcs: [],
+    curatedArcCount: 0,
+    inferredArcCount: 0,
+    connectedClusterCount: 0,
+    drawnArcCount: 0,
     activeFamily: 'ALL',
+    mechanismQuery: '',
     selectedId: null,
     hoveredId: null,
+    hitGrid: null,
+    hitGridCols: 0,
+    hitGridRows: 0,
     // Flat map view
     panX: 0,
     panY: 0,
@@ -299,6 +332,168 @@
     return grainCanvas;
   }
 
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    var dLat = (lat2 - lat1) * DEG;
+    var dLon = (lon2 - lon1) * DEG;
+    var rLat1 = lat1 * DEG;
+    var rLat2 = lat2 * DEG;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(rLat1) * Math.cos(rLat2) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 6371 * 2 * Math.asin(Math.min(1, Math.sqrt(a)));
+  }
+
+  function precomputeGreatCircleSamples(pa, pb, steps) {
+    var pts = [];
+    var lat1 = pa.lat * DEG, lon1 = pa.lon * DEG;
+    var lat2 = pb.lat * DEG, lon2 = pb.lon * DEG;
+    var sinD2 = Math.pow(Math.sin((lat1 - lat2) / 2), 2) +
+      Math.cos(lat1) * Math.cos(lat2) * Math.pow(Math.sin((lon1 - lon2) / 2), 2);
+    var d = 2 * Math.asin(Math.min(1, Math.sqrt(sinD2)));
+    var sinD = Math.sin(d);
+    for (var s = 0; s <= steps; s++) {
+      var frac = s / steps;
+      var lonI, latI;
+      if (d < 1e-5 || Math.abs(sinD) < 1e-7) {
+        lonI = pa.lon + (pb.lon - pa.lon) * frac;
+        latI = pa.lat + (pb.lat - pa.lat) * frac;
+      } else {
+        var A = Math.sin((1 - frac) * d) / sinD;
+        var B = Math.sin(frac * d) / sinD;
+        var x = A * Math.cos(lat1) * Math.cos(lon1) + B * Math.cos(lat2) * Math.cos(lon2);
+        var y = A * Math.cos(lat1) * Math.sin(lon1) + B * Math.cos(lat2) * Math.sin(lon2);
+        var z = A * Math.sin(lat1) + B * Math.sin(lat2);
+        latI = Math.atan2(z, Math.sqrt(x * x + y * y)) * RAD;
+        lonI = Math.atan2(y, x) * RAD;
+      }
+      pts.push([lonI, latI]);
+    }
+    return pts;
+  }
+
+  function buildPinHaystack(item) {
+    return [
+      item.cluster_id || '',
+      item.title || '',
+      item.reported_experience || '',
+      item.narrative_explanation || '',
+      item.practice_or_remedy || '',
+      item.biomedical_hypothesis || '',
+      Array.isArray(item.related_conditions) ? item.related_conditions.join(' ') : '',
+      Array.isArray(item.regions) ? item.regions.join(' ') : '',
+      Array.isArray(item.alternative_nonmedical_explanations) ? item.alternative_nonmedical_explanations.join(' ') : ''
+    ].join(' ');
+  }
+
+  function extractPinSignature(pin) {
+    var text = pin.haystack;
+    var tokenSet = {};
+    var familyScores = {};
+    var matchedTerms = [];
+    for (var i = 0; i < SIMILARITY_SIGNATURES.length; i++) {
+      var sig = SIMILARITY_SIGNATURES[i];
+      if (pin.isControl && sig.family !== 'negative_control_parallel') continue;
+      if (!pin.isControl && sig.family === 'negative_control_parallel') continue;
+      sig.terms.lastIndex = 0;
+      var m;
+      var score = 0;
+      while ((m = sig.terms.exec(text)) !== null) {
+        var tok = m[0].toLowerCase().replace(/[\s_-]+/g, ' ').trim();
+        if (!tokenSet[tok]) {
+          tokenSet[tok] = sig.family;
+          matchedTerms.push(tok);
+        }
+        score++;
+      }
+      if (score > 0) familyScores[sig.family] = score;
+    }
+    pin.sigTokens = tokenSet;
+    pin.sigScores = familyScores;
+    pin.condSet = {};
+    if (!pin.isControl && Array.isArray(pin.item.related_conditions)) {
+      pin.item.related_conditions.forEach(function (c) {
+        if (typeof c === 'string' && c.trim()) pin.condSet[c.trim().toLowerCase()] = true;
+      });
+    }
+  }
+
+  function computePairSimilarity(pa, pb) {
+    // HARD INVARIANT: negative controls never score against hypothesis clusters
+    if (pa.isControl !== pb.isControl) return null;
+    var sharedTerms = [];
+    var sharedByFamily = {};
+    var score = 0;
+
+    var tokensA = Object.keys(pa.sigTokens);
+    for (var i = 0; i < tokensA.length; i++) {
+      var tok = tokensA[i];
+      if (pb.sigTokens[tok]) {
+        sharedTerms.push(tok);
+        var fam = pa.sigTokens[tok];
+        sharedByFamily[fam] = (sharedByFamily[fam] || 0) + 1;
+        score += 3;
+      }
+    }
+
+    var sharedConds = [];
+    if (!pa.isControl) {
+      var condsA = Object.keys(pa.condSet);
+      for (var c = 0; c < condsA.length; c++) {
+        if (pb.condSet[condsA[c]]) {
+          sharedConds.push(condsA[c]);
+          score += 5;
+        }
+      }
+    }
+
+    var bestFamily = pa.isControl ? 'negative_control_parallel' : '';
+    var bestFamScore = 0;
+    if (!pa.isControl) {
+      var fams = Object.keys(sharedByFamily);
+      for (var f = 0; f < fams.length; f++) {
+        if (sharedByFamily[fams[f]] > bestFamScore) {
+          bestFamScore = sharedByFamily[fams[f]];
+          bestFamily = fams[f];
+        }
+      }
+      if (!bestFamily && pa.primaryFamily === pb.primaryFamily) {
+        bestFamily = pa.primaryFamily;
+        score += 2;
+      }
+      if (!bestFamily && sharedConds.length > 0) {
+        bestFamily = 'metabolic_nutrition';
+      }
+    } else if (pa.isControl) {
+      bestFamily = 'negative_control_parallel';
+      if (score === 0 && pa.item._domain === pb.item._domain) score = 1;
+    }
+
+    if (!bestFamily || !FAMILY_MAP[bestFamily]) return null;
+    if (score === 0) return null;
+
+    var label;
+    var note;
+    if (pa.isControl) {
+      label = sharedTerms.length ? ('Shared trope: ' + sharedTerms.slice(0, 2).join(', ')) : 'Negative-control parallel';
+      note = 'Negative-control parallel (' + Math.round(haversineKm(pa.lat, pa.lon, pb.lat, pb.lon)) + ' km apart): paired strictly with another negative control to calibrate against apophenia.';
+    } else {
+      var parts = [];
+      if (sharedConds.length) parts.push('condition: ' + sharedConds.slice(0, 2).join(', '));
+      if (sharedTerms.length) parts.push('motif: ' + sharedTerms.slice(0, 2).join(', '));
+      label = sharedTerms.length
+        ? ('Shared: ' + sharedTerms.slice(0, 2).join(', '))
+        : (sharedConds.length ? ('Condition: ' + sharedConds[0]) : 'Parallel motif');
+      note = 'Auto-inferred cross-cultural parallel (' + Math.round(haversineKm(pa.lat, pa.lon, pb.lat, pb.lon)) + ' km apart' +
+        (parts.length ? '; ' + parts.join(' · ') : '') + '). Exploratory comparison only — no diffusion or clinical equivalence implied.';
+    }
+    return {
+      family: bestFamily,
+      score: score,
+      label: label,
+      note: note,
+      terms: sharedTerms.concat(sharedConds)
+    };
+  }
+
   function buildPinsAndArcs() {
     var gd = window.AtlasGlobeData;
     var nodes = (gd && gd.nodes) || {};
@@ -322,62 +517,217 @@
       if (lon > 180) lon -= 360;
       if (lon < -180) lon += 360;
 
+      var ctrl = isNegativeControl(item);
+      var dom = item._domain || '';
+      var defaultFam = ctrl ? 'negative_control_parallel' : 'climate_geomyth';
+      if (!ctrl) {
+        if (dom === 'geological_atmospheric') defaultFam = 'geoscience_gas';
+        else if (dom === 'environmental_botanical') defaultFam = 'environmental_toxin';
+        else if (dom === 'neuropsychiatric_sociological') defaultFam = 'psychosocial_idiom';
+        else if (dom === 'nutritional_metabolic') defaultFam = 'metabolic_nutrition';
+        else if (dom === 'infectious_ecological') defaultFam = 'ecological_vector';
+        else if (dom === 'developmental_rare') defaultFam = 'neuro_acute';
+      }
+
       var pin = {
         id: item.cluster_id,
         item: item,
         lon: lon,
         lat: lat,
         m49: m49,
-        isControl: isNegativeControl(item),
-        primaryFamily: isNegativeControl(item) ? 'negative_control_parallel' : 'climate_geomyth',
+        isControl: ctrl,
+        primaryFamily: defaultFam,
+        haystack: buildPinHaystack(item),
+        sigTokens: {},
+        sigScores: {},
+        condSet: {},
         sx: 0,
         sy: 0,
         visible: false
       };
+      extractPinSignature(pin);
       state.pins.push(pin);
       state.pinById[pin.id] = pin;
     });
 
-    // Fail-closed arcs: only keep links whose both endpoints exist in validated items
-    var familyAssignCount = {};
+    // Fail-closed arc builder with hard negative-control isolation invariant
     state.arcs = [];
+    var seenPair = {};
+    var curatedDegree = {};
+    var autoDegree = {};
+    var totalDegree = {};
+    var familyAssignCount = {};
+    var curatedCount = 0;
+    var inferredCount = 0;
+
+    function pairKey(idA, idB) {
+      return idA < idB ? (idA + '\u0000' + idB) : (idB + '\u0000' + idA);
+    }
+
+    function addArc(pa, pb, family, label, note, opts) {
+      if (!pa || !pb || pa.id === pb.id) return false;
+      // HARD FAIL-CLOSED INVARIANT: negative controls link STRICTLY to negative controls only!
+      if (pa.isControl !== pb.isControl) return false;
+      if (!FAMILY_MAP[family]) return false;
+      var pk = pairKey(pa.id, pb.id);
+      if (seenPair[pk]) return false;
+      seenPair[pk] = true;
+
+      var isCurated = !(opts && opts.inferred);
+      var arcObj = {
+        a: pa,
+        b: pb,
+        family: family,
+        label: label,
+        note: note,
+        contrastive: !!(opts && opts.contrastive),
+        curated: isCurated,
+        searchText: (label + ' ' + note + ' ' + pa.haystack + ' ' + pb.haystack).toLowerCase(),
+        samples: precomputeGreatCircleSamples(pa, pb, ARC_SAMPLE_STEPS)
+      };
+      state.arcs.push(arcObj);
+      totalDegree[pa.id] = (totalDegree[pa.id] || 0) + 1;
+      totalDegree[pb.id] = (totalDegree[pb.id] || 0) + 1;
+      if (isCurated) {
+        curatedDegree[pa.id] = (curatedDegree[pa.id] || 0) + 1;
+        curatedDegree[pb.id] = (curatedDegree[pb.id] || 0) + 1;
+        curatedCount++;
+      } else {
+        autoDegree[pa.id] = (autoDegree[pa.id] || 0) + 1;
+        autoDegree[pb.id] = (autoDegree[pb.id] || 0) + 1;
+        inferredCount++;
+      }
+      if (!pa.isControl && !familyAssignCount[pa.id]) {
+        pa.primaryFamily = family;
+        familyAssignCount[pa.id] = 1;
+      }
+      if (!pb.isControl && !familyAssignCount[pb.id]) {
+        pb.primaryFamily = family;
+        familyAssignCount[pb.id] = 1;
+      }
+      return true;
+    }
+
+    // 1. Preserve all curated CROSS_CULTURAL_LINKS anchor arcs
     CROSS_CULTURAL_LINKS.forEach(function (lnk) {
       var pa = state.pinById[lnk.a];
       var pb = state.pinById[lnk.b];
       if (!pa || !pb) return;
-      if (!FAMILY_MAP[lnk.family]) return;
-      state.arcs.push({
-        a: pa,
-        b: pb,
-        family: lnk.family,
-        label: lnk.label,
-        note: lnk.note,
-        contrastive: !!lnk.contrastive
+      addArc(pa, pb, lnk.family, lnk.label, lnk.note, {
+        contrastive: !!lnk.contrastive,
+        inferred: false
       });
-      if (!pa.isControl && !familyAssignCount[pa.id]) {
-        pa.primaryFamily = lnk.family;
-        familyAssignCount[pa.id] = 1;
-      }
-      if (!pb.isControl && !familyAssignCount[pb.id]) {
-        pb.primaryFamily = lnk.family;
-        familyAssignCount[pb.id] = 1;
-      }
     });
 
-    // Ensure non-linked hypothesis clusters still inherit a clean domain-matched palette color
-    state.pins.forEach(function (p) {
-      if (p.isControl) {
-        p.primaryFamily = 'negative_control_parallel';
-      } else if (!familyAssignCount[p.id]) {
-        var dom = p.item._domain || '';
-        if (dom === 'geological_atmospheric') p.primaryFamily = 'geoscience_gas';
-        else if (dom === 'environmental_botanical') p.primaryFamily = 'environmental_toxin';
-        else if (dom === 'neuropsychiatric_sociological') p.primaryFamily = 'psychosocial_idiom';
-        else if (dom === 'nutritional_metabolic') p.primaryFamily = 'metabolic_nutrition';
-        else if (dom === 'infectious_ecological') p.primaryFamily = 'ecological_vector';
-        else if (dom === 'developmental_rare') p.primaryFamily = 'neuro_acute';
-      }
+    // 2. Deterministic similarity engine: connect 0-degree nodes first (distant >= 1200km)
+    //    then enrich up to MAX_AUTO_DEGREE per node.
+    var sortedPins = state.pins.slice().sort(function (a, b) {
+      return a.id.localeCompare(b.id);
     });
+
+    function runAutoPass(onlyZeroDegree) {
+      for (var i = 0; i < sortedPins.length; i++) {
+        var pa = sortedPins[i];
+        if (onlyZeroDegree && (totalDegree[pa.id] || 0) > 0) continue;
+        if ((autoDegree[pa.id] || 0) >= MAX_AUTO_DEGREE) continue;
+
+        var best = null;
+        var bestFallback = null;
+        for (var j = 0; j < sortedPins.length; j++) {
+          if (i === j) continue;
+          var pb = sortedPins[j];
+          if (pa.isControl !== pb.isControl) continue;
+          if ((autoDegree[pb.id] || 0) >= MAX_AUTO_DEGREE) continue;
+          if (seenPair[pairKey(pa.id, pb.id)]) continue;
+          var distKm = haversineKm(pa.lat, pa.lon, pb.lat, pb.lon);
+          if (distKm < MIN_PARALLEL_KM) continue;
+
+          var sim = computePairSimilarity(pa, pb);
+          if (sim) {
+            // Slight boost when connecting another 0-degree node
+            var rankScore = sim.score + ((totalDegree[pb.id] || 0) === 0 ? 4 : 0) + (distKm > 4000 ? 1 : 0);
+            if (!best || rankScore > best.rankScore) {
+              best = { pb: pb, sim: sim, rankScore: rankScore, distKm: distKm };
+            }
+          } else if (onlyZeroDegree && (pa.isControl || pa.primaryFamily === pb.primaryFamily)) {
+            // Fallback only for still-isolated 0-degree nodes matching same domain/control pool
+            var fbScore = ((totalDegree[pb.id] || 0) === 0 ? 1e6 : 0) + distKm;
+            if (!bestFallback || fbScore > bestFallback.fbScore) {
+              bestFallback = { pb: pb, distKm: distKm, fbScore: fbScore };
+            }
+          }
+        }
+
+        if (best) {
+          addArc(pa, best.pb, best.sim.family, best.sim.label, best.sim.note, { inferred: true });
+        } else if (onlyZeroDegree && bestFallback) {
+          var fbFam = pa.isControl ? 'negative_control_parallel' : pa.primaryFamily;
+          addArc(
+            pa,
+            bestFallback.pb,
+            fbFam,
+            pa.isControl ? 'Negative-control parallel' : 'Domain parallel',
+            (pa.isControl ? 'Negative-control parallel' : 'Cross-cultural thematic parallel') +
+              ' (' + Math.round(bestFallback.distKm) + ' km apart). Exploratory comparison only — no diffusion or clinical equivalence implied.',
+            { inferred: true }
+          );
+        }
+      }
+    }
+
+    // Pass 1: prioritize 0-degree nodes so >= 95% of 250–1,000+ clusters participate
+    runAutoPass(true);
+    // Pass 2: secondary distant cross-cultural parallels (only for clusters below cap)
+    runAutoPass(false);
+
+    // Build balanced overview spine arcs (<= OVERVIEW_ARC_CAP)
+    state.overviewArcs = [];
+    var curatedByFam = {};
+    var inferredByFam = {};
+    state.arcs.forEach(function (arc) {
+      var bucket = arc.curated ? curatedByFam : inferredByFam;
+      if (!bucket[arc.family]) bucket[arc.family] = [];
+      bucket[arc.family].push(arc);
+    });
+
+    var overviewSet = [];
+    var round = 0;
+    while (overviewSet.length < OVERVIEW_ARC_CAP) {
+      var addedAny = false;
+      for (var fi = 0; fi < FAMILIES.length; fi++) {
+        var fid = FAMILIES[fi].id;
+        var listC = curatedByFam[fid];
+        if (listC && round < listC.length) {
+          overviewSet.push(listC[round]);
+          addedAny = true;
+          if (overviewSet.length >= OVERVIEW_ARC_CAP) break;
+        }
+      }
+      if (!addedAny) break;
+      round++;
+    }
+    if (overviewSet.length < OVERVIEW_ARC_CAP) {
+      round = 0;
+      while (overviewSet.length < OVERVIEW_ARC_CAP) {
+        var addedInf = false;
+        for (var fi2 = 0; fi2 < FAMILIES.length; fi2++) {
+          var fid2 = FAMILIES[fi2].id;
+          var listI = inferredByFam[fid2];
+          if (listI && round < listI.length) {
+            overviewSet.push(listI[round]);
+            addedInf = true;
+            if (overviewSet.length >= OVERVIEW_ARC_CAP) break;
+          }
+        }
+        if (!addedInf) break;
+        round++;
+      }
+    }
+    state.overviewArcs = overviewSet;
+
+    state.curatedArcCount = curatedCount;
+    state.inferredArcCount = inferredCount;
+    state.connectedClusterCount = Object.keys(totalDegree).length;
 
     renderFamilyChips();
     populateClusterLocator();
@@ -435,22 +785,60 @@
     blank.value = '';
     sel.appendChild(blank);
 
-    var sorted = state.pins.slice().sort(function (a, b) {
-      return (a.item.title || '').localeCompare(b.item.title || '');
+    var groups = {};
+    var groupOrder = [];
+    state.pins.forEach(function (p) {
+      var domKey = p.item._domain || (p.isControl ? 'negative_controls' : 'other');
+      if (!groups[domKey]) {
+        groups[domKey] = [];
+        groupOrder.push(domKey);
+      }
+      groups[domKey].push(p);
     });
-    sorted.forEach(function (p) {
-      var opt = el('option', '', (p.item.title || p.id));
-      opt.value = p.id;
-      sel.appendChild(opt);
+    groupOrder.sort(function (a, b) {
+      var la = state.domainLabels[a] || a;
+      var lb = state.domainLabels[b] || b;
+      return la.localeCompare(lb);
+    });
+    groupOrder.forEach(function (domKey) {
+      var list = groups[domKey];
+      list.sort(function (a, b) {
+        return (a.item.title || '').localeCompare(b.item.title || '');
+      });
+      var og = document.createElement('optgroup');
+      og.label = (state.domainLabels[domKey] || domKey) + ' (' + list.length + ')';
+      list.forEach(function (p) {
+        var opt = el('option', '', (p.item.title || p.id));
+        opt.value = p.id;
+        og.appendChild(opt);
+      });
+      sel.appendChild(og);
     });
     sel.value = prev;
   }
 
   function getVisibleArcs() {
+    var q = (state.mechanismQuery || '').trim().toLowerCase();
     return state.arcs.filter(function (arc) {
       if (state.activeFamily !== 'ALL' && arc.family !== state.activeFamily) return false;
+      if (q && arc.searchText.indexOf(q) === -1) return false;
       return true;
     });
+  }
+
+  function getArcsToDraw() {
+    var focusId = state.hoveredId || state.selectedId;
+    var q = (state.mechanismQuery || '').trim().toLowerCase();
+    if (focusId) {
+      return state.arcs.filter(function (arc) {
+        return arc.a.id === focusId || arc.b.id === focusId;
+      });
+    }
+    if (state.activeFamily !== 'ALL' || q) {
+      var matched = getVisibleArcs();
+      return matched.length > FILTERED_ARC_CAP ? matched.slice(0, FILTERED_ARC_CAP) : matched;
+    }
+    return state.overviewArcs;
   }
 
   function getConnectedLinks(clusterId) {
@@ -642,19 +1030,22 @@
 
   function drawArcsFlat() {
     var focusId = state.hoveredId || state.selectedId;
-    state.arcs.forEach(function (arc) {
+    var q = (state.mechanismQuery || '').trim().toLowerCase();
+    var arcsToDraw = getArcsToDraw();
+    state.drawnArcCount = arcsToDraw.length;
+
+    arcsToDraw.forEach(function (arc) {
       var fam = FAMILY_MAP[arc.family] || FAMILIES[0];
-      var isFamilyMatch = state.activeFamily === 'ALL' || arc.family === state.activeFamily;
       var isIncident = focusId && (arc.a.id === focusId || arc.b.id === focusId);
 
-      var alpha = 0.28;
-      var lw = 1.15;
+      var alpha = 0.34;
+      var lw = arc.curated ? 1.3 : 1.0;
       if (focusId) {
         if (isIncident) { alpha = 0.94; lw = 2.4; }
-        else { alpha = 0.07; lw = 0.8; }
-      } else if (state.activeFamily !== 'ALL') {
-        if (isFamilyMatch) { alpha = 0.82; lw = 2.05; }
-        else { alpha = 0.07; lw = 0.75; }
+        else { alpha = 0.08; lw = 0.8; }
+      } else if (state.activeFamily !== 'ALL' || q) {
+        alpha = 0.78;
+        lw = arc.curated ? 2.05 : 1.55;
       }
 
       var ax = arc.a.sx, ay = arc.a.sy;
@@ -679,6 +1070,7 @@
       ctx.lineWidth = lw;
       if (arc.contrastive) ctx.setLineDash([6, 3, 2, 3]);
       else if (fam.dashed) ctx.setLineDash([3, 4]);
+      else if (!arc.curated) ctx.setLineDash([4, 2]);
       ctx.beginPath();
       ctx.moveTo(ax, ay);
       ctx.quadraticCurveTo(cpx, cpy, bx, by);
@@ -787,21 +1179,24 @@
       pin.visible = pp.visible;
     });
 
-    // Great-circle similarity arcs
+    // Pre-computed great-circle similarity arcs (budgeted for 400-1,000+ clusters)
     var focusId = state.hoveredId || state.selectedId;
-    state.arcs.forEach(function (arc) {
+    var q = (state.mechanismQuery || '').trim().toLowerCase();
+    var arcsToDraw = getArcsToDraw();
+    state.drawnArcCount = arcsToDraw.length;
+
+    arcsToDraw.forEach(function (arc) {
       var fam = FAMILY_MAP[arc.family] || FAMILIES[0];
-      var isFamilyMatch = state.activeFamily === 'ALL' || arc.family === state.activeFamily;
       var isIncident = focusId && (arc.a.id === focusId || arc.b.id === focusId);
 
-      var alpha = 0.30;
-      var lw = 1.15;
+      var alpha = 0.36;
+      var lw = arc.curated ? 1.3 : 1.0;
       if (focusId) {
         if (isIncident) { alpha = 0.94; lw = 2.4; }
-        else { alpha = 0.06; lw = 0.75; }
-      } else if (state.activeFamily !== 'ALL') {
-        if (isFamilyMatch) { alpha = 0.84; lw = 2.05; }
-        else { alpha = 0.06; lw = 0.7; }
+        else { alpha = 0.08; lw = 0.75; }
+      } else if (state.activeFamily !== 'ALL' || q) {
+        alpha = 0.80;
+        lw = arc.curated ? 2.05 : 1.55;
       }
 
       ctx.save();
@@ -810,31 +1205,13 @@
       ctx.lineWidth = lw;
       if (arc.contrastive) ctx.setLineDash([6, 3, 2, 3]);
       else if (fam.dashed) ctx.setLineDash([3, 4]);
+      else if (!arc.curated) ctx.setLineDash([4, 2]);
 
       ctx.beginPath();
-      var steps = 28;
+      var samples = arc.samples;
       var pen = false;
-      for (var s = 0; s <= steps; s++) {
-        var frac = s / steps;
-        var lat1 = arc.a.lat * DEG, lon1 = arc.a.lon * DEG;
-        var lat2 = arc.b.lat * DEG, lon2 = arc.b.lon * DEG;
-        var d = 2 * Math.asin(Math.min(1, Math.sqrt(
-          Math.pow(Math.sin((lat1 - lat2) / 2), 2) +
-          Math.cos(lat1) * Math.cos(lat2) * Math.pow(Math.sin((lon1 - lon2) / 2), 2)
-        )));
-        var lonI, latI;
-        if (d < 1e-5) {
-          lonI = arc.a.lon; latI = arc.a.lat;
-        } else {
-          var A = Math.sin((1 - frac) * d) / Math.sin(d);
-          var B = Math.sin(frac * d) / Math.sin(d);
-          var x = A * Math.cos(lat1) * Math.cos(lon1) + B * Math.cos(lat2) * Math.cos(lon2);
-          var y = A * Math.cos(lat1) * Math.sin(lon1) + B * Math.cos(lat2) * Math.sin(lon2);
-          var z = A * Math.sin(lat1) + B * Math.sin(lat2);
-          latI = Math.atan2(z, Math.sqrt(x * x + y * y)) * RAD;
-          lonI = Math.atan2(y, x) * RAD;
-        }
-        var pt = projectGlobe(lonI, latI, gm);
+      for (var s = 0; s < samples.length; s++) {
+        var pt = projectGlobe(samples[s][0], samples[s][1], gm);
         if (pt.visible) {
           if (!pen) { ctx.moveTo(pt.x, pt.y); pen = true; }
           else ctx.lineTo(pt.x, pt.y);
@@ -867,6 +1244,7 @@
 
   function drawPins() {
     var focusId = state.hoveredId || state.selectedId;
+    var q = (state.mechanismQuery || '').trim().toLowerCase();
     var connectedSet = {};
     if (focusId) {
       connectedSet[focusId] = true;
@@ -875,29 +1253,64 @@
       });
     }
 
-    // Draw inactive pins first, then focused/selected pins on top
+    // Build 24px spatial hitGrid for O(1) findNearestPin() and low-zoom decluttering
+    var cols = Math.max(1, Math.ceil(width / HIT_GRID_SIZE));
+    var rows = Math.max(1, Math.ceil(height / HIT_GRID_SIZE));
+    var grid = new Array(cols * rows);
+    state.hitGrid = grid;
+    state.hitGridCols = cols;
+    state.hitGridRows = rows;
+
+    var familyMemberSet = null;
+    if (state.activeFamily !== 'ALL' || q) {
+      familyMemberSet = {};
+      getVisibleArcs().forEach(function (a) {
+        familyMemberSet[a.a.id] = true;
+        familyMemberSet[a.b.id] = true;
+      });
+    }
+
+    var currentZoom = state.mode === 'globe' ? state.globeZoom : state.zoom;
+    var declutter = state.pins.length > 140 && currentZoom < 1.65;
+    var declutterCells = declutter ? {} : null;
+
+    // Draw inactive pins first, then focused/selected/filtered pins on top
     var ordered = state.pins.slice().sort(function (a, b) {
-      var aw = (a.id === state.selectedId ? 3 : a.id === state.hoveredId ? 2 : connectedSet[a.id] ? 1 : 0);
-      var bw = (b.id === state.selectedId ? 3 : b.id === state.hoveredId ? 2 : connectedSet[b.id] ? 1 : 0);
+      var aw = (a.id === state.selectedId ? 4 : a.id === state.hoveredId ? 3 : connectedSet[a.id] ? 2 : (familyMemberSet && familyMemberSet[a.id]) ? 1 : 0);
+      var bw = (b.id === state.selectedId ? 4 : b.id === state.hoveredId ? 3 : connectedSet[b.id] ? 2 : (familyMemberSet && familyMemberSet[b.id]) ? 1 : 0);
       return aw - bw;
     });
 
     ordered.forEach(function (pin) {
       if (!pin.visible) return;
+      if (pin.sx >= 0 && pin.sx <= width && pin.sy >= 0 && pin.sy <= height) {
+        var gx = Math.min(cols - 1, Math.max(0, Math.floor(pin.sx / HIT_GRID_SIZE)));
+        var gy = Math.min(rows - 1, Math.max(0, Math.floor(pin.sy / HIT_GRID_SIZE)));
+        var gIdx = gy * cols + gx;
+        if (!grid[gIdx]) grid[gIdx] = [];
+        grid[gIdx].push(pin);
+      }
+
       var fam = FAMILY_MAP[pin.primaryFamily] || FAMILIES[0];
       var inFilter = !state.filteredIds || state.filteredIds.has(pin.id);
       var isActive = pin.id === state.selectedId || pin.id === state.hoveredId;
       var isConnected = focusId && connectedSet[pin.id];
-      var famMatch = state.activeFamily === 'ALL' || pin.primaryFamily === state.activeFamily ||
-        (state.activeFamily !== 'ALL' && state.arcs.some(function (a) {
-          return a.family === state.activeFamily && (a.a.id === pin.id || a.b.id === pin.id);
-        }));
+      var mechMatch = !q || pin.haystack.toLowerCase().indexOf(q) !== -1 || (familyMemberSet && familyMemberSet[pin.id]);
+      var famMatch = state.activeFamily === 'ALL' || pin.primaryFamily === state.activeFamily || (familyMemberSet && familyMemberSet[pin.id]);
+
+      if (declutter && !isActive && !isConnected && !(q && mechMatch)) {
+        var dgx = Math.floor(pin.sx / 10);
+        var dgy = Math.floor(pin.sy / 10);
+        var dkey = dgx + ',' + dgy;
+        if (declutterCells[dkey]) return;
+        declutterCells[dkey] = true;
+      }
 
       var alpha = inFilter ? 0.94 : 0.22;
       if (focusId && !isConnected) alpha *= 0.28;
-      else if (state.activeFamily !== 'ALL' && !famMatch) alpha *= 0.25;
+      else if ((state.activeFamily !== 'ALL' && !famMatch) || (q && !mechMatch)) alpha *= 0.20;
 
-      var r = isActive ? 7.2 : (isConnected ? 5.6 : 4.5);
+      var r = isActive ? 7.2 : (isConnected ? 5.6 : (state.pins.length > 250 ? 3.5 : 4.5));
 
       ctx.save();
       ctx.globalAlpha = alpha;
@@ -1000,6 +1413,30 @@
   function findNearestPin(px, py) {
     var best = null;
     var bestDist = 14;
+    if (state.hitGrid && state.hitGridCols > 0 && state.hitGridRows > 0) {
+      var gx = Math.floor(px / HIT_GRID_SIZE);
+      var gy = Math.floor(py / HIT_GRID_SIZE);
+      for (var dy = -1; dy <= 1; dy++) {
+        var ny = gy + dy;
+        if (ny < 0 || ny >= state.hitGridRows) continue;
+        for (var dx = -1; dx <= 1; dx++) {
+          var nx = gx + dx;
+          if (nx < 0 || nx >= state.hitGridCols) continue;
+          var bucket = state.hitGrid[ny * state.hitGridCols + nx];
+          if (!bucket) continue;
+          for (var i = 0; i < bucket.length; i++) {
+            var pin = bucket[i];
+            if (!pin.visible) continue;
+            var d = Math.hypot(pin.sx - px, pin.sy - py);
+            if (d < bestDist) {
+              bestDist = d;
+              best = pin;
+            }
+          }
+        }
+      }
+      return best;
+    }
     state.pins.forEach(function (pin) {
       if (!pin.visible) return;
       var d = Math.hypot(pin.sx - px, pin.sy - py);
@@ -1025,8 +1462,9 @@
       intro.appendChild(el('p', 'map-hud-kicker', 'Cartographic Legend'));
       intro.appendChild(el('h3', 'map-hud-title', 'Click any seal or arc to trace cross-cultural parallels'));
       intro.appendChild(el('p', 'map-hud-desc',
-        state.pins.length + ' approved folklore clusters linked by ' + state.arcs.length +
-        ' curated cross-cultural connections across 10 thematic families. Dashed diamonds denote negative controls (linked strictly to other negative controls to prevent apophenia).'));
+        state.pins.length + ' approved folklore clusters (' + state.connectedClusterCount + ' connected) linked by ' +
+        state.arcs.length + ' cross-cultural arcs (' + state.curatedArcCount + ' curated anchors, ' +
+        state.inferredArcCount + ' inferred parallels) across 10 families. Dashed diamonds denote negative controls (linked strictly to other negative controls to prevent apophenia).'));
       hud.appendChild(intro);
       return;
     }
@@ -1079,6 +1517,9 @@
         fTag.style.borderColor = fam.color;
         fTag.style.color = fam.color;
         rTop.appendChild(fTag);
+        var srcTag = el('span', 'map-arc-source' + (entry.arc.curated ? ' is-curated' : ''),
+          entry.arc.curated ? 'Curated anchor' : 'Cross-cultural parallel');
+        rTop.appendChild(srcTag);
         row.appendChild(rTop);
         row.appendChild(el('strong', 'map-link-title', entry.target.item.title || entry.target.id));
         row.appendChild(el('p', 'map-link-note', entry.arc.note));
@@ -1180,6 +1621,7 @@
     var resetBtn = $('mapResetBtn');
     var pauseBtn = $('mapPauseBtn');
     var locSel = $('mapClusterSelect');
+    var mechInput = $('mapMechanismSearch');
 
     if (flatBtn) flatBtn.addEventListener('click', function () { setMode('map'); });
     if (globeBtn) globeBtn.addEventListener('click', function () { setMode('globe'); });
@@ -1203,6 +1645,10 @@
     if (locSel) locSel.addEventListener('change', function () {
       if (locSel.value) focusCluster(locSel.value);
       else { state.selectedId = null; renderHud(); draw(); }
+    });
+    if (mechInput) mechInput.addEventListener('input', function () {
+      state.mechanismQuery = mechInput.value || '';
+      draw();
     });
 
     canvas.addEventListener('pointerdown', function (ev) {
@@ -1308,7 +1754,12 @@
       clusterCount: state.pins.length,
       arcCount: state.arcs.length,
       visibleArcCount: getVisibleArcs().length,
+      drawnArcCount: state.drawnArcCount,
+      curatedArcCount: state.curatedArcCount,
+      inferredArcCount: state.inferredArcCount,
+      connectedClusterCount: state.connectedClusterCount,
       activeFamily: state.activeFamily,
+      mechanismQuery: state.mechanismQuery,
       selectedId: state.selectedId,
       fpsHint: state.fpsHint
     };

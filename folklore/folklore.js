@@ -393,16 +393,26 @@
     { re: /[\u0590-\u05FF]/, script: 'Hebrew', lang: 'he', defaultLanguage: 'Hebrew', rtl: true },
     { re: /[\u0400-\u04FF]/, script: 'Cyrillic', lang: 'ru', defaultLanguage: 'Slavic / Cyrillic' },
     { re: /[\u0900-\u097F]/, script: 'Devanagari', lang: 'sa', defaultLanguage: 'Sanskrit / Hindi' },
-    { re: /[\u1200-\u137F]/, script: "Ge'ez", lang: 'am', defaultLanguage: 'Amharic / Ethiopic' },
-    { re: /[\u0E00-\u0E7F]/, script: 'Thai', lang: 'th', defaultLanguage: 'Thai' },
-    { re: /[\u0F00-\u0FFF]/, script: 'Tibetan', lang: 'bo', defaultLanguage: 'Tibetan' },
-    { re: /[\u0B80-\u0BFF]/, script: 'Tamil', lang: 'ta', defaultLanguage: 'Tamil' },
     { re: /[\u0980-\u09FF]/, script: 'Bengali', lang: 'bn', defaultLanguage: 'Bengali' },
+    { re: /[\u0A00-\u0A7F]/, script: 'Gurmukhi', lang: 'pa', defaultLanguage: 'Punjabi' },
+    { re: /[\u0A80-\u0AFF]/, script: 'Gujarati', lang: 'gu', defaultLanguage: 'Gujarati' },
+    { re: /[\u0B80-\u0BFF]/, script: 'Tamil', lang: 'ta', defaultLanguage: 'Tamil' },
+    { re: /[\u0C00-\u0C7F]/, script: 'Telugu', lang: 'te', defaultLanguage: 'Telugu' },
+    { re: /[\u0C80-\u0CFF]/, script: 'Kannada', lang: 'kn', defaultLanguage: 'Kannada' },
+    { re: /[\u0D00-\u0D7F]/, script: 'Malayalam', lang: 'ml', defaultLanguage: 'Malayalam' },
+    { re: /[\u0D80-\u0DFF]/, script: 'Sinhala', lang: 'si', defaultLanguage: 'Sinhala' },
+    { re: /[\u0E00-\u0E7F]/, script: 'Thai', lang: 'th', defaultLanguage: 'Thai' },
+    { re: /[\u0E80-\u0EFF]/, script: 'Lao', lang: 'lo', defaultLanguage: 'Lao' },
+    { re: /[\u0F00-\u0FFF]/, script: 'Tibetan', lang: 'bo', defaultLanguage: 'Tibetan' },
+    { re: /[\u1000-\u109F]/, script: 'Myanmar', lang: 'my', defaultLanguage: 'Burmese / Myanmar' },
     { re: /[\u10A0-\u10FF]/, script: 'Georgian', lang: 'ka', defaultLanguage: 'Georgian' },
+    { re: /[\u1200-\u137F]/, script: "Ge'ez", lang: 'am', defaultLanguage: 'Amharic / Ethiopic' },
+    { re: /[\u1780-\u17FF]/, script: 'Khmer', lang: 'km', defaultLanguage: 'Khmer' },
+    { re: /[\u1800-\u18AF]/, script: 'Mongolian', lang: 'mn', defaultLanguage: 'Mongolian' },
     { re: /[\u0530-\u058F]/, script: 'Armenian', lang: 'hy', defaultLanguage: 'Armenian' }
   ];
 
-  var NON_LATIN_RUN_RE = /([\u0370-\u03FF\u1F00-\u1FFF\u0400-\u04FF\u0530-\u058F\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u0900-\u09FF\u0B80-\u0BFF\u0E00-\u0FFF\u10A0-\u10FF\u1200-\u137F\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF]+(?:[\s\u200c\u200d·・\-]+[\u0370-\u03FF\u1F00-\u1FFF\u0400-\u04FF\u0530-\u058F\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u0900-\u09FF\u0B80-\u0BFF\u0E00-\u0FFF\u10A0-\u10FF\u1200-\u137F\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF]+)*)/g;
+  var NON_LATIN_RUN_RE = /([\u0370-\u03FF\u1F00-\u1FFF\u0400-\u04FF\u0530-\u058F\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u0900-\u0D7F\u0D80-\u0DFF\u0E00-\u109F\u10A0-\u10FF\u1200-\u137F\u1780-\u18AF\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF]+(?:[\s\u200c\u200d·・\-]+[\u0370-\u03FF\u1F00-\u1FFF\u0400-\u04FF\u0530-\u058F\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u0900-\u0D7F\u0D80-\u0DFF\u0E00-\u109F\u10A0-\u10FF\u1200-\u137F\u1780-\u18AF\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF]+)*)/g;
 
   var LANGUAGE_NAME_PATTERNS = [
     { re: /\bGaeilge\b|\bIrish\s+Gaelic\b/i, name: 'Gaeilge (Irish)', lang: 'ga', script: 'Latin' },
@@ -443,6 +453,15 @@
     { re: /\bMalay\b|\bIndonesian\b|\bJavanese\b/i, name: 'Malay / Indonesian', lang: 'ms', script: 'Latin' },
     { re: /\bHindi\b|\bUrdu\b/i, name: 'Hindi / Urdu', lang: 'hi', script: 'Devanagari' },
     { re: /\bTamil\b/i, name: 'Tamil', lang: 'ta', script: 'Tamil' },
+    { re: /\bMalayalam\b/i, name: 'Malayalam', lang: 'ml', script: 'Malayalam' },
+    { re: /\bTelugu\b/i, name: 'Telugu', lang: 'te', script: 'Telugu' },
+    { re: /\bKannada\b/i, name: 'Kannada', lang: 'kn', script: 'Kannada' },
+    { re: /\bGujarati\b/i, name: 'Gujarati', lang: 'gu', script: 'Gujarati' },
+    { re: /\bPunjabi\b|\bGurmukhi\b/i, name: 'Punjabi', lang: 'pa', script: 'Gurmukhi' },
+    { re: /\bSinhala\b|\bSinhalese\b/i, name: 'Sinhala', lang: 'si', script: 'Sinhala' },
+    { re: /\bKhmer\b|\bCambodian\b/i, name: 'Khmer', lang: 'km', script: 'Khmer' },
+    { re: /\bLao\b/i, name: 'Lao', lang: 'lo', script: 'Lao' },
+    { re: /\bBurmese\b|\bMyanmar\b/i, name: 'Burmese', lang: 'my', script: 'Myanmar' },
     { re: /\bBengali\b/i, name: 'Bengali', lang: 'bn', script: 'Bengali' },
     { re: /\bTibetan\b/i, name: 'Tibetan', lang: 'bo', script: 'Tibetan' },
     { re: /\bMongolian\b/i, name: 'Mongolian', lang: 'mn', script: 'Cyrillic / Mongolian' },
@@ -514,7 +533,7 @@
     [/\bunited\s+kingdom\b|\bgreat\s+britain\b|\bbritain\b|\bengland\b|\bscotland\b|\bwales\b|\bcornwall\b|\byorkshire\b/i, 'm49:826'],
     [/\bunited\s+states\b|\bu\.?s\.?a\.?\b|\balaska\b|\bhawai['ʻ]?i\b|\bappalachia\b|\bnew\s+england\b|\blouisiana\b/i, 'm49:840'],
     [/\bsouth\s+korea\b|\brepublic\s+of\s+korea\b|\bkorea\b|\bjoseon\b/i, 'm49:410'],
-    [/\bjapan\b|\bokinawa\b|\bhokkaido\b|\bkyoto\b|\bedo\b/i, 'm49:392'],
+    [/\bjapan\b|\bokinawa\b|\bryukyu\b|\bhokkaido\b|\bkyoto\b|\bedo\b/i, 'm49:392'],
     [/\bchina\b|\btibet(?:an)?\b|\byunnan\b|\bsichuan\b|\btaiwan\b|\bhong\s+kong\b/i, 'm49:156'],
     [/\bindia\b|\bbengal\b|\bkerala\b|\bpunjab\b|\btamil\b|\bassam\b|\bgujarat\b|\bmaharashtra\b|\bdeccan\b/i, 'm49:356'],
     [/\bturkey\b|\bt[uü]rkiye\b|\banatolia\b|\bpontus\b|\bblack\s+sea\b|\bistanbul\b/i, 'm49:792'],
@@ -533,7 +552,7 @@
     [/\bargentina\b|\bpatagonia\b/i, 'm49:032'],
     [/\baustralia\b|\btasmania\b|\bqueensland\b|\btorres\s+strait\b/i, 'm49:036'],
     [/\bguam\b|\bmariana\b/i, 'm49:316'],
-    [/\bindonesia\b|\bjava\b|\bbali\b|\bsumatra\b|\bsulawesi\b|\bborneo\b|\bmoluku\b|\bmaluku\b|\bflores\b/i, 'm49:360'],
+    [/\bindonesia\b|\bjava\b|\bbali\b|\bsumatra\b|\bsimeulue\b|\bsulawesi\b|\bborneo\b|\bmoluku\b|\bmaluku\b|\bflores\b/i, 'm49:360'],
     [/\bvietnam\b|\bviet\s+nam\b/i, 'm49:704'],
     [/\bnorway\b|\bnorse\b|\bs[aá]pmi\b|\bfinnmark\b/i, 'm49:578'],
     [/\bfinland\b|\bfinnish\b|\bkarelia\b|\blapland\b/i, 'm49:246'],
@@ -584,16 +603,39 @@
     [/\bpakistan\b|\bsindh\b|\bbalochistan\b/i, 'm49:586'],
     [/\bbangladesh\b/i, 'm49:050'],
     [/\bnepal\b|\bhimalaya\b/i, 'm49:524'],
+    [/\bmaldives\b/i, 'm49:462'],
     [/\bbhutan\b/i, 'm49:064'],
     [/\bmyanmar\b|\bburma\b/i, 'm49:104'],
     [/\bcambodia\b|\bkhmer\b/i, 'm49:116'],
     [/\blaos\b|\blao\b/i, 'm49:418'],
     [/\bmalaysia\b|\bmalaya\b|\bsarawak\b|\bsabah\b/i, 'm49:458'],
+    [/\bbrunei\b/i, 'm49:096'],
+    [/\btimor[-_\s]?leste\b|\beast\s+timor\b/i, 'm49:626'],
     [/\bsingapore\b/i, 'm49:702'],
     [/\bmongolia\b/i, 'm49:496'],
+    [/\bturkmenistan\b/i, 'm49:795'],
     [/\buzbekistan\b/i, 'm49:860'],
     [/\bkyrgyzstan\b/i, 'm49:417'],
     [/\btajikistan\b/i, 'm49:762'],
+    [/\beritrea\b/i, 'm49:232'],
+    [/\bdjibouti\b/i, 'm49:262'],
+    [/\brwanda\b/i, 'm49:646'],
+    [/\bburundi\b/i, 'm49:108'],
+    [/\bcomoros\b/i, 'm49:174'],
+    [/\bmauritius\b/i, 'm49:480'],
+    [/\br[eé]union\b/i, 'm49:638'],
+    [/\bmauritania\b/i, 'm49:478'],
+    [/\bgambia\b/i, 'm49:270'],
+    [/\beswatini\b|\bswaziland\b/i, 'm49:748'],
+    [/\blesotho\b/i, 'm49:426'],
+    [/\bbelize\b/i, 'm49:084'],
+    [/\bguyana\b/i, 'm49:328'],
+    [/\bsuriname\b/i, 'm49:740'],
+    [/\bpalau\b/i, 'm49:585'],
+    [/\bmicronesia\b|\bfsm\b/i, 'm49:583'],
+    [/\bkiribati\b/i, 'm49:296'],
+    [/\btuvalu\b/i, 'm49:798'],
+    [/\bnauru\b/i, 'm49:520'],
     [/\bethiopia\b|\bhorn\s+of\s+africa\b|\babyssinia\b/i, 'm49:231'],
     [/\bkenya\b|\beast\s+africa\b/i, 'm49:404'],
     [/\btanzania\b|\bzanzibar\b/i, 'm49:834'],
@@ -1173,14 +1215,21 @@
   function populateFilterControls() {
     var domainCounts = {};
     DOMAIN_ORDER.forEach(function (d) { domainCounts[d] = 0; });
-    var regionSet = {};
+    var regionCounts = {};
     var conditionSet = {};
 
     state.items.forEach(function (item) {
       var d = item._domain || deriveClusterDomain(item);
       domainCounts[d] = (domainCounts[d] || 0) + 1;
+      var seenInItem = {};
       item.regions.forEach(function (r) {
-        if (isNonEmptyString(r)) regionSet[r.trim()] = true;
+        if (isNonEmptyString(r)) {
+          var rt = r.trim();
+          if (!seenInItem[rt]) {
+            seenInItem[rt] = true;
+            regionCounts[rt] = (regionCounts[rt] || 0) + 1;
+          }
+        }
       });
       if (Array.isArray(item.related_conditions)) {
         item.related_conditions.forEach(function (c) {
@@ -1208,17 +1257,39 @@
     var regionSelect = $('regionSelect');
     clearNode(regionSelect);
     regionSelect.appendChild(new Option('All regions', 'ALL'));
-    Object.keys(regionSet).sort().forEach(function (reg) {
-      regionSelect.appendChild(new Option(reg, reg));
+    var allRegions = Object.keys(regionCounts).sort();
+    var multiRegions = [];
+    var singleRegions = [];
+    allRegions.forEach(function (reg) {
+      if (regionCounts[reg] > 1) multiRegions.push(reg);
+      else singleRegions.push(reg);
     });
-    if (state.region !== 'ALL' && !regionSet[state.region]) {
+    if (multiRegions.length > 0 && singleRegions.length > 0) {
+      var ogMulti = document.createElement('optgroup');
+      ogMulti.label = 'Multi-cluster regions (' + multiRegions.length + ')';
+      multiRegions.forEach(function (reg) {
+        ogMulti.appendChild(new Option(reg + ' (' + regionCounts[reg] + ')', reg));
+      });
+      regionSelect.appendChild(ogMulti);
+
+      var ogSingle = document.createElement('optgroup');
+      ogSingle.label = 'Single-cluster locales (A–Z) (' + singleRegions.length + ')';
+      singleRegions.forEach(function (reg) {
+        ogSingle.appendChild(new Option(reg, reg));
+      });
+      regionSelect.appendChild(ogSingle);
+    } else {
+      allRegions.forEach(function (reg) {
+        regionSelect.appendChild(new Option(reg, reg));
+      });
+    }
+    if (state.region !== 'ALL' && !regionCounts[state.region]) {
       // Try case-insensitive fallback match before resetting to ALL
       var targetLower = state.region.toLowerCase();
       var matchedRegion = '';
-      var keys = Object.keys(regionSet);
-      for (var i = 0; i < keys.length; i++) {
-        if (keys[i].toLowerCase() === targetLower) {
-          matchedRegion = keys[i];
+      for (var i = 0; i < allRegions.length; i++) {
+        if (allRegions[i].toLowerCase() === targetLower) {
+          matchedRegion = allRegions[i];
           break;
         }
       }
@@ -1723,6 +1794,67 @@
         }
       });
       nav.appendChild(prevBtn);
+
+      if (pageInfo.totalPages > 5) {
+        var pagesWrap = el('div', 'pagination-pages');
+        var windowPages = [];
+        var seenPage = {};
+        function addPageNum(p) {
+          if (p >= 1 && p <= pageInfo.totalPages && !seenPage[p]) {
+            seenPage[p] = true;
+            windowPages.push(p);
+          }
+        }
+        addPageNum(1);
+        for (var wp = pageInfo.page - 1; wp <= pageInfo.page + 1; wp++) addPageNum(wp);
+        addPageNum(pageInfo.totalPages);
+        windowPages.sort(function (a, b) { return a - b; });
+
+        var lastP = 0;
+        windowPages.forEach(function (pNum) {
+          if (lastP && pNum - lastP > 1) {
+            pagesWrap.appendChild(el('span', 'page-ellipsis', '…'));
+          }
+          var pBtn = el('button', 'btn-secondary btn-compact page-num-btn', String(pNum));
+          pBtn.type = 'button';
+          if (pNum === pageInfo.page) {
+            pBtn.setAttribute('aria-current', 'page');
+          }
+          pBtn.addEventListener('click', function () {
+            if (state.page !== pNum) {
+              state.page = pNum;
+              renderClusters();
+              scrollToShowcaseTop();
+            }
+          });
+          pagesWrap.appendChild(pBtn);
+          lastP = pNum;
+        });
+        nav.appendChild(pagesWrap);
+
+        var jumpWrap = el('div', 'page-jump-wrap');
+        var jumpLabel = el('label', 'page-jump-label', 'Jump to page');
+        jumpLabel.setAttribute('for', 'pageJumpSelect');
+        var jumpSel = document.createElement('select');
+        jumpSel.id = 'pageJumpSelect';
+        jumpSel.className = 'page-jump-select';
+        jumpSel.setAttribute('aria-label', 'Jump to page');
+        for (var jp = 1; jp <= pageInfo.totalPages; jp++) {
+          jumpSel.appendChild(new Option('Page ' + jp, String(jp)));
+        }
+        jumpSel.value = String(pageInfo.page);
+        jumpSel.addEventListener('change', function () {
+          var target = parseInt(jumpSel.value, 10);
+          if (target >= 1 && target <= pageInfo.totalPages && target !== state.page) {
+            state.page = target;
+            renderClusters();
+            scrollToShowcaseTop();
+          }
+        });
+        jumpWrap.appendChild(jumpLabel);
+        jumpWrap.appendChild(jumpSel);
+        nav.appendChild(jumpWrap);
+      }
 
       var nextBtn = el('button', 'btn-secondary btn-compact', 'Next');
       nextBtn.type = 'button';

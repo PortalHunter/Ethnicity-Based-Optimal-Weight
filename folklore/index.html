@@ -91,11 +91,17 @@
 
       <div class="map-toolbar no-print">
         <div id="mapFamilyChips" class="map-family-chips" role="group" aria-label="Cross-cultural similarity families"></div>
-        <div class="map-locator-wrap">
-          <label for="mapClusterSelect" class="sr-only">Locate a folklore cluster on the parchment map</label>
-          <select id="mapClusterSelect" class="map-cluster-select">
-            <option value="">Locate any cluster on map…</option>
-          </select>
+        <div class="map-toolbar-inputs">
+          <div class="map-search-wrap">
+            <label for="mapMechanismSearch" class="sr-only">Filter map arcs and pins by mechanism, motif, or condition</label>
+            <input type="search" id="mapMechanismSearch" class="map-mechanism-search" autocomplete="off" placeholder="Highlight mechanism/motif (e.g. CO2, G6PD, cassava)…">
+          </div>
+          <div class="map-locator-wrap">
+            <label for="mapClusterSelect" class="sr-only">Locate a folklore cluster on the parchment map</label>
+            <select id="mapClusterSelect" class="map-cluster-select">
+              <option value="">Locate any cluster on map…</option>
+            </select>
+          </div>
         </div>
       </div>
 
