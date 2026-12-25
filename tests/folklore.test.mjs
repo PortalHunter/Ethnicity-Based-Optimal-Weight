@@ -76,8 +76,58 @@ function buildUnapprovedFixture() {
   return bad;
 }
 
+function buildScale400Fixture() {
+  const seed = JSON.parse(readFileSync(SEED_PATH, 'utf8'));
+  const regionsPool = [
+    'Bhutan', 'Maldives', 'Eritrea', 'Rwanda', 'Burundi', 'Comoros', 'Mauritius',
+    'Réunion', 'Simeulue', 'Ryukyu', 'Turkmenistan', 'Mauritania', 'Gambia',
+    'Palau', 'Micronesia', 'Kiribati', 'Tuvalu', 'Nauru', 'Djibouti', 'Eswatini',
+    'Lesotho', 'Belize', 'Guyana', 'Suriname', 'Brunei', 'Timor-Leste',
+    'Peru', 'Japan', 'India', 'Nigeria', 'Egypt', 'Norway', 'Mexico', 'Brazil',
+    'Ethiopia', 'Greece', 'Italy', 'Poland', 'Indonesia', 'Vietnam', 'Australia'
+  ];
+  const items = seed.items.map((it) => JSON.parse(JSON.stringify(it)));
+  const templateSignal = items.find((it) => !/negative[-_\s]control/i.test(`${it.cluster_id} ${it.title}`)) || items[0];
+  const templateControl = items.find((it) => /negative[-_\s]control/i.test(`${it.cluster_id} ${it.title}`)) || items[0];
+
+  for (let i = items.length; i < 400; i++) {
+    const isCtrl = i % 8 === 0;
+    const base = JSON.parse(JSON.stringify(isCtrl ? templateControl : templateSignal));
+    const reg = regionsPool[i % regionsPool.length];
+    base.export_id = `SCALE-${String(i + 1).padStart(4, '0')}`;
+    base.cluster_id = isCtrl
+      ? `scale-negative-control-${i + 1}`
+      : `scale-synthetic-cluster-${i + 1}`;
+    base.title = isCtrl
+      ? `Negative Control Synthetic Fable ${i + 1} (${reg})`
+      : `Synthetic Folk Signal ${i + 1} (${reg})`;
+    base.regions = [reg];
+    if (isCtrl) {
+      base.biomedical_hypothesis = 'No biomedical mechanism; trickster fable negative control calibration.';
+    } else {
+      const motifs = [
+        'volcanic CO2 vent cave gas',
+        'bitter cassava cyanogenic soaking detox',
+        'ciguatera reef fish dinoflagellate toxin',
+        'malaria mosquito miasma wetland fever',
+        'sleep paralysis incubus nightmare'
+      ];
+      base.narrative_explanation = `Synthetic motif ${i + 1}: ${motifs[i % motifs.length]}.`;
+      base.biomedical_hypothesis = `Exploratory hypothesis ${i + 1}: ${motifs[i % motifs.length]}.`;
+    }
+    items.push(base);
+  }
+
+  return {
+    ...seed,
+    item_count: items.length,
+    items
+  };
+}
+
 function startStaticServer() {
   const unapproved = buildUnapprovedFixture();
+  const scale400 = buildScale400Fixture();
   const server = http.createServer((req, res) => {
     const reqUrl = new URL(req.url || '/', 'http://127.0.0.1');
     const pathname = decodeURIComponent(reqUrl.pathname);
@@ -85,6 +135,11 @@ function startStaticServer() {
     if (pathname === `${BASE_PREFIX}/__test__/unapproved-folklore.json`) {
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify(unapproved));
+      return;
+    }
+    if (pathname === `${BASE_PREFIX}/__test__/scale-400-folklore.json`) {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify(scale400));
       return;
     }
     if (!pathname.startsWith(BASE_PREFIX + '/') && pathname !== BASE_PREFIX) {
@@ -783,7 +838,30 @@ test('folklore showcase: cross-links, pagination, domain/language provenance, co
       assert.equal(initMap.mode, 'map');
       assert.equal(initMap.clusterCount, EXPECTED_TOTAL);
       assert.ok(initMap.arcCount >= 40, `Expected >= 40 cross-cultural arcs, got ${initMap.arcCount}`);
+      assert.ok(initMap.curatedArcCount >= 40, `Expected >= 40 curated anchor arcs, got ${initMap.curatedArcCount}`);
+      assert.ok(initMap.drawnArcCount <= 65, `Expected overview arc budget <= 65, got ${initMap.drawnArcCount}`);
+      assert.ok(initMap.connectedClusterCount >= Math.floor(EXPECTED_TOTAL * 0.9), `Expected >= 90% connected clusters, got ${initMap.connectedClusterCount}/${EXPECTED_TOTAL}`);
       assert.ok(initMap.cw > 0 && initMap.ch > 0);
+
+      // Verify #mapClusterSelect uses <optgroup>s and #regionSelect uses <optgroup>s
+      const groupChecks = await driver.evaluate(() => ({
+        mapGroups: document.querySelectorAll('#mapClusterSelect optgroup').length,
+        regionGroups: document.querySelectorAll('#regionSelect optgroup').length,
+        hasPageJump: !!document.getElementById('pageJumpSelect'),
+        pageBtnCount: document.querySelectorAll('#paginationBar .page-num-btn').length
+      }));
+      assert.ok(groupChecks.mapGroups >= 5, `Expected >= 5 optgroups in #mapClusterSelect, got ${groupChecks.mapGroups}`);
+      assert.equal(groupChecks.regionGroups, 2, 'Expected 2 optgroups in #regionSelect');
+      if (Math.ceil(EXPECTED_TOTAL / PAGE_SIZE) > 5) {
+        assert.equal(groupChecks.hasPageJump, true, 'Expected #pageJumpSelect when totalPages > 5');
+        assert.ok(groupChecks.pageBtnCount >= 3, 'Expected windowed page-number buttons when totalPages > 5');
+        await driver.evaluate(() => {
+          const sel = document.getElementById('pageJumpSelect');
+          sel.value = '4';
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        await driver.waitFor(() => (document.getElementById('paginationBar')?.textContent || '').includes('Page 4 of'));
+      }
 
       // Toggle to Antique Globe mode and back to Antique Map
       await driver.evaluate(() => document.getElementById('mapModeGlobe').click());
@@ -803,7 +881,23 @@ test('folklore showcase: cross-links, pagination, domain/language provenance, co
       assert.equal(famState.activeFamily, 'geoscience_gas');
       assert.ok(famState.visibleArcCount > 0 && famState.visibleArcCount < famState.arcCount);
 
-      // Select Hierapolis/Delphi via keyboard locator -> HUD shows cross-cultural links -> Compare side-by-side
+      // Filter by #mapMechanismSearch
+      await driver.evaluate(() => {
+        document.querySelector('#mapFamilyChips [data-family="ALL"]').click();
+        const inp = document.getElementById('mapMechanismSearch');
+        inp.value = 'cassava';
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      await driver.waitFor(() => globalThis.FolkloreMap.getState().mechanismQuery === 'cassava');
+      const mechState = await driver.evaluate(() => globalThis.FolkloreMap.getState());
+      assert.ok(mechState.visibleArcCount > 0 && mechState.visibleArcCount < mechState.arcCount);
+      await driver.evaluate(() => {
+        const inp = document.getElementById('mapMechanismSearch');
+        inp.value = '';
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+
+      // Select Hierapolis/Delphi via keyboard locator -> HUD shows Curated anchor tag & cross-cultural links -> Compare side-by-side
       await driver.evaluate(() => {
         const sel = document.getElementById('mapClusterSelect');
         sel.value = 'hierapolis-delphi-pneuma-volcanic-vents';
@@ -812,10 +906,36 @@ test('folklore showcase: cross-links, pagination, domain/language provenance, co
       await driver.waitFor(() => document.querySelectorAll('#folkloreMapHud .map-link-row').length >= 1);
       const hudCheck = await driver.evaluate(() => ({
         text: document.getElementById('folkloreMapHud')?.textContent || '',
-        links: document.querySelectorAll('#folkloreMapHud .map-link-row').length
+        links: document.querySelectorAll('#folkloreMapHud .map-link-row').length,
+        hasCuratedTag: !!document.querySelector('#folkloreMapHud .map-arc-source.is-curated')
       }));
       assert.match(hudCheck.text, /Hierapolis/i);
       assert.ok(hudCheck.links >= 1);
+      assert.equal(hudCheck.hasCuratedTag, true, 'Expected Curated anchor tag in HUD');
+
+      // Strict negative-control isolation: every link from a negative control must point strictly to another negative control
+      await driver.evaluate(() => {
+        const sel = document.getElementById('mapClusterSelect');
+        sel.value = 'west-african-anansi-reynard-fox-negative-control';
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      await driver.waitFor(() => document.querySelectorAll('#folkloreMapHud .map-link-row').length >= 1);
+      const ncCheck = await driver.evaluate(() => {
+        const titles = [...document.querySelectorAll('#folkloreMapHud .map-link-title')].map((el) => el.textContent || '');
+        const notes = [...document.querySelectorAll('#folkloreMapHud .map-link-note')].map((el) => el.textContent || '');
+        const allIsolated = notes.every((n) => /negative[-_\s]control/i.test(n));
+        return { count: titles.length, allIsolated };
+      });
+      assert.ok(ncCheck.count >= 1);
+      assert.equal(ncCheck.allIsolated, true, 'Negative-control HUD must show zero cross-type biomedical arcs');
+
+      // Re-select Hierapolis for comparator check
+      await driver.evaluate(() => {
+        const sel = document.getElementById('mapClusterSelect');
+        sel.value = 'hierapolis-delphi-pneuma-volcanic-vents';
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      await driver.waitFor(() => (document.getElementById('folkloreMapHud')?.textContent || '').includes('Hierapolis'));
 
       await driver.evaluate(() => document.querySelector('#folkloreMapHud .map-compare-btn').click());
       const cmpCheck = await driver.evaluate(() => ({
@@ -837,6 +957,50 @@ test('folklore showcase: cross-links, pagination, domain/language provenance, co
         `Mobile map overflow: scrollWidth=${mobileOverflow.scrollW} > innerWidth=${mobileOverflow.innerW}`
       );
       await driver.setViewport(1280, 900);
+    });
+
+    await t.test('synthetic 400-cluster stress test: >=95% connected, overview budget <=65, jump-to-page, smooth frame timing & 0 console errors', async () => {
+      await driver.setViewport(1280, 900);
+      await driver.goto(`${origin}${BASE_PREFIX}/folklore/?data=../__test__/scale-400-folklore.json`);
+      await driver.waitFor(() => globalThis.FolkloreMap?.getState()?.clusterCount === 400, undefined, 10000);
+
+      const s400 = await driver.evaluate(() => {
+        const st = globalThis.FolkloreMap.getState();
+        const jumpSel = document.getElementById('pageJumpSelect');
+        return {
+          ...st,
+          hasPageJump: !!jumpSel,
+          totalJumpPages: jumpSel ? jumpSel.options.length : 0,
+          pageBtnCount: document.querySelectorAll('#paginationBar .page-num-btn').length
+        };
+      });
+      assert.equal(s400.clusterCount, 400);
+      assert.ok(s400.connectedClusterCount >= 380, `Expected >= 380/400 connected clusters (95%), got ${s400.connectedClusterCount}`);
+      assert.ok(s400.drawnArcCount <= 65, `Expected overview arc budget <= 65, got ${s400.drawnArcCount}`);
+      assert.equal(s400.hasPageJump, true);
+      assert.equal(s400.totalJumpPages, 40);
+      assert.ok(s400.pageBtnCount >= 3);
+
+      // Jump to page 20
+      await driver.evaluate(() => {
+        const sel = document.getElementById('pageJumpSelect');
+        sel.value = '20';
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      await driver.waitFor(() => (document.getElementById('paginationBar')?.textContent || '').includes('Page 20 of 40'));
+
+      // Verify frame draw time under 400 clusters (canvas pan/zoom redraws)
+      const avgDrawMs = await driver.evaluate(() => {
+        const t0 = performance.now();
+        for (let i = 0; i < 12; i++) {
+          document.getElementById('mapZoomIn').click();
+          document.getElementById('mapZoomOut').click();
+        }
+        return (performance.now() - t0) / 24;
+      });
+      assert.ok(avgDrawMs < 50, `Expected fast redraw under 400 clusters, got ${avgDrawMs.toFixed(2)}ms/frame`);
+      assert.deepEqual(driver.consoleErrors, []);
+      assert.deepEqual(driver.pageErrors, []);
     });
 
     await t.test('zero external runtime fetches and zero console/page/HTTP errors', async () => {

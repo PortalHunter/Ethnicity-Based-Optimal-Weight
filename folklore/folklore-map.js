@@ -19,7 +19,7 @@
   var FAMILY_MAP = {};
   FAMILIES.forEach(function (f) { FAMILY_MAP[f.id] = f; });
 
-  /* Curated cross-cultural similarity & contrastive links across the 83 folklore clusters.
+  /* Curated cross-cultural similarity & contrastive links across the 343 folklore clusters.
      Every link requires both endpoints to exist in the validated APPROVED_SCOPED dataset.
      Negative controls link strictly to other negative controls (never to biomedical hypotheses). */
   var CROSS_CULTURAL_LINKS = [
@@ -112,8 +112,166 @@
     { a: 'polynesian-maui-snaring-sun-negative-control', b: 'nordic-finnic-troll-sampo-etiology-negative-control', family: 'negative_control_parallel', label: 'Etiological landscape myth', note: 'Negative-control parallel: poetic explanations of day length, stones, and magic mills calibrated against apophenia.' },
     { a: 'literary-magical-cure-and-animal-fable-controls', b: 'celtic-nordic-negative-control-changeling-elf-shot-lore', family: 'negative_control_parallel', label: 'Calibration control pair', note: 'Negative-control parallel: pairs explicitly retained to guard against retrospective diagnosis of wonder cures and literary swap motifs.' },
     { a: 'celtic-nordic-negative-control-changeling-elf-shot-lore', b: 'early-modern-possession-encephalitis-chorea-differential', family: 'negative_control_parallel', label: 'Anti-overreach differential', note: 'Negative-control parallel: both warn against flattening complex historical labels into a single modern neurological diagnosis.' },
-    { a: 'early-modern-possession-encephalitis-chorea-differential', b: 'tamil-sangam-pasalai-pallor-negative-control', family: 'negative_control_parallel', label: 'Literary-symptom caution', note: 'Negative-control parallel: poetic love-pallor conventions and convent chronicles both caution against literalistic medicalization of literary tropes.' }
+    { a: 'early-modern-possession-encephalitis-chorea-differential', b: 'tamil-sangam-pasalai-pallor-negative-control', family: 'negative_control_parallel', label: 'Literary-symptom caution', note: 'Negative-control parallel: poetic love-pallor conventions and convent chronicles both caution against literalistic medicalization of literary tropes.' },
+
+    // Wave 7 Curated Cross-Cultural Anchor & Contrastive Links (132 links)
+    { a: 'great-lakes-virunga-mazuku-co2-and-volcanic-lore', b: 'cameroon-nyos-monoun-exploding-lakes-geomythology', family: 'geoscience_gas', label: 'Cold volcanic CO2 pooling', note: 'Virunga mazuku ground-hugging diffuse CO2 vents and Cameroonian crater-lake overturns both trap dense cold CO2 in topographic basins, causing silent hypoxic asphyxiation.' },
+    { a: 'eastern-congo-lake-kivu-mazuku-gas-vent-geomythology', b: 'java-dieng-sinila-upas-co2-valley-lore', family: 'geoscience_gas', label: 'Lethal CO2 hollow lore', note: 'Lake Kivu mazuku depressions and Javanese Dieng Pakaraman hollows both encode fatal oxygen-displacement zones created by dense magmatic CO2 pooling in calm valleys.' },
+    { a: 'yunnan-guizhou-karst-cave-yanqi-asphyxia-lore', b: 'hierapolis-delphi-pneuma-volcanic-vents', family: 'geoscience_gas', label: 'Asphyxiating cavern CO2', note: 'Southwest Chinese karst cavern yanqi accounts and Anatolian Plutonium cave lore both record density-stratified geogenic CO2 depleting oxygen in enclosed hollows.' },
+    { a: 'sichuan-zigong-huojing-salt-well-gas-chronicles', b: 'absheron-caucasian-mud-volcano-gas-seismic-lore', family: 'geoscience_gas', label: 'Pressurized methane seepage', note: 'Sichuan salt-well huojing vents and Caspian Absheron perpetual gas fissures both document fault-channeled thermogenic methane ignitions and acute gas-seepage hazards.' },
+    { a: 'myanmar-minbu-nagapwet-sagaing-seismic-geomythology', b: 'absheron-caucasian-mud-volcano-gas-seismic-lore', family: 'geoscience_gas', label: 'Overpressured mud volcanoes', note: 'Burmese Minbu Nagapwet vents and Azerbaijani mud volcanoes both arise where fold-belt fractures expel pressurized methane and formation fluids atop hydrocarbon basins.' },
+    { a: 'loess-plateau-yaodong-kang-coal-fume-asphyxia-lore', b: 'korean-ondol-gudeul-flue-gas-co-lore', family: 'geoscience_gas', label: 'Sub-floor CO hypoxia', note: 'Chinese yaodong/huokang winter heating cautions and Korean ondol/yeontan lore both document lethal odorless carbon monoxide accumulation from indoor combustion in sealed sleeping spaces.' },
+    { a: 'welsh-cornish-coblynau-knocker-mine-damp-lore', b: 'carpathian-burkut-kyselka-salt-mine-legends', family: 'geoscience_gas', label: 'Subterranean gas miner lore', note: 'Welsh-Cornish mine-damp spirits and Carpathian salt-miner guardian legends both frame density-stratified underground CO2/methane pockets and lithostatic creaks as cautionary mine folklore.' },
+    { a: 'taiwan-qing-seismic-sulfur-fumarole-chronicles', b: 'japanese-onsen-toji-kusatsu-sulfur-balneology-lore', family: 'geoscience_gas', label: 'Fumarole H2S toxicity', note: 'Taiwanese Tatun sulfur-fumarole accounts and Japanese Nasu/Kusatsu solfatara lore both record hyperacidic waters and lethal hydrogen sulfide pooling in volcanic depressions.' },
+    { a: 'andean-banos-del-inca-geothermal-springs-lore', b: 'balkan-roman-ottoman-banja-thermal-spring-epigraphy-lore', family: 'geoscience_gas', label: 'Fault-line thermal baths', note: 'Northern Andean Banos del Inca springs and Balkan banja thermal sites both anchor civic bathing traditions around fault-controlled sulfurous outflows and vasodilation physiology.' },
+    { a: 'tibetan-chutsen-geothermal-mineral-bath-chronicles', b: 'iranian-alborz-sabalan-geothermal-travertine-lore', family: 'geoscience_gas', label: 'Highland geothermal travertine', note: 'Tibetan Yangbajain chu-tshan baths and Iranian Sabalan/Badab-e Surt springs both combine fault-driven sulfurous hot waters with mineral-degassing hazards and balneological lore.' },
+    { a: 'korean-joseon-oncheon-thermal-spring-chronicles', b: 'iberian-pyrenean-caldas-eaux-chaudes-thermal-spring-devotion', family: 'geoscience_gas', label: 'Granite-fault thermal devotions', note: 'Korean royal oncheon chronicles and Iberian caldas traditions both institutionalize perennial fault-zone mineral bathing for thermal relaxation without validating clinical cures.' },
+    { a: 'transcaucasian-sulfur-bath-royal-hunt-guild-lore', b: 'dead-sea-levantine-bitumen-sulfur-geology-lore', family: 'geoscience_gas', label: 'Sulfurous spring traditions', note: 'South Caucasian Abanotubani bathhouse guilds and Jordan Rift sulfur-spring chronicles both trace long-standing civic customs around tectonic H2S-bearing outflows.' },
+    { a: 'icelandic-laki-moduhardindin-eldrit-volcanic-haze', b: 'indonesian-tambora-krakatau-tephra-darkness-lore', family: 'geoscience_gas', label: 'Volcanic aerosol dry fog', note: 'Iceland\'s 1783 Laki sulfuric dry fog and Indonesia\'s 1815/1883 Tambora-Krakatau tephra veils both document transregional atmospheric darkening, airway injury, and secondary famine.' },
+    { a: 'mexican-paricutin-popocatepetl-volcanic-ash-lore', b: 'japanese-fuji-hoei-1707-sakurajima-tephra-chronicles', family: 'geoscience_gas', label: 'Respirable volcanic ashfall', note: 'Mexican stratovolcano tephra chronicles and Japanese Mount Fuji/Sakurajima ashfall records both document acute conjunctivitis, bronchitis, and crystalline-silica airway irritation downwind.' },
+    { a: 'lesser-antilles-soufriere-pelee-volcanic-gas-lore', b: 'philippine-taal-mayon-volcano-omen-chronicles', family: 'geoscience_gas', label: 'Pyroclastic surge hazards', note: 'Caribbean Pelee/Soufriere nuees ardentes and Philippine Taal/Mayon phreatomagmatic surges both preserve oral and archival warnings of superheated gas clouds and silica-ash inhalation.' },
+    { a: 'aotearoa-maori-tarawera-1886-volcanic-geomythology', b: 'sicilian-aeolian-aegean-volcanic-ash-geomythology', family: 'geoscience_gas', label: 'Arc-volcano tephra memory', note: 'Maori 1886 Tarawera eruption lore and Mediterranean Etna-Santorini chronicles both embed phreatomagmatic ashfall, lake seiches, and disaster memory into sacred geography.' },
+    { a: 'korean-dokkaebibul-marsh-gas-tidal-mirage-lore', b: 'onibi-kitsunebi-shiranui-marsh-optics', family: 'atmospheric_optics', label: 'East Asian wetland lights', note: 'Korean dokkaebi-bul mudflat lights and Japanese onibi/shiranui both parallel methane/phosphine wetland luminescence, coastal thermal inversions, and autokinetic rod-vision drift.' },
+    { a: 'korean-dokkaebibul-marsh-gas-tidal-mirage-lore', b: 'pampas-luz-mala-brazilian-boitata-swamp-light', family: 'atmospheric_optics', label: 'Phosphine and bog luminescence', note: 'Korean tidal-flat dokkaebi-bul and South American luz mala/boitata both link anaerobic wetland gas oxidation and low-light visual illusions to wandering nocturnal spirits.' },
+    { a: 'rann-kutch-chir-batti-mrigatrishna-optics-lore', b: 'nordic-celtic-will-o-the-wisp-marsh-gas', family: 'atmospheric_optics', label: 'Salt-flat vs bog lights', note: 'Rann of Kutch chir batti salt-marsh lights and European will-o\'-the-wisp traditions both combine biogenic wetland gas hypotheses with boundary-layer optical mirage refraction.' },
+    { a: 'arabian-samum-wind-sarab-mirage-caravan-lore', b: 'saharan-sarab-desert-mirage-caravan-optics-lore', family: 'atmospheric_optics', label: 'Desert inferior mirage optics', note: 'Arabian and Saharan sarab caravan traditions both describe skyward refraction over solar-heated sand plains compounded by hyperthermic dehydration during desert crossings.' },
+    { a: 'scottish-northern-isles-haar-sea-fog-tidal-omens-lore', b: 'onibi-kitsunebi-shiranui-marsh-optics', family: 'atmospheric_optics', label: 'Coastal thermal-inversion mirages', note: 'Scottish Hildaland sea-fog superior mirages and Kyushu Yatsushiro shiranui refractive lights both arise from sharp thermal inversions over cool coastal waters.' },
+    { a: 'uyghur-turpan-karez-taklamakan-qara-boran-lore', b: 'arabian-samum-wind-sarab-mirage-caravan-lore', family: 'atmospheric_optics', label: 'Desert dust vs heat mirage', note: 'Taklamakan qara boran black-out silt plumes and Arabian samum heat-wind lore both encode caravan halting rules against extreme optical-thermal desert hazards.' },
+    { a: 'korean-sansin-mountain-fog-hypothermia-lore', b: 'scottish-northern-isles-haar-sea-fog-tidal-omens-lore', family: 'atmospheric_optics', label: 'Whiteout and acoustic disorientation', note: 'Korean ridge fog/Brocken-specter lore and Northern Isles haar-fog acoustics both link advection mist, impaired visual-vestibular orientation, and cold exposure to watchful-spirit omens.' },
+    { a: 'baltic-folk-astronomy-pleiades-lunar-lore', b: 'sami-guovssahasat-aurora-and-kaamos-darkness-lore', family: 'atmospheric_optics', label: 'High-latitude sky phenology', note: 'Baltic Pleiades/Milky Way winter timekeeping and Sami aurora/kaamos lore both anchor circadian schedules and frost-weather omens in northern atmospheric transparency.' },
+    { a: 'micronesian-marshallese-carolinian-swell-piloting-lore', b: 'baltic-folk-astronomy-pleiades-lunar-lore', family: 'atmospheric_optics', contrastive: true, label: 'Contrastive: swell vs stars', note: 'Contrasting sensory-navigation systems: Micronesian wayfinders integrate atoll-refracted ocean-swell frequencies via vestibular hull motion, whereas Baltic star lore relies on high-latitude optical sky clarity and avian flyways.' },
+    { a: 'western-ghats-wild-yam-leaching-detox-lore', b: 'maritime-sea-gadung-pangium-leaching-lore', family: 'culinary_detox', label: 'Wild tuber dioscorine leaching', note: 'South Indian wild yam/cycad processing and Maritime Southeast Asian gadung/keluak traditions both employ multi-day aqueous leaching to remove neurotoxic dioscorine and cyanogenic glycosides.' },
+    { a: 'western-ghats-wild-yam-leaching-detox-lore', b: 'polynesian-taro-aroid-raphide-acridity-lore', family: 'culinary_detox', label: 'Raphide and tuber detoxification', note: 'Western Ghats wild-tuber leaching and Polynesian aroid processing both neutralize irritating calcium-oxalate raphides alongside systemic botanical toxins through soaking and heat.' },
+    { a: 'jiuhuang-bencao-wild-famine-botanical-leaching-lore', b: 'amazonian-mani-tipiti-bitter-manioc-detox-lore', family: 'culinary_detox', label: 'Famine-plant aqueous leaching', note: 'Ming-Qing Jiuhuang Bencao wild-tuber soaking and Amazonian tipiti cassava pressing represent independent empirical workflows removing water-soluble cyanogens, tannins, and oxalates.' },
+    { a: 'indo-gangetic-khesari-lathyrism-famine-pulse-lore', b: 'central-african-bitter-cassava-soaking-taboo-konzo', family: 'culinary_detox', label: 'Drought-famine neurotoxic staples', note: 'South Asian khesari (beta-ODAP neurolathyrism) and Central African konzo (cyanogenic cassava) both illustrate upper-motor-neuron spastic paralysis triggered when subsistence crises force unmitigated staple reliance.' },
+    { a: 'andean-chuno-tunta-freeze-dried-potato-preservation', b: 'mesoamerican-nixtamal-maize-vs-pellagra', family: 'culinary_detox', label: 'Highland staple food engineering', note: 'Andean freeze-thaw-leached chuno removing bitter potato glycoalkaloids and Mesoamerican alkaline nixtamalization releasing niacin both transform staple crops into shelf-stable, safer nutrition.' },
+    { a: 'australian-nardoo-sporocarp-thiaminase-burke-wills-lore', b: 'polished-rice-kakke-beriberi-thiamine', family: 'culinary_detox', contrastive: true, label: 'Contrastive: enzymatic vs milling', note: 'Both cause acute thiamine (vitamin B1) deficiency, but via opposite mechanisms: unheated Australian nardoo sporocarps actively cleave B1 with thiaminase I, whereas rice polishing mechanically strips thiamine-rich bran.' },
+    { a: 'ethiopian-eritrean-teff-injera-fermentation-lore', b: 'west-african-dawadawa-soumbala-locust-bean-fermentation', family: 'culinary_detox', label: 'Phytate and antinutrient fermentation', note: 'Ethiopian teff-injera lactic fermentation and West African dawadawa Bacillus fermentation both degrade antinutritional phytates and tannins while boosting mineral and amino-acid bioavailability.' },
+    { a: 'korean-jang-meju-fermentation-mycotoxin-lore', b: 'fujian-hakka-hongqu-red-yeast-fermentation-lore', family: 'culinary_detox', label: 'Competitive mold and mycotoxins', note: 'Korean meju/doenjang fermentation uses Bacillus and Aspergillus to degrade aflatoxins, whereas Fujian hongqu Monascus rice fermentation suppresses bacterial spoilage while requiring citrinin strain control.' },
+    { a: 'levantine-olive-harvest-cistern-drought-traditions', b: 'sri-lanka-goraka-ambul-thiyal-preservation-lore', family: 'culinary_detox', label: 'Polyphenol and acid preservation', note: 'Levantine olive oleuropein leaching/lactic brining and Sri Lankan Garcinia goraka acid-curing both use organic acids and phenolics to stabilize perishable harvests without refrigeration.' },
+    { a: 'vietnam-nuoc-mam-halophilic-fermentation-heritage', b: 'malay-bruneian-belacan-tapai-fermentation-lore', family: 'culinary_detox', label: 'Halophilic paste sodium trade-off', note: 'Vietnamese nuoc mam and Malay belacan/budu both rely on high-salinity proteolysis to block botulism and spoilage while introducing chronic dietary sodium loads.' },
+    { a: 'east-african-pastoral-olopololi-drought-and-mursik-lore', b: 'kazakh-kyrgyz-qymyz-shubat-fermentation-microbiology-lore', family: 'culinary_detox', label: 'Pastoral lactic milk curing', note: 'East African charred-calabash mursik and Central Asian fermented qymyz/shubat both employ lactic-acid bacteria to suppress enteric pathogens, though heavy charring in mursik introduces PAH trade-offs.' },
+    { a: 'kurdish-zagros-gazo-manna-acorn-lore', b: 'balkan-slavonic-glagolitic-phytonymy-midsummer-flora-lore', family: 'culinary_detox', label: 'Montane botanical calendars', note: 'Zagros oak-manna exudate harvesting and Balkan midsummer Galium phytonymy both anchor community subsistence and taxonomic memory in narrow montane phenological windows.' },
+    { a: 'tamil-kathiri-veyil-panakam-neer-mor-lore', b: 'winter-evergreen-anneda-scurvy-ascorbate', family: 'culinary_detox', label: 'Empirical seasonal deficit buffers', note: 'South Indian summer neer mor/panakam electrolyte stations and St. Lawrence winter evergreen decoctions exemplify culturally codified botanical and fermented drinks buffering acute seasonal physiological stress.' },
+    { a: 'philippine-malaysian-red-tide-pufferfish-toxin-lore', b: 'jiangnan-yangtze-hetun-pufferfish-spring-toxin-lore', family: 'environmental_toxin', label: 'Sodium-channel marine neurotoxins', note: 'Philippine/Sabah Pyrodinium red-tide saxitoxin and Yangtze Takifugu pufferfish tetrodotoxin both block voltage-gated sodium channels, driving strict seasonal harvest taboos.' },
+    { a: 'philippine-malaysian-red-tide-pufferfish-toxin-lore', b: 'pacific-reef-fish-ciguatera-avoidance-taboos', family: 'environmental_toxin', label: 'Tropical reef and bloom toxins', note: 'Southeast Asian saxitoxin/TTX taboos and Oceanic ciguatera fish-avoidance rules both codify local ecological tracking of bioaccumulated marine dinoflagellate and benthic toxins.' },
+    { a: 'germanic-low-countries-antoniusfeuer-mutterkorn-lexicon', b: 'medieval-french-ignis-sacer-antonine-annals', family: 'environmental_toxin', label: 'Ergot ischemia and grain relief', note: 'Germanic Antoniusfeuer and French mal des ardents chronicles document parallel Claviceps purpurea rye contamination waves where Antonine hospice bread substitution inadvertently halted exposure.' },
+    { a: 'carpathian-bohemian-holod-sporysz-famine-lore', b: 'indo-gangetic-khesari-lathyrism-famine-pulse-lore', family: 'environmental_toxin', label: 'Famine-amplified crop neurotoxins', note: 'Carpathian damp-rye ergotism during spring grain scarcity and Indo-Gangetic drought khesari lathyrism both show poverty-concentrated neurotoxicity when populations exhaust safe staples.' },
+    { a: 'javanese-tempe-bongkrek-toxicology-prohibition-lore', b: 'caribbean-ackee-smiling-pod-vomiting-sickness-lore', family: 'environmental_toxin', label: 'Mitochondrial toxin food taboos', note: 'Javanese tempe bongkrek (bongkrekic acid ANT inhibition) and Jamaican unripe ackee (hypoglycin A beta-oxidation block) both enforce strict culinary prohibitions against fatal metabolic-energy collapse.' },
+    { a: 'javanese-tempe-bongkrek-toxicology-prohibition-lore', b: 'korean-jang-meju-fermentation-mycotoxin-lore', family: 'environmental_toxin', contrastive: true, label: 'Contrastive: fatal vs safe ferment', note: 'Contrasting fermentation outcomes: coconut-residue tempe bongkrek favors lethal Burkholderia bongkrekic-acid production, whereas rice-straw meju bacteria competitively suppress Aspergillus aflatoxins.' },
+    { a: 'barbados-jamaica-dry-bellyache-rum-lead-colic-lore', b: 'waidan-cinnabar-mercury-toxicology', family: 'environmental_toxin', label: 'Heavy-metal chronicle toxicology', note: 'Caribbean lead-still rum colic confirmed in skeletal burials and Chinese cinnabar alchemy toxicity illustrate distinct historical heavy-metal exposures (lead vs. mercuric speciation).' },
+    { a: 'north-india-bengal-argemone-mustard-dropsy-lore', b: 'pythagorean-mediterranean-fava-bean-g6pd', family: 'environmental_toxin', contrastive: true, label: 'Contrastive: adulterant vs G6PD', note: 'Contrasting seed-toxicity mechanisms: Argemone mexicana oil adulteration causes universal sanguinarine endothelial dropsy, whereas Mediterranean Vicia faba hemolysis selectively strikes inherited G6PD deficiency.' },
+    { a: 'maghrebi-addad-atractylis-gummifera-foraging-toxin-lore', b: 'pontic-xenophon-mad-honey-grayanotoxin', family: 'environmental_toxin', label: 'Foraged botanical poisoning lore', note: 'North African Atractylis gummifera root confusion (atractyloside hepatotoxicity) and Anatolian Rhododendron mad honey (grayanotoxin) both encode sharp ecological warnings against toxic wild flora.' },
+    { a: 'caribbean-manchineel-manzanillo-coastal-toxin-lore', b: 'sichuan-guizhou-qichuang-lacquer-dermatitis-lore', family: 'environmental_toxin', label: 'Contact-dermatitis plant saps', note: 'Caribbean manchineel phorbol-ester sap/smoke blistering and Southwest Chinese lacquer-tree urushiol dermatitis represent distinct acute irritant versus delayed Type IV allergic plant contact syndromes.' },
+    { a: 'rajasthan-punjab-deccan-fluoride-well-bankapatti-lore', b: 'korean-jeju-yeongdeung-halmang-typhoon-basalt-lore', family: 'environmental_toxin', contrastive: true, label: 'Contrastive: fluoride vs basalt', note: 'Contrasting aquifer hydrochemistry: arid Indian granitic groundwater leaches toxic geogenic fluoride causing skeletal fluorosis, whereas Jeju basalt lava-tube springs yield low-residence potable coastal water.' },
+    { a: 'persian-afghan-esfand-wild-rue-apotropaic-lore', b: 'japanese-edo-meireki-fire-kaji-urban-smoke-lore', family: 'environmental_toxin', contrastive: true, label: 'Contrastive: ritual vs urban smoke', note: 'Contrasting smoke-exposure contexts: Iranian esfand burning generates pungent beta-carboline sensory aerosols with ingestion taboos, whereas Edo urban conflagrations caused lethal carbon-monoxide and particulate asphyxiation.' },
+    { a: 'himalayan-goiter-salt-trade-galaganda-lore', b: 'carpathian-alpine-vole-kropf-goiter-lore', family: 'metabolic_nutrition', label: 'Glaciated-valley iodine goiter', note: 'Himalayan galaganda traditions and Carpathian-Alpine Kropf topography both trace severe endemic goiter to post-glacial leached mountain soils, inland salt deficits, and valley hydrochemistry.' },
+    { a: 'lanna-shan-bo-kluea-salt-well-kho-phok-lore', b: 'east-asian-xiao-ke-and-seaweed-ying-lore', family: 'metabolic_nutrition', label: 'Rock-salt vs seaweed iodine', note: 'Northern Thai inland halite salt-well goiter zones complement East Asian chronicles linking inland mountain valleys to neck swellings (ying) relieved by marine algae.' },
+    { a: 'sichuan-yunnan-keshan-kashin-beck-shuitu-chronicles', b: 'himalayan-goiter-salt-trade-galaganda-lore', family: 'metabolic_nutrition', label: 'Leached-soil trace-element belts', note: 'Southwest China\'s selenium-deficient shuitu cardiomyopathy/chondronecrosis belt parallels Himalayan iodine-leached mountain valleys as geochemically bounded nutritional syndromes.' },
+    { a: 'hebridean-northern-isles-feamainn-kelp-winter-chronicles', b: 'east-asian-xiao-ke-and-seaweed-ying-lore', family: 'metabolic_nutrition', label: 'Marine macroalgae micronutrient use', note: 'Scottish/Hebridean intertidal kelp harvesting and East Asian marine-algae records both highlight coastal macroalgae as rich iodine and mineral buffers against winter or inland scarcity.' },
+    { a: 'saharan-camel-milk-gariss-and-lben-fermentation-lore', b: 'pastoralist-milk-traditions-lactase-persistence', family: 'metabolic_nutrition', label: 'Pastoral camel vs cow dairy', note: 'Saharan fermented dromedary gariss/lben and East African/European lactase-persistence pastoralism illustrate microbial lactose breakdown versus genetic enhancer selection in arid and temperate herding.' },
+    { a: 'sakha-evenki-polar-night-chyskhaan-cold-adaptation-lore', b: 'andean-soroche-mountain-lore-hypoxia-epas1', family: 'metabolic_nutrition', label: 'Genetic extreme-climate adaptation', note: 'Siberian Sakha thyroid-lipid cold-thermogenesis variants (THRB/UCP) parallel Andean and Tibetan EPAS1 hypoxia variants as population-genetic adaptations documented alongside extreme-climate folklore.' },
+    { a: 'deccan-ragi-millet-kere-tank-drought-lore', b: 'maluku-sarawak-sago-palm-starch-lore', family: 'metabolic_nutrition', label: 'Slow-digesting drought staples', note: 'South Indian finger-millet (ragi) polyphenols and Moluccan-Bornean retrograded sago starch both lower postprandial glycemic excursions while requiring complementary protein and mineral pairings.' },
+    { a: 'tamil-kerala-pazham-kanji-fermented-rice-lore', b: 'mesoamerican-pulque-octli-agave-fermentation-lore', family: 'metabolic_nutrition', label: 'Fermented carbohydrate hydration', note: 'South Indian overnight-fermented pazham kanji and Mesoamerican agave pulque both supply lactic-acid microbial metabolites, B-vitamins, and hydration in hot or semi-arid climates.' },
+    { a: 'mesopotamian-arabian-date-palm-dibis-oasis-lore', b: 'south-asian-madhumeha-honey-urine-lore', family: 'metabolic_nutrition', label: 'Oasis sugars vs honey-urine', note: 'Historical high-fructose Arabian date-dibis oasis diets and classical South Asian madhumeha observations frame long-standing cultural encounters with glycemic load and metabolic transition.' },
+    { a: 'khorezm-bukhara-qovun-melon-storage-heritage', b: 'mesopotamian-arabian-date-palm-dibis-oasis-lore', family: 'metabolic_nutrition', label: 'Oasis dried-fruit sugar storage', note: 'Central Asian sun-dried qovun melons and Mesopotamian-Arabian date dibis syrups both preserved concentrated seasonal fructose and potassium across arid winter or caravan scarcity.' },
+    { a: 'finnic-tuohi-tervanpoltto-and-1866-nalkavuodet-archives', b: 'jiangnan-drought-salinity-famine-edema-chronicles', family: 'metabolic_nutrition', label: 'Famine edema and DOHaD shocks', note: 'Finland\'s 1866-1868 frost-famine archives and Jiangnan drought-edema chronicles both document multi-year caloric-protein collapse with long-term cardiometabolic DOHaD hypotheses.' },
+    { a: 'georgian-armenian-qvevri-karas-rtveli-philology', b: 'podagra-king-disease-lore-vs-urate-genetics', family: 'metabolic_nutrition', label: 'Fermented alcohol and urate risk', note: 'South Caucasian qvevri wine-feast moderation norms and Mediterranean-Pacific podagra/urate genetics both intersect ethanol-driven urate retention and cardiometabolic lipid pathways.' },
+    { a: 'korean-kimjang-kimchi-fermentation-winter-lore', b: 'japanese-edo-miso-shoyu-tsukemono-fermentation-lore', family: 'metabolic_nutrition', label: 'Winter ferment sodium paradox', note: 'Korean kimjang kimchi and Japanese miso/tsukemono both preserve winter ascorbate and beneficial microbes via high salinity that elevates regional hypertension risk.' },
+    { a: 'ryukyuan-okinawa-tofuyo-longevity-diet-lore', b: 'anatolian-ottoman-tarhana-boza-fermented-grain-lore', family: 'metabolic_nutrition', label: 'Probiotic peptide lipid matrices', note: 'Ryukyuan fermented soy tofuyo and Anatolian fermented cereal tarhana/boza both exemplify microbial proteolysis of staple proteins into bioactive peptides.' },
+    { a: 'gulf-of-guinea-red-palm-oil-elaeis-carotenoid-lore', b: 'sahelian-shea-karite-baobab-dry-season-nutrition-lore', family: 'metabolic_nutrition', label: 'African lipid-vitamin buffers', note: 'Forest-belt red palm oil (provitamin-A carotenoids and tocotrienols) and Sahelian shea/baobab pulp (vitamin C and barrier lipids) provide complementary micronutrient buffers across ecological zones.' },
+    { a: 'senegambian-wolof-lebou-ndep-therapeutic-ritual-idiom', b: 'malagasy-tromba-ancestral-possession-guilds', family: 'psychosocial_idiom', label: 'African communal ritual healing', note: 'Senegambian Wolof/Lebou Ndep ceremonies and Malagasy tromba guilds both mobilize extended kin, rhythmic drumming, and non-stigmatizing ritual containment for acute distress.' },
+    { a: 'isan-lao-phi-pop-spirit-possession-idiom', b: 'hausa-bori-spirit-possession-therapeutic-guilds', family: 'psychosocial_idiom', label: 'Possession as distress idiom', note: 'Mekong phi pop possession accusations and West African Hausa bori guilds both organize unexplained somatic wasting, social strain, and dissociative episodes into structured community mediation.' },
+    { a: 'khmer-khyal-wind-attack-distress-idiom', b: 'korean-hwabyung-donguibogam-distress', family: 'psychosocial_idiom', label: 'Autonomic panic and anger idioms', note: 'Cambodian khyal \'wind-attack\' orthostatic panic loops and Korean hwa-byung suppressed-anger somatic syndromes illustrate culturally scripted autonomic distress responses.' },
+    { a: 'ainu-hokkaido-imu-startle-idiom-ethnography', b: 'malay-indonesian-latah-amok-cultural-idioms', family: 'psychosocial_idiom', label: 'Cross-cultural hyperstartle idioms', note: 'Hokkaido Ainu imu and Malay-Indonesian latah are grouped in transcultural neurology as culturally elaborated brainstem startle-echo scripts rather than unitary organic disease.' },
+    { a: 'levantine-qarina-tabia-kabsa-postpartum-lore', b: 'anatolian-central-asian-alkarisi-albasti-postpartum-lore', family: 'psychosocial_idiom', label: 'Postpartum 40-day protective idioms', note: 'Levantine qarina/arba\'in visitor-restriction norms and Anatolian-Central Asian Al Karisi traditions both mobilize social protection around maternal-neonatal infection and mood vulnerability.' },
+    { a: 'iberian-occitan-mal-de-ojo-begizko-envy-gaze-lore', b: 'latam-mal-de-ojo-empacho-pediatric-frameworks', family: 'psychosocial_idiom', label: 'Transatlantic evil-eye continuity', note: 'Iberian mal de ojo/begizko envy-regulation norms and Latin American mal de ojo pediatric frameworks trace shared transatlantic folk etiologies buffering infant vulnerability.' },
+    { a: 'kazakh-baqsy-qobyz-ritual-trance-distress-lore', b: 'red-sea-nile-zar-idiom-of-distress-ceremonies', family: 'psychosocial_idiom', label: 'Acoustic trance catharsis guilds', note: 'Steppe Kazakh baqsy-qobyz ceremonies and Nile/Red Sea zar guilds both use rhythmic musical entrainment and collective kin support to process grief and conversion-like distress.' },
+    { a: 'persian-tajik-malikhuliya-nowruz-catharsis-lore', b: 'persian-anatolian-sard-o-garm-humoral-diet-lore', family: 'psychosocial_idiom', label: 'Perso-Islamic humoral distress lore', note: 'Classical Persian-Tajik malikhuliya melancholia narratives and Anatolian-Iranian sard-o-garm humoral frameworks both embed affective distress within pre-modern temperament balance.' },
+    { a: 'philippine-pasma-usog-humoral-idiom-lore', b: 'mesoamerican-susto-espanto-tonalli-distress-lore', family: 'psychosocial_idiom', label: 'Thermal-fright somatic idioms', note: 'Philippine pasma/usog humoral-contact idioms and Mesoamerican susto/espanto distress narratives both map benign autonomic tremor, malaise, or infant colic onto relational reassurance scripts.' },
+    { a: 'finnic-savusauna-loyly-vihta-loitsut-lore', b: 'maghrebi-hammam-steam-and-ghassoul-clay-traditions', family: 'psychosocial_idiom', label: 'Thermal-bath autonomic rebound', note: 'Finnish savusauna heat-whisking rituals and Maghrebi hammam steam bathhouses both pair passive whole-body heating with parasympathetic rebound and communal stress recovery.' },
+    { a: 'mesoamerican-temazcal-sweat-bath-hydrothermal-lore', b: 'finnic-savusauna-loyly-vihta-loitsut-lore', family: 'psychosocial_idiom', contrastive: true, label: 'Contrastive: CO-risk vs smoke sauna', note: 'Shared thermal vasodilation and ritual stress relief, but poorly vented wood-fired Mesoamerican temazcal chambers carry documented indoor CO and PAH exposure risks compared with pre-aired smoke saunas.' },
+    { a: 'scottish-northern-isles-selkie-roane-genealogy-lore', b: 'ambras-hypertrichosis-vs-werewolf-folklore', family: 'psychosocial_idiom', contrastive: true, label: 'Contrastive: founder trait vs myth', note: 'Northern Isles selkie lore plausibly refracted real island founder-effect skin/limb variants alongside drowning grief, whereas European werewolf folklore has zero causal link to Ambras congenital hypertrichosis.' },
+    { a: 'irish-ringfort-lios-boundary-taboo-lore', b: 'argentine-cuyo-zonda-pampero-foehn-wind-lore', family: 'psychosocial_idiom', contrastive: true, label: 'Contrastive: taboo vigilance vs foehn', note: 'Contrasting landscape-distress triggers: Irish ringfort dread reflects internalized norm vigilance and anticipatory arousal, whereas Argentine Zonda distress involves physical barometric drops, low humidity, and dust.' },
+    { a: 'korean-jeju-haenyeo-mulsum-diving-lore', b: 'japanese-ama-shiso-cold-water-breath-hold-diving-lore', family: 'neuro_acute', label: 'East Asian breath-hold divers', note: 'Korean Jeju haenyeo and Japanese ama cold-water divers share mammalian dive-reflex physiology, shallow-water hypoxic blackout, and repetitive taravana-like decompression risks.' },
+    { a: 'sulu-sulawesi-sama-bajau-diving-tide-lore', b: 'arabian-gulf-pearl-diving-ghaws-barotrauma-lore', family: 'neuro_acute', contrastive: true, label: 'Contrastive: splenic trait vs trauma', note: 'Both face shallow-water blackout and barotrauma, yet Sama-Bajau divers carry PDE10A-linked splenic apnea adaptations whereas historic Gulf stone-weighted ghaws fleets suffered acute tympanic perforation and brine otitis.' },
+    { a: 'korean-jeju-haenyeo-mulsum-diving-lore', b: 'sulu-sulawesi-sama-bajau-diving-tide-lore', family: 'neuro_acute', label: 'Genomic diving adaptations', note: 'Jeju haenyeo cold-tolerance/blood-pressure selection and Sama-Bajau splenic PDE10A selection represent distinct population-genomic adaptations in traditional breath-hold diving cultures.' },
+    { a: 'vietnam-trung-gio-cao-gio-wind-illness-lore', b: 'arabic-al-rih-al-ahmar-jinn-palsy-stroke-lore', family: 'neuro_acute', label: 'Wind-strike acute palsy idioms', note: 'Vietnamese trung gio and Arabic al-rih al-ahmar both group abrupt stroke, Bell\'s palsy, and vasovagal syncope under atmospheric \'wind\' idioms—with cao gio ecchymoses often misread clinically.' },
+    { a: 'vietnam-trung-gio-cao-gio-wind-illness-lore', b: 'irish-falling-sickness-holy-well-lexicon', family: 'neuro_acute', label: 'Umbrella acute-collapse lexicons', note: 'Vietnamese trung gio and Irish \'falling sickness\' both pool heterogeneous acute emergencies—vasovagal syncope, stroke, seizures, and viral malaise—requiring modern clinical differentiation.' },
+    { a: 'japanese-yuki-onna-tohoku-blizzard-hypothermia-lore', b: 'alpdrucken-batibat-pisadeira-sleep-pressure', family: 'neuro_acute', contrastive: true, label: 'Contrastive: hypothermia vs REM', note: 'Contrastive sleep-and-lethargy motifs: Yuki-onna\'s \'icy breath\' mirrors progressive fatal hypothermia apathy and hallucinations, whereas Alpdrucken/batibat reflect benign, nonfatal REM-atonia sleep paralysis.' },
+    { a: 'japanese-tengu-kamikakushi-mountain-exhaustion-lore', b: 'korean-sansin-mountain-fog-hypothermia-lore', family: 'neuro_acute', label: 'Mountain exhaustion and mist', note: 'Japanese kamikakushi/hidaru-gami and Korean Sansin ridge-fog lore both reflect wilderness fasting hypoglycemia, cold-induced cognitive confusion, and landmark-poor terrain disorientation.' },
+    { a: 'png-kuru-fore-mortuary-prion-ethnohistory', b: 'guam-chamorro-lytico-bodig-fadang-chronicles', family: 'neuro_acute', contrastive: true, label: 'Contrastive: prion vs cycad neuro', note: 'Two landmark Pacific neuroepidemiology histories: PNG Fore kuru was proven to be a mortuary-transmitted prion disease selecting PRNP codon 129, whereas Guam lytico-bodig reflects ALS-PDC neurotoxicity/environmental hypotheses.' },
+    { a: 'png-kuru-fore-mortuary-prion-ethnohistory', b: 'west-african-ogbanje-abiku-recurrent-crisis-lore', family: 'neuro_acute', label: 'Population genetics of fatal rites', note: 'Balancing selection on protective PRNP codon 129 variants in PNG kuru cohorts parallels malaria-driven HbS selection underlying West African sickle-cell crises.' },
+    { a: 'laos-khong-island-schistosoma-mekongi-flood-lore', b: 'japanese-katayama-chihobyo-snail-vector-chronicles', family: 'ecological_vector', label: 'Asian snail-vectored schistosomiasis', note: 'Mekong Schistosoma mekongi (Neotricula aperta) and Japanese Katayama S. japonicum (Oncomelania) both trace riverine and paddy cercarial infection to amphibious freshwater snails.' },
+    { a: 'japanese-katayama-chihobyo-snail-vector-chronicles', b: 'nile-levant-aaa-hematuria-water-spirit-lore', family: 'ecological_vector', label: 'Schistosomiasis: Asia vs Nile', note: 'Japanese Katayama hepatosplenic schistosomiasis and ancient Nile Valley urinary schistosomiasis reflect parallel freshwater-snail transmission cycles interrupted by hydraulic engineering.' },
+    { a: 'persian-arabic-central-asian-rishta-irq-al-madani-chronicles', b: 'sahelian-guinea-worm-pond-calendar-filtering-lore', family: 'ecological_vector', label: 'Copepod guinea-worm hydrology', note: 'Central Asian Bukhara cistern rishta accounts and Sahelian dry-season pond cloth-filtering both document Cyclops copepod transmission of Dracunculus medinensis.' },
+    { a: 'levantine-mesopotamian-habbat-halab-baghdad-boil-lore', b: 'persian-afghan-salak-sandfly-boil-chronicles', family: 'ecological_vector', label: 'Urban Old World leishmaniasis', note: 'Levantine Aleppo/Baghdad Boil and Persian-Afghan salak/Balkh sore describe anthroponotic Phlebotomus sandfly Leishmania tropica with classic 12-month healing and lifelong immunity.' },
+    { a: 'persian-afghan-salak-sandfly-boil-chronicles', b: 'andean-amazonian-uta-espundia-moche-leishmaniasis', family: 'ecological_vector', label: 'Old vs New World leishmaniasis', note: 'Eurasian sandfly salak/Aleppo boil (L. tropica) and Andean-Amazonian uta/espundia (L. peruviana/braziliensis) show convergent vector ecology across Phlebotomus and Lutzomyia sandflies.' },
+    { a: 'ethiopian-qolla-dega-highland-malaria-boundary-lore', b: 'vietnamese-nuoc-doc-highland-malaria-lore', family: 'ecological_vector', label: 'Altitudinal malaria thermal limits', note: 'Ethiopian qolla-dega altitude-fever boundaries and Vietnamese upland nuoc doc chronicles both map Anopheles vector and Plasmodium thermal limits across elevation gradients.' },
+    { a: 'iraqi-ahwar-marshland-mudhif-seasonal-fever-lore', b: 'mediterranean-salt-pan-and-malaria-marsh-chronicles', family: 'ecological_vector', label: 'Wetland malaria and architecture', note: 'Southern Iraqi marshland mudhif/chibasha settlement adaptations and Mediterranean salt-pan/lagoon malaria chronicles both reveal human spatial buffers against Anopheles wetland habitats.' },
+    { a: 'korean-hakjil-wetland-fever-chronicles', b: 'lingnan-zhangqi-miasma-malaria', family: 'ecological_vector', label: 'East Asian paddy-wetland malaria', note: 'Korean tertian hakjil (Anopheles sinensis P. vivax) and Southern Chinese lingnan zhangqi chronicles document distinct temperate relapse versus subtropical endemic malaria regimes.' },
+    { a: 'sri-lanka-wewa-tank-cascade-fever-lore', b: 'bengal-assam-kalajwar-burdwan-fever-lore', family: 'ecological_vector', label: 'Hydrology and South Asian fever', note: 'Sri Lankan dry-zone river-pooling Anopheles culicifacies epidemics and Bengal-Assam kala-azar/Burdwan fever chronicles show how drainage shifts reshape South Asian vector outbreaks.' },
+    { a: 'balinese-subak-water-temple-pest-synchrony-lore', b: 'laos-khong-island-schistosoma-mekongi-flood-lore', family: 'ecological_vector', contrastive: true, label: 'Contrastive: flood vs low-water', note: 'Contrasting water-disease dynamics: Balinese subak synchronized fallow flooding starves rice pests and vectors, whereas Si Phan Don low-water seasons expose rocky snail habitats that amplify Schistosoma mekongi.' },
+    { a: 'japanese-tsutsugamushi-akita-niigata-river-mite-chronicles', b: 'east-southern-african-tsetse-fly-belt-nagana-avoidance', family: 'ecological_vector', label: 'Riverine thicket vector avoidance', note: 'Japanese Akita-Niigata floodplain scrub-typhus mite avoidance and East-Southern African tsetse fly-belt avoidance both encode landscape-level barriers against arthropod vectors.' },
+    { a: 'kazakh-altai-tarbagan-suur-marmot-plague-taboo', b: 'central-european-pestsaule-militargrenze-cordon-lore', family: 'ecological_vector', label: 'Sylvatic reservoir vs cordon', note: 'Central Asian marmot-plague hunting taboos target upstream Yersinia pestis spillover, whereas Habsburg Militargrenze cordons filtered downstream trade-corridor transmission.' },
+    { a: 'adriatic-mediterranean-lazaretto-contumacia-archives', b: 'korean-joseon-sonnim-mama-hogu-byeolseong-lore', family: 'ecological_vector', label: 'Maritime quarantine vs isolation', note: 'Adriatic lazaretto vessel detention and Joseon royal relocation/13-day mama-baesong rituals represent independent pre-microbiological contact-reduction frameworks.' },
+    { a: 'south-asian-shitala-mariamman-mangalkavya-thalapuranam-lore', b: 'japanese-edo-hosogami-aka-e-woodblock-lore', family: 'ecological_vector', label: 'Exanthem care and isolation lore', note: 'South Asian Sitala/Mariamman cooling-care vows and Edo aka-e red-talisman household markers both organized caregiver support and visitor avoidance during seasonal febrile outbreaks.' },
+    { a: 'kerala-sarpa-kavu-backwater-monsoon-lore', b: 'timor-leste-tara-bandu-nyale-tide-lore', family: 'ecological_vector', label: 'Taboo-protected ecological refugia', note: 'Kerala sacred snake groves and Timor-Leste tara bandu customary closures both use ritual taboos to regulate human-wildlife buffer zones and landscape resource ecology.' },
+    { a: 'kyrgyz-pamir-tianshan-jailoo-altitude-tutek-lore', b: 'andean-soroche-mountain-lore-hypoxia-epas1', family: 'climate_geomyth', label: 'Cross-continental altitude hypoxia', note: 'Central Asian Tian Shan/Pamir tutek and Andean soroche lore both record acute mountain sickness and hypobaric hypoxia across independent high-altitude genetic adaptations.' },
+    { a: 'caucasian-highland-pass-vertigo-stone-tower-lore', b: 'pamir-hindu-kush-tutek-altitude-snow-glare-lore', family: 'climate_geomyth', label: 'High-pass hypoxia and refuges', note: 'Greater Caucasus mountain-pass hypoxia/vertigo and Pamir-Hindu Kush dam-giri pass chronicles document parallel physiological strain and winter pass-closure norms.' },
+    { a: 'simeulue-smong-tsunami-oral-warning-lore', b: 'japanese-sanriku-tsunami-hi-stone-markers-lore', family: 'climate_geomyth', label: 'Subduction tsunami memory systems', note: 'Indonesian Simeulue \'smong\' oral drawdown songs and Japanese Sanriku stone tsunami-hi markers encode high-survival uphill evacuation rules along megathrust trenches.' },
+    { a: 'vanuatu-kuwae-1452-caldera-volcanic-tsunami-lore', b: 'ryukyuan-meiwa-1771-tsunami-ishi-geomythology', family: 'climate_geomyth', label: 'Tephra and coral tsunami records', note: 'Vanuatu\'s c. 1452 Kuwae caldera-tsunami memory and Ryukyu\'s 1771 Meiwa coral-boulder tsunami chronicles preserve verifiable Pacific subduction-margin catastrophe records.' },
+    { a: 'solomon-islands-teonimanu-submerged-tsunami-lore', b: 'brythonic-ker-ys-cantrer-gwaelod-lyonesse-megalith-lore', family: 'climate_geomyth', label: 'Drowned-land geomythology', note: 'Solomon Islands Teonimanu coseismic-subsidence lore and Breton/Welsh submerged-coast traditions both anchor oral warnings in bathymetrically or intertidally verified inundation events.' },
+    { a: 'coromandel-puhar-shore-sea-surge-geomythology', b: 'japanese-fudoki-jogan-869-sanriku-tsunami-chronicles', family: 'climate_geomyth', label: 'Ancient paleotsunami stratigraphy', note: 'South Indian Puhar sea-surge lore and Japan\'s 869 CE Jogan tsunami chronicles both anchor classical coastal texts in trench-validated marine sand-sheet stratigraphy.' },
+    { a: 'sri-lanka-viharamahadevi-sea-inundation-geomythology', b: 'australian-budj-bim-inundation-geomythology', family: 'climate_geomyth', label: 'Prehistoric inundation geomythology', note: 'Sri Lankan Kelaniya sea-flood narratives and Australian post-glacial coastal submergence traditions both preserve cultural memory of dramatic shoreline transgression.' },
+    { a: 'dinaric-balkan-karst-ponor-cerknica-popovo-geomythology', b: 'yucatan-cenote-karst-aquifer-chaac-hydrology-lore', family: 'climate_geomyth', label: 'Karst hydrology and stewardship', note: 'Balkan ponor/estavella intermittent lakes and Yucatan cenote sinkholes illustrate how fractured carbonate aquifers produce abrupt water-level shifts and contamination sensitivity.' },
+    { a: 'persian-qanat-badgir-yakhchal-desert-cooling-lore', b: 'thar-gujarat-baori-stepwell-desert-microclimate-lore', family: 'climate_geomyth', label: 'Arid evaporative thermal architecture', note: 'Iranian qanat-badgir-yakhchal systems and Indian baori stepwells exploit subterranean thermal mass and evaporative cooling to drop indoor operative temperatures during extreme heat.' },
+    { a: 'omani-aflaj-yemeni-ghail-terrace-cistern-lore', b: 'turkmen-karakum-sardoba-karez-desert-water-lore', family: 'climate_geomyth', label: 'Subsurface desert karez hydrology', note: 'Arabian aflaj channels and Turkmen-Uzbek karez/sardoba cisterns both suppress evaporative salinization and algal contamination across arid alluvial basins.' },
+    { a: 'sahel-harmattan-dust-meningitis-seasonality-lore', b: 'sistan-bad-sad-o-bist-ruz-dust-wind-lore', family: 'climate_geomyth', label: 'Mineral-dust wind health corridors', note: 'West African Harmattan dust-meningitis winds and Sistan\'s 120-day Levar corridor generate intense seasonal PM10/PM2.5 abrasion and airway stress.' },
+    { a: 'aral-sea-karakalpak-salt-dust-desiccation-lore', b: 'maldives-atoll-freshwater-lens-salinization-lore', family: 'climate_geomyth', label: 'Saline water and salt-dust stress', note: 'Aral Sea desiccation salt-dust/saline drinking water and Maldivian coral-atoll freshwater-lens salinization highlight acute sodium and mineral-contamination pressures on potable water.' },
+    { a: 'sakha-yakutia-alas-thermokarst-bulus-permafrost-lore', b: 'siberian-mamont-underground-permafrost-lore', family: 'climate_geomyth', label: 'Subarctic permafrost thaw ecology', note: 'Sakha alas thermokarst meadows/bulus ice cellars and Siberian permafrost mammoth geomythology reflect multi-generational observation of Yedoma permafrost thaw dynamics.' },
+    { a: 'finnic-pakkanen-winter-cold-charms-and-ski-lore', b: 'mongolian-zud-steppe-winter-resilience', family: 'climate_geomyth', label: 'Cryosphere winter-survival tech', note: 'Finnic asymmetric lyly/kalhu skis and frost charms parallel Mongolian zud pastoral resilience as behavioral and biomechanical adaptations to severe sub-zero winters.' },
+    { a: 'andean-el-nino-huaico-lloclla-geomythology', b: 'himalayan-glof-tsen-chu-glacial-lake-geomythology', family: 'climate_geomyth', label: 'Mountain debris-flow hazards', note: 'Andean ENSO-driven huaicos and Himalayan moraine-dam glacial lake outbursts document catastrophic sediment-water surges destroying downstream infrastructure and water safety.' },
+    { a: 'negative-control-akbar-birbal-gopal-bhar-court-wit-tales', b: 'negative-control-nasreddin-hodja-satirical-cure-tales', family: 'negative_control_parallel', label: 'Court-wit and Hodja satire', note: 'Negative-control parallel: South Asian Akbar-Birbal/Gopal Bhar court-wit tales and Anatolian-Persian Nasreddin Hodja stories share literary riddle-and-repartee motifs with zero clinical meaning.' },
+    { a: 'negative-control-tenali-rama-wit-tales', b: 'negative-control-mediterranean-giufa-gahan-karagiozis-satire', family: 'negative_control_parallel', label: 'Court-wit vs Mediterranean satire', note: 'Negative-control parallel: Vijayanagara Tenali Ramakrishna anecdotes and Sicilian/Maltese/Greek trickster-fool satires belong strictly to comic performance and repartee genres without biomedical content.' },
+    { a: 'negative-control-sinhala-andare-vetala-wonder-tales', b: 'nordic-negative-control-molboerne-askeladden-tales', family: 'negative_control_parallel', label: 'Riddle-jester vs Nordic fools', note: 'Negative-control parallel: Sinhala Andare/Vetala riddle tales and Danish/Norwegian Molboerne/Askeladden wonder-fool narratives represent pure oral humor and folklore indices.' },
+    { a: 'negative-control-hitopadesha-vetala-didactic-frame-tales', b: 'persian-kalila-wa-dimna-fable-negative-control', family: 'negative_control_parallel', label: 'Sanskrit-Persian frame-tale descent', note: 'Negative-control parallel: Sanskrit Hitopadesha didactic animal fables and Persian Kalila wa-Dimna share documented literary transmission as moral statecraft allegory, not medical observation.' },
+    { a: 'persian-tajik-marzban-nama-tuti-nama-negative-control', b: 'arabic-1001-nights-wonder-tales-negative-control', family: 'negative_control_parallel', label: 'Frame-tale wonder literature', note: 'Negative-control parallel: Persian-Tajik Tuti-nama frame narratives and Arabic Alf Layla wa-Layla wonder tales represent classical Near Eastern literary imagination calibrated against apophenia.' },
+    { a: 'negative-control-arabic-maqamat-hamadhani-hariri-satire', b: 'negative-control-iberian-occitan-picaresque-trickster', family: 'negative_control_parallel', label: 'Picaresque rogue satire genre', note: 'Negative-control parallel: Classical Arabic Maqamat eloquence-rogue vignettes and Iberian picaresque satires both depict feigned ailments as comic literary devices rather than clinical reports.' },
+    { a: 'west-african-ijapa-tortoise-trickster-negative-control', b: 'korean-tiger-persimmon-trickster-negative-control', family: 'negative_control_parallel', label: 'Cross-continental animal tricksters', note: 'Negative-control parallel: Yoruba Ijapa tortoise tales and Korean Tiger-and-Dried-Persimmon animal-trickster fables represent independent oral-humor canons with zero physiological etiology.' },
+    { a: 'senegambian-leuk-lievre-hare-trickster-negative-control', b: 'swahili-abunuwasi-bantu-sungura-fables-negative-control', family: 'negative_control_parallel', label: 'Pan-African hare trickster fables', note: 'Negative-control parallel: Senegambian Leuk-le-Lievre and East African Bantu Sungura hare cycles exemplify continental trickster fable traditions unrelated to biomedical syndromes.' },
+    { a: 'negative-control-southern-african-hlakanyana-and-jackal-fables', b: 'latam-conejo-coyote-zorro-condor-negative-control', family: 'negative_control_parallel', label: 'Animal-etiology fable controls', note: 'Negative-control parallel: Southern African Hlakanyana/jackal fables and Latin American coyote/fox stories both warn against literalistic medicalization of animal-behavior etiologies.' },
+    { a: 'malay-indonesian-sang-kancil-negative-control', b: 'thailand-laos-sri-thanonchai-xieng-mieng-negative-control', family: 'negative_control_parallel', label: 'Southeast Asian trickster cycles', note: 'Negative-control parallel: Maritime Malay Sang Kancil mouse-deer fables and Mainland Thai/Lao Sri Thanonchai wit cycles represent regional didactic satire without clinical substrates.' },
+    { a: 'vietnam-trang-quynh-satirical-trickster-negative-control', b: 'negative-control-kazakh-aldar-kose-trickster-satire', family: 'negative_control_parallel', label: 'Anti-authority folk-wit tricksters', note: 'Negative-control parallel: Vietnamese Trang Quynh scholar-satire and Kazakh Aldar Kose beardless-trickster stories use comic ruses for social critique rather than epidemiological reporting.' },
+    { a: 'korean-pansori-sugungga-negative-control', b: 'japanese-tanuki-mujina-bunbuku-chagama-negative-control', family: 'negative_control_parallel', label: 'East Asian animal-fable satire', note: 'Negative-control parallel: Korean Pansori Sugungga rabbit-liver satire and Japanese tanuki/mujina shapeshifter fables employ fantastical animal tropes for allegory and humor.' },
+    { a: 'philippine-juan-tamad-folktales-negative-control', b: 'juan-bobo-puerto-rico-caribbean-negative-control', family: 'negative_control_parallel', label: 'Cross-oceanic noodlehead tales', note: 'Negative-control parallel: Philippine Juan Tamad and Caribbean Juan Bobo share Hispanic ATU clever-fool folktale archetypes with no metabolic or neurocognitive basis.' },
+    { a: 'pedro-urdemales-malasartes-trickster-negative-control', b: 'caribbean-bouki-ti-malice-negative-control', family: 'negative_control_parallel', label: 'Americas picaresque fool-tricksters', note: 'Negative-control parallel: South American Pedro Urdemales/Malasartes and Haitian Bouki/Ti Malice cycles satirize social gullibility and hunger without encoding clinical disorders.' },
+    { a: 'negative-control-polynesian-rata-hakuturi-canoe-tales', b: 'negative-control-melanesian-qat-tagaro-trickster-fables', family: 'negative_control_parallel', label: 'Oceanic wonder and creation cycles', note: 'Negative-control parallel: Polynesian Rata magical canoe restoration and Melanesian Qat/Tagaro creation-trickster fables represent Oceanic literary mythologies with zero biomedical mechanism.' }
   ];
+
+  /* Deterministic, explainable similarity signatures across all 10 families.
+     Used only to link distant clusters (haversineKm >= 1200) that share a motif,
+     mechanism, or historical pattern. Negative controls are strictly isolated
+     to negative_control_parallel and never cross-linked to hypothesis clusters. */
+  var SIMILARITY_SIGNATURES = [
+    { family: 'geoscience_gas', label: 'Volcanic & gas-vent parallel', terms: /\b(?:volcan(?:o|ic|ism)|caldera|fumarole|mofette|co2|carbon\s+dioxide|sulfur|sulphur|hydrogen\s+sulfide|crater\s+lake|limnic|geotherm(?:al)?|hot\s+spring|lava|earthquake|seismic|tsunami|fault\s+line|sinkhole|karst|cave\s+gas|radon|geyser)\b/gi },
+    { family: 'atmospheric_optics', label: 'Atmospheric & optics parallel', terms: /\b(?:mirage|fata\s+morgana|aurora|borealis|swamp\s+light|marsh\s+gas|methane|phosphine|will[-_\s]o['’]?-?the[-_\s]?wisp|ignis\s+fatuus|ghost\s+light|ball\s+lightning|brocken|parhelion|solar\s+halo|eclipse|optic(?:s|al)|refraction|bioluminescen|st\.\s*elmo|night\s+light)\b/gi },
+    { family: 'culinary_detox', label: 'Food detoxification parallel', terms: /\b(?:detox(?:if|ication)?|leach(?:ing)?|soak(?:ing)?|cyanogen(?:ic)?|linamarin|cassava|manioc|konzo|nixtamal|alkali|lye|wood\s+ash|ferment(?:ation|ed)?|cycad|bmAA|oxalate|raphide|aroid|taro|yam|acorn|tannin|bitter\s+(?:root|almond|cassava)|grating|washing|famine\s+food|processing\s+taboo)\b/gi },
+    { family: 'environmental_toxin', label: 'Botanical/marine toxin parallel', terms: /\b(?:toxin|toxic|poison(?:ing|ous)?|ciguatera|ciguatoxin|saxitoxin|red\s+tide|dinoflagellate|shellfish|puffer\s*fish|tetrodotoxin|fugu|grayanotoxin|mad\s+honey|rhododendron|ergot(?:ism)?|claviceps|mycotoxin|aflatoxin|mercury|cinnabar|lead\s+poison|saturnism|arsenic|fluorosis|lathyrism|grass\s+pea|datura|belladonna|henbane|hemlock|aconite|curare|strychnine|ackee|hypoglycin|kava|fava|favism|g6pd|venom|viper|scorpion|jellyfish)\b/gi },
+    { family: 'metabolic_nutrition', label: 'Metabolic & nutrition parallel', terms: /\b(?:diabet(?:es|ic)|madhumeha|xiao\s*ke|sogal|thirst|sweet\s+urine|glycosuria|lactas(?:e|e\s+persistence)|lactose|milk|dairy|pastoralist|beriberi|kakke|thiamine|pellagra|niacin|scurvy|vitamin\s+[abcd]|rickets|goiter|goitre|iodine|seaweed|kelp|thyroid|gout|podagra|urate|uric\s+acid|iron|ferroportin|hemochromatosis|anemia|anaemia|humoral|mizaj|dosha|famine|malnutrition|kwashiorkor|marasmus|celiac|gluten|salt|sodium)\b/gi },
+    { family: 'psychosocial_idiom', label: 'Distress & possession parallel', terms: /\b(?:possession|spirit\s+guild|exorcism|trance|dissociat|susto|espanto|soul\s+loss|evil\s+eye|mal\s+de\s+ojo|nazar|tarantism|tarantella|dancing\s+plague|choreomania|latah|amok|koro|dhat|hwa[-_\s]?byung|startle|idiom\s+of\s+distress|culture[-_\s]bound|psychogenic|grief|social\s+stress|cathars|ritual\s+music|mask\s+dance|zar|bori|tromba|pibloktoq|windigo|wendigo|witchcraft|curse)\b/gi },
+    { family: 'neuro_acute', label: 'Acute crisis & neuro parallel', terms: /\b(?:sleep\s+paralysis|alpdr|batibat|pisadeira|incubus|nightmare|bangungot|lai\s+tai|pokkuri|sunds|brugada|arrhythmia|sudden\s+death|epilep|seizure|falling\s+sickness|convulsion|syncope|stroke|palsy|paralys|postpartum|puerperal|delirium|fever\s+crisis|hypertrichosis|porphyria|vampire|sickle\s+cell|thalassemia|ogbanje|abiku|albinism|inherited|congenital|channelopathy|migraine|vertigo|tinnitus|aphasia)\b/gi },
+    { family: 'ecological_vector', label: 'Vector & landscape parallel', terms: /\b(?:malaria|plasmodium|mosquito|anopheles|miasma|zhangqi|nuoc\s+doc|tsetse|trypanosom|sleeping\s+sickness|river\s+blindness|onchocerc|simulium|schistosom|bilharzia|hematuria|helminth|tapeworm|taenia|guinea\s+worm|dracuncul|hookworm|filaria|elephantiasis|leishman|sandfly|plague|yersinia|cholera|typhus|leprosy|hansen|tuberculosis|rabies|anthrax|smallpox|variola|variolation|measles|yellow\s+fever|dengue|tick|lice|scabies|quarantine|sanitation|parasit)\b/gi },
+    { family: 'climate_geomyth', label: 'Climate & deep-time parallel', terms: /\b(?:altitude|hypoxia|soroche|epas1|mountain\s+sickness|heat\s*stroke|hot\s+wind|loo|arid|desert|drought|monsoon|hurricane|cyclone|typhoon|flood|inundation|sea[-_\s]level|glacier|ice\s+age|permafrost|mammoth|zud|snow\s+blindness|uv\s+glare|frostbite|hypothermia|winter|darkness|polar|kaamos|deep\s+time|oral\s+memory|geomyth|subsidence|coastal|reef|erosion|starvation)\b/gi },
+    { family: 'negative_control_parallel', label: 'Literary / fable parallel', terms: /\b(?:trickster|fable|spider|anansi|ananse|hare|sungura|coyote|fox|reynard|jackal|monkey|raven|satir|nasreddin|hodja|juha|abunuwasi|wonder\s+tale|fairy\s+tale|atu\s*\d+|magic(?:al)?\s+cure|enchanted|otherworld|time\s+dilation|changeling|elf[-_\s]shot|mythic|cosmogonic|creation\s+myth|guardian\s+spirit|legend|proverb|allegory|moral\s+tale|humor|wit|folk\s+tale|literary)\b/gi }
+  ];
+
+  var MAX_AUTO_DEGREE = 3;
+  var MIN_PARALLEL_KM = 1200;
+  var OVERVIEW_ARC_CAP = 65;
+  var FILTERED_ARC_CAP = 120;
+  var ARC_SAMPLE_STEPS = 18;
+  var HIT_GRID_SIZE = 24;
 
   // Simplified Robinson pseudocylindrical lookup (latitude 0..90 in 5-degree steps)
   var ROBINSON_TABLE = [
@@ -141,9 +299,18 @@
     pins: [],
     pinById: {},
     arcs: [],
+    overviewArcs: [],
+    curatedArcCount: 0,
+    inferredArcCount: 0,
+    connectedClusterCount: 0,
+    drawnArcCount: 0,
     activeFamily: 'ALL',
+    mechanismQuery: '',
     selectedId: null,
     hoveredId: null,
+    hitGrid: null,
+    hitGridCols: 0,
+    hitGridRows: 0,
     // Flat map view
     panX: 0,
     panY: 0,
@@ -299,6 +466,168 @@
     return grainCanvas;
   }
 
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    var dLat = (lat2 - lat1) * DEG;
+    var dLon = (lon2 - lon1) * DEG;
+    var rLat1 = lat1 * DEG;
+    var rLat2 = lat2 * DEG;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(rLat1) * Math.cos(rLat2) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 6371 * 2 * Math.asin(Math.min(1, Math.sqrt(a)));
+  }
+
+  function precomputeGreatCircleSamples(pa, pb, steps) {
+    var pts = [];
+    var lat1 = pa.lat * DEG, lon1 = pa.lon * DEG;
+    var lat2 = pb.lat * DEG, lon2 = pb.lon * DEG;
+    var sinD2 = Math.pow(Math.sin((lat1 - lat2) / 2), 2) +
+      Math.cos(lat1) * Math.cos(lat2) * Math.pow(Math.sin((lon1 - lon2) / 2), 2);
+    var d = 2 * Math.asin(Math.min(1, Math.sqrt(sinD2)));
+    var sinD = Math.sin(d);
+    for (var s = 0; s <= steps; s++) {
+      var frac = s / steps;
+      var lonI, latI;
+      if (d < 1e-5 || Math.abs(sinD) < 1e-7) {
+        lonI = pa.lon + (pb.lon - pa.lon) * frac;
+        latI = pa.lat + (pb.lat - pa.lat) * frac;
+      } else {
+        var A = Math.sin((1 - frac) * d) / sinD;
+        var B = Math.sin(frac * d) / sinD;
+        var x = A * Math.cos(lat1) * Math.cos(lon1) + B * Math.cos(lat2) * Math.cos(lon2);
+        var y = A * Math.cos(lat1) * Math.sin(lon1) + B * Math.cos(lat2) * Math.sin(lon2);
+        var z = A * Math.sin(lat1) + B * Math.sin(lat2);
+        latI = Math.atan2(z, Math.sqrt(x * x + y * y)) * RAD;
+        lonI = Math.atan2(y, x) * RAD;
+      }
+      pts.push([lonI, latI]);
+    }
+    return pts;
+  }
+
+  function buildPinHaystack(item) {
+    return [
+      item.cluster_id || '',
+      item.title || '',
+      item.reported_experience || '',
+      item.narrative_explanation || '',
+      item.practice_or_remedy || '',
+      item.biomedical_hypothesis || '',
+      Array.isArray(item.related_conditions) ? item.related_conditions.join(' ') : '',
+      Array.isArray(item.regions) ? item.regions.join(' ') : '',
+      Array.isArray(item.alternative_nonmedical_explanations) ? item.alternative_nonmedical_explanations.join(' ') : ''
+    ].join(' ');
+  }
+
+  function extractPinSignature(pin) {
+    var text = pin.haystack;
+    var tokenSet = {};
+    var familyScores = {};
+    var matchedTerms = [];
+    for (var i = 0; i < SIMILARITY_SIGNATURES.length; i++) {
+      var sig = SIMILARITY_SIGNATURES[i];
+      if (pin.isControl && sig.family !== 'negative_control_parallel') continue;
+      if (!pin.isControl && sig.family === 'negative_control_parallel') continue;
+      sig.terms.lastIndex = 0;
+      var m;
+      var score = 0;
+      while ((m = sig.terms.exec(text)) !== null) {
+        var tok = m[0].toLowerCase().replace(/[\s_-]+/g, ' ').trim();
+        if (!tokenSet[tok]) {
+          tokenSet[tok] = sig.family;
+          matchedTerms.push(tok);
+        }
+        score++;
+      }
+      if (score > 0) familyScores[sig.family] = score;
+    }
+    pin.sigTokens = tokenSet;
+    pin.sigScores = familyScores;
+    pin.condSet = {};
+    if (!pin.isControl && Array.isArray(pin.item.related_conditions)) {
+      pin.item.related_conditions.forEach(function (c) {
+        if (typeof c === 'string' && c.trim()) pin.condSet[c.trim().toLowerCase()] = true;
+      });
+    }
+  }
+
+  function computePairSimilarity(pa, pb) {
+    // HARD INVARIANT: negative controls never score against hypothesis clusters
+    if (pa.isControl !== pb.isControl) return null;
+    var sharedTerms = [];
+    var sharedByFamily = {};
+    var score = 0;
+
+    var tokensA = Object.keys(pa.sigTokens);
+    for (var i = 0; i < tokensA.length; i++) {
+      var tok = tokensA[i];
+      if (pb.sigTokens[tok]) {
+        sharedTerms.push(tok);
+        var fam = pa.sigTokens[tok];
+        sharedByFamily[fam] = (sharedByFamily[fam] || 0) + 1;
+        score += 3;
+      }
+    }
+
+    var sharedConds = [];
+    if (!pa.isControl) {
+      var condsA = Object.keys(pa.condSet);
+      for (var c = 0; c < condsA.length; c++) {
+        if (pb.condSet[condsA[c]]) {
+          sharedConds.push(condsA[c]);
+          score += 5;
+        }
+      }
+    }
+
+    var bestFamily = pa.isControl ? 'negative_control_parallel' : '';
+    var bestFamScore = 0;
+    if (!pa.isControl) {
+      var fams = Object.keys(sharedByFamily);
+      for (var f = 0; f < fams.length; f++) {
+        if (sharedByFamily[fams[f]] > bestFamScore) {
+          bestFamScore = sharedByFamily[fams[f]];
+          bestFamily = fams[f];
+        }
+      }
+      if (!bestFamily && pa.primaryFamily === pb.primaryFamily) {
+        bestFamily = pa.primaryFamily;
+        score += 2;
+      }
+      if (!bestFamily && sharedConds.length > 0) {
+        bestFamily = 'metabolic_nutrition';
+      }
+    } else if (pa.isControl) {
+      bestFamily = 'negative_control_parallel';
+      if (score === 0 && pa.item._domain === pb.item._domain) score = 1;
+    }
+
+    if (!bestFamily || !FAMILY_MAP[bestFamily]) return null;
+    if (score === 0) return null;
+
+    var label;
+    var note;
+    if (pa.isControl) {
+      label = sharedTerms.length ? ('Shared trope: ' + sharedTerms.slice(0, 2).join(', ')) : 'Negative-control parallel';
+      note = 'Negative-control parallel (' + Math.round(haversineKm(pa.lat, pa.lon, pb.lat, pb.lon)) + ' km apart): paired strictly with another negative control to calibrate against apophenia.';
+    } else {
+      var parts = [];
+      if (sharedConds.length) parts.push('condition: ' + sharedConds.slice(0, 2).join(', '));
+      if (sharedTerms.length) parts.push('motif: ' + sharedTerms.slice(0, 2).join(', '));
+      label = sharedTerms.length
+        ? ('Shared: ' + sharedTerms.slice(0, 2).join(', '))
+        : (sharedConds.length ? ('Condition: ' + sharedConds[0]) : 'Parallel motif');
+      note = 'Auto-inferred cross-cultural parallel (' + Math.round(haversineKm(pa.lat, pa.lon, pb.lat, pb.lon)) + ' km apart' +
+        (parts.length ? '; ' + parts.join(' · ') : '') + '). Exploratory comparison only — no diffusion or clinical equivalence implied.';
+    }
+    return {
+      family: bestFamily,
+      score: score,
+      label: label,
+      note: note,
+      terms: sharedTerms.concat(sharedConds)
+    };
+  }
+
   function buildPinsAndArcs() {
     var gd = window.AtlasGlobeData;
     var nodes = (gd && gd.nodes) || {};
@@ -322,62 +651,217 @@
       if (lon > 180) lon -= 360;
       if (lon < -180) lon += 360;
 
+      var ctrl = isNegativeControl(item);
+      var dom = item._domain || '';
+      var defaultFam = ctrl ? 'negative_control_parallel' : 'climate_geomyth';
+      if (!ctrl) {
+        if (dom === 'geological_atmospheric') defaultFam = 'geoscience_gas';
+        else if (dom === 'environmental_botanical') defaultFam = 'environmental_toxin';
+        else if (dom === 'neuropsychiatric_sociological') defaultFam = 'psychosocial_idiom';
+        else if (dom === 'nutritional_metabolic') defaultFam = 'metabolic_nutrition';
+        else if (dom === 'infectious_ecological') defaultFam = 'ecological_vector';
+        else if (dom === 'developmental_rare') defaultFam = 'neuro_acute';
+      }
+
       var pin = {
         id: item.cluster_id,
         item: item,
         lon: lon,
         lat: lat,
         m49: m49,
-        isControl: isNegativeControl(item),
-        primaryFamily: isNegativeControl(item) ? 'negative_control_parallel' : 'climate_geomyth',
+        isControl: ctrl,
+        primaryFamily: defaultFam,
+        haystack: buildPinHaystack(item),
+        sigTokens: {},
+        sigScores: {},
+        condSet: {},
         sx: 0,
         sy: 0,
         visible: false
       };
+      extractPinSignature(pin);
       state.pins.push(pin);
       state.pinById[pin.id] = pin;
     });
 
-    // Fail-closed arcs: only keep links whose both endpoints exist in validated items
-    var familyAssignCount = {};
+    // Fail-closed arc builder with hard negative-control isolation invariant
     state.arcs = [];
+    var seenPair = {};
+    var curatedDegree = {};
+    var autoDegree = {};
+    var totalDegree = {};
+    var familyAssignCount = {};
+    var curatedCount = 0;
+    var inferredCount = 0;
+
+    function pairKey(idA, idB) {
+      return idA < idB ? (idA + '\u0000' + idB) : (idB + '\u0000' + idA);
+    }
+
+    function addArc(pa, pb, family, label, note, opts) {
+      if (!pa || !pb || pa.id === pb.id) return false;
+      // HARD FAIL-CLOSED INVARIANT: negative controls link STRICTLY to negative controls only!
+      if (pa.isControl !== pb.isControl) return false;
+      if (!FAMILY_MAP[family]) return false;
+      var pk = pairKey(pa.id, pb.id);
+      if (seenPair[pk]) return false;
+      seenPair[pk] = true;
+
+      var isCurated = !(opts && opts.inferred);
+      var arcObj = {
+        a: pa,
+        b: pb,
+        family: family,
+        label: label,
+        note: note,
+        contrastive: !!(opts && opts.contrastive),
+        curated: isCurated,
+        searchText: (label + ' ' + note + ' ' + pa.haystack + ' ' + pb.haystack).toLowerCase(),
+        samples: precomputeGreatCircleSamples(pa, pb, ARC_SAMPLE_STEPS)
+      };
+      state.arcs.push(arcObj);
+      totalDegree[pa.id] = (totalDegree[pa.id] || 0) + 1;
+      totalDegree[pb.id] = (totalDegree[pb.id] || 0) + 1;
+      if (isCurated) {
+        curatedDegree[pa.id] = (curatedDegree[pa.id] || 0) + 1;
+        curatedDegree[pb.id] = (curatedDegree[pb.id] || 0) + 1;
+        curatedCount++;
+      } else {
+        autoDegree[pa.id] = (autoDegree[pa.id] || 0) + 1;
+        autoDegree[pb.id] = (autoDegree[pb.id] || 0) + 1;
+        inferredCount++;
+      }
+      if (!pa.isControl && !familyAssignCount[pa.id]) {
+        pa.primaryFamily = family;
+        familyAssignCount[pa.id] = 1;
+      }
+      if (!pb.isControl && !familyAssignCount[pb.id]) {
+        pb.primaryFamily = family;
+        familyAssignCount[pb.id] = 1;
+      }
+      return true;
+    }
+
+    // 1. Preserve all curated CROSS_CULTURAL_LINKS anchor arcs
     CROSS_CULTURAL_LINKS.forEach(function (lnk) {
       var pa = state.pinById[lnk.a];
       var pb = state.pinById[lnk.b];
       if (!pa || !pb) return;
-      if (!FAMILY_MAP[lnk.family]) return;
-      state.arcs.push({
-        a: pa,
-        b: pb,
-        family: lnk.family,
-        label: lnk.label,
-        note: lnk.note,
-        contrastive: !!lnk.contrastive
+      addArc(pa, pb, lnk.family, lnk.label, lnk.note, {
+        contrastive: !!lnk.contrastive,
+        inferred: false
       });
-      if (!pa.isControl && !familyAssignCount[pa.id]) {
-        pa.primaryFamily = lnk.family;
-        familyAssignCount[pa.id] = 1;
-      }
-      if (!pb.isControl && !familyAssignCount[pb.id]) {
-        pb.primaryFamily = lnk.family;
-        familyAssignCount[pb.id] = 1;
-      }
     });
 
-    // Ensure non-linked hypothesis clusters still inherit a clean domain-matched palette color
-    state.pins.forEach(function (p) {
-      if (p.isControl) {
-        p.primaryFamily = 'negative_control_parallel';
-      } else if (!familyAssignCount[p.id]) {
-        var dom = p.item._domain || '';
-        if (dom === 'geological_atmospheric') p.primaryFamily = 'geoscience_gas';
-        else if (dom === 'environmental_botanical') p.primaryFamily = 'environmental_toxin';
-        else if (dom === 'neuropsychiatric_sociological') p.primaryFamily = 'psychosocial_idiom';
-        else if (dom === 'nutritional_metabolic') p.primaryFamily = 'metabolic_nutrition';
-        else if (dom === 'infectious_ecological') p.primaryFamily = 'ecological_vector';
-        else if (dom === 'developmental_rare') p.primaryFamily = 'neuro_acute';
-      }
+    // 2. Deterministic similarity engine: connect 0-degree nodes first (distant >= 1200km)
+    //    then enrich up to MAX_AUTO_DEGREE per node.
+    var sortedPins = state.pins.slice().sort(function (a, b) {
+      return a.id.localeCompare(b.id);
     });
+
+    function runAutoPass(onlyZeroDegree) {
+      for (var i = 0; i < sortedPins.length; i++) {
+        var pa = sortedPins[i];
+        if (onlyZeroDegree && (totalDegree[pa.id] || 0) > 0) continue;
+        if ((autoDegree[pa.id] || 0) >= MAX_AUTO_DEGREE) continue;
+
+        var best = null;
+        var bestFallback = null;
+        for (var j = 0; j < sortedPins.length; j++) {
+          if (i === j) continue;
+          var pb = sortedPins[j];
+          if (pa.isControl !== pb.isControl) continue;
+          if ((autoDegree[pb.id] || 0) >= MAX_AUTO_DEGREE) continue;
+          if (seenPair[pairKey(pa.id, pb.id)]) continue;
+          var distKm = haversineKm(pa.lat, pa.lon, pb.lat, pb.lon);
+          if (distKm < MIN_PARALLEL_KM) continue;
+
+          var sim = computePairSimilarity(pa, pb);
+          if (sim) {
+            // Slight boost when connecting another 0-degree node
+            var rankScore = sim.score + ((totalDegree[pb.id] || 0) === 0 ? 4 : 0) + (distKm > 4000 ? 1 : 0);
+            if (!best || rankScore > best.rankScore) {
+              best = { pb: pb, sim: sim, rankScore: rankScore, distKm: distKm };
+            }
+          } else if (onlyZeroDegree && (pa.isControl || pa.primaryFamily === pb.primaryFamily)) {
+            // Fallback only for still-isolated 0-degree nodes matching same domain/control pool
+            var fbScore = ((totalDegree[pb.id] || 0) === 0 ? 1e6 : 0) + distKm;
+            if (!bestFallback || fbScore > bestFallback.fbScore) {
+              bestFallback = { pb: pb, distKm: distKm, fbScore: fbScore };
+            }
+          }
+        }
+
+        if (best) {
+          addArc(pa, best.pb, best.sim.family, best.sim.label, best.sim.note, { inferred: true });
+        } else if (onlyZeroDegree && bestFallback) {
+          var fbFam = pa.isControl ? 'negative_control_parallel' : pa.primaryFamily;
+          addArc(
+            pa,
+            bestFallback.pb,
+            fbFam,
+            pa.isControl ? 'Negative-control parallel' : 'Domain parallel',
+            (pa.isControl ? 'Negative-control parallel' : 'Cross-cultural thematic parallel') +
+              ' (' + Math.round(bestFallback.distKm) + ' km apart). Exploratory comparison only — no diffusion or clinical equivalence implied.',
+            { inferred: true }
+          );
+        }
+      }
+    }
+
+    // Pass 1: prioritize 0-degree nodes so >= 95% of 250–1,000+ clusters participate
+    runAutoPass(true);
+    // Pass 2: secondary distant cross-cultural parallels (only for clusters below cap)
+    runAutoPass(false);
+
+    // Build balanced overview spine arcs (<= OVERVIEW_ARC_CAP)
+    state.overviewArcs = [];
+    var curatedByFam = {};
+    var inferredByFam = {};
+    state.arcs.forEach(function (arc) {
+      var bucket = arc.curated ? curatedByFam : inferredByFam;
+      if (!bucket[arc.family]) bucket[arc.family] = [];
+      bucket[arc.family].push(arc);
+    });
+
+    var overviewSet = [];
+    var round = 0;
+    while (overviewSet.length < OVERVIEW_ARC_CAP) {
+      var addedAny = false;
+      for (var fi = 0; fi < FAMILIES.length; fi++) {
+        var fid = FAMILIES[fi].id;
+        var listC = curatedByFam[fid];
+        if (listC && round < listC.length) {
+          overviewSet.push(listC[round]);
+          addedAny = true;
+          if (overviewSet.length >= OVERVIEW_ARC_CAP) break;
+        }
+      }
+      if (!addedAny) break;
+      round++;
+    }
+    if (overviewSet.length < OVERVIEW_ARC_CAP) {
+      round = 0;
+      while (overviewSet.length < OVERVIEW_ARC_CAP) {
+        var addedInf = false;
+        for (var fi2 = 0; fi2 < FAMILIES.length; fi2++) {
+          var fid2 = FAMILIES[fi2].id;
+          var listI = inferredByFam[fid2];
+          if (listI && round < listI.length) {
+            overviewSet.push(listI[round]);
+            addedInf = true;
+            if (overviewSet.length >= OVERVIEW_ARC_CAP) break;
+          }
+        }
+        if (!addedInf) break;
+        round++;
+      }
+    }
+    state.overviewArcs = overviewSet;
+
+    state.curatedArcCount = curatedCount;
+    state.inferredArcCount = inferredCount;
+    state.connectedClusterCount = Object.keys(totalDegree).length;
 
     renderFamilyChips();
     populateClusterLocator();
@@ -435,22 +919,60 @@
     blank.value = '';
     sel.appendChild(blank);
 
-    var sorted = state.pins.slice().sort(function (a, b) {
-      return (a.item.title || '').localeCompare(b.item.title || '');
+    var groups = {};
+    var groupOrder = [];
+    state.pins.forEach(function (p) {
+      var domKey = p.item._domain || (p.isControl ? 'negative_controls' : 'other');
+      if (!groups[domKey]) {
+        groups[domKey] = [];
+        groupOrder.push(domKey);
+      }
+      groups[domKey].push(p);
     });
-    sorted.forEach(function (p) {
-      var opt = el('option', '', (p.item.title || p.id));
-      opt.value = p.id;
-      sel.appendChild(opt);
+    groupOrder.sort(function (a, b) {
+      var la = state.domainLabels[a] || a;
+      var lb = state.domainLabels[b] || b;
+      return la.localeCompare(lb);
+    });
+    groupOrder.forEach(function (domKey) {
+      var list = groups[domKey];
+      list.sort(function (a, b) {
+        return (a.item.title || '').localeCompare(b.item.title || '');
+      });
+      var og = document.createElement('optgroup');
+      og.label = (state.domainLabels[domKey] || domKey) + ' (' + list.length + ')';
+      list.forEach(function (p) {
+        var opt = el('option', '', (p.item.title || p.id));
+        opt.value = p.id;
+        og.appendChild(opt);
+      });
+      sel.appendChild(og);
     });
     sel.value = prev;
   }
 
   function getVisibleArcs() {
+    var q = (state.mechanismQuery || '').trim().toLowerCase();
     return state.arcs.filter(function (arc) {
       if (state.activeFamily !== 'ALL' && arc.family !== state.activeFamily) return false;
+      if (q && arc.searchText.indexOf(q) === -1) return false;
       return true;
     });
+  }
+
+  function getArcsToDraw() {
+    var focusId = state.hoveredId || state.selectedId;
+    var q = (state.mechanismQuery || '').trim().toLowerCase();
+    if (focusId) {
+      return state.arcs.filter(function (arc) {
+        return arc.a.id === focusId || arc.b.id === focusId;
+      });
+    }
+    if (state.activeFamily !== 'ALL' || q) {
+      var matched = getVisibleArcs();
+      return matched.length > FILTERED_ARC_CAP ? matched.slice(0, FILTERED_ARC_CAP) : matched;
+    }
+    return state.overviewArcs;
   }
 
   function getConnectedLinks(clusterId) {
@@ -642,19 +1164,22 @@
 
   function drawArcsFlat() {
     var focusId = state.hoveredId || state.selectedId;
-    state.arcs.forEach(function (arc) {
+    var q = (state.mechanismQuery || '').trim().toLowerCase();
+    var arcsToDraw = getArcsToDraw();
+    state.drawnArcCount = arcsToDraw.length;
+
+    arcsToDraw.forEach(function (arc) {
       var fam = FAMILY_MAP[arc.family] || FAMILIES[0];
-      var isFamilyMatch = state.activeFamily === 'ALL' || arc.family === state.activeFamily;
       var isIncident = focusId && (arc.a.id === focusId || arc.b.id === focusId);
 
-      var alpha = 0.28;
-      var lw = 1.15;
+      var alpha = 0.34;
+      var lw = arc.curated ? 1.3 : 1.0;
       if (focusId) {
         if (isIncident) { alpha = 0.94; lw = 2.4; }
-        else { alpha = 0.07; lw = 0.8; }
-      } else if (state.activeFamily !== 'ALL') {
-        if (isFamilyMatch) { alpha = 0.82; lw = 2.05; }
-        else { alpha = 0.07; lw = 0.75; }
+        else { alpha = 0.08; lw = 0.8; }
+      } else if (state.activeFamily !== 'ALL' || q) {
+        alpha = 0.78;
+        lw = arc.curated ? 2.05 : 1.55;
       }
 
       var ax = arc.a.sx, ay = arc.a.sy;
@@ -679,6 +1204,7 @@
       ctx.lineWidth = lw;
       if (arc.contrastive) ctx.setLineDash([6, 3, 2, 3]);
       else if (fam.dashed) ctx.setLineDash([3, 4]);
+      else if (!arc.curated) ctx.setLineDash([4, 2]);
       ctx.beginPath();
       ctx.moveTo(ax, ay);
       ctx.quadraticCurveTo(cpx, cpy, bx, by);
@@ -787,21 +1313,24 @@
       pin.visible = pp.visible;
     });
 
-    // Great-circle similarity arcs
+    // Pre-computed great-circle similarity arcs (budgeted for 400-1,000+ clusters)
     var focusId = state.hoveredId || state.selectedId;
-    state.arcs.forEach(function (arc) {
+    var q = (state.mechanismQuery || '').trim().toLowerCase();
+    var arcsToDraw = getArcsToDraw();
+    state.drawnArcCount = arcsToDraw.length;
+
+    arcsToDraw.forEach(function (arc) {
       var fam = FAMILY_MAP[arc.family] || FAMILIES[0];
-      var isFamilyMatch = state.activeFamily === 'ALL' || arc.family === state.activeFamily;
       var isIncident = focusId && (arc.a.id === focusId || arc.b.id === focusId);
 
-      var alpha = 0.30;
-      var lw = 1.15;
+      var alpha = 0.36;
+      var lw = arc.curated ? 1.3 : 1.0;
       if (focusId) {
         if (isIncident) { alpha = 0.94; lw = 2.4; }
-        else { alpha = 0.06; lw = 0.75; }
-      } else if (state.activeFamily !== 'ALL') {
-        if (isFamilyMatch) { alpha = 0.84; lw = 2.05; }
-        else { alpha = 0.06; lw = 0.7; }
+        else { alpha = 0.08; lw = 0.75; }
+      } else if (state.activeFamily !== 'ALL' || q) {
+        alpha = 0.80;
+        lw = arc.curated ? 2.05 : 1.55;
       }
 
       ctx.save();
@@ -810,31 +1339,13 @@
       ctx.lineWidth = lw;
       if (arc.contrastive) ctx.setLineDash([6, 3, 2, 3]);
       else if (fam.dashed) ctx.setLineDash([3, 4]);
+      else if (!arc.curated) ctx.setLineDash([4, 2]);
 
       ctx.beginPath();
-      var steps = 28;
+      var samples = arc.samples;
       var pen = false;
-      for (var s = 0; s <= steps; s++) {
-        var frac = s / steps;
-        var lat1 = arc.a.lat * DEG, lon1 = arc.a.lon * DEG;
-        var lat2 = arc.b.lat * DEG, lon2 = arc.b.lon * DEG;
-        var d = 2 * Math.asin(Math.min(1, Math.sqrt(
-          Math.pow(Math.sin((lat1 - lat2) / 2), 2) +
-          Math.cos(lat1) * Math.cos(lat2) * Math.pow(Math.sin((lon1 - lon2) / 2), 2)
-        )));
-        var lonI, latI;
-        if (d < 1e-5) {
-          lonI = arc.a.lon; latI = arc.a.lat;
-        } else {
-          var A = Math.sin((1 - frac) * d) / Math.sin(d);
-          var B = Math.sin(frac * d) / Math.sin(d);
-          var x = A * Math.cos(lat1) * Math.cos(lon1) + B * Math.cos(lat2) * Math.cos(lon2);
-          var y = A * Math.cos(lat1) * Math.sin(lon1) + B * Math.cos(lat2) * Math.sin(lon2);
-          var z = A * Math.sin(lat1) + B * Math.sin(lat2);
-          latI = Math.atan2(z, Math.sqrt(x * x + y * y)) * RAD;
-          lonI = Math.atan2(y, x) * RAD;
-        }
-        var pt = projectGlobe(lonI, latI, gm);
+      for (var s = 0; s < samples.length; s++) {
+        var pt = projectGlobe(samples[s][0], samples[s][1], gm);
         if (pt.visible) {
           if (!pen) { ctx.moveTo(pt.x, pt.y); pen = true; }
           else ctx.lineTo(pt.x, pt.y);
@@ -867,6 +1378,7 @@
 
   function drawPins() {
     var focusId = state.hoveredId || state.selectedId;
+    var q = (state.mechanismQuery || '').trim().toLowerCase();
     var connectedSet = {};
     if (focusId) {
       connectedSet[focusId] = true;
@@ -875,29 +1387,64 @@
       });
     }
 
-    // Draw inactive pins first, then focused/selected pins on top
+    // Build 24px spatial hitGrid for O(1) findNearestPin() and low-zoom decluttering
+    var cols = Math.max(1, Math.ceil(width / HIT_GRID_SIZE));
+    var rows = Math.max(1, Math.ceil(height / HIT_GRID_SIZE));
+    var grid = new Array(cols * rows);
+    state.hitGrid = grid;
+    state.hitGridCols = cols;
+    state.hitGridRows = rows;
+
+    var familyMemberSet = null;
+    if (state.activeFamily !== 'ALL' || q) {
+      familyMemberSet = {};
+      getVisibleArcs().forEach(function (a) {
+        familyMemberSet[a.a.id] = true;
+        familyMemberSet[a.b.id] = true;
+      });
+    }
+
+    var currentZoom = state.mode === 'globe' ? state.globeZoom : state.zoom;
+    var declutter = state.pins.length > 140 && currentZoom < 1.65;
+    var declutterCells = declutter ? {} : null;
+
+    // Draw inactive pins first, then focused/selected/filtered pins on top
     var ordered = state.pins.slice().sort(function (a, b) {
-      var aw = (a.id === state.selectedId ? 3 : a.id === state.hoveredId ? 2 : connectedSet[a.id] ? 1 : 0);
-      var bw = (b.id === state.selectedId ? 3 : b.id === state.hoveredId ? 2 : connectedSet[b.id] ? 1 : 0);
+      var aw = (a.id === state.selectedId ? 4 : a.id === state.hoveredId ? 3 : connectedSet[a.id] ? 2 : (familyMemberSet && familyMemberSet[a.id]) ? 1 : 0);
+      var bw = (b.id === state.selectedId ? 4 : b.id === state.hoveredId ? 3 : connectedSet[b.id] ? 2 : (familyMemberSet && familyMemberSet[b.id]) ? 1 : 0);
       return aw - bw;
     });
 
     ordered.forEach(function (pin) {
       if (!pin.visible) return;
+      if (pin.sx >= 0 && pin.sx <= width && pin.sy >= 0 && pin.sy <= height) {
+        var gx = Math.min(cols - 1, Math.max(0, Math.floor(pin.sx / HIT_GRID_SIZE)));
+        var gy = Math.min(rows - 1, Math.max(0, Math.floor(pin.sy / HIT_GRID_SIZE)));
+        var gIdx = gy * cols + gx;
+        if (!grid[gIdx]) grid[gIdx] = [];
+        grid[gIdx].push(pin);
+      }
+
       var fam = FAMILY_MAP[pin.primaryFamily] || FAMILIES[0];
       var inFilter = !state.filteredIds || state.filteredIds.has(pin.id);
       var isActive = pin.id === state.selectedId || pin.id === state.hoveredId;
       var isConnected = focusId && connectedSet[pin.id];
-      var famMatch = state.activeFamily === 'ALL' || pin.primaryFamily === state.activeFamily ||
-        (state.activeFamily !== 'ALL' && state.arcs.some(function (a) {
-          return a.family === state.activeFamily && (a.a.id === pin.id || a.b.id === pin.id);
-        }));
+      var mechMatch = !q || pin.haystack.toLowerCase().indexOf(q) !== -1 || (familyMemberSet && familyMemberSet[pin.id]);
+      var famMatch = state.activeFamily === 'ALL' || pin.primaryFamily === state.activeFamily || (familyMemberSet && familyMemberSet[pin.id]);
+
+      if (declutter && !isActive && !isConnected && !(q && mechMatch)) {
+        var dgx = Math.floor(pin.sx / 10);
+        var dgy = Math.floor(pin.sy / 10);
+        var dkey = dgx + ',' + dgy;
+        if (declutterCells[dkey]) return;
+        declutterCells[dkey] = true;
+      }
 
       var alpha = inFilter ? 0.94 : 0.22;
       if (focusId && !isConnected) alpha *= 0.28;
-      else if (state.activeFamily !== 'ALL' && !famMatch) alpha *= 0.25;
+      else if ((state.activeFamily !== 'ALL' && !famMatch) || (q && !mechMatch)) alpha *= 0.20;
 
-      var r = isActive ? 7.2 : (isConnected ? 5.6 : 4.5);
+      var r = isActive ? 7.2 : (isConnected ? 5.6 : (state.pins.length > 250 ? 3.5 : 4.5));
 
       ctx.save();
       ctx.globalAlpha = alpha;
@@ -1000,6 +1547,30 @@
   function findNearestPin(px, py) {
     var best = null;
     var bestDist = 14;
+    if (state.hitGrid && state.hitGridCols > 0 && state.hitGridRows > 0) {
+      var gx = Math.floor(px / HIT_GRID_SIZE);
+      var gy = Math.floor(py / HIT_GRID_SIZE);
+      for (var dy = -1; dy <= 1; dy++) {
+        var ny = gy + dy;
+        if (ny < 0 || ny >= state.hitGridRows) continue;
+        for (var dx = -1; dx <= 1; dx++) {
+          var nx = gx + dx;
+          if (nx < 0 || nx >= state.hitGridCols) continue;
+          var bucket = state.hitGrid[ny * state.hitGridCols + nx];
+          if (!bucket) continue;
+          for (var i = 0; i < bucket.length; i++) {
+            var pin = bucket[i];
+            if (!pin.visible) continue;
+            var d = Math.hypot(pin.sx - px, pin.sy - py);
+            if (d < bestDist) {
+              bestDist = d;
+              best = pin;
+            }
+          }
+        }
+      }
+      return best;
+    }
     state.pins.forEach(function (pin) {
       if (!pin.visible) return;
       var d = Math.hypot(pin.sx - px, pin.sy - py);
@@ -1025,8 +1596,9 @@
       intro.appendChild(el('p', 'map-hud-kicker', 'Cartographic Legend'));
       intro.appendChild(el('h3', 'map-hud-title', 'Click any seal or arc to trace cross-cultural parallels'));
       intro.appendChild(el('p', 'map-hud-desc',
-        state.pins.length + ' approved folklore clusters linked by ' + state.arcs.length +
-        ' curated cross-cultural connections across 10 thematic families. Dashed diamonds denote negative controls (linked strictly to other negative controls to prevent apophenia).'));
+        state.pins.length + ' approved folklore clusters (' + state.connectedClusterCount + ' connected) linked by ' +
+        state.arcs.length + ' cross-cultural arcs (' + state.curatedArcCount + ' curated anchors, ' +
+        state.inferredArcCount + ' inferred parallels) across 10 families. Dashed diamonds denote negative controls (linked strictly to other negative controls to prevent apophenia).'));
       hud.appendChild(intro);
       return;
     }
@@ -1079,6 +1651,9 @@
         fTag.style.borderColor = fam.color;
         fTag.style.color = fam.color;
         rTop.appendChild(fTag);
+        var srcTag = el('span', 'map-arc-source' + (entry.arc.curated ? ' is-curated' : ''),
+          entry.arc.curated ? 'Curated anchor' : 'Cross-cultural parallel');
+        rTop.appendChild(srcTag);
         row.appendChild(rTop);
         row.appendChild(el('strong', 'map-link-title', entry.target.item.title || entry.target.id));
         row.appendChild(el('p', 'map-link-note', entry.arc.note));
@@ -1180,6 +1755,7 @@
     var resetBtn = $('mapResetBtn');
     var pauseBtn = $('mapPauseBtn');
     var locSel = $('mapClusterSelect');
+    var mechInput = $('mapMechanismSearch');
 
     if (flatBtn) flatBtn.addEventListener('click', function () { setMode('map'); });
     if (globeBtn) globeBtn.addEventListener('click', function () { setMode('globe'); });
@@ -1203,6 +1779,10 @@
     if (locSel) locSel.addEventListener('change', function () {
       if (locSel.value) focusCluster(locSel.value);
       else { state.selectedId = null; renderHud(); draw(); }
+    });
+    if (mechInput) mechInput.addEventListener('input', function () {
+      state.mechanismQuery = mechInput.value || '';
+      draw();
     });
 
     canvas.addEventListener('pointerdown', function (ev) {
@@ -1308,7 +1888,12 @@
       clusterCount: state.pins.length,
       arcCount: state.arcs.length,
       visibleArcCount: getVisibleArcs().length,
+      drawnArcCount: state.drawnArcCount,
+      curatedArcCount: state.curatedArcCount,
+      inferredArcCount: state.inferredArcCount,
+      connectedClusterCount: state.connectedClusterCount,
       activeFamily: state.activeFamily,
+      mechanismQuery: state.mechanismQuery,
       selectedId: state.selectedId,
       fpsHint: state.fpsHint
     };

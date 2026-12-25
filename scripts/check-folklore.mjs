@@ -154,8 +154,8 @@ export function validateFolkloreClustersBundle(
     if (bundle.item_count !== bundle.items.length) {
       errors.push(`$.item_count (${bundle.item_count}) does not match $.items.length (${bundle.items.length})`);
     }
-    if (requireCuratedClusterRange && (bundle.items.length < 10 || bundle.items.length > 160)) {
-      errors.push(`$.items: curated folklore cluster count must be between 10 and 160 (got ${bundle.items.length})`);
+    if (requireCuratedClusterRange && (bundle.items.length < 10 || bundle.items.length > 2000)) {
+      errors.push(`$.items: curated folklore cluster count must be between 10 and 2000 (got ${bundle.items.length})`);
     }
 
     const seenExportIds = new Set();
