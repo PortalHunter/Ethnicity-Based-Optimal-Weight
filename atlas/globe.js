@@ -48,6 +48,13 @@
   const previous = get('edges-prev');
   const next = get('edges-next');
   const playToggle = get('globe-play-toggle');
+  const replayBootBtn = get('globe-replay-boot');
+  const bootHud = get('boot-hud');
+  const bootPhaseLabel = get('boot-phase-label');
+  const bootSkipBtn = get('boot-skip-btn');
+  const bootTelemetry = get('boot-telemetry');
+  const agencyHud = get('agency-hud');
+  const folkloreToggle = get('folklore-toggle');
   const lineageButtons = [...document.querySelectorAll('#lineage-bar [data-lineage]')];
   const lineageCondition = get('globe-lineage-condition');
   const lineageStatus = get('lineage-status');
@@ -66,6 +73,38 @@
   const LINEAGE_PAGE_SIZE = 6;
   const RAD = Math.PI / 180;
   const AUTO_ROTATE_DEG_PER_SEC = 4.2;
+  const BOOT_PHASE1_END = 1.5;
+  const BOOT_PHASE2_END = 3.5;
+  const BOOT_TOTAL_END = 4.35;
+  const MAJOR_HUB_IDS = new Set([
+    'D:WHO', 'D:EC', 'D:PAHO', 'D:ISH',
+    'D:WHO_AMRO', 'D:WHO_EURO', 'D:WHO_AFRO',
+    'D:WHO_EMRO', 'D:WHO_SEARO', 'D:WHO_WPRO',
+  ]);
+  const FOLKLORE_CLUSTER_M49 = {
+    'bangungot-lai-tai-pokkuri-nocturnal-death': 'm49:608',
+    'alpdrucken-batibat-pisadeira-sleep-pressure': 'm49:276',
+    'pythagorean-mediterranean-fava-bean-g6pd': 'm49:300',
+    'pastoralist-milk-traditions-lactase-persistence': 'm49:404',
+    'polished-rice-kakke-beriberi-thiamine': 'm49:392',
+    'winter-evergreen-anneda-scurvy-ascorbate': 'm49:124',
+    'mesoamerican-nixtamal-maize-vs-pellagra': 'm49:484',
+    'southern-african-iron-brewing-ferroportin': 'm49:716',
+    'podagra-king-disease-lore-vs-urate-genetics': 'm49:554',
+    'andean-soroche-mountain-lore-hypoxia-epas1': 'm49:604',
+    'irish-falling-sickness-holy-well-lexicon': 'm49:372',
+    'literary-magical-cure-and-animal-fable-controls': 'm49:578',
+    'south-asian-madhumeha-honey-urine-lore': 'm49:356',
+    'east-asian-xiao-ke-and-seaweed-ying-lore': 'm49:156',
+    'west-african-ogbanje-abiku-recurrent-crisis-lore': 'm49:566',
+    'ethiopian-kosso-raw-beef-vermifuge-tradition': 'm49:231',
+    'nile-levant-aaa-hematuria-water-spirit-lore': 'm49:818',
+    'persian-anatolian-sard-o-garm-humoral-diet-lore': 'm49:364',
+    'caribbean-ackee-smiling-pod-vomiting-sickness-lore': 'm49:388',
+    'melanesian-polynesian-noble-kava-preparation-lore': 'm49:548',
+    'slavic-baltic-koltun-plica-and-pallor-lore': 'm49:616',
+    'circumpolar-arctic-pibloktoq-and-polar-liver-lore': 'm49:304',
+  };
   const isHttpOrigin = location.protocol === 'http:' || location.protocol === 'https:';
   const motionQuery = typeof window.matchMedia === 'function'
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -76,6 +115,13 @@
   let lastFrameMs = 0;
   let rafTicks = 0;
   let flyAnim = null;
+  let bootActive = false;
+  let bootComplete = true;
+  let bootPhase = 3;
+  let bootElapsedSec = BOOT_TOTAL_END;
+  let bootTarget = null;
+  let bootPhase3Triggered = false;
+  let bootCollapseTimer = 0;
   let matched = [];
   let drawn = [];
   let mappableCount = 0;
@@ -83,11 +129,18 @@
   let selected = '';
   let hovered = '';
   let hoveredNode = '';
+  let hoveredFolklore = '';
+  let selectedFolkloreId = '';
+  let pendingFolkloreParam = '';
+  let folkloreEnabled = true;
+  let folkloreLoaded = false;
+  let folkloreItems = [];
   let page = 0;
   let frame = 0;
   let hitLines = [];
   let hitNodes = [];
   let hitLineage = [];
+  let hitFolklore = [];
   let lineageLoaded = false;
   let lineageFailed = false;
   let lineageItems = [];
@@ -100,6 +153,27 @@
   let dragged = false;
 
   const areasByIso = new Map((atlasData?.areas || []).map((area) => [area.iso, area]));
+  const areasByCode = new Map((atlasData?.areas || []).map((area) => [area.code, area]));
+  const institutionsById = new Map((atlasData?.institutions || []).map((inst) => [inst.id, inst]));
+  const folkloreByAreaCode = new Map();
+  const adjacency = new Map();
+  for (const edge of data.edges) {
+    if (!adjacency.has(edge.left)) adjacency.set(edge.left, []);
+    if (!adjacency.has(edge.right)) adjacency.set(edge.right, []);
+    adjacency.get(edge.left).push({ neighborId: edge.right, edge });
+    adjacency.get(edge.right).push({ neighborId: edge.left, edge });
+  }
+
+  // Pre-allocated ambient XM-style energy motes (zero per-frame allocations)
+  const AMBIENT_MOTES = Array.from({ length: 48 }, (_, i) => {
+    const angle = ((i * 137.508) % 360) * RAD;
+    const dist = 1.04 + ((i * 29) % 100) / 165;
+    const speed = 0.04 + ((i * 17) % 100) / 900;
+    const phase = ((i * 53) % 100) / 100;
+    const size = 0.9 + (i % 4) * 0.45;
+    const tint = i % 5 === 0 ? '#fbbf24' : i % 3 === 0 ? '#9bf5ff' : '#59e9f4';
+    return { angle, dist, speed, phase, size, tint };
+  });
 
   function el(tag, text, className) {
     const node = document.createElement(tag);
@@ -371,20 +445,387 @@
     ctx.restore();
   }
 
+  function validateFolkloreItem(item) {
+    if (!item || typeof item !== 'object') return false;
+    if (item.approval_status !== 'APPROVED_SCOPED') return false;
+    if (item.care_stewardship?.indigenous_restricted !== false) return false;
+    if (!item.cluster_id || !Object.hasOwn(FOLKLORE_CLUSTER_M49, item.cluster_id)) return false;
+    if (!isSafeHttps(item.source_url)) return false;
+    return true;
+  }
+
+  function drawFolkloreDiamond(x, y, active, pulsePhase) {
+    const r = active ? 8.2 : 6.2;
+    const outerColor = active ? '#fde68a' : '#fbbf24';
+    const ringColor = active ? '#e9d5ff' : '#c084fc';
+    ctx.save();
+    // Pulsing aura ring
+    const haloR = r + 3.5 + pulsePhase * (active ? 10 : 7);
+    ctx.globalAlpha = (1 - pulsePhase) * (active ? 0.72 : 0.45);
+    ctx.strokeStyle = ringColor;
+    ctx.lineWidth = active ? 1.8 : 1.25;
+    ctx.beginPath();
+    ctx.moveTo(x, y - haloR);
+    ctx.lineTo(x + haloR, y);
+    ctx.lineTo(x, y + haloR);
+    ctx.lineTo(x - haloR, y);
+    ctx.closePath();
+    ctx.stroke();
+
+    // Filled diamond
+    ctx.globalAlpha = active ? 1 : 0.92;
+    ctx.shadowBlur = active ? 16 : 9;
+    ctx.shadowColor = active ? '#c084fc' : '#fbbf24';
+    ctx.fillStyle = outerColor;
+    ctx.beginPath();
+    ctx.moveTo(x, y - r);
+    ctx.lineTo(x + r, y);
+    ctx.lineTo(x, y + r);
+    ctx.lineTo(x - r, y);
+    ctx.closePath();
+    ctx.fill();
+
+    // Inner violet facet
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = ringColor;
+    ctx.lineWidth = active ? 1.8 : 1.3;
+    ctx.stroke();
+    const ir = r * 0.42;
+    ctx.fillStyle = '#c084fc';
+    ctx.beginPath();
+    ctx.moveTo(x, y - ir);
+    ctx.lineTo(x + ir, y);
+    ctx.lineTo(x, y + ir);
+    ctx.lineTo(x - ir, y);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function updateBootHud() {
+    if (!bootHud) return;
+    const areaCount = (atlasData?.areas || []).length || 248;
+    const nodeCount = Object.keys(data.nodes).length;
+    const linkCount = data.edges.length;
+    const linCount = lineageLoaded ? lineageItems.length : 0;
+    const folkCount = folkloreLoaded ? folkloreItems.length : 0;
+    if (bootTelemetry) {
+      bootTelemetry.textContent =
+        areaCount + ' UN M49 Areas · ' +
+        nodeCount + ' Nodes · ' +
+        linkCount + ' Links' +
+        (lineageLoaded ? ' · ' + linCount + ' Lineages' : '') +
+        (folkloreLoaded ? ' · ' + folkCount + ' Folk Tales' : '');
+    }
+    if (bootActive) {
+      bootHud.hidden = false;
+      bootHud.classList.remove('boot-hud--collapsing', 'phase-1', 'phase-2', 'phase-3');
+      bootHud.classList.add('phase-' + bootPhase);
+      if (bootPhaseLabel) {
+        bootPhaseLabel.textContent =
+          bootPhase === 1 ? 'PHASE 1 · ORBITAL LOCK' :
+          bootPhase === 2 ? 'PHASE 2 · HUB IGNITION' :
+          'PHASE 3 · SCANNER LOCK-ON';
+      }
+    } else if (bootComplete) {
+      bootHud.classList.add('boot-hud--collapsing');
+      if (!bootCollapseTimer) {
+        bootCollapseTimer = window.setTimeout(() => {
+          bootCollapseTimer = 0;
+          if (!bootActive && bootHud) bootHud.hidden = true;
+        }, 380);
+      }
+    }
+  }
+
+  function setBootPhase(nextPhase) {
+    if (bootPhase === nextPhase) return;
+    bootPhase = nextPhase;
+    updateBootHud();
+  }
+
+  function applyBootTarget(immediate) {
+    const target = bootTarget;
+    if (!target) {
+      if (immediate) {
+        view.lon = initial.lon;
+        view.lat = initial.lat;
+        view.zoom = initial.zoom;
+      } else {
+        flyTo(initial.lon, initial.lat, initial.zoom);
+      }
+      return;
+    }
+    if (immediate) {
+      cancelFly();
+      view.lon = wrapLon(target.lon);
+      view.lat = Math.max(-87, Math.min(87, target.lat));
+      view.zoom = Math.max(.65, Math.min(32, target.zoom));
+    } else {
+      flyTo(target.lon, target.lat, target.zoom);
+    }
+  }
+
+  function skipBoot(options = {}) {
+    if (!bootActive && bootComplete) return;
+    bootActive = false;
+    bootComplete = true;
+    bootPhase = 3;
+    bootElapsedSec = BOOT_TOTAL_END;
+    if (bootCollapseTimer) {
+      clearTimeout(bootCollapseTimer);
+      bootCollapseTimer = 0;
+    }
+    if (bootHud) {
+      bootHud.classList.add('boot-hud--collapsing');
+      bootHud.hidden = true;
+    }
+    if (!options.preserveView && bootTarget) {
+      applyBootTarget(Boolean(options.immediate));
+    }
+    schedule();
+  }
+
+  function startBoot() {
+    if (prefersReducedMotion) {
+      skipBoot({ immediate: true });
+      return;
+    }
+    if (bootCollapseTimer) {
+      clearTimeout(bootCollapseTimer);
+      bootCollapseTimer = 0;
+    }
+    cancelFly();
+    bootActive = true;
+    bootComplete = false;
+    bootPhase = 1;
+    bootElapsedSec = 0;
+    bootPhase3Triggered = false;
+    if (!isPlaying) setPlaying(true);
+    lastFrameMs = performance.now();
+    updateBootHud();
+    schedule();
+  }
+
+  function nodeKindLabel(id, node) {
+    if (MAJOR_HUB_IDS.has(id)) return 'WHO / Regional Hub';
+    const inst = institutionsById.get(id);
+    if (inst?.type) {
+      return String(inst.type).replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+    }
+    if (id.startsWith('m49:')) return 'UN M49 Area';
+    if (node.precision) return 'Public-Health Office';
+    return 'Directory Node';
+  }
+
+  function renderAgencyHud() {
+    if (!agencyHud) return;
+    const activeFolkId = selectedFolkloreId || hoveredFolklore;
+    const activeNodeId = focus.value || hoveredNode;
+    const showFolklore = Boolean(
+      folkloreEnabled && (
+        (selectedFolkloreId && !focus.value) ||
+        (hoveredFolklore && !hoveredNode && !focus.value)
+      )
+    );
+
+    if (showFolklore && activeFolkId) {
+      const cluster = folkloreItems.find((item) => item.cluster_id === activeFolkId);
+      if (cluster) {
+        const isPreview = !selectedFolkloreId && hoveredFolklore === activeFolkId;
+        agencyHud.hidden = false;
+        agencyHud.className = 'agency-hud agency-hud--folklore';
+        const head = el('div', '', 'agency-hud-head');
+        head.append(el('h3', cluster.title, 'agency-hud-title'));
+        if (!isPreview) {
+          const closeBtn = el('button', '×', 'agency-hud-close');
+          closeBtn.type = 'button';
+          closeBtn.setAttribute('aria-label', 'Close cultural folklore card');
+          closeBtn.addEventListener('click', () => {
+            selectedFolkloreId = '';
+            renderAgencyHud();
+            schedule();
+          });
+          head.append(closeBtn);
+        }
+        const badges = el('div', '', 'agency-hud-badges');
+        badges.append(el('span', 'Cultural Heritage · Non-Clinical', 'hud-kind-badge folklore'));
+        if (isPreview) badges.append(el('span', 'Preview', 'hud-preview-badge'));
+        const meta = el('p', (cluster.regions || []).join(' · '), 'agency-hud-meta');
+        const summary = el('p', cluster.narrative_explanation || cluster.reported_experience || '', 'agency-hud-meta');
+        const note = el('p', cluster.non_clinical_disclaimer || 'Exploratory cultural and historical signal only; not medical advice.', 'agency-hud-note');
+        const links = el('p', '', 'agency-hud-links');
+        links.append(source(cluster.source_url, 'Primary attestation source'));
+        const cross = el('div', '', 'agency-hud-crosslinks');
+        const folkLink = el('a', 'Open in Folklore Showcase', 'agency-hud-crosslink');
+        folkLink.href = '../folklore/?cluster=' + encodeURIComponent(cluster.cluster_id) + '#' + encodeURIComponent(cluster.cluster_id);
+        const calcLink = el('a', 'Back to Calculator', 'agency-hud-crosslink');
+        calcLink.href = '../index.html';
+        cross.append(folkLink, calcLink);
+        agencyHud.replaceChildren(head, badges, meta, summary, note, links, cross);
+        return;
+      }
+    }
+
+    if (activeNodeId && Object.hasOwn(data.nodes, activeNodeId)) {
+      const node = data.nodes[activeNodeId];
+      const inst = institutionsById.get(activeNodeId);
+      const areaCode = node.area || (activeNodeId.startsWith('m49:') ? activeNodeId.slice(4) : (inst?.places?.[0]?.code || ''));
+      const area = areaCode ? areasByCode.get(areaCode) : null;
+      const isPreview = !focus.value && hoveredNode === activeNodeId;
+
+      agencyHud.hidden = false;
+      agencyHud.className = 'agency-hud';
+      const head = el('div', '', 'agency-hud-head');
+      head.append(el('h3', node.title, 'agency-hud-title'));
+      if (!isPreview) {
+        const closeBtn = el('button', 'Clear', 'agency-hud-close');
+        closeBtn.type = 'button';
+        closeBtn.setAttribute('aria-label', 'Clear focused agency');
+        closeBtn.addEventListener('click', () => {
+          focus.value = '';
+          updateFilters();
+        });
+        head.append(closeBtn);
+      }
+
+      const badges = el('div', '', 'agency-hud-badges');
+      badges.append(
+        el('span', nodeKindLabel(activeNodeId, node), 'hud-kind-badge'),
+        precisionBadge(node.precision || (node.position ? 'interpolated' : 'list-only'))
+      );
+      if (isPreview) badges.append(el('span', 'Hover preview', 'hud-preview-badge'));
+
+      const metaParts = [];
+      if (area?.name && area.name !== node.title) metaParts.push(area.name);
+      if (node.location) metaParts.push(node.location);
+      const meta = el('p', metaParts.join(' · '), 'agency-hud-meta');
+
+      // Official https:// links deduplicated
+      const urlEntries = [];
+      const seenUrls = new Set();
+      const pushUrl = (url, label) => {
+        if (url && isSafeHttps(url) && !seenUrls.has(url)) {
+          seenUrls.add(url);
+          urlEntries.push({ url, label });
+        }
+      };
+      pushUrl(node.locationSource, 'Office source');
+      pushUrl(inst?.source, 'Agency source');
+      pushUrl(area?.whoSource, 'WHO country profile');
+      const links = el('p', '', 'agency-hud-links');
+      if (urlEntries.length) {
+        urlEntries.forEach((entry) => links.append(source(entry.url, entry.label)));
+      } else {
+        links.append(el('span', 'No direct HTTPS profile recorded', 'detail-locations'));
+      }
+
+      // Up to 8 "Fly to Linked Agency" hops
+      const neighborEntries = adjacency.get(activeNodeId) || [];
+      const seenNeighbors = new Set();
+      const uniqueNeighbors = [];
+      for (const item of neighborEntries) {
+        if (item.neighborId === activeNodeId || seenNeighbors.has(item.neighborId)) continue;
+        if (!Object.hasOwn(data.nodes, item.neighborId)) continue;
+        seenNeighbors.add(item.neighborId);
+        uniqueNeighbors.push(item.neighborId);
+        if (uniqueNeighbors.length >= 8) break;
+      }
+
+      const children = [head, badges, meta];
+      if (node.address) children.push(el('p', node.address, 'agency-hud-meta'));
+      children.push(links);
+
+      if (uniqueNeighbors.length) {
+        children.push(el('p', 'Fly to Linked Agency', 'agency-hud-hops-label'));
+        const hops = el('div', '', 'agency-hud-hops');
+        for (const nid of uniqueNeighbors) {
+          const hopBtn = el('button', data.nodes[nid].title, 'agency-hud-hop-btn');
+          hopBtn.type = 'button';
+          hopBtn.addEventListener('click', () => {
+            selectedFolkloreId = '';
+            selectEndpoint(nid);
+          });
+          hops.append(hopBtn);
+        }
+        children.push(hops);
+      }
+
+      const cross = el('div', '', 'agency-hud-crosslinks');
+      const cond = lineageCondition.value;
+      const bridgeLink = el('a', 'Compare in Bridge', 'agency-hud-crosslink');
+      const bridgeParams = new URLSearchParams();
+      if (area?.iso) bridgeParams.set('country', area.iso);
+      if (cond) bridgeParams.set('condition', cond);
+      const bQs = bridgeParams.toString();
+      bridgeLink.href = '../bridge/' + (bQs ? '?' + bQs : '');
+
+      const matchedFolk = areaCode ? folkloreByAreaCode.get(areaCode) : null;
+      const folkLink = el('a', 'Explore Folk Tales', 'agency-hud-crosslink');
+      folkLink.href = matchedFolk
+        ? '../folklore/#' + encodeURIComponent(matchedFolk.cluster_id)
+        : '../folklore/';
+
+      const calcLink = el('a', 'Back to Calculator', 'agency-hud-crosslink');
+      calcLink.href = '../index.html';
+      cross.append(bridgeLink, folkLink, calcLink);
+      children.push(cross);
+
+      agencyHud.replaceChildren(...children);
+      return;
+    }
+
+    agencyHud.hidden = true;
+    agencyHud.replaceChildren();
+  }
+
   function render(now) {
     frame = 0;
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
     if (!width || !height) return;
     const nowMs = typeof now === 'number' ? now : performance.now();
+    let dt = 0;
     if (lastFrameMs > 0) {
-      const dt = Math.min(.05, Math.max(0, (nowMs - lastFrameMs) / 1000));
+      dt = Math.min(.05, Math.max(0, (nowMs - lastFrameMs) / 1000));
       if (!prefersReducedMotion && !document.hidden) {
-        if (isPlaying && !flyAnim) {
-          view.lon = wrapLon(view.lon + AUTO_ROTATE_DEG_PER_SEC * dt);
-        }
-        if (isPlaying || flyAnim) {
+        if (bootActive) {
+          bootElapsedSec += dt;
           animTimeSec += dt;
+          if (bootElapsedSec < BOOT_PHASE1_END) {
+            setBootPhase(1);
+            const t1 = bootElapsedSec / BOOT_PHASE1_END;
+            const bootSpeed = AUTO_ROTATE_DEG_PER_SEC + 22 * Math.pow(1 - t1, 2);
+            if (isPlaying && !flyAnim) {
+              view.lon = wrapLon(view.lon + bootSpeed * dt);
+            }
+          } else if (bootElapsedSec < BOOT_PHASE2_END) {
+            setBootPhase(2);
+            if (isPlaying && !flyAnim) {
+              view.lon = wrapLon(view.lon + AUTO_ROTATE_DEG_PER_SEC * dt);
+            }
+          } else {
+            setBootPhase(3);
+            if (!bootPhase3Triggered) {
+              bootPhase3Triggered = true;
+              if (bootTarget) applyBootTarget(false);
+            }
+            if (isPlaying && !flyAnim) {
+              view.lon = wrapLon(view.lon + AUTO_ROTATE_DEG_PER_SEC * dt);
+            }
+            if (bootElapsedSec >= BOOT_TOTAL_END && !flyAnim) {
+              bootActive = false;
+              bootComplete = true;
+              updateBootHud();
+            }
+          }
+        } else {
+          if (isPlaying && !flyAnim) {
+            view.lon = wrapLon(view.lon + AUTO_ROTATE_DEG_PER_SEC * dt);
+          }
+          if (isPlaying || flyAnim) {
+            animTimeSec += dt;
+          }
         }
       }
     }
@@ -432,6 +873,35 @@
       ctx.fillRect(x, y, i % 11 === 0 ? 1.6 : 1, 1);
     }
 
+    // Subtle / boot-amplified ambient XM-style energy motes (pre-allocated)
+    const moteBaseAlpha = bootActive ? 0.56 : 0.24;
+    for (let i = 0; i < AMBIENT_MOTES.length; i++) {
+      const m = AMBIENT_MOTES[i];
+      const orbitA = m.angle + (prefersReducedMotion ? 0 : animTimeSec * m.speed);
+      const wobble = 1 + 0.04 * Math.sin((prefersReducedMotion ? 0 : animTimeSec * 0.9) + m.phase * Math.PI * 2);
+      const mx = cx + Math.cos(orbitA) * radius * m.dist * wobble;
+      const my = cy + Math.sin(orbitA) * radius * m.dist * 0.88 * wobble;
+      if (mx < -6 || mx > width + 6 || my < -6 || my > height + 6) continue;
+      ctx.globalAlpha = moteBaseAlpha * (0.45 + 0.55 * Math.sin((prefersReducedMotion ? 0.5 : animTimeSec * 1.6) + m.phase * 6.283));
+      ctx.fillStyle = m.tint;
+      ctx.beginPath();
+      ctx.arc(mx, my, m.size, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // Outer Fresnel atmospheric rim halo
+    const rimStrength = bootActive ? 0.95 : 0.52;
+    const fresnel = ctx.createRadialGradient(cx, cy, radius * 0.88, cx, cy, radius * 1.16);
+    fresnel.addColorStop(0, 'rgba(89, 233, 244, 0)');
+    fresnel.addColorStop(0.55, 'rgba(89, 233, 244, ' + (0.24 * rimStrength).toFixed(3) + ')');
+    fresnel.addColorStop(0.8, 'rgba(34, 211, 238, ' + (0.11 * rimStrength).toFixed(3) + ')');
+    fresnel.addColorStop(1, 'rgba(89, 233, 244, 0)');
+    ctx.fillStyle = fresnel;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius * 1.16, 0, 2 * Math.PI);
+    ctx.fill();
+
     const globe = ctx.createRadialGradient(cx - radius * .3, cy - radius * .34, 0, cx, cy, radius);
     globe.addColorStop(0, '#123e55');
     globe.addColorStop(.73, '#09253d');
@@ -441,18 +911,20 @@
     ctx.arc(cx, cy, radius, 0, 2 * Math.PI);
     ctx.fillStyle = globe;
     ctx.fill();
-    ctx.strokeStyle = '#469bb7';
-    ctx.lineWidth = 1.35;
-    ctx.shadowBlur = 22;
-    ctx.shadowColor = '#39b2e8aa';
+    ctx.strokeStyle = bootActive ? '#7ef4ff' : '#469bb7';
+    ctx.lineWidth = bootActive ? 1.85 : 1.35;
+    ctx.shadowBlur = bootActive ? 30 : 22;
+    ctx.shadowColor = bootActive ? '#59e9f4dd' : '#39b2e8aa';
     ctx.stroke();
     ctx.shadowBlur = 0;
 
-    function polyline(vertices) {
+    function polyline(vertices, limitFrac = 1) {
       const visible = [];
       let previousPoint = null;
+      const count = limitFrac >= 1 ? vertices.length : Math.max(2, Math.ceil(vertices.length * limitFrac));
       ctx.beginPath();
-      for (const vertex of vertices) {
+      for (let i = 0; i < count; i++) {
+        const vertex = vertices[i];
         const point = project(vertex);
         if (point[2] > .01) {
           if (previousPoint) ctx.lineTo(point[0], point[1]);
@@ -467,27 +939,60 @@
       return visible;
     }
 
-    ctx.lineWidth = .7;
-    ctx.strokeStyle = '#2973955c';
+    const p1Fade = bootActive && bootPhase === 1 ? Math.min(1, 0.35 + (bootElapsedSec / BOOT_PHASE1_END) * 0.65) : 1;
+    ctx.lineWidth = bootActive && bootPhase === 1 ? .9 : .7;
+    ctx.strokeStyle = bootActive && bootPhase === 1 ? '#59e9f488' : '#2973955c';
+    ctx.globalAlpha = p1Fade;
     for (const line of graticule) polyline(line);
-    ctx.strokeStyle = '#75c5df8c';
-    ctx.lineWidth = .92;
+    ctx.strokeStyle = bootActive && bootPhase === 1 ? '#9bf5ffcc' : '#75c5df8c';
+    ctx.lineWidth = bootActive && bootPhase === 1 ? 1.15 : .92;
     for (const ring of coasts) polyline(ring);
+    ctx.globalAlpha = 1;
 
     ctx.fillStyle = '#52d1db';
     for (const dot of dots) {
       const [x, y, depth] = project(dot);
       if (depth > .025) {
-        ctx.globalAlpha = .21 + depth * .51;
+        ctx.globalAlpha = (.21 + depth * .51) * (bootActive && bootPhase === 1 ? 0.65 + 0.35 * p1Fade : 1);
         const size = Math.min(3, view.zoom * 1.64) * (.55 + depth * .45);
         ctx.fillRect(x - size / 2, y - size / 2, size, size);
       }
     }
     ctx.globalAlpha = 1;
 
+    // Sweeping lat/lon scanner beam during boot Phase 1 & Phase 2
+    if (bootActive && bootPhase <= 2 && !prefersReducedMotion) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, 2 * Math.PI);
+      ctx.clip();
+      const sweepY = cy - radius + ((bootElapsedSec * 0.92) % 1) * (radius * 2);
+      const beamGrad = ctx.createLinearGradient(0, sweepY - 26, 0, sweepY + 4);
+      beamGrad.addColorStop(0, 'rgba(89, 233, 244, 0)');
+      beamGrad.addColorStop(1, 'rgba(89, 233, 244, 0.36)');
+      ctx.fillStyle = beamGrad;
+      ctx.fillRect(cx - radius, sweepY - 26, radius * 2, 30);
+      ctx.strokeStyle = '#9bf5ff';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.moveTo(cx - radius, sweepY);
+      ctx.lineTo(cx + radius, sweepY);
+      ctx.stroke();
+
+      const sweepX = cx - radius + (((bootElapsedSec * 0.63) + 0.35) % 1) * (radius * 2);
+      ctx.strokeStyle = 'rgba(155, 245, 255, 0.42)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(sweepX, cy - radius);
+      ctx.lineTo(sweepX, cy + radius);
+      ctx.stroke();
+      ctx.restore();
+    }
+
     hitLines = [];
     hitNodes = [];
     hitLineage = [];
+    hitFolklore = [];
     const showAllEdgeLayers = activeLayers.size >= allLayerKeys.length
       || Object.keys(layers).every((k) => activeLayers.has(k));
     const visibleNodes = new Set(!focus.value && showAllEdgeLayers ? officeIds : []);
@@ -501,15 +1006,49 @@
         if (points[selectedEdge.right]) visibleNodes.add(selectedEdge.right);
       }
     }
-    for (const edge of baseEdges) {
+
+    // Ego-network focus/hover highlighting
+    const egoNodeId = hoveredNode || focus.value;
+    const egoNeighbors = new Set();
+    if (egoNodeId) {
+      for (const edge of baseEdges) {
+        if (edge.left === egoNodeId) egoNeighbors.add(edge.right);
+        else if (edge.right === egoNodeId) egoNeighbors.add(edge.left);
+      }
+    }
+
+    const phase2T = bootActive
+      ? (bootPhase === 1 ? 0 : bootPhase === 2 ? Math.min(1, (bootElapsedSec - BOOT_PHASE1_END) / (BOOT_PHASE2_END - BOOT_PHASE1_END)) : 1)
+      : 1;
+
+    for (let idx = 0; idx < baseEdges.length; idx++) {
+      const edge = baseEdges[idx];
       const layer = layers[edge.kind];
-      const active = edge.id === selected || edge.id === hovered;
-      ctx.globalAlpha = active ? 1 : selected ? .22 : edge.kind === 'coverage' ? .56 : .83;
+      const seed = edgeSeeds.get(edge.id) || 0;
+      let drawFrac = 1;
+      if (bootActive && bootPhase <= 2) {
+        if (bootPhase === 1) {
+          visibleNodes.add(edge.left);
+          visibleNodes.add(edge.right);
+          continue;
+        }
+        const startAt = seed * 0.52;
+        drawFrac = Math.max(0, Math.min(1, (phase2T - startAt) / 0.48));
+        if (drawFrac <= 0.01) continue;
+      }
+      const isSelected = edge.id === selected || edge.id === hovered;
+      const isEgoIncident = Boolean(egoNodeId && (edge.left === egoNodeId || edge.right === egoNodeId));
+      const active = isSelected || isEgoIncident;
+      if (egoNodeId) {
+        ctx.globalAlpha = active ? 1 : 0.14;
+      } else {
+        ctx.globalAlpha = isSelected ? 1 : selected ? .22 : edge.kind === 'coverage' ? .56 : .83;
+      }
       ctx.strokeStyle = layer.color;
-      ctx.lineWidth = active ? 2.65 : edge.kind === 'coverage' ? 1.18 : 1.55;
+      ctx.lineWidth = isSelected ? 2.8 : isEgoIncident ? 2.2 : edge.kind === 'coverage' ? 1.18 : 1.55;
       ctx.setLineDash(layer.dash);
       if (active) {
-        ctx.shadowBlur = 13;
+        ctx.shadowBlur = isSelected ? 14 : 10;
         ctx.shadowColor = layer.color;
       }
       const samePoint = data.nodes[edge.left].position.join() === data.nodes[edge.right].position.join();
@@ -523,8 +1062,18 @@
         }
       } else {
         const vertices = paths.get(edge.id);
-        const segments = polyline(vertices);
+        const segments = polyline(vertices, drawFrac);
         if (segments.length) hitLines.push({ id: edge.id, segments });
+        // Leading photon tip during progressive Phase 2 arc draw
+        if (bootActive && bootPhase === 2 && drawFrac < 0.99 && segments.length) {
+          const tip = segments[segments.length - 1][1];
+          ctx.setLineDash([]);
+          ctx.globalAlpha = 0.95;
+          ctx.fillStyle = '#f2fdff';
+          ctx.beginPath();
+          ctx.arc(tip[0], tip[1], 2.4, 0, 2 * Math.PI);
+          ctx.fill();
+        }
       }
       visibleNodes.add(edge.left);
       visibleNodes.add(edge.right);
@@ -572,15 +1121,19 @@
     }
 
     const activePulseTime = prefersReducedMotion ? 0.35 : animTimeSec;
-    for (const edge of baseEdges) {
-      if (data.nodes[edge.left].position.join() === data.nodes[edge.right].position.join()) continue;
-      const active = edge.id === selected || edge.id === hovered;
-      if (selected && !active) continue;
-      const layer = layers[edge.kind];
-      const seed = edgeSeeds.get(edge.id) || 0;
-      const speed = active ? 0.38 : edge.kind === 'coverage' ? 0.16 : 0.22;
-      const progress = (activePulseTime * speed + seed) % 1;
-      drawPulse(paths.get(edge.id), layer.color, progress, active ? 1 : 0.72);
+    if (!bootActive || bootPhase >= 2) {
+      for (const edge of baseEdges) {
+        if (data.nodes[edge.left].position.join() === data.nodes[edge.right].position.join()) continue;
+        const isSelected = edge.id === selected || edge.id === hovered;
+        const isEgoIncident = Boolean(egoNodeId && (edge.left === egoNodeId || edge.right === egoNodeId));
+        if (selected && !isSelected && !isEgoIncident) continue;
+        if (egoNodeId && !isEgoIncident && !isSelected) continue;
+        const layer = layers[edge.kind];
+        const seed = edgeSeeds.get(edge.id) || 0;
+        const speed = isSelected || isEgoIncident ? 0.38 : edge.kind === 'coverage' ? 0.16 : 0.22;
+        const progress = (activePulseTime * speed + seed) % 1;
+        drawPulse(paths.get(edge.id), layer.color, progress, isSelected || isEgoIncident ? 1 : 0.72);
+      }
     }
     ctx.globalAlpha = 1;
 
@@ -589,19 +1142,25 @@
     const visibleLineageIds = showLineageLayer
       ? new Set(lineageMatched.map((item) => item.export_id))
       : new Set();
-    if (showLineageLayer) {
+    if (showLineageLayer && (!bootActive || bootPhase >= 2)) {
       for (const arc of lineageArcs) {
         if (!visibleLineageIds.has(arc.exportId)) continue;
+        const drawFrac = bootActive && bootPhase === 2
+          ? Math.max(0, Math.min(1, (phase2T - arc.seed * 0.45) / 0.55))
+          : 1;
+        if (drawFrac <= 0.01) continue;
         const isSelected = selectedLineageId === arc.exportId;
         ctx.save();
         ctx.setLineDash(arc.lineageType === 'borrowed_who_us_eu' ? [7, 4] : [4, 4]);
         ctx.strokeStyle = arc.color;
         ctx.lineWidth = isSelected ? 2.6 : 1.7;
-        ctx.globalAlpha = isSelected ? 0.98 : selectedLineageId ? 0.3 : 0.78;
-        polyline(arc.vertices);
+        ctx.globalAlpha = isSelected ? 0.98 : selectedLineageId ? 0.3 : (egoNodeId ? 0.22 : 0.78);
+        polyline(arc.vertices, drawFrac);
         ctx.setLineDash([]);
-        const progress = (activePulseTime * (isSelected ? 0.34 : 0.24) + arc.seed) % 1;
-        drawPulse(arc.vertices, arc.color, progress, isSelected ? 1 : 0.85);
+        if (drawFrac >= 0.98) {
+          const progress = (activePulseTime * (isSelected ? 0.34 : 0.24) + arc.seed) % 1;
+          drawPulse(arc.vertices, arc.color, progress, isSelected ? 1 : 0.85);
+        }
         const originPt = project(arc.fromVec);
         if (originPt[2] > .025 && originPt[0] >= 0 && originPt[0] <= width && originPt[1] >= 0 && originPt[1] <= height) {
           ctx.globalAlpha = isSelected ? 0.92 : 0.65;
@@ -620,29 +1179,42 @@
       const [x, y, depth] = project(points[id]);
       if (depth <= .025 || x < 0 || x > width || y < 0 || y > height) continue;
       const hub = Boolean(data.nodes[id].precision);
+      const isMajor = MAJOR_HUB_IDS.has(id);
       hitNodes.push({ id, x, y, hub, radius: hub ? 10 : 7.5 });
       const active = focus.value === id || selectedEdge?.left === id || selectedEdge?.right === id;
       const isHovered = hoveredNode === id;
-      if (active || hub || isHovered) {
-        const pulsePhase = prefersReducedMotion ? 0.35 : ((animTimeSec * 0.55 + (edgePhaseSeed(id))) % 1);
-        const beaconR = (active ? 7.5 : 5.5) + pulsePhase * (active ? 11 : 7.5);
-        ctx.globalAlpha = (1 - pulsePhase) * (active ? 0.62 : isHovered ? 0.55 : 0.34);
-        ctx.strokeStyle = active || isHovered ? '#f7d891' : '#59e9f4';
-        ctx.lineWidth = active || isHovered ? 1.5 : 1.05;
+      const isNeighbor = egoNeighbors.has(id);
+      if (bootActive && bootPhase === 2 && (isMajor || hub)) {
+        const ignT = ((bootElapsedSec - BOOT_PHASE1_END) * 1.15 + edgePhaseSeed(id)) % 1;
+        const ringR = 6 + ignT * (isMajor ? 22 : 14);
+        ctx.globalAlpha = (1 - ignT) * (isMajor ? 0.82 : 0.45);
+        ctx.strokeStyle = isMajor ? '#7ef4ff' : '#59e9f4';
+        ctx.lineWidth = isMajor ? 1.8 : 1.1;
+        ctx.beginPath();
+        ctx.arc(x, y, ringR, 0, 2 * Math.PI);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+      if (active || hub || isHovered || isNeighbor) {
+        const pulsePhase = prefersReducedMotion ? 0.35 : ((animTimeSec * 0.55 + edgePhaseSeed(id)) % 1);
+        const beaconR = (active ? 7.5 : isNeighbor ? 6.8 : 5.5) + pulsePhase * (active ? 11 : isNeighbor ? 9 : 7.5);
+        ctx.globalAlpha = (1 - pulsePhase) * (active ? 0.62 : isHovered || isNeighbor ? 0.58 : 0.34);
+        ctx.strokeStyle = active || isHovered ? '#f7d891' : isNeighbor ? '#8bf5ed' : '#59e9f4';
+        ctx.lineWidth = active || isHovered || isNeighbor ? 1.5 : 1.05;
         ctx.beginPath();
         ctx.arc(x, y, beaconR, 0, 2 * Math.PI);
         ctx.stroke();
         ctx.globalAlpha = 1;
       }
       ctx.beginPath();
-      ctx.arc(x, y, active ? 4.8 : isHovered ? 4 : hub ? 3.25 : 2.3, 0, 2 * Math.PI);
-      ctx.fillStyle = active ? '#fff4d0' : isHovered ? '#ffeaa7' : hub ? '#9bf5ff' : '#bde5ee';
+      ctx.arc(x, y, active ? 4.8 : isHovered ? 4 : isNeighbor ? 3.8 : hub ? 3.25 : 2.3, 0, 2 * Math.PI);
+      ctx.fillStyle = active ? '#fff4d0' : isHovered ? '#ffeaa7' : isNeighbor ? '#aefbf3' : hub ? '#9bf5ff' : '#bde5ee';
       ctx.fill();
-      if (active || hub || isHovered) {
+      if (active || hub || isHovered || isNeighbor) {
         ctx.beginPath();
-        ctx.arc(x, y, active ? 8 : isHovered ? 7.2 : 6.5, 0, 2 * Math.PI);
-        ctx.strokeStyle = active || isHovered ? '#f7d891' : '#70c7df';
-        ctx.lineWidth = 1;
+        ctx.arc(x, y, active ? 8 : isHovered ? 7.2 : isNeighbor ? 7 : 6.5, 0, 2 * Math.PI);
+        ctx.strokeStyle = active || isHovered ? '#f7d891' : isNeighbor ? '#59e9f4' : '#70c7df';
+        ctx.lineWidth = isNeighbor ? 1.35 : 1;
         ctx.stroke();
       }
       if (active || isHovered) labels.push({ id, x, y });
@@ -665,6 +1237,51 @@
       hitLineage.push({ id: item.export_id, x, y, radius: item.isUnknownArea ? 7 : 10 });
     }
 
+    // Draw Folk Tales cultural-heritage markers (amber/violet pulsing diamonds)
+    if (folkloreEnabled && folkloreItems.length) {
+      for (const item of folkloreItems) {
+        if (!item.vec) continue;
+        const [fx, fy, depth] = project(item.vec);
+        if (depth <= .025 || fx < 0 || fx > width || fy < 0 || fy > height) continue;
+        const active = selectedFolkloreId === item.cluster_id || hoveredFolklore === item.cluster_id;
+        const pulsePhase = prefersReducedMotion ? 0.3 : ((animTimeSec * 0.65 + item.seed) % 1);
+        drawFolkloreDiamond(fx, fy, active, pulsePhase);
+        hitFolklore.push({ id: item.cluster_id, x: fx, y: fy, radius: 12 });
+      }
+    }
+
+    // Tactical targeting reticle at globe center during boot
+    if (bootActive && !prefersReducedMotion) {
+      ctx.save();
+      const retR = Math.min(radius * 0.36, 92);
+      const fadeOut = bootPhase === 3 ? Math.max(0, 1 - (bootElapsedSec - BOOT_PHASE2_END) / (BOOT_TOTAL_END - BOOT_PHASE2_END)) : 1;
+      ctx.globalAlpha = 0.68 * fadeOut;
+      ctx.translate(cx, cy);
+      ctx.rotate(animTimeSec * 0.45);
+      ctx.strokeStyle = '#59e9f4';
+      ctx.lineWidth = 1.25;
+      ctx.setLineDash([12, 10]);
+      ctx.beginPath();
+      ctx.arc(0, 0, retR, 0, 2 * Math.PI);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.rotate(-animTimeSec * 0.9);
+      const br = retR * 0.68;
+      ctx.strokeStyle = '#9bf5ff';
+      ctx.lineWidth = 1.5;
+      for (let q = 0; q < 4; q++) {
+        ctx.save();
+        ctx.rotate((q * Math.PI) / 2);
+        ctx.beginPath();
+        ctx.moveTo(br - 10, -br);
+        ctx.lineTo(br, -br);
+        ctx.lineTo(br, -br + 10);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
     labels.sort((a, b) => Number(b.id === focus.value) - Number(a.id === focus.value));
     const placed = [];
     ctx.font = '600 12px system-ui, sans-serif';
@@ -684,8 +1301,8 @@
       ctx.fillText(title, left, baseline, textWidth);
     }
     if (placed.length >= 0) {
-      // Continue animation loop when playing or during an active fly-to transition
-      if ((isPlaying || flyAnim) && !prefersReducedMotion && !document.hidden) {
+      // Continue animation loop when playing, booting, or during an active fly-to transition
+      if ((isPlaying || flyAnim || bootActive) && !prefersReducedMotion && !document.hidden) {
         schedule();
       } else {
         lastFrameMs = 0;
@@ -815,16 +1432,19 @@
   function selectEndpoint(id, options = {}) {
     if (!Object.hasOwn(data.nodes, id)) return;
     focus.value = id;
+    selectedFolkloreId = '';
     const targetZoom = Math.min(view.zoom, 1.6);
-    if (options.immediate && data.nodes[id]?.position) {
-      cancelFly();
-      const [lon, lat] = data.nodes[id].position;
-      view.lon = wrapLon(lon);
-      view.lat = Math.max(-87, Math.min(87, lat));
-      view.zoom = targetZoom;
-    } else {
-      view.zoom = targetZoom;
-      center(id);
+    if (!options.deferCamera) {
+      if (options.immediate && data.nodes[id]?.position) {
+        cancelFly();
+        const [lon, lat] = data.nodes[id].position;
+        view.lon = wrapLon(lon);
+        view.lat = Math.max(-87, Math.min(87, lat));
+        view.zoom = targetZoom;
+      } else {
+        view.zoom = targetZoom;
+        center(id);
+      }
     }
     updateFilters({ skipSync: options.skipSync });
     if (!options.silentFocus) focus.focus({ preventScroll: true });
@@ -1101,6 +1721,36 @@
     updateFilters();
   }
 
+  function updateFolkloreToggle() {
+    if (!folkloreToggle) return;
+    folkloreToggle.setAttribute('aria-pressed', String(folkloreEnabled));
+  }
+
+  function selectFolkloreCluster(clusterId, options = {}) {
+    const cluster = folkloreItems.find((item) => item.cluster_id === clusterId);
+    if (!cluster) return;
+    folkloreEnabled = true;
+    updateFolkloreToggle();
+    focus.value = '';
+    selected = '';
+    selectedFolkloreId = cluster.cluster_id;
+    updateFilters({ skipSync: options.skipSync });
+    if (!options.deferCamera && cluster.lon !== undefined && cluster.lat !== undefined) {
+      const targetZoom = Math.max(view.zoom, 1.45);
+      if (options.immediate) {
+        cancelFly();
+        view.lon = wrapLon(cluster.lon);
+        view.lat = Math.max(-87, Math.min(87, cluster.lat));
+        view.zoom = Math.min(targetZoom, 2.2);
+      } else {
+        flyTo(cluster.lon, cluster.lat, Math.min(targetZoom, 2.2));
+      }
+    }
+    renderAgencyHud();
+    if (!options.skipSync) syncUrlState();
+    schedule();
+  }
+
   function readUrlState() {
     const params = new URLSearchParams(location.search);
     const result = {};
@@ -1108,8 +1758,17 @@
     if (rawFocus && Object.hasOwn(data.nodes, rawFocus)) result.focus = rawFocus;
     const rawLayers = params.get('layers');
     if (rawLayers !== null) {
-      const parsed = rawLayers.split(',').map((s) => s.trim()).filter((k) => allLayerKeys.includes(k));
+      const tokens = rawLayers.split(',').map((s) => s.trim());
+      if (tokens.includes('folklore')) result.folklore = true;
+      const parsed = tokens.filter((k) => allLayerKeys.includes(k));
       if (parsed.length) result.layers = new Set(parsed);
+    }
+    const rawSingleLayer = params.get('layer');
+    if (rawSingleLayer === 'folklore') result.folklore = true;
+    const rawFolklore = params.get('folklore');
+    if (rawFolklore && Object.hasOwn(FOLKLORE_CLUSTER_M49, rawFolklore)) {
+      result.folkloreCluster = rawFolklore;
+      result.folklore = true;
     }
     const rawLineage = params.get('lineage');
     if (rawLineage && (rawLineage === 'all' || allowedLineageTypes.has(rawLineage))) {
@@ -1119,6 +1778,8 @@
     if (rawCond && Object.hasOwn(conditionLabels, rawCond)) {
       result.condition = rawCond;
     }
+    const rawBoot = params.get('boot');
+    if (rawBoot === '0' || rawBoot === '1') result.boot = rawBoot;
     return result;
   }
 
@@ -1135,6 +1796,9 @@
       else params.delete('lineage');
       if (lineageCondition.value) params.set('condition', lineageCondition.value);
       else params.delete('condition');
+      if (selectedFolkloreId) params.set('folklore', selectedFolkloreId);
+      else params.delete('folklore');
+      if (params.get('layer') === 'folklore' && !folkloreEnabled) params.delete('layer');
       const qs = params.toString();
       const nextUrl = location.pathname + (qs ? '?' + qs : '') + location.hash;
       if (nextUrl !== location.pathname + location.search + location.hash) {
@@ -1145,7 +1809,7 @@
     }
   }
 
-  function applyUrlState(state) {
+  function applyUrlState(state, options = {}) {
     if (state.layers) {
       activeLayers.clear();
       for (const k of state.layers) activeLayers.add(k);
@@ -1153,14 +1817,44 @@
       activeLayers.clear();
       for (const k of allLayerKeys) activeLayers.add(k);
     }
+    if (state.folklore) {
+      folkloreEnabled = true;
+      updateFolkloreToggle();
+    }
     updateLayerChips();
     activeLineage = state.lineage || 'all';
     lineageCondition.value = state.condition || '';
     if (state.focus && Object.hasOwn(data.nodes, state.focus)) {
-      selectEndpoint(state.focus, { immediate: true, skipSync: true, silentFocus: true });
+      const pos = data.nodes[state.focus]?.position;
+      if (pos) bootTarget = { lon: pos[0], lat: pos[1], zoom: 1.6 };
+      selectEndpoint(state.focus, {
+        immediate: !options.deferCamera,
+        deferCamera: options.deferCamera,
+        skipSync: true,
+        silentFocus: true,
+      });
     } else {
       focus.value = '';
       updateFilters({ skipSync: true });
+    }
+    if (state.folkloreCluster) {
+      pendingFolkloreParam = state.folkloreCluster;
+      if (folkloreLoaded) {
+        const match = folkloreItems.find((it) => it.cluster_id === state.folkloreCluster);
+        if (match && match.lon !== undefined && match.lat !== undefined) {
+          bootTarget = { lon: match.lon, lat: match.lat, zoom: 1.85 };
+        }
+        selectFolkloreCluster(state.folkloreCluster, {
+          immediate: !options.deferCamera,
+          deferCamera: options.deferCamera,
+          skipSync: true,
+        });
+      } else {
+        const areaNode = data.nodes[FOLKLORE_CLUSTER_M49[state.folkloreCluster]];
+        if (areaNode?.position && !bootTarget) {
+          bootTarget = { lon: areaNode.position[0], lat: areaNode.position[1], zoom: 1.85 };
+        }
+      }
     }
     updateLineageView({ skipSync: true });
   }
@@ -1180,6 +1874,7 @@
     }
     refreshDrawnEdges(true);
     showEndpoint();
+    renderAgencyHud();
     detail.replaceChildren(el('p', 'Select a connection to see its source.'));
     renderList();
     if (!options.skipSync) syncUrlState();
@@ -1227,6 +1922,11 @@
 
   function nearbyLineage(x, y) {
     return hitLineage.find((marker) => Math.hypot(marker.x - x, marker.y - y) < marker.radius);
+  }
+
+  function nearbyFolklore(x, y) {
+    if (!folkloreEnabled) return null;
+    return hitFolklore.find((marker) => Math.hypot(marker.x - x, marker.y - y) <= marker.radius) || null;
   }
 
   function zoom(scale) {
@@ -1306,6 +2006,39 @@
   get('globe-zoom-in').addEventListener('click', () => zoom(1.23));
   get('globe-zoom-out').addEventListener('click', () => zoom(1 / 1.23));
   get('globe-reset').addEventListener('click', reset);
+  if (bootSkipBtn) {
+    bootSkipBtn.addEventListener('click', () => skipBoot({ immediate: false }));
+  }
+  if (replayBootBtn) {
+    replayBootBtn.addEventListener('click', () => startBoot());
+  }
+  if (folkloreToggle) {
+    updateFolkloreToggle();
+    folkloreToggle.addEventListener('click', () => {
+      folkloreEnabled = !folkloreEnabled;
+      if (!folkloreEnabled) {
+        selectedFolkloreId = '';
+        hoveredFolklore = '';
+      }
+      updateFolkloreToggle();
+      renderAgencyHud();
+      syncUrlState();
+      schedule();
+    });
+  }
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (bootActive) {
+      skipBoot({ immediate: false });
+      event.preventDefault();
+      return;
+    }
+    if (selectedFolkloreId) {
+      selectedFolkloreId = '';
+      renderAgencyHud();
+      schedule();
+    }
+  });
   if (playToggle) {
     updatePlayToggle();
     playToggle.addEventListener('click', () => {
@@ -1372,21 +2105,26 @@
     const point = pointers.get(event.pointerId);
     if (!point) {
       const [lx, ly] = canvasCoords(event);
+      const folkHit = nearbyFolklore(lx, ly);
       const lineageHit = activeLayers.has('lineage') ? nearbyLineage(lx, ly) : null;
       const nodeHit = nearbyNode(lx, ly);
       const id = nearest(lx, ly);
-      const hasHit = Boolean(lineageHit || nodeHit || id);
+      const hasHit = Boolean(folkHit || lineageHit || nodeHit || id);
       canvas.style.cursor = hasHit ? 'pointer' : 'grab';
       const nextHoverNode = nodeHit ? nodeHit.id : '';
-      if (hovered !== id || hoveredNode !== nextHoverNode) {
+      const nextHoverFolk = folkHit ? folkHit.id : '';
+      if (hovered !== id || hoveredNode !== nextHoverNode || hoveredFolklore !== nextHoverFolk) {
         hovered = id;
         hoveredNode = nextHoverNode;
+        hoveredFolklore = nextHoverFolk;
+        renderAgencyHud();
         schedule();
       }
       return;
     }
     const x = event.clientX, y = event.clientY;
     if (pointers.size >= 2) {
+      if (bootActive) skipBoot({ preserveView: true });
       setPlaying(false);
       const other = [...pointers].find(([id]) => id !== event.pointerId)[1];
       const before = Math.hypot(point[0] - other[0], point[1] - other[1]);
@@ -1396,6 +2134,7 @@
     } else {
       if (Math.hypot(x - point[2], y - point[3]) > 5) {
         dragged = true;
+        if (bootActive) skipBoot({ preserveView: true });
         setPlaying(false);
       }
       if (dragged) {
@@ -1410,7 +2149,13 @@
   canvas.addEventListener('pointerup', (event) => {
     const held = pointers.delete(event.pointerId);
     if (held && !dragged && !pointers.size) {
+      if (bootActive) skipBoot({ preserveView: true });
       const [lx, ly] = canvasCoords(event);
+      const folkHit = nearbyFolklore(lx, ly);
+      if (folkHit) {
+        selectFolkloreCluster(folkHit.id);
+        return;
+      }
       const lineageHit = activeLayers.has('lineage') ? nearbyLineage(lx, ly) : null;
       if (lineageHit) {
         const item = lineageMatched.find((entry) => entry.export_id === lineageHit.id);
@@ -1434,7 +2179,9 @@
   canvas.addEventListener('pointerleave', () => {
     hovered = '';
     hoveredNode = '';
+    hoveredFolklore = '';
     canvas.style.cursor = '';
+    renderAgencyHud();
     schedule();
   });
   globalThis.AtlasGlobeState = () => ({
@@ -1455,10 +2202,21 @@
     selectedEdge: selected,
     nodeHitCount: hitNodes.length,
     rafTicks,
+    bootPhase,
+    bootComplete,
+    folkloreEnabled,
+    folkloreCount: folkloreItems.length,
   });
 
   new ResizeObserver(schedule).observe(canvas);
-  applyUrlState(readUrlState());
+  const initialUrlState = readUrlState();
+  const shouldPlayBoot = !prefersReducedMotion && initialUrlState.boot !== '0';
+  applyUrlState(initialUrlState, { deferCamera: shouldPlayBoot });
+  if (shouldPlayBoot) {
+    startBoot();
+  } else {
+    skipBoot({ immediate: true, preserveView: true });
+  }
 
   if (isHttpOrigin) {
     fetch('../data/atlas-lineage.json', { cache: 'no-store' })
@@ -1481,12 +2239,70 @@
         });
         lineageArcs = buildLineageArcs(lineageItems);
         lineageLoaded = true;
+        updateBootHud();
         updateLineageView({ skipSync: true });
       })
       .catch(() => {
         lineageFailed = true;
         lineageStatus.textContent = 'Guideline provenance overlay unavailable; institutional globe remains active.';
         renderLineageList();
+      });
+
+    fetch('../data/folklore-clusters.json', { cache: 'no-store' })
+      .then((res) => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then((payload) => {
+        if (!payload || payload.pillar !== 'folklore' || payload.approval_status !== 'APPROVED_SCOPED' || !Array.isArray(payload.items)) {
+          throw new Error('Invalid or unapproved folklore bundle');
+        }
+        const pinCounts = new Map();
+        folkloreItems = payload.items.filter(validateFolkloreItem).map((item) => {
+          const m49Key = FOLKLORE_CLUSTER_M49[item.cluster_id];
+          const areaCode = m49Key.slice(4);
+          const node = data.nodes[m49Key];
+          const count = pinCounts.get(m49Key) || 0;
+          pinCounts.set(m49Key, count + 1);
+          const offsetAngle = count * 2.1;
+          const offsetDeg = count ? 1.85 : 0;
+          const baseLon = Array.isArray(node?.position) ? node.position[0] : undefined;
+          const baseLat = Array.isArray(node?.position) ? node.position[1] : undefined;
+          const lon = baseLon !== undefined ? wrapLon(baseLon + Math.cos(offsetAngle) * offsetDeg) : undefined;
+          const lat = baseLat !== undefined ? Math.max(-85, Math.min(85, baseLat + Math.sin(offsetAngle) * offsetDeg)) : undefined;
+          const enriched = {
+            ...item,
+            m49Key,
+            areaCode,
+            lon,
+            lat,
+            vec: lon !== undefined && lat !== undefined ? sphere([lon, lat]) : null,
+            seed: edgePhaseSeed(item.cluster_id),
+          };
+          if (!folkloreByAreaCode.has(areaCode)) folkloreByAreaCode.set(areaCode, enriched);
+          return enriched;
+        });
+        folkloreLoaded = true;
+        updateBootHud();
+        if (pendingFolkloreParam) {
+          const target = folkloreItems.find((it) => it.cluster_id === pendingFolkloreParam);
+          if (target) {
+            if (target.lon !== undefined && target.lat !== undefined) {
+              bootTarget = { lon: target.lon, lat: target.lat, zoom: 1.85 };
+            }
+            selectFolkloreCluster(target.cluster_id, {
+              immediate: !bootActive,
+              deferCamera: bootActive,
+              skipSync: true,
+            });
+          }
+        } else {
+          renderAgencyHud();
+        }
+        schedule();
+      })
+      .catch(() => {
+        folkloreLoaded = false;
       });
   } else {
     lineageStatus.textContent = 'Open over HTTP(S) to load the optional guideline provenance overlay.';

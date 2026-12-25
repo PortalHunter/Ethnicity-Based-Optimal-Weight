@@ -52,6 +52,7 @@
         </div>
         <div class="view-tools" role="group" aria-label="Globe view controls">
           <button id="globe-play-toggle" type="button" aria-pressed="true" aria-label="Pause globe rotation">Pause</button>
+          <button id="globe-replay-boot" type="button" aria-label="Replay orbital boot sequence">Replay Boot</button>
           <button id="globe-zoom-in" type="button" aria-label="Zoom in">+</button>
           <button id="globe-zoom-out" type="button" aria-label="Zoom out">−</button>
           <button id="globe-reset" type="button">Reset view</button>
@@ -79,6 +80,9 @@
               <option value="hemochromatosis">Hemochromatosis</option>
             </select>
           </div>
+          <div class="folklore-toggle-wrap">
+            <button type="button" id="folklore-toggle" class="folklore-toggle-btn" aria-pressed="true"><span class="folklore-swatch" aria-hidden="true"></span>Folk Tales</button>
+          </div>
         </div>
         <p id="lineage-status" class="lineage-status" role="status" aria-live="polite">Loading guideline provenance…</p>
       </div>
@@ -87,6 +91,15 @@
           <canvas id="globe-canvas" tabindex="0" aria-label="Interactive globe of sourced health network connections" aria-describedby="globe-keys">
             Use the connection list or the searchable table to explore sources.
           </canvas>
+          <div id="boot-hud" class="boot-hud" role="status" aria-live="polite" hidden>
+            <div class="boot-hud-top">
+              <span id="boot-phase-label" class="boot-phase-label">PHASE 1 · ORBITAL LOCK</span>
+              <button type="button" id="boot-skip-btn" class="boot-skip-btn" aria-label="Skip boot sequence">Skip</button>
+            </div>
+            <div class="boot-progress-track" aria-hidden="true"><span id="boot-progress-bar" class="boot-progress-bar"></span></div>
+            <p id="boot-telemetry" class="boot-telemetry">Initializing telemetry…</p>
+          </div>
+          <aside id="agency-hud" class="agency-hud" aria-label="Selected agency or cultural record" aria-live="polite" hidden></aside>
           <p class="globe-keys" id="globe-keys">Drag or use arrow keys to rotate. Use + and − to zoom. Select an office pin or a connection.</p>
           <p class="globe-note">Natural Earth land outlines · Pin precision in office details</p>
         </div>

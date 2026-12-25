@@ -50,7 +50,7 @@ function publicHttps(value) {
 test('Atlas exports only reviewed directory fields and public citation links', () => {
   const { areas, institutions, types, conditions } = projection;
   const known = new Set(areas.map(({ code }) => code));
-  assert.equal(institutions.length, 661);
+  assert.equal(institutions.length, 672);
   assert.equal(new Set(institutions.map(({ id }) => id)).size, institutions.length);
   assert.equal(Object.keys(types).length, 9);
   for (const item of institutions) {
@@ -92,7 +92,7 @@ test('Atlas area coverage preserves M49 keys and distinguishes gaps', () => {
   for (const code of keys) {
     assert.deepEqual(Object.keys(coverage[code]).sort(), Object.keys(conditions).sort());
   }
-  assert.equal(areas.find(({ code }) => code === '010').status, 'UNKNOWN_REVIEW_NEEDED');
+  assert.equal(areas.find(({ code }) => code === '010').status, 'SOURCE_SUPPORTED_SHARED_OR_DEVOLVED_AUTHORITY');
   assert.equal(areas.find(({ code }) => code === '732').status, 'UNRESOLVED_CONFLICT_EXTERNAL_REVIEW');
   assert.equal(areas.find(({ code }) => code === '260').status, 'SOURCE_SUPPORTED_DELEGATED_AUTHORITY');
 });
@@ -104,11 +104,12 @@ test('Globe connections have unique identifiers, public citations and valid endp
   const allowed = new Set(['authority', 'coverage', 'membership', 'cooperation', 'office', 'organization', 'research']);
   const used = new Set();
   const ids = new Set();
-  assert.equal(Object.keys(nodes).length, 563);
-  assert.equal(edges.length, 754);
+  assert.equal(Object.keys(nodes).length, 581);
+  assert.equal(edges.length, 765);
   assert.equal(coasts.length, 127);
   assert.equal(dots.length, 1338);
   let mappable = 0;
+  const unmappedEdges = [];
   for (const { id, left, right, kind, source } of edges) {
     assert.ok(!ids.has(id), id);
     ids.add(id);
@@ -118,10 +119,15 @@ test('Globe connections have unique identifiers, public citations and valid endp
     used.add(left);
     used.add(right);
     if (nodes[left].position && nodes[right].position) mappable++;
+    else unmappedEdges.push({ id, left, right, kind });
   }
   assert.ok(mappable / edges.length >= 0.85, `Expected >=85% mappable edges, got ${mappable}/${edges.length}`);
-  assert.equal(mappable, 652);
-  assert.equal(edges.length - mappable, 102);
+  assert.equal(mappable, 763);
+  assert.equal(edges.length - mappable, 2);
+  assert.ok(
+    unmappedEdges.every((e) => e.left === 'D:EU' || e.right === 'D:EU'),
+    `Expected all unmapped edges to involve D:EU, got ${JSON.stringify(unmappedEdges)}`
+  );
   assert.ok(Object.keys(nodes).every((key) => used.has(key) || nodes[key].precision));
   const position = ([lon, lat]) => {
     assert.ok(Number.isFinite(lon) && Math.abs(lon) <= 180);
@@ -148,10 +154,20 @@ test('Globe connections have unique identifiers, public citations and valid endp
       }
     }
   }
-  assert.ok(
-    verifiedAuthorityNodes >= 220,
-    `Expected >=220 A:* authority nodes with coordinates + HTTPS coordinateSource, got ${verifiedAuthorityNodes}`
+  assert.ok(verifiedAuthorityNodes >= 281, `Expected >=281 A:* authority nodes with coordinates + HTTPS coordinateSource, got ${verifiedAuthorityNodes}`);
+  const allAuthorityNodes = Object.keys(nodes).filter((k) => k.startsWith('A:'));
+  assert.equal(allAuthorityNodes.length, 283);
+  assert.ok(allAuthorityNodes.every((k) => Array.isArray(nodes[k].position)), 'Expected all 283/283 A:* nodes to be positioned');
+  const areasWithPositionedAuthority = new Set(
+    edges
+      .filter((e) => e.kind === 'authority' && e.left.startsWith('A:') && e.right.startsWith('m49:') && Array.isArray(nodes[e.left].position))
+      .map((e) => e.right.slice(4))
   );
+  assert.equal(areasWithPositionedAuthority.size, 248, `Expected all 248 UN M49 areas to have >= 1 positioned A:* node, got ${areasWithPositionedAuthority.size}`);
+  for (const code of m49) {
+    assert.ok(areasWithPositionedAuthority.has(code), `M49 area ${code} is missing a positioned A:* authority node`);
+  }
+  assert.equal(nodes['D:EU'].position, null);
   dots.forEach(position);
   coasts.forEach((ring) => ring.forEach(position));
 });
@@ -246,7 +262,7 @@ test('Distilled journals.json is valid and /atlas/ contains zero internal agent 
 
   const officeCsv = readFileSync(new URL('../atlas/office-locations.csv', import.meta.url), 'utf8').trim();
   const officeLines = officeCsv.split(/\r?\n/);
-  assert.equal(officeLines.length, 292);
+  assert.equal(officeLines.length, 326);
 
   const forbidden = [
     'Ethni' + 'cy',
@@ -650,7 +666,7 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     await driver.goto(`${origin}${BASE_PREFIX}/atlas/`);
     await driver.waitFor(() => (
       document.getElementById('area-total')?.textContent === '248'
-      && document.getElementById('entity-total')?.textContent === '661'
+      && document.getElementById('entity-total')?.textContent === '672'
       && document.querySelectorAll('#connection-list button').length > 0
     ));
 
@@ -669,7 +685,7 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
       };
     });
     assert.ok(desktopInit.canvasWidth > 200 && desktopInit.canvasHeight > 200);
-    assert.match(desktopInit.globeCount, /652 mappable.*102 list only/);
+    assert.match(desktopInit.globeCount, /763 mappable.*2 list only/);
     assert.equal(desktopInit.legendCount, 7);
     assert.match(desktopInit.snapshotTag, /Pinned snapshot 71c2a92/);
     assert.ok(desktopInit.navLinks.some((l) => l.href === '../index.html'));
@@ -745,6 +761,33 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     await driver.waitFor((n) => new RegExp(`\\b${n} reviewed provenance records`).test(document.getElementById('lineage-status').textContent), totalLineageCount);
     const lineageArcCount = await driver.evaluate(() => globalThis.AtlasGlobeState().lineageArcCount);
     assert.ok(lineageArcCount >= 3, `Expected >=3 curved guideline-lineage arcs, got ${lineageArcCount}`);
+
+    // Ingress Prime boot sequence: HUD, skip button, Escape skip, replay button & ?boot=0 bypass
+    const bootChecks = await driver.evaluate(() => ({
+      hasBootHud: Boolean(document.getElementById('boot-hud')),
+      hasBootSkip: Boolean(document.getElementById('boot-skip-btn')),
+      hasReplayBtn: Boolean(document.getElementById('globe-replay-boot')),
+      folkloreToggleOutside: Boolean(document.getElementById('folklore-toggle'))
+        && !document.getElementById('globe-layers')?.contains(document.getElementById('folklore-toggle')),
+      folkloreCount: globalThis.AtlasGlobeState?.().folkloreCount,
+    }));
+    assert.equal(bootChecks.hasBootHud, true);
+    assert.equal(bootChecks.hasBootSkip, true);
+    assert.equal(bootChecks.hasReplayBtn, true);
+    assert.equal(bootChecks.folkloreToggleOutside, true);
+    assert.equal(bootChecks.folkloreCount, 22);
+
+    // Replay boot sequence and skip via button
+    await driver.evaluate(() => document.getElementById('globe-replay-boot').click());
+    await driver.waitFor(() => globalThis.AtlasGlobeState?.().bootComplete === false);
+    await driver.evaluate(() => document.getElementById('boot-skip-btn').click());
+    await driver.waitFor(() => globalThis.AtlasGlobeState?.().bootComplete === true);
+
+    // Replay boot sequence and skip via Escape key
+    await driver.evaluate(() => document.getElementById('globe-replay-boot').click());
+    await driver.waitFor(() => globalThis.AtlasGlobeState?.().bootComplete === false);
+    await driver.pressKey('Escape', 'Escape', 27);
+    await driver.waitFor(() => globalThis.AtlasGlobeState?.().bootComplete === true);
 
     // Reset focus off canvas for remaining checks
     await driver.evaluate(() => document.getElementById('globe-canvas').blur());
@@ -877,7 +920,7 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
 
     // Zoom-adaptive edge decluttering: zooming in reveals strictly more drawn edges
     const overviewCount = await driver.evaluate(() => globalThis.AtlasGlobeState().drawnEdgeCount);
-    assert.ok(overviewCount > 0 && overviewCount < 652, `Expected capped overview edge count, got ${overviewCount}`);
+    assert.ok(overviewCount > 0 && overviewCount < 763, `Expected capped overview edge count, got ${overviewCount}`);
     await driver.evaluate(() => {
       for (let i = 0; i < 6; i++) document.getElementById('globe-zoom-in').click();
     });
@@ -911,7 +954,7 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     assert.ok(multiToggle.activeLayers.includes('cooperation'));
     assert.ok(multiToggle.activeLayers.includes('lineage'));
     assert.match(multiToggle.search, /layers=/);
-    assert.ok(multiToggle.matchedEdgeCount < 754, 'Filtering out 3 layers must reduce matched edges');
+    assert.ok(multiToggle.matchedEdgeCount < 765, 'Filtering out 3 layers must reduce matched edges');
 
     // Reset all layers
     await driver.evaluate(() => document.getElementById('globe-layers-all').click());
@@ -963,27 +1006,42 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     assert.match(await driver.evaluate(() => location.search), /focus=D%3AWHO|focus=D:WHO/);
 
     // Shareable deep-link URL restores focus, layers, lineage, and condition on initial load
-    await driver.goto(`${origin}${BASE_PREFIX}/atlas/?focus=D:WHO&layers=authority,cooperation,lineage&lineage=borrowed_who_us_eu&condition=dyslipidemia`);
+    await driver.goto(`${origin}${BASE_PREFIX}/atlas/?boot=0&focus=D:WHO&layers=authority,cooperation,lineage&lineage=borrowed_who_us_eu&condition=dyslipidemia`);
     await driver.waitFor((n) => (
       document.getElementById('area-total')?.textContent === '248'
       && new RegExp(`\\b${n} reviewed provenance records`).test(document.getElementById('lineage-status').textContent)
     ), dyslipBorrowedCount);
-    const deepLink = await driver.evaluate(() => ({
-      focus: document.getElementById('globe-focus').value,
-      endpointHidden: document.getElementById('endpoint-detail').hidden,
-      endpointText: document.getElementById('endpoint-detail').textContent,
-      activeLayers: globalThis.AtlasGlobeState().activeLayers,
-      lineagePressed: document.getElementById('lineage-borrowed').getAttribute('aria-pressed'),
-      lineageCondition: document.getElementById('globe-lineage-condition').value,
-      dirCondition: document.getElementById('condition').value,
-      dirLineage: document.getElementById('lineage').value,
-      coveragePressed: document.querySelector('#globe-layers .layer-chip[data-layer="coverage"]').getAttribute('aria-pressed'),
-      authorityPressed: document.querySelector('#globe-layers .layer-chip[data-layer="authority"]').getAttribute('aria-pressed'),
-      lineageChipPressed: document.querySelector('#globe-layers .layer-chip[data-layer="lineage"]').getAttribute('aria-pressed'),
-    }));
+    const deepLink = await driver.evaluate(() => {
+      const hud = document.getElementById('agency-hud');
+      const hudLinks = [...(hud?.querySelectorAll('a[href^="https://"]') || [])];
+      const hopBtn = hud?.querySelector('.agency-hud-hop-btn');
+      return {
+        bootComplete: globalThis.AtlasGlobeState?.().bootComplete,
+        focus: document.getElementById('globe-focus').value,
+        endpointHidden: document.getElementById('endpoint-detail').hidden,
+        endpointText: document.getElementById('endpoint-detail').textContent,
+        hudVisible: Boolean(hud && !hud.hidden),
+        hudHasOfficialLink: hudLinks.length > 0 && hudLinks.every((a) => /noopener/.test(a.rel) && /noreferrer/.test(a.rel)),
+        hudHasHopBtn: Boolean(hopBtn),
+        hudEgoState: Boolean(globalThis.AtlasGlobeState?.().focus === 'D:WHO'),
+        activeLayers: globalThis.AtlasGlobeState().activeLayers,
+        lineagePressed: document.getElementById('lineage-borrowed').getAttribute('aria-pressed'),
+        lineageCondition: document.getElementById('globe-lineage-condition').value,
+        dirCondition: document.getElementById('condition').value,
+        dirLineage: document.getElementById('lineage').value,
+        coveragePressed: document.querySelector('#globe-layers .layer-chip[data-layer="coverage"]').getAttribute('aria-pressed'),
+        authorityPressed: document.querySelector('#globe-layers .layer-chip[data-layer="authority"]').getAttribute('aria-pressed'),
+        lineageChipPressed: document.querySelector('#globe-layers .layer-chip[data-layer="lineage"]').getAttribute('aria-pressed'),
+      };
+    });
+    assert.equal(deepLink.bootComplete, true, '?boot=0 should complete boot immediately');
     assert.equal(deepLink.focus, 'D:WHO');
     assert.equal(deepLink.endpointHidden, false);
     assert.match(deepLink.endpointText, /Geneva, Switzerland/);
+    assert.equal(deepLink.hudVisible, true, '#agency-hud should be visible on ?focus=D:WHO');
+    assert.equal(deepLink.hudHasOfficialLink, true, '#agency-hud should have official https:// links with rel="noopener noreferrer"');
+    assert.equal(deepLink.hudHasHopBtn, true, '#agency-hud should render Fly to Linked Agency hop button');
+    assert.equal(deepLink.hudEgoState, true);
     assert.deepEqual([...deepLink.activeLayers].sort(), ['authority', 'cooperation', 'lineage']);
     assert.equal(deepLink.coveragePressed, 'false');
     assert.equal(deepLink.authorityPressed, 'true');
@@ -993,11 +1051,27 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     assert.equal(deepLink.dirCondition, 'high_chol');
     assert.equal(deepLink.dirLineage, 'borrowed_who_us_eu');
 
+    // Deep-link folklore layer & specific cluster opens #agency-hud
+    await driver.goto(`${origin}${BASE_PREFIX}/atlas/?boot=0&layer=folklore&folklore=bangungot-lai-tai-pokkuri-nocturnal-death`);
+    await driver.waitFor(() => (
+      globalThis.AtlasGlobeState?.().folkloreCount === 22
+      && document.getElementById('folklore-toggle')?.getAttribute('aria-pressed') === 'true'
+      && document.getElementById('agency-hud') && !document.getElementById('agency-hud').hidden
+    ));
+    const folkDeep = await driver.evaluate(() => ({
+      hudText: document.getElementById('agency-hud')?.textContent || '',
+      layerChipCount: document.querySelectorAll('#globe-layers .layer-chip').length,
+      toggleOutside: !document.getElementById('globe-layers')?.contains(document.getElementById('folklore-toggle')),
+    }));
+    assert.match(folkDeep.hudText, /Bangungot/);
+    assert.equal(folkDeep.layerChipCount, 8);
+    assert.equal(folkDeep.toggleOutside, true);
+
     // Return to clean /atlas/ for directory tests
-    await driver.goto(`${origin}${BASE_PREFIX}/atlas/`);
+    await driver.goto(`${origin}${BASE_PREFIX}/atlas/?boot=0`);
     await driver.waitFor(() => (
       document.getElementById('area-total')?.textContent === '248'
-      && document.getElementById('entity-total')?.textContent === '661'
+      && document.getElementById('entity-total')?.textContent === '672'
     ));
 
     // Directory search, journal filter, coverage view & modal dialog
@@ -1142,9 +1216,11 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     assert.equal(rmStart.ariaPressed, 'false', 'Reduced motion must start paused');
     assert.equal(rmStart.state.reducedMotion, true);
     assert.equal(rmStart.state.playing, false);
+    assert.equal(rmStart.state.bootComplete, true, 'Reduced motion must bypass boot sequence immediately');
     await new Promise((r) => setTimeout(r, 300));
     const rmEnd = await driver.evaluate(() => globalThis.AtlasGlobeState());
     assert.equal(rmEnd.lon, rmStart.state.lon, 'Reduced motion must not auto-rotate');
+    assert.equal(rmEnd.bootComplete, true);
     assert.ok(rmEnd.rafTicks - rmStart.state.rafTicks <= 2, 'Reduced motion must not run continuous rAF loop');
 
     // Strictly zero errors and zero external runtime network fetches

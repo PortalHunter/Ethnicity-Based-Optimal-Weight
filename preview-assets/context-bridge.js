@@ -403,7 +403,55 @@
     return html;
   }
 
-  function renderPanel(panel, matchedGuidelines, matchedAuthorities, matchedSubgroupNotes, countries, conditions, hasLoaded) {
+  function buildGlobeLaunchUrl(atlasData, matchedAuthorities, countries, conditions, basePath) {
+    var params = new URLSearchParams();
+    params.set('boot', '1');
+
+    var focus = '';
+    if (Array.isArray(matchedAuthorities) && matchedAuthorities.length > 0) {
+      var mappedAuthority = matchedAuthorities.find(function (a) {
+        return a && typeof a.id === 'string' && a.id.trim().indexOf('A:') === 0;
+      });
+      if (mappedAuthority) {
+        focus = mappedAuthority.id.trim();
+      }
+    }
+    if (!focus && Array.isArray(countries) && countries.length > 0) {
+      var iso = countries[0];
+      if (iso === 'EU') {
+        focus = 'D:EC';
+      } else if (iso && atlasData && Array.isArray(atlasData.areas)) {
+        for (var i = 0; i < atlasData.areas.length; i++) {
+          var area = atlasData.areas[i];
+          if (area && area.iso === iso && area.code != null && String(area.code).trim()) {
+            focus = 'm49:' + String(area.code).trim();
+            break;
+          }
+        }
+      }
+    }
+
+    var cond = '';
+    if (Array.isArray(conditions) && conditions.length > 0 && typeof conditions[0] === 'string') {
+      cond = conditions[0].trim();
+    }
+
+    if (focus) params.set('focus', focus);
+    if (cond) params.set('condition', cond);
+
+    return (basePath || './atlas/') + '?' + params.toString();
+  }
+
+  function updateTopGlobeCta(url) {
+    if (typeof document === 'undefined') return;
+    var cta = document.getElementById('launchGlobeTopCta');
+    if (cta) cta.setAttribute('href', url || './atlas/?boot=1');
+  }
+
+  function renderPanel(panel, matchedGuidelines, matchedAuthorities, matchedSubgroupNotes, countries, conditions, hasLoaded, atlasData) {
+    var globeUrl = buildGlobeLaunchUrl(atlasData, matchedAuthorities, countries, conditions, './atlas/');
+    updateTopGlobeCta(globeUrl);
+
     var html = '<div class="context-bridge-head">' +
       '<p class="eyebrow">Clinical context · Approved scoped comparisons</p>' +
       '<h3 id="homelandGuidelinesTitle">Homeland Clinical Guidelines &amp; Local Authorities for Your Selections</h3>' +
@@ -465,7 +513,11 @@
       html += '</ul></div>';
     }
 
-    html += '<p class="context-bridge-links">Explore full directories: <a href="./bridge/">Guideline Bridge</a> · <a href="./atlas/">World Atlas of Health Authorities</a></p>';
+    html += '<div class="context-bridge-cta no-print">' +
+      '<a class="atlas-launch-cta" href="' + esc(globeUrl) + '">Launch Interconnected Agency Globe</a>' +
+      '</div>';
+
+    html += '<p class="context-bridge-links">Explore full directories: <a href="./bridge/">Guideline Bridge</a> · <a href="./atlas/">World Atlas of Health Authorities</a> · <a href="./folklore/">Folklore</a></p>';
 
     panel.innerHTML = html;
     panel.hidden = false;
@@ -477,6 +529,7 @@
       panel.innerHTML = '';
       panel.hidden = true;
     }
+    updateTopGlobeCta('./atlas/?boot=1');
   }
 
   function update(values, calcResult, heritageProfile) {
@@ -500,15 +553,16 @@
         var matchedG = matchGuidelines(approvedItems, countries, conditions);
         var matchedA = matchAtlasAuthorities(atlasData, countries, conditions);
         var matchedN = matchSubgroupNotes(subgroupNotesMap, values);
-        renderPanel(panel, matchedG, matchedA, matchedN, countries, conditions, true);
+        renderPanel(panel, matchedG, matchedA, matchedN, countries, conditions, true, atlasData);
       })
       .catch(function () {
         if (seq !== lastRenderSeq) return;
-        renderPanel(panel, [], [], [], countries, conditions, true);
+        renderPanel(panel, [], [], [], countries, conditions, true, null);
       });
   }
 
   function wirePrintButton() {
+    updateTopGlobeCta('./atlas/?boot=1');
     var btn = document.getElementById('printSummaryBtn');
     if (!btn || btn.dataset.wired === '1') return;
     btn.dataset.wired = '1';
@@ -533,6 +587,7 @@
     matchGuidelines: matchGuidelines,
     matchAtlasAuthorities: matchAtlasAuthorities,
     matchSubgroupNotes: matchSubgroupNotes,
+    buildGlobeLaunchUrl: buildGlobeLaunchUrl,
     update: update,
     clear: clear
   };

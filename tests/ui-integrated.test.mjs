@@ -323,6 +323,8 @@ test('integrated site: ancestry selection, research, mixed ancestry, context-bri
       const panel = document.querySelector('#homelandGuidelinesPanel');
       const cards = [...panel.querySelectorAll('.bridge-card')];
       const links = [...panel.querySelectorAll('.context-bridge-links a')].map((a) => a.getAttribute('href'));
+      const atlasCta = panel.querySelector('.atlas-launch-cta');
+      const topCta = document.querySelector('#launchGlobeTopCta');
       return {
         heading: panel.querySelector('#homelandGuidelinesTitle')?.textContent || '',
         cardCount: cards.length,
@@ -330,7 +332,10 @@ test('integrated site: ancestry selection, research, mixed ancestry, context-bri
         statuses: cards.map((c) => c.getAttribute('data-approval-status')),
         text: panel.textContent || '',
         links,
-        authorityCount: panel.querySelectorAll('.atlas-authority-list li').length
+        authorityCount: panel.querySelectorAll('.atlas-authority-list li').length,
+        atlasCtaText: atlasCta?.textContent?.trim() || '',
+        atlasCtaHref: atlasCta?.getAttribute('href') || '',
+        topCtaHref: topCta?.getAttribute('href') || ''
       };
     });
 
@@ -344,6 +349,9 @@ test('integrated site: ancestry selection, research, mixed ancestry, context-bri
     assert.ok(bridgeState.authorityCount >= 1, 'Expected at least one matched Atlas authority for South Korea');
     assert.ok(bridgeState.links.includes('./bridge/'), 'Expected relative link to ./bridge/');
     assert.ok(bridgeState.links.includes('./atlas/'), 'Expected relative link to ./atlas/');
+    assert.match(bridgeState.atlasCtaText, /Launch Interconnected Agency Globe/);
+    assert.match(bridgeState.atlasCtaHref, /^\.\/atlas\/\?boot=1&focus=.*&condition=/);
+    assert.match(bridgeState.topCtaHref, /atlas\/\?boot=1&focus=.*&condition=/);
 
     // T7.3: Verify subgroup notes rendering + diabetes checkbox scope hint + experimental BMI 22 cap label
     const t73DiabetesState = await session.evaluate(() => {
