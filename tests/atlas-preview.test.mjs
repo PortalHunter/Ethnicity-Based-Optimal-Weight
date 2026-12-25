@@ -298,9 +298,15 @@ test('Atlas guideline lineage bundle passes schema, coordinate parity, and fail-
   });
   assert.equal(res.ok, true, res.errors.join('; '));
   assert.equal(res.stats.itemCount, bundle.items.length);
-  assert.ok(res.stats.itemCount >= 13, `Expected >= 13 lineage items, got ${res.stats.itemCount}`);
+  assert.ok(res.stats.itemCount >= 260, `Expected >= 260 lineage items after Wave 4, got ${res.stats.itemCount}`);
   assert.equal(res.stats.conditionCount, 7);
   assert.deepEqual(res.stats.lineageTypes, ['adapted_regional', 'borrowed_who_us_eu', 'native_cohort', 'unknown']);
+  const coveredNonUnknown = new Set(bundle.items.filter((i) => i.lineage_type !== 'unknown').map((i) => i.country_iso));
+  const unknownM49Areas = projection.areas.filter((a) => !coveredNonUnknown.has(a.iso));
+  assert.ok(unknownM49Areas.length <= 15, `Expected <= 15 unknown M49 areas after Wave 4, got ${unknownM49Areas.length}`);
+  const euSeed = bundle.items.find((i) => i.export_id === 'SEED-ATLAS-012');
+  assert.equal(euSeed?.coordinate_precision, 'list-only', 'SEED-ATLAS-012 (EU) must stay list-only');
+  assert.equal(globe.nodes['D:EU']?.position, null, 'D:EU must stay position: null');
 
   const clone = () => JSON.parse(JSON.stringify(bundle));
 
@@ -757,10 +763,17 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     await driver.waitFor(() => document.getElementById('globe-play-toggle').getAttribute('aria-pressed') === 'false');
     assert.equal(await driver.evaluate(() => globalThis.AtlasGlobeState().playing), false);
 
-    // Verify guideline-lineage arcs load from local ../data/atlas-lineage.json
+    // Verify guideline-lineage arcs load from local ../data/atlas-lineage.json with zoom-bucket decluttering
     await driver.waitFor((n) => new RegExp(`\\b${n} reviewed provenance records`).test(document.getElementById('lineage-status').textContent), totalLineageCount);
-    const lineageArcCount = await driver.evaluate(() => globalThis.AtlasGlobeState().lineageArcCount);
-    assert.ok(lineageArcCount >= 3, `Expected >=3 curved guideline-lineage arcs, got ${lineageArcCount}`);
+    const lineageArcState = await driver.evaluate(() => ({
+      total: globalThis.AtlasGlobeState().lineageArcCount,
+      drawn: globalThis.AtlasGlobeState().drawnLineageArcCount,
+    }));
+    assert.ok(lineageArcState.total >= 180, `Expected >=180 curved guideline-lineage arcs after Wave 4, got ${lineageArcState.total}`);
+    assert.ok(
+      lineageArcState.drawn > 0 && lineageArcState.drawn < lineageArcState.total,
+      `Expected overview lineage arc decluttering: drawn=${lineageArcState.drawn}, total=${lineageArcState.total}`
+    );
 
     // Ingress Prime boot sequence: HUD, skip button, Escape skip, replay button & ?boot=0 bypass
     const bootChecks = await driver.evaluate(() => ({
@@ -1112,7 +1125,9 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     });
     await driver.waitFor((n) => new RegExp(`\\b${n} areas`).test(document.getElementById('result-status').textContent), dyslipBorrowedAreaCount);
     await driver.evaluate(() => {
-      document.querySelector('#table-body button.name').click();
+      const btn = [...document.querySelectorAll('#table-body button.name')].find((b) => /Albania/i.test(b.textContent));
+      if (!btn) throw new Error('Albania row not found');
+      btn.click();
     });
     await driver.waitFor(() => document.getElementById('details').open === true);
     const alModalText = await driver.evaluate(() => document.getElementById('detail-body').textContent);
