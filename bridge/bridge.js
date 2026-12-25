@@ -74,18 +74,92 @@
     }
   };
 
+  var PAGE_SIZE = 8;
+  var QUESTIONS_SCROLL_THRESHOLD = 10;
+
+  var REGIONS = [
+    { key: 'africa', label: 'Africa' },
+    { key: 'central_asia', label: 'Central Asia' },
+    { key: 'east_asia', label: 'East Asia' },
+    { key: 'europe', label: 'Europe' },
+    { key: 'latin_america', label: 'Latin America' },
+    { key: 'mena', label: 'MENA' },
+    { key: 'north_america', label: 'North America' },
+    { key: 'pacific_oceania', label: 'Pacific/Oceania' },
+    { key: 'south_asia', label: 'South Asia' },
+    { key: 'southeast_asia', label: 'Southeast Asia' }
+  ];
+
+  var REGION_KEYS = REGIONS.map(function (r) { return r.key; });
+  var REGION_LABELS = {};
+  REGIONS.forEach(function (r) { REGION_LABELS[r.key] = r.label; });
+
+  var REGION_ISO_GROUPS = {
+    africa: [
+      'AO', 'BF', 'BI', 'BJ', 'BW', 'CD', 'CF', 'CG', 'CI', 'CM', 'CV', 'DJ', 'ER', 'ET',
+      'GA', 'GH', 'GM', 'GN', 'GQ', 'GW', 'KE', 'KM', 'LR', 'LS', 'MG', 'ML', 'MR', 'MU',
+      'MW', 'MZ', 'NA', 'NE', 'NG', 'RW', 'SC', 'SD', 'SL', 'SN', 'SO', 'SS', 'ST', 'SZ',
+      'TD', 'TG', 'TZ', 'UG', 'ZA', 'ZM', 'ZW'
+    ],
+    central_asia: ['KG', 'KZ', 'TJ', 'TM', 'UZ'],
+    east_asia: ['CN', 'HK', 'JP', 'KP', 'KR', 'MN', 'MO', 'TW'],
+    europe: [
+      'AD', 'AL', 'AT', 'BA', 'BE', 'BG', 'BY', 'CH', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES',
+      'EU', 'FI', 'FO', 'FR', 'GB', 'GI', 'GR', 'HR', 'HU', 'IE', 'IS', 'IT', 'LI', 'LT',
+      'LU', 'LV', 'MC', 'MD', 'ME', 'MK', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'RS', 'RU',
+      'SE', 'SI', 'SK', 'SM', 'UA', 'UK', 'VA', 'XK'
+    ],
+    latin_america: [
+      'AG', 'AI', 'AR', 'AW', 'BB', 'BL', 'BO', 'BQ', 'BR', 'BS', 'BZ', 'CL', 'CO', 'CR',
+      'CU', 'CW', 'DM', 'DO', 'EC', 'FK', 'GD', 'GF', 'GP', 'GT', 'GY', 'HN', 'HT', 'JM',
+      'KN', 'KY', 'LC', 'MF', 'MQ', 'MS', 'MX', 'NI', 'PA', 'PE', 'PR', 'PY', 'SR', 'SV',
+      'SX', 'TC', 'TT', 'UY', 'VC', 'VE', 'VG', 'VI'
+    ],
+    mena: [
+      'AE', 'AM', 'AZ', 'BH', 'DZ', 'EG', 'EH', 'GE', 'IL', 'IQ', 'IR', 'JO', 'KW', 'LB',
+      'LY', 'MA', 'OM', 'PS', 'QA', 'SA', 'SY', 'TN', 'TR', 'YE'
+    ],
+    north_america: ['BM', 'CA', 'GL', 'PM', 'US'],
+    pacific_oceania: [
+      'AS', 'AU', 'CK', 'FJ', 'FM', 'GU', 'KI', 'MH', 'MP', 'NC', 'NF', 'NR', 'NU', 'NZ',
+      'PF', 'PG', 'PN', 'PW', 'SB', 'TK', 'TO', 'TV', 'VU', 'WF', 'WS'
+    ],
+    south_asia: ['AF', 'BD', 'BT', 'IN', 'LK', 'MV', 'NP', 'PK'],
+    southeast_asia: ['BN', 'ID', 'KH', 'LA', 'MM', 'MY', 'PH', 'SG', 'TH', 'TL', 'VN']
+  };
+
+  var ISO_TO_REGION = {};
+  Object.keys(REGION_ISO_GROUPS).forEach(function (regionKey) {
+    REGION_ISO_GROUPS[regionKey].forEach(function (code) {
+      ISO_TO_REGION[code] = regionKey;
+    });
+  });
+
   var COUNTRY_LABELS = {
     AL: 'Albania (AL)',
     BR: 'Brazil (BR)',
+    'CA-BC': 'Canada — British Columbia (CA-BC)',
+    'CA-ON': 'Canada — Ontario (CA-ON)',
+    'CA-QC': 'Canada — Québec (CA-QC)',
     CN: 'China (CN)',
-    EU: 'Europe / EASL (EU)',
+    EU: 'European Union / Europe (EU)',
     FI: 'Finland (FI)',
+    GB: 'United Kingdom (GB)',
+    'GB-ENG': 'United Kingdom — England (GB-ENG)',
+    'GB-NIR': 'United Kingdom — Northern Ireland (GB-NIR)',
+    'GB-SCT': 'United Kingdom — Scotland (GB-SCT)',
+    'GB-WLS': 'United Kingdom — Wales (GB-WLS)',
+    HK: 'Hong Kong SAR (HK)',
     IN: 'India (IN)',
     JP: 'Japan (JP)',
-    KE: 'Kenya / East Africa (KE)',
+    KE: 'Kenya (KE)',
     KR: 'South Korea (KR)',
     NZ: 'New Zealand (NZ)',
-    ZA: 'Sub-Saharan Africa / PASCAR (ZA)'
+    PS: 'Palestine (PS)',
+    TW: 'Taiwan (TW)',
+    UK: 'United Kingdom (UK)',
+    US: 'United States (US)',
+    ZA: 'South Africa (ZA)'
   };
 
   var LINEAGE_META = {
@@ -170,16 +244,23 @@
     return a;
   }
 
+  function regionForIso(iso) {
+    var baseIso = String(iso || '').toUpperCase().split('-')[0];
+    return Object.prototype.hasOwnProperty.call(ISO_TO_REGION, baseIso) ? ISO_TO_REGION[baseIso] : '';
+  }
+
   function countryLabel(iso) {
     if (Object.prototype.hasOwnProperty.call(COUNTRY_LABELS, iso)) {
       return COUNTRY_LABELS[iso];
     }
-    var baseIso = String(iso || '').split('-')[0];
+    var parts = String(iso || '').split('-');
+    var baseIso = parts[0];
+    var subPart = parts.length > 1 ? parts.slice(1).join('-') : '';
     if (regionDisplayNames && /^[A-Z]{2}$/.test(baseIso)) {
       try {
         var resolved = regionDisplayNames.of(baseIso);
         if (resolved && resolved !== baseIso) {
-          return resolved + ' (' + iso + ')';
+          return subPart ? (resolved + ' — ' + subPart + ' (' + iso + ')') : (resolved + ' (' + iso + ')');
         }
       } catch (ignore) {
         // fall through to ISO code
@@ -244,10 +325,37 @@
     country: 'ALL',
     compareCountry: '',
     lineage: 'ALL',
+    region: 'ALL',
+    searchQuery: '',
+    page: 1,
+    showAll: false,
+    compact: false,
+    questionsExpanded: false,
     checkedQuestions: {},
     activeQuestionRecords: [],
     activeCards: []
   };
+
+  function getConditionCount(condition) {
+    var count = 0;
+    for (var i = 0; i < state.items.length; i++) {
+      if (state.items[i].condition === condition) count++;
+    }
+    return count;
+  }
+
+  function getCoveredConditionCount() {
+    var seen = {};
+    var count = 0;
+    for (var i = 0; i < state.items.length; i++) {
+      var cond = state.items[i].condition;
+      if (!seen[cond]) {
+        seen[cond] = true;
+        count++;
+      }
+    }
+    return count;
+  }
 
   function getConditionCountries(condition) {
     var seen = {};
@@ -259,7 +367,9 @@
         out.push(item.country_iso);
       }
     }
-    out.sort();
+    out.sort(function (a, b) {
+      return countryLabel(a).localeCompare(countryLabel(b));
+    });
     return out;
   }
 
@@ -273,7 +383,9 @@
         out.push(iso);
       }
     }
-    out.sort();
+    out.sort(function (a, b) {
+      return countryLabel(a).localeCompare(countryLabel(b));
+    });
     return out;
   }
 
@@ -282,12 +394,21 @@
     var select = $('conditionSelect');
     clearNode(chipsBox);
     clearNode(select);
+    var hasLoadedItems = state.items.length > 0;
 
     CONDITIONS.forEach(function (cond, idx) {
-      var chip = el('button', 'condition-chip', cond.chip);
+      var count = hasLoadedItems ? getConditionCount(cond.key) : 0;
+      var chip = el('button', 'condition-chip');
       chip.type = 'button';
       chip.dataset.condition = cond.key;
       chip.setAttribute('aria-pressed', cond.key === state.condition ? 'true' : 'false');
+      chip.appendChild(el('span', 'chip-label', cond.chip));
+      if (hasLoadedItems) {
+        var countBadge = el('span', 'chip-count', String(count));
+        countBadge.setAttribute('aria-hidden', 'true');
+        chip.appendChild(countBadge);
+        chip.appendChild(el('span', 'sr-only', ' (' + count + ' guideline' + (count === 1 ? '' : 's') + ')'));
+      }
       chip.addEventListener('click', function () {
         setCondition(cond.key);
       });
@@ -306,12 +427,51 @@
       });
       chipsBox.appendChild(chip);
 
-      var opt = el('option', '', cond.label);
+      var optLabel = hasLoadedItems ? (cond.label + ' (' + count + ')') : cond.label;
+      var opt = el('option', '', optLabel);
       opt.value = cond.key;
       select.appendChild(opt);
     });
 
     select.value = state.condition;
+  }
+
+  function buildRegionSelect() {
+    var regionSelect = $('regionSelect');
+    if (!regionSelect) return;
+
+    var bundleCounts = {};
+    var conditionCounts = {};
+    for (var i = 0; i < state.items.length; i++) {
+      var item = state.items[i];
+      var reg = regionForIso(item.country_iso);
+      if (!reg) continue;
+      bundleCounts[reg] = (bundleCounts[reg] || 0) + 1;
+      if (item.condition === state.condition) {
+        conditionCounts[reg] = (conditionCounts[reg] || 0) + 1;
+      }
+    }
+
+    clearNode(regionSelect);
+    var allOpt = el('option', '', 'All regions');
+    allOpt.value = 'ALL';
+    regionSelect.appendChild(allOpt);
+
+    REGIONS.forEach(function (reg) {
+      if (!bundleCounts[reg.key] && state.region !== reg.key) return;
+      var cCount = conditionCounts[reg.key] || 0;
+      var label = cCount > 0
+        ? (reg.label + ' (' + cCount + ')')
+        : (reg.label + ' — no entry yet');
+      var opt = el('option', '', label);
+      opt.value = reg.key;
+      regionSelect.appendChild(opt);
+    });
+
+    if (state.region !== 'ALL' && REGION_KEYS.indexOf(state.region) === -1) {
+      state.region = 'ALL';
+    }
+    regionSelect.value = state.region;
   }
 
   function buildCountrySelects() {
@@ -322,9 +482,15 @@
       availableForCondition[iso] = true;
     });
     var allCountries = getAllCountries();
+    var scopedCountries = state.region === 'ALL'
+      ? allCountries
+      : allCountries.filter(function (iso) { return regionForIso(iso) === state.region; });
 
     clearNode(primary);
-    var allOpt = el('option', '', 'All approved cohorts for this condition');
+    var allOptLabel = state.region === 'ALL'
+      ? 'All approved cohorts for this condition'
+      : 'All approved cohorts in ' + (REGION_LABELS[state.region] || state.region);
+    var allOpt = el('option', '', allOptLabel);
     allOpt.value = 'ALL';
     primary.appendChild(allOpt);
 
@@ -333,7 +499,7 @@
     noneOpt.value = '';
     secondary.appendChild(noneOpt);
 
-    allCountries.forEach(function (iso) {
+    scopedCountries.forEach(function (iso) {
       var suffix = availableForCondition[iso] ? '' : ' — no entry yet';
       var opt1 = el('option', '', countryLabel(iso) + suffix);
       opt1.value = iso;
@@ -344,10 +510,10 @@
       secondary.appendChild(opt2);
     });
 
-    if (state.country !== 'ALL' && allCountries.indexOf(state.country) === -1) {
+    if (state.country !== 'ALL' && scopedCountries.indexOf(state.country) === -1) {
       state.country = 'ALL';
     }
-    if (state.compareCountry && allCountries.indexOf(state.compareCountry) === -1) {
+    if (state.compareCountry && scopedCountries.indexOf(state.compareCountry) === -1) {
       state.compareCountry = '';
     }
     primary.value = state.country;
@@ -357,10 +523,26 @@
   function syncControlsAndUrl() {
     $('conditionSelect').value = state.condition;
     $('lineageFilter').value = state.lineage;
+    var searchEl = $('searchInput');
+    if (searchEl && searchEl.value !== state.searchQuery) {
+      searchEl.value = state.searchQuery;
+    }
+    var densityBtn = $('densityToggleBtn');
+    if (densityBtn) {
+      densityBtn.setAttribute('aria-pressed', state.compact ? 'true' : 'false');
+      densityBtn.textContent = state.compact ? 'Detailed view' : 'Compact view';
+    }
+    var cardsContainer = $('countryCardsContainer');
+    if (cardsContainer) {
+      if (state.compact) cardsContainer.classList.add('cards-compact');
+      else cardsContainer.classList.remove('cards-compact');
+    }
+
     var chips = $('conditionChips').querySelectorAll('.condition-chip');
     for (var i = 0; i < chips.length; i++) {
       chips[i].setAttribute('aria-pressed', chips[i].dataset.condition === state.condition ? 'true' : 'false');
     }
+    buildRegionSelect();
     buildCountrySelects();
 
     if (/^https?:$/.test(window.location.protocol) && window.history && typeof window.history.replaceState === 'function') {
@@ -372,17 +554,53 @@
       else params.delete('compare');
       if (state.lineage !== 'ALL') params.set('lineage', state.lineage);
       else params.delete('lineage');
+      if (state.region !== 'ALL') params.set('region', state.region);
+      else params.delete('region');
+      var trimmedQuery = state.searchQuery.trim();
+      if (trimmedQuery) params.set('q', trimmedQuery);
+      else params.delete('q');
       var query = params.toString();
       var nextUrl = window.location.pathname + (query ? '?' + query : '') + window.location.hash;
       window.history.replaceState(null, '', nextUrl);
     }
   }
 
+  function resetPagination() {
+    state.page = 1;
+    state.showAll = false;
+  }
+
   function setCondition(conditionKey) {
     if (CONDITION_KEYS.indexOf(conditionKey) === -1) return;
     state.condition = conditionKey;
+    resetPagination();
     clearStatus();
     renderAll();
+  }
+
+  function isUnfilteredBrowse() {
+    return state.country === 'ALL' &&
+      !state.compareCountry &&
+      state.lineage === 'ALL' &&
+      state.region === 'ALL' &&
+      !state.searchQuery.trim();
+  }
+
+  function matchesSearchQuery(item, tokens) {
+    if (tokens.length === 0) return true;
+    var haystack = [
+      countryLabel(item.country_iso),
+      item.country_iso,
+      item.issuer,
+      item.cohort_description,
+      item.difference_summary,
+      item.country_value,
+      item.citation_title || ''
+    ].join(' ').toLowerCase();
+    for (var i = 0; i < tokens.length; i++) {
+      if (haystack.indexOf(tokens[i]) === -1) return false;
+    }
+    return true;
   }
 
   function filterActiveItems() {
@@ -391,25 +609,57 @@
       selectedCountries.push(state.country);
     }
     if (state.compareCountry && selectedCountries.indexOf(state.compareCountry) === -1) {
-      if (state.country === 'ALL') {
-        selectedCountries.push(state.compareCountry);
-      } else {
-        selectedCountries.push(state.compareCountry);
-      }
+      selectedCountries.push(state.compareCountry);
     }
+
+    var trimmedQuery = state.searchQuery.trim().toLowerCase();
+    var tokens = trimmedQuery ? trimmedQuery.split(/\s+/).filter(Boolean) : [];
 
     var matching = [];
     for (var i = 0; i < state.items.length; i++) {
       var item = state.items[i];
       if (item.condition !== state.condition) continue;
       if (state.lineage !== 'ALL' && item.lineage_type !== state.lineage) continue;
+      if (state.region !== 'ALL' && regionForIso(item.country_iso) !== state.region) continue;
       if (selectedCountries.length > 0 && selectedCountries.indexOf(item.country_iso) === -1) continue;
+      if (!matchesSearchQuery(item, tokens)) continue;
       matching.push(item);
     }
 
     return {
       matching: matching,
       selectedCountries: selectedCountries
+    };
+  }
+
+  function paginateItems(matching) {
+    var canPaginate = isUnfilteredBrowse() && matching.length > PAGE_SIZE;
+    if (canPaginate && !state.showAll) {
+      var totalPages = Math.ceil(matching.length / PAGE_SIZE);
+      if (state.page < 1) state.page = 1;
+      if (state.page > totalPages) state.page = totalPages;
+      var startIdx = (state.page - 1) * PAGE_SIZE;
+      var endIdx = Math.min(startIdx + PAGE_SIZE, matching.length);
+      return {
+        visible: matching.slice(startIdx, endIdx),
+        paginated: true,
+        canPaginate: true,
+        page: state.page,
+        totalPages: totalPages,
+        start: startIdx + 1,
+        end: endIdx,
+        total: matching.length
+      };
+    }
+    return {
+      visible: matching,
+      paginated: false,
+      canPaginate: canPaginate,
+      page: 1,
+      totalPages: 1,
+      start: matching.length ? 1 : 0,
+      end: matching.length,
+      total: matching.length
     };
   }
 
@@ -448,6 +698,9 @@
         state.country = iso;
         state.compareCountry = '';
         state.lineage = 'ALL';
+        state.region = 'ALL';
+        state.searchQuery = '';
+        resetPagination();
         renderAll();
       });
       actions.appendChild(btn);
@@ -459,6 +712,9 @@
       state.country = 'ALL';
       state.compareCountry = '';
       state.lineage = 'ALL';
+      state.region = 'ALL';
+      state.searchQuery = '';
+      resetPagination();
       renderAll();
     });
     actions.appendChild(showAllBtn);
@@ -577,7 +833,80 @@
     return card;
   }
 
-  function renderComparisonColumn(matching, selectedCountries) {
+  function scrollToComparisonTop() {
+    var section = $('comparisonSection');
+    if (section && typeof section.scrollIntoView === 'function') {
+      section.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }
+  }
+
+  function renderPaginationBar(pageInfo) {
+    var bar = el('nav', 'pagination-bar no-print');
+    bar.id = 'paginationBar';
+    bar.setAttribute('aria-label', 'Comparison pages');
+
+    var nav = el('div', 'pagination-nav');
+    if (pageInfo.paginated) {
+      bar.appendChild(el(
+        'p',
+        'pagination-info',
+        'Page ' + pageInfo.page + ' of ' + pageInfo.totalPages + ' · Showing ' + pageInfo.start + '–' + pageInfo.end + ' of ' + pageInfo.total
+      ));
+
+      var prevBtn = el('button', 'btn-secondary btn-compact', 'Previous');
+      prevBtn.type = 'button';
+      prevBtn.id = 'prevPageBtn';
+      prevBtn.disabled = pageInfo.page <= 1;
+      prevBtn.addEventListener('click', function () {
+        if (state.page > 1) {
+          state.page--;
+          renderAll();
+          scrollToComparisonTop();
+        }
+      });
+      nav.appendChild(prevBtn);
+
+      var nextBtn = el('button', 'btn-secondary btn-compact', 'Next');
+      nextBtn.type = 'button';
+      nextBtn.id = 'nextPageBtn';
+      nextBtn.disabled = pageInfo.page >= pageInfo.totalPages;
+      nextBtn.addEventListener('click', function () {
+        if (state.page < pageInfo.totalPages) {
+          state.page++;
+          renderAll();
+          scrollToComparisonTop();
+        }
+      });
+      nav.appendChild(nextBtn);
+
+      var showAllBtn = el('button', 'btn-primary btn-compact', 'Show all ' + pageInfo.total);
+      showAllBtn.type = 'button';
+      showAllBtn.id = 'toggleShowAllBtn';
+      showAllBtn.addEventListener('click', function () {
+        state.showAll = true;
+        renderAll();
+      });
+      nav.appendChild(showAllBtn);
+    } else {
+      bar.appendChild(el('p', 'pagination-info', 'Showing all ' + pageInfo.total + ' comparisons'));
+
+      var paginateBtn = el('button', 'btn-secondary btn-compact', 'Paginate (' + PAGE_SIZE + ' per page)');
+      paginateBtn.type = 'button';
+      paginateBtn.id = 'toggleShowAllBtn';
+      paginateBtn.addEventListener('click', function () {
+        state.showAll = false;
+        state.page = 1;
+        renderAll();
+        scrollToComparisonTop();
+      });
+      nav.appendChild(paginateBtn);
+    }
+
+    bar.appendChild(nav);
+    return bar;
+  }
+
+  function renderComparisonColumn(matching, pageInfo, selectedCountries) {
     var container = $('countryCardsContainer');
     clearNode(container);
 
@@ -599,11 +928,14 @@
       var missingLabel = selectedCountries.length === 1
         ? countryLabel(selectedCountries[0])
         : (selectedCountries.length > 1 ? selectedCountries.map(countryLabel).join(' or ') : '');
+      if (!missingLabel && state.region !== 'ALL') {
+        missingLabel = REGION_LABELS[state.region] || state.region;
+      }
       container.appendChild(renderGapCard(missingLabel, availableIsos));
       return;
     }
 
-    matching.forEach(function (item) {
+    pageInfo.visible.forEach(function (item) {
       container.appendChild(renderComparisonCard(item));
     });
 
@@ -615,6 +947,10 @@
           container.appendChild(renderGapCard(countryLabel(iso), availableIsos));
         }
       });
+    }
+
+    if (pageInfo.canPaginate) {
+      container.appendChild(renderPaginationBar(pageInfo));
     }
   }
 
@@ -633,14 +969,36 @@
     copyBtn.disabled = checked === 0;
   }
 
-  function renderClinicianQuestions(matching) {
+  function syncQuestionScaleControls(questionCount, activeCardCount) {
+    var list = $('clinicianQuestionsList');
+    var scaleBar = $('questionsScaleBar');
+    var scaleHint = $('questionsScaleHint');
+    var expandBtn = $('toggleQuestionsExpandBtn');
+    if (!scaleBar || !scaleHint || !expandBtn) return;
+
+    if (questionCount > QUESTIONS_SCROLL_THRESHOLD) {
+      scaleBar.hidden = false;
+      scaleHint.textContent = 'Showing ' + questionCount + ' questions from ' + activeCardCount + ' active card' + (activeCardCount === 1 ? '' : 's') + ' — filter by country for a focused worksheet.';
+      list.classList.add('is-scrollable');
+      if (state.questionsExpanded) list.classList.add('is-expanded');
+      else list.classList.remove('is-expanded');
+      expandBtn.setAttribute('aria-expanded', state.questionsExpanded ? 'true' : 'false');
+      expandBtn.textContent = state.questionsExpanded ? 'Compact scroll view' : 'Expand full list';
+    } else {
+      scaleBar.hidden = true;
+      list.classList.remove('is-scrollable');
+      list.classList.remove('is-expanded');
+    }
+  }
+
+  function renderClinicianQuestions(activeCards) {
     var list = $('clinicianQuestionsList');
     clearNode(list);
 
     var byText = {};
     var records = [];
 
-    matching.forEach(function (item) {
+    activeCards.forEach(function (item) {
       var tag = item.country_iso + ' · ' + item.guideline_year;
       item.clinician_questions.forEach(function (q) {
         var cleaned = q.trim();
@@ -654,6 +1012,7 @@
     });
 
     state.activeQuestionRecords = records;
+    syncQuestionScaleControls(records.length, activeCards.length);
 
     if (records.length === 0) {
       list.appendChild(el('p', 'questions-empty', 'Select a condition and country with an approved comparison card above to load tailored clinician discussion questions.'));
@@ -665,11 +1024,13 @@
       var isChecked = state.checkedQuestions[rec.text] !== false;
       state.checkedQuestions[rec.text] = isChecked;
 
+      var inputId = 'clinicianQ-' + idx;
       var row = el('label', 'question-item' + (isChecked ? '' : ' is-unchecked'));
+      row.setAttribute('for', inputId);
       var input = document.createElement('input');
       input.type = 'checkbox';
       input.className = 'question-check';
-      input.id = 'clinicianQ-' + idx;
+      input.id = inputId;
       input.checked = isChecked;
       input.addEventListener('change', function () {
         state.checkedQuestions[rec.text] = input.checked;
@@ -690,14 +1051,20 @@
     updateQuestionCount();
   }
 
-  function updateSummary(matching) {
+  function updateSummary(matching, pageInfo) {
     var available = getConditionCountries(state.condition);
     var baseline = getBaseline(state.condition);
-    var parts = [
-      'Showing ' + matching.length + ' approved comparison' + (matching.length === 1 ? '' : 's') +
-      ' for ' + baseline.condition_label +
-      ' (' + available.length + ' jurisdiction' + (available.length === 1 ? '' : 's') + ' covered).'
-    ];
+    var totalVerified = state.items.length;
+    var coveredConds = getCoveredConditionCount();
+    var corpusSuffix = totalVerified > 0
+      ? (' · ' + totalVerified + ' verified guideline' + (totalVerified === 1 ? '' : 's') + ' across ' + coveredConds + ' condition' + (coveredConds === 1 ? '' : 's') + '.')
+      : '.';
+    var lead = pageInfo.paginated
+      ? ('Showing ' + pageInfo.start + '–' + pageInfo.end + ' of ' + matching.length + ' comparisons for ' + baseline.condition_label)
+      : ('Showing ' + matching.length + ' approved comparison' + (matching.length === 1 ? '' : 's') +
+        ' for ' + baseline.condition_label +
+        ' (' + available.length + ' jurisdiction' + (available.length === 1 ? '' : 's') + ' covered)');
+    var parts = [lead + corpusSuffix];
     if (state.droppedCount > 0) {
       parts.push(state.droppedCount + ' record(s) excluded by client safety validation.');
     }
@@ -708,10 +1075,11 @@
     syncControlsAndUrl();
     renderScopeAndBaseline();
     var filtered = filterActiveItems();
-    state.activeCards = filtered.matching;
-    updateSummary(filtered.matching);
-    renderComparisonColumn(filtered.matching, filtered.selectedCountries);
-    renderClinicianQuestions(filtered.matching);
+    var pageInfo = paginateItems(filtered.matching);
+    state.activeCards = pageInfo.visible;
+    updateSummary(filtered.matching, pageInfo);
+    renderComparisonColumn(filtered.matching, pageInfo, filtered.selectedCountries);
+    renderClinicianQuestions(pageInfo.visible);
   }
 
   function buildClinicianWorksheetText() {
@@ -836,35 +1204,89 @@
     if (lineage && LINEAGE_KEYS.indexOf(lineage) !== -1) {
       state.lineage = lineage;
     }
+    var region = params.get('region');
+    if (region && REGION_KEYS.indexOf(region) !== -1) {
+      state.region = region;
+    }
+    var q = params.get('q');
+    if (typeof q === 'string' && q.trim()) {
+      state.searchQuery = q.trim().slice(0, 120);
+    }
   }
 
   function wireEvents() {
+    var searchInput = $('searchInput');
+    if (searchInput) {
+      searchInput.addEventListener('input', function (ev) {
+        state.searchQuery = String(ev.target.value || '').slice(0, 120);
+        resetPagination();
+        clearStatus();
+        renderAll();
+      });
+    }
+    var regionSelect = $('regionSelect');
+    if (regionSelect) {
+      regionSelect.addEventListener('change', function (ev) {
+        state.region = ev.target.value || 'ALL';
+        if (state.region !== 'ALL') {
+          if (state.country !== 'ALL' && regionForIso(state.country) !== state.region) {
+            state.country = 'ALL';
+          }
+          if (state.compareCountry && regionForIso(state.compareCountry) !== state.region) {
+            state.compareCountry = '';
+          }
+        }
+        resetPagination();
+        clearStatus();
+        renderAll();
+      });
+    }
     $('conditionSelect').addEventListener('change', function (ev) {
       setCondition(ev.target.value);
     });
     $('countrySelect').addEventListener('change', function (ev) {
       state.country = ev.target.value || 'ALL';
+      resetPagination();
       clearStatus();
       renderAll();
     });
     $('compareCountrySelect').addEventListener('change', function (ev) {
       state.compareCountry = ev.target.value || '';
+      resetPagination();
       clearStatus();
       renderAll();
     });
     $('lineageFilter').addEventListener('change', function (ev) {
       state.lineage = ev.target.value || 'ALL';
+      resetPagination();
       clearStatus();
       renderAll();
     });
+    var densityBtn = $('densityToggleBtn');
+    if (densityBtn) {
+      densityBtn.addEventListener('click', function () {
+        state.compact = !state.compact;
+        syncControlsAndUrl();
+      });
+    }
     $('resetFiltersBtn').addEventListener('click', function () {
       state.condition = 'diabetes';
       state.country = 'ALL';
       state.compareCountry = '';
       state.lineage = 'ALL';
+      state.region = 'ALL';
+      state.searchQuery = '';
+      resetPagination();
       clearStatus();
       renderAll();
     });
+    var toggleExpandBtn = $('toggleQuestionsExpandBtn');
+    if (toggleExpandBtn) {
+      toggleExpandBtn.addEventListener('click', function () {
+        state.questionsExpanded = !state.questionsExpanded;
+        syncQuestionScaleControls(state.activeQuestionRecords.length, state.activeCards.length);
+      });
+    }
     $('selectAllQuestionsBtn').addEventListener('click', function () {
       state.activeQuestionRecords.forEach(function (rec) {
         state.checkedQuestions[rec.text] = true;
@@ -920,6 +1342,7 @@
     });
 
     buildConditionControls();
+    buildRegionSelect();
     buildCountrySelects();
     renderAll();
   }

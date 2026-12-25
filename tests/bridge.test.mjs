@@ -618,8 +618,8 @@ test('bridge UI: navigation, 7-condition comparisons, gaps, clinician worksheet,
         scrollWidth: document.documentElement.scrollWidth,
         innerWidth: window.innerWidth,
         chipMinHeight: Math.min(...[...document.querySelectorAll('.condition-chip')].map((b) => b.getBoundingClientRect().height)),
-        selectMinHeight: Math.min(...[...document.querySelectorAll('select')].map((s) => s.getBoundingClientRect().height)),
-        unlabeledControls: [...document.querySelectorAll('select, textarea')].filter((el) => !document.querySelector(`label[for="${el.id}"]`)).length
+        selectMinHeight: Math.min(...[...document.querySelectorAll('select, #searchInput')].map((s) => s.getBoundingClientRect().height)),
+        unlabeledControls: [...document.querySelectorAll('input[type="search"], select, textarea')].filter((el) => !document.querySelector(`label[for="${el.id}"]`)).length
       }));
       assert.ok(mobileMetrics.scrollWidth <= mobileMetrics.innerWidth, `Horizontal overflow: ${mobileMetrics.scrollWidth} > ${mobileMetrics.innerWidth}`);
       assert.ok(mobileMetrics.chipMinHeight >= 44, `Chip touch target too small: ${mobileMetrics.chipMinHeight}`);
@@ -714,6 +714,73 @@ test('bridge UI: navigation, 7-condition comparisons, gaps, clinician worksheet,
       assert.equal(a11y.ariaCurrent, 'index.html');
       assert.equal(a11y.resultSummaryLive, 'polite');
       assert.equal(a11y.questionCountLive, 'polite');
+    });
+
+    await t.test('Wave 5 scale: chip counts, pagination, region filter, keyword search, and compact view work at 100+ items', async () => {
+      await driver.setViewport(1280, 850);
+      await driver.goto(`${origin}${BASE_PREFIX}/bridge/`);
+      await driver.waitFor(() => document.querySelectorAll('.comparison-card').length === 8);
+
+      const initScale = await driver.evaluate(() => ({
+        chipTotal: [...document.querySelectorAll('.condition-chip .chip-count')].reduce((acc, el) => acc + Number(el.textContent.trim()), 0),
+        pageCards: document.querySelectorAll('.comparison-card').length,
+        hasPagination: !!document.getElementById('paginationBar'),
+        hasNextBtn: !!document.getElementById('nextPageBtn'),
+        hasShowAllBtn: !!document.getElementById('toggleShowAllBtn')
+      }));
+      assert.ok(initScale.chipTotal >= 80, `Expected >= 80 total items across chip counts, got ${initScale.chipTotal}`);
+      assert.equal(initScale.pageCards, 8);
+      assert.equal(initScale.hasPagination, true);
+      assert.equal(initScale.hasNextBtn, true);
+      assert.equal(initScale.hasShowAllBtn, true);
+
+      await driver.evaluate(() => document.getElementById('nextPageBtn').click());
+      await driver.waitFor(() => (document.querySelector('#paginationBar .pagination-info')?.textContent || '').includes('Page 2 of'));
+      await driver.evaluate(() => document.getElementById('toggleShowAllBtn').click());
+      await driver.waitFor(() => document.querySelectorAll('.comparison-card').length > 8);
+      const allDiabetesCards = await driver.evaluate(() => document.querySelectorAll('.comparison-card').length);
+      assert.ok(allDiabetesCards >= 10, `Expected >= 10 diabetes cards when Show All clicked, got ${allDiabetesCards}`);
+
+      await driver.evaluate(() => {
+        const reg = document.getElementById('regionSelect');
+        reg.value = 'mena';
+        reg.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      await driver.waitFor(() => document.getElementById('regionSelect').value === 'mena' && !document.getElementById('paginationBar'));
+      const menaCount = await driver.evaluate(() => document.querySelectorAll('.comparison-card').length);
+      assert.ok(menaCount >= 1, 'Expected >= 1 MENA diabetes guideline');
+
+      await driver.evaluate(() => {
+        document.getElementById('resetFiltersBtn').click();
+        const sel = document.getElementById('conditionSelect');
+        sel.value = 'gout';
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      await driver.waitFor(() => document.getElementById('conditionSelect').value === 'gout');
+      await driver.evaluate(() => {
+        const inp = document.getElementById('searchInput');
+        inp.value = 'EULAR';
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      await driver.waitFor(() => {
+        const cards = document.querySelectorAll('.comparison-card');
+        return cards.length >= 1 && cards.length < 10 && location.search.includes('q=EULAR');
+      });
+      const searchSnap = await driver.evaluate(() => ({
+        cards: [...document.querySelectorAll('.comparison-card')].map((c) => c.textContent),
+        urlSearch: location.search
+      }));
+      assert.ok(searchSnap.cards.length >= 1 && searchSnap.cards.length < 10);
+      assert.ok(searchSnap.cards.every((txt) => /EULAR/i.test(txt)), 'All filtered cards must match search query EULAR');
+      assert.match(searchSnap.urlSearch, /q=EULAR/);
+
+      await driver.evaluate(() => document.getElementById('densityToggleBtn').click());
+      const compactState = await driver.evaluate(() => ({
+        pressed: document.getElementById('densityToggleBtn').getAttribute('aria-pressed'),
+        hasCompactClass: document.getElementById('countryCardsContainer').classList.contains('cards-compact')
+      }));
+      assert.equal(compactState.pressed, 'true');
+      assert.equal(compactState.hasCompactClass, true);
     });
 
     await t.test('zero external network requests, zero 4xx/5xx responses, zero console/page errors', async () => {

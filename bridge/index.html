@@ -57,8 +57,27 @@
 
       <div class="filter-grid">
         <div class="filter-field">
+          <label for="searchInput">Search guidelines</label>
+          <input type="search" id="searchInput" autocomplete="off" placeholder="Search country, ISO, society, cohort, or summary…">
+        </div>
+        <div class="filter-field">
+          <label for="regionSelect">World region</label>
+          <select id="regionSelect">
+            <option value="ALL">All regions</option>
+          </select>
+        </div>
+        <div class="filter-field">
           <label for="conditionSelect">Condition (1 of 7)</label>
           <select id="conditionSelect"></select>
+        </div>
+        <div class="filter-field">
+          <label for="lineageFilter">Guideline lineage</label>
+          <select id="lineageFilter">
+            <option value="ALL">All lineage types</option>
+            <option value="native_cohort">Native homogeneous cohort</option>
+            <option value="adapted_regional">Adapted regional / admixed</option>
+            <option value="borrowed_who_us_eu">Borrowed external standard (WHO/US/EU)</option>
+          </select>
         </div>
         <div class="filter-field">
           <label for="countrySelect">Country or cohort guideline</label>
@@ -72,20 +91,14 @@
             <option value="">None (single filter)</option>
           </select>
         </div>
-        <div class="filter-field">
-          <label for="lineageFilter">Guideline lineage</label>
-          <select id="lineageFilter">
-            <option value="ALL">All lineage types</option>
-            <option value="native_cohort">Native homogeneous cohort</option>
-            <option value="adapted_regional">Adapted regional / admixed</option>
-            <option value="borrowed_who_us_eu">Borrowed external standard (WHO/US/EU)</option>
-          </select>
-        </div>
       </div>
 
       <div class="filter-footer">
         <p id="resultSummary" class="result-summary" aria-live="polite">Loading approved guideline data…</p>
-        <button type="button" id="resetFiltersBtn" class="btn-secondary">Reset filters</button>
+        <div class="filter-footer-actions">
+          <button type="button" id="densityToggleBtn" class="btn-secondary btn-compact" aria-pressed="false">Compact view</button>
+          <button type="button" id="resetFiltersBtn" class="btn-secondary">Reset filters</button>
+        </div>
       </div>
     </section>
 
@@ -108,7 +121,7 @@
           <p class="baseline-footnote">Shown alongside each country guideline so you can see where thresholds, diagnostic pathways, or risk equations align or diverge.</p>
         </aside>
 
-        <div id="countryCardsContainer" class="cards-column" aria-live="polite"></div>
+        <div id="countryCardsContainer" class="cards-column"></div>
       </div>
     </section>
 
@@ -126,6 +139,10 @@
       </div>
 
       <p id="questionCount" class="question-count" aria-live="polite"></p>
+      <div id="questionsScaleBar" class="questions-scale-bar no-print" hidden>
+        <p id="questionsScaleHint" class="questions-scale-hint"></p>
+        <button type="button" id="toggleQuestionsExpandBtn" class="btn-secondary btn-compact" aria-expanded="false">Expand full list</button>
+      </div>
       <div id="clinicianQuestionsList" class="questions-list"></div>
 
       <div class="notes-block">

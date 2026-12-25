@@ -19,10 +19,20 @@ test('seed country-guidelines.json passes strict Draft 2020-12 schema and 7-cond
   const res = validateCountryGuidelinesBundle(seedBundle, schema, { requireFullSeedCoverage: true });
   assert.equal(res.ok, true, res.errors.join('\n'));
   assert.equal(res.stats.itemCount, seedBundle.items.length);
-  assert.ok(res.stats.itemCount >= 13, `Expected >= 13 guideline items, got ${res.stats.itemCount}`);
+  assert.ok(res.stats.itemCount >= 80, `Expected >= 80 Wave 5 guideline items, got ${res.stats.itemCount}`);
   assert.equal(res.stats.conditionCount, 7);
   assert.deepEqual(res.stats.conditionsCovered, [...SEVEN_CONDITIONS].sort());
-  assert.ok(res.stats.countryCount >= 5);
+  assert.ok(res.stats.countryCount >= 30, `Expected >= 30 jurisdictions, got ${res.stats.countryCount}`);
+  const countsByCond = new Map();
+  let pgxCount = 0;
+  for (const item of seedBundle.items) {
+    countsByCond.set(item.condition, (countsByCond.get(item.condition) || 0) + 1);
+    if (Array.isArray(item.external_pgx_links) && item.external_pgx_links.length > 0) pgxCount += 1;
+  }
+  for (const cond of SEVEN_CONDITIONS) {
+    assert.ok((countsByCond.get(cond) || 0) >= 10, `Expected >= 10 items for ${cond}, got ${countsByCond.get(cond) || 0}`);
+  }
+  assert.ok(pgxCount >= 20, `Expected >= 20 items with external_pgx_links, got ${pgxCount}`);
   const lineages = new Set(seedBundle.items.map((item) => item.lineage_type));
   assert.ok(lineages.has('native_cohort'));
   assert.ok(lineages.has('adapted_regional'));

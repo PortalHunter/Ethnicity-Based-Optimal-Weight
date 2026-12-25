@@ -42,68 +42,229 @@
   };
 
   var COUNTRY_LABELS = {
+    AE: 'United Arab Emirates',
     AL: 'Albania',
+    AM: 'Armenia',
+    AR: 'Argentina',
+    AT: 'Austria',
+    AU: 'Australia',
+    AZ: 'Azerbaijan',
     BD: 'Bangladesh',
+    BE: 'Belgium',
+    BO: 'Bolivia',
     BR: 'Brazil',
-    'CA-BC': 'Canada (British Columbia)',
+    CA: 'Canada',
+    'CA-BC': 'Canada — British Columbia',
+    'CA-ON': 'Canada — Ontario',
+    'CA-QC': 'Canada — Québec',
+    CH: 'Switzerland',
+    CL: 'Chile',
+    CM: 'Cameroon',
     CN: 'China',
+    CO: 'Colombia',
+    CR: 'Costa Rica',
+    CU: 'Cuba',
+    CZ: 'Czechia',
+    DE: 'Germany',
     DK: 'Denmark',
-    EU: 'Europe (Regional)',
+    DO: 'Dominican Republic',
+    DZ: 'Algeria',
+    EC: 'Ecuador',
+    EG: 'Egypt',
+    ES: 'Spain',
+    ET: 'Ethiopia',
+    EU: 'European Union / Europe',
     FI: 'Finland',
+    FJ: 'Fiji',
+    FR: 'France',
     GB: 'United Kingdom',
+    'GB-ENG': 'United Kingdom — England',
+    'GB-NIR': 'United Kingdom — Northern Ireland',
+    'GB-SCT': 'United Kingdom — Scotland',
+    'GB-WLS': 'United Kingdom — Wales',
+    GE: 'Georgia',
     GH: 'Ghana',
     GL: 'Greenland',
+    GR: 'Greece',
+    GT: 'Guatemala',
+    HK: 'Hong Kong SAR',
+    HR: 'Croatia',
+    HU: 'Hungary',
+    ID: 'Indonesia',
+    IE: 'Ireland',
+    IL: 'Israel',
     IN: 'India',
+    IQ: 'Iraq',
     IR: 'Iran',
+    IS: 'Iceland',
+    IT: 'Italy',
+    JM: 'Jamaica',
+    JO: 'Jordan',
     JP: 'Japan',
     KE: 'Kenya',
+    KH: 'Cambodia',
     KR: 'South Korea',
+    KW: 'Kuwait',
+    KZ: 'Kazakhstan',
+    LA: 'Laos',
+    LB: 'Lebanon',
     LK: 'Sri Lanka',
+    MA: 'Morocco',
+    MU: 'Mauritius',
     MX: 'Mexico',
+    MY: 'Malaysia',
     NG: 'Nigeria',
+    NL: 'Netherlands',
+    NO: 'Norway',
+    NP: 'Nepal',
     NZ: 'New Zealand',
+    OM: 'Oman',
+    PE: 'Peru',
     PH: 'Philippines',
     PK: 'Pakistan',
+    PL: 'Poland',
+    PR: 'Puerto Rico',
     PS: 'Palestine',
     PT: 'Portugal',
+    QA: 'Qatar',
+    RO: 'Romania',
+    RS: 'Serbia',
+    RW: 'Rwanda',
     SA: 'Saudi Arabia',
     SE: 'Sweden',
     SG: 'Singapore',
+    SN: 'Senegal',
     TH: 'Thailand',
+    TN: 'Tunisia',
+    TO: 'Tonga',
+    TR: 'Türkiye',
+    TT: 'Trinidad and Tobago',
     TW: 'Taiwan',
+    TZ: 'Tanzania',
+    UA: 'Ukraine',
+    UG: 'Uganda',
+    UK: 'United Kingdom',
+    US: 'United States',
+    UY: 'Uruguay',
+    UZ: 'Uzbekistan',
     VN: 'Vietnam',
     WS: 'Samoa',
-    ZA: 'South Africa'
+    ZA: 'South Africa',
+    ZM: 'Zambia',
+    ZW: 'Zimbabwe'
   };
 
   var ANCESTRY_TO_COUNTRIES = {
     ea_korea: ['KR'],
     ea_japan: ['JP'],
-    ea_china: ['CN'],
-    east_asian: ['KR', 'JP', 'CN'],
-    ea_other: ['CN', 'JP', 'KR'],
+    ea_china: ['CN', 'TW', 'HK'],
+    ea_other: ['MN', 'TW', 'CN', 'JP', 'KR'],
+    east_asian: ['KR', 'JP', 'CN', 'TW', 'HK'],
     sa_india: ['IN'],
-    south_asian: ['IN'],
-    af_south: ['ZA'],
-    af_east: ['KE'],
-    african: ['ZA', 'KE'],
+    sa_pakistan: ['PK'],
+    sa_bangladesh: ['BD'],
+    sa_srilanka: ['LK'],
+    sa_nepal: ['NP'],
+    sa_other: ['IN', 'PK', 'BD', 'LK', 'NP'],
+    south_asian: ['IN', 'PK', 'BD', 'LK', 'NP'],
+    sea_philippines: ['PH'],
+    sea_vietnam: ['VN'],
+    sea_thai: ['TH'],
+    sea_cambodia: ['KH'],
+    sea_lao: ['LA'],
+    sea_indomalay: ['ID', 'MY', 'SG', 'BN'],
+    sea_other: ['SG', 'MY', 'ID', 'TH', 'VN', 'PH'],
+    se_asian: ['PH', 'VN', 'TH', 'MY', 'SG', 'ID'],
+    mixed_asian: ['KR', 'JP', 'CN', 'IN', 'PH', 'SG', 'MY', 'TH', 'VN'],
+    af_west: ['GH', 'NG', 'SN', 'CI', 'CM'],
+    af_central: ['CD', 'CG', 'CM', 'GA', 'AO'],
+    af_east: ['KE', 'ET', 'UG', 'TZ', 'RW'],
+    af_south: ['ZA', 'BW', 'NA', 'ZW', 'ZM'],
+    af_american: ['US'],
+    af_caribbean: ['JM', 'TT', 'BB', 'HT', 'GB'],
+    african: ['ZA', 'KE', 'GH', 'NG', 'ET', 'UG', 'TZ', 'US'],
+    me_gulf: ['SA', 'AE', 'QA', 'KW', 'BH', 'OM'],
+    me_levant: ['JO', 'LB', 'PS', 'SY', 'IQ', 'IL'],
+    me_iran: ['IR'],
+    me_turkey: ['TR'],
+    me_armenia: ['AM', 'GE', 'AZ'],
+    me_northafrica: ['EG', 'MA', 'DZ', 'TN', 'LY'],
+    middle_eastern: ['SA', 'EG', 'IR', 'TR', 'MA', 'AE', 'JO', 'LB', 'PS'],
     eu_finn: ['FI', 'EU'],
-    eu_balkan: ['AL', 'EU'],
-    eu_scandi: ['EU'],
-    eu_brit: ['EU'],
-    eu_west: ['EU'],
-    eu_east: ['EU'],
-    eu_medit: ['EU'],
-    european: ['EU'],
+    eu_balkan: ['AL', 'HR', 'RS', 'BG', 'GR', 'EU'],
+    eu_scandi: ['SE', 'NO', 'DK', 'IS', 'FI', 'EU'],
+    eu_brit: ['GB', 'IE', 'EU'],
+    eu_west: ['DE', 'FR', 'NL', 'BE', 'AT', 'CH', 'EU'],
+    eu_east: ['PL', 'CZ', 'SK', 'HU', 'RO', 'UA', 'EU'],
+    eu_medit: ['ES', 'IT', 'PT', 'GR', 'CY', 'EU'],
+    european: ['EU', 'GB', 'DE', 'FR', 'ES', 'IT', 'PT', 'SE', 'FI', 'AL'],
     pi_maori: ['NZ'],
-    pacific: ['NZ'],
-    lat_south: ['BR'],
-    hispanic: ['BR']
+    pi_samoa: ['WS', 'NZ'],
+    pi_tonga: ['TO', 'NZ', 'WS'],
+    pi_fiji: ['FJ', 'NZ', 'AU'],
+    pi_hawaii: ['US', 'NZ'],
+    pi_chamorro: ['GU', 'US'],
+    pi_marshall: ['MH', 'FM', 'PW', 'US'],
+    pi_other: ['NZ', 'WS', 'FJ', 'TO', 'AU'],
+    pacific: ['NZ', 'WS', 'AU', 'FJ', 'TO'],
+    au_aboriginal: ['AU'],
+    au_torres: ['AU'],
+    australian_indigenous: ['AU'],
+    lat_mexico: ['MX'],
+    lat_puerto: ['PR', 'US'],
+    lat_cuba: ['CU'],
+    lat_dominican: ['DO'],
+    lat_central: ['GT', 'HN', 'SV', 'NI', 'CR', 'PA', 'MX'],
+    lat_south: ['BR', 'AR', 'CL', 'CO', 'PE', 'EC', 'UY'],
+    lat_other: ['MX', 'BR', 'AR', 'CL', 'CO', 'PE'],
+    hispanic: ['MX', 'BR', 'AR', 'CL', 'CO', 'PE'],
+    ind_us: ['US'],
+    ind_firstnations: ['CA', 'CA-BC'],
+    ind_greenland: ['GL', 'DK'],
+    ind_caninuit: ['CA', 'CA-BC'],
+    ind_inupiat: ['US'],
+    ind_alaska: ['US'],
+    ind_meso: ['MX', 'GT'],
+    ind_andean: ['PE', 'BO', 'EC', 'CL'],
+    ind_south: ['BR', 'AR', 'CL', 'CO', 'PE'],
+    native_american: ['US', 'CA', 'CA-BC', 'MX', 'PE', 'BR']
   };
 
   var HERITAGE_TO_COUNTRIES = {
-    finnish: ['FI', 'EU']
+    finnish: ['FI', 'EU'],
+    frenchcanadian: ['CA-QC', 'CA-BC', 'CA', 'FR'],
+    ashkenazi: ['IL', 'US', 'EU'],
+    sephardic: ['IL', 'ES', 'PT', 'MA', 'TR']
   };
+
+  var regionDisplayNames = null;
+  try {
+    if (typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function') {
+      regionDisplayNames = new Intl.DisplayNames(['en'], { type: 'region' });
+    }
+  } catch (ignore) {
+    regionDisplayNames = null;
+  }
+
+  function countryLabel(iso) {
+    if (Object.prototype.hasOwnProperty.call(COUNTRY_LABELS, iso)) {
+      return COUNTRY_LABELS[iso];
+    }
+    var parts = String(iso || '').split('-');
+    var baseIso = parts[0];
+    var subPart = parts.length > 1 ? parts.slice(1).join('-') : '';
+    if (regionDisplayNames && /^[A-Z]{2}$/.test(baseIso)) {
+      try {
+        var resolved = regionDisplayNames.of(baseIso);
+        if (resolved && resolved !== baseIso) {
+          return subPart ? (resolved + ' — ' + subPart) : resolved;
+        }
+      } catch (ignore) {
+        // fall through to ISO code
+      }
+    }
+    return String(iso || '');
+  }
 
   var ATLAS_PRIORITY_TYPES = {
     government_authority: 0,
@@ -237,14 +398,30 @@
   function matchGuidelines(items, countries, conditions) {
     var approved = filterApprovedGuidelines(items);
     if (!approved.length) return [];
-    var countrySet = {};
+    var countryRank = {};
     var condSet = {};
-    for (var i = 0; i < countries.length; i++) countrySet[countries[i]] = true;
+    for (var i = 0; i < countries.length; i++) {
+      if (!Object.prototype.hasOwnProperty.call(countryRank, countries[i])) {
+        countryRank[countries[i]] = i;
+      }
+      var baseIso = String(countries[i] || '').split('-')[0];
+      if (baseIso && !Object.prototype.hasOwnProperty.call(countryRank, baseIso)) {
+        countryRank[baseIso] = i + 0.5;
+      }
+    }
     for (var j = 0; j < conditions.length; j++) condSet[conditions[j]] = true;
 
     var hasCountries = countries.length > 0;
     var hasConds = conditions.length > 0;
     if (!hasCountries && !hasConds) return [];
+
+    function itemCountryRank(it) {
+      var iso = String(it.country_iso || '');
+      if (Object.prototype.hasOwnProperty.call(countryRank, iso)) return countryRank[iso];
+      var base = iso.split('-')[0];
+      if (base && Object.prototype.hasOwnProperty.call(countryRank, base)) return countryRank[base] + 0.25;
+      return -1;
+    }
 
     var exact = [];
     var countryOnly = [];
@@ -252,23 +429,40 @@
 
     for (var k = 0; k < approved.length; k++) {
       var it = approved[k];
-      var cMatch = hasCountries && !!countrySet[it.country_iso];
+      var rank = hasCountries ? itemCountryRank(it) : -1;
+      var cMatch = rank >= 0;
       var dMatch = hasConds && !!condSet[it.condition];
-      if (cMatch && dMatch) exact.push(it);
-      else if (cMatch) countryOnly.push(it);
-      else if (dMatch && !hasCountries) condOnly.push(it);
+      if (cMatch && dMatch) exact.push({ item: it, rank: rank, idx: k });
+      else if (cMatch) countryOnly.push({ item: it, rank: rank, idx: k });
+      else if (dMatch && !hasCountries) condOnly.push({ item: it, rank: 0, idx: k });
     }
 
-    if (exact.length) return exact.slice(0, 6);
-    if (countryOnly.length) return countryOnly.slice(0, 6);
-    return condOnly.slice(0, 4);
+    function sortRanked(list) {
+      list.sort(function (a, b) {
+        if (a.rank !== b.rank) return a.rank - b.rank;
+        var aSeed = String(a.item.export_id || '').indexOf('SEED-BRIDGE-') === 0 ? 0 : 1;
+        var bSeed = String(b.item.export_id || '').indexOf('SEED-BRIDGE-') === 0 ? 0 : 1;
+        if (aSeed !== bSeed) return aSeed - bSeed;
+        return a.idx - b.idx;
+      });
+      return list.map(function (entry) { return entry.item; });
+    }
+
+    if (exact.length) return sortRanked(exact).slice(0, 6);
+    if (countryOnly.length) return sortRanked(countryOnly).slice(0, 6);
+    return sortRanked(condOnly).slice(0, 4);
   }
 
   function matchAtlasAuthorities(atlasData, countries, conditions) {
     if (!atlasData || !Array.isArray(atlasData.areas) || !Array.isArray(atlasData.institutions)) return [];
     var isoSet = {};
     for (var i = 0; i < countries.length; i++) {
-      if (countries[i] && countries[i] !== 'EU') isoSet[countries[i]] = true;
+      var rawIso = countries[i];
+      if (rawIso && rawIso !== 'EU') {
+        isoSet[rawIso] = true;
+        var baseIso = String(rawIso).split('-')[0];
+        if (baseIso && baseIso !== 'EU') isoSet[baseIso] = true;
+      }
     }
     var areaByCode = {};
     for (var a = 0; a < atlasData.areas.length; a++) {
@@ -421,9 +615,10 @@
       if (iso === 'EU') {
         focus = 'D:EC';
       } else if (iso && atlasData && Array.isArray(atlasData.areas)) {
+        var baseFocusIso = String(iso).split('-')[0];
         for (var i = 0; i < atlasData.areas.length; i++) {
           var area = atlasData.areas[i];
-          if (area && area.iso === iso && area.code != null && String(area.code).trim()) {
+          if (area && (area.iso === iso || area.iso === baseFocusIso) && area.code != null && String(area.code).trim()) {
             focus = 'm49:' + String(area.code).trim();
             break;
           }
@@ -465,7 +660,7 @@
       for (var i = 0; i < matchedGuidelines.length; i++) {
         var g = matchedGuidelines[i];
         var condTitle = CONDITION_LABELS[g.condition] || g.condition;
-        var countryName = COUNTRY_LABELS[g.country_iso] || g.country_iso;
+        var countryName = countryLabel(g.country_iso);
         var srcUrl = safeHttpsUrl(g.source_url);
         var questions = Array.isArray(g.clinician_questions) ? g.clinician_questions : [];
 
