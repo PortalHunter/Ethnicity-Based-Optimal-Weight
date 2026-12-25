@@ -1489,6 +1489,27 @@ main {
   max-width: 100%;
 }
 
+.map-country-wrap {
+  flex: 0 1 210px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.map-country-select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 12.5px;
+  color: #352314;
+  background: #fdf8ec;
+  border: 1px solid #9f7c4f;
+  border-radius: 10px;
+  text-overflow: ellipsis;
+}
+
 .map-search-wrap {
   flex: 1 1 210px;
   min-width: 0;
@@ -1764,6 +1785,35 @@ main {
   border: 1px solid #a88656;
 }
 
+.map-hud-country-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.map-hud-country-item {
+  appearance: none;
+  text-align: left;
+  width: 100%;
+  padding: 7px 10px;
+  min-height: 34px;
+  border-radius: 9px;
+  border: 1px solid #d5be96;
+  background: #faf2e0;
+  color: #2f1d0e;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.map-hud-country-item:hover {
+  background: #efe0c1;
+  border-color: #9f7c4f;
+}
+
 .cluster-map-btn {
   margin-left: 6px;
 }
@@ -1788,6 +1838,7 @@ main {
     justify-content: stretch;
   }
 
+  .map-country-wrap,
   .map-search-wrap,
   .map-locator-wrap {
     flex: 1 1 100%;

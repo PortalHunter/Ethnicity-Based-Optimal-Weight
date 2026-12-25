@@ -92,6 +92,12 @@
       <div class="map-toolbar no-print">
         <div id="mapFamilyChips" class="map-family-chips" role="group" aria-label="Cross-cultural similarity families"></div>
         <div class="map-toolbar-inputs">
+          <div class="map-country-wrap">
+            <label for="mapCountrySelect" class="sr-only">Filter map and folklore clusters by country</label>
+            <select id="mapCountrySelect" class="map-country-select">
+              <option value="ALL">All countries…</option>
+            </select>
+          </div>
           <div class="map-search-wrap">
             <label for="mapMechanismSearch" class="sr-only">Filter map arcs and pins by mechanism, motif, or condition</label>
             <input type="search" id="mapMechanismSearch" class="map-mechanism-search" autocomplete="off" placeholder="Highlight mechanism/motif (e.g. CO2, G6PD, cassava)…">
@@ -135,6 +141,12 @@
           <label for="domainSelect">Thematic domain</label>
           <select id="domainSelect">
             <option value="ALL">All domains</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="countrySelect">Country</label>
+          <select id="countrySelect">
+            <option value="ALL">All countries</option>
           </select>
         </div>
         <div class="filter-field">

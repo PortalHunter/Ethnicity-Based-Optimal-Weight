@@ -728,7 +728,8 @@
     compareUseFiltered: false,
     page: 1,
     showAll: false,
-    compact: false
+    compact: false,
+    country: 'ALL'
   };
 
   var isHttpOrigin = window.location.protocol === 'http:' || window.location.protocol === 'https:';
@@ -1100,6 +1101,44 @@
     return '';
   }
 
+  function getItemM49List(item) {
+    if (!item || typeof item !== 'object') return [];
+    if (Array.isArray(item._m49List)) return item._m49List;
+    var out = [];
+    var seen = {};
+    function pushCode(code) {
+      if (isNonEmptyString(code) && /^m49:\d{3}$/.test(code) && !seen[code]) {
+        seen[code] = true;
+        out.push(code);
+      }
+    }
+    pushCode(getPrimaryM49(item));
+    var texts = [];
+    if (Array.isArray(item.regions)) {
+      item.regions.forEach(function (r) { if (isNonEmptyString(r)) texts.push(r); });
+    }
+    if (Array.isArray(item.attestations)) {
+      item.attestations.forEach(function (a) { if (a && isNonEmptyString(a.region)) texts.push(a.region); });
+    }
+    texts.forEach(function (t) {
+      for (var i = 0; i < REGION_TO_M49.length; i++) {
+        if (REGION_TO_M49[i][0].test(t)) {
+          pushCode(REGION_TO_M49[i][1]);
+        }
+      }
+    });
+    item._m49List = out;
+    return out;
+  }
+
+  function getCountryLabel(m49) {
+    if (!isNonEmptyString(m49)) return '';
+    var gd = window.AtlasGlobeData;
+    var node = gd && gd.nodes && gd.nodes[m49];
+    if (node && isNonEmptyString(node.title)) return node.title.trim();
+    return m49;
+  }
+
   function validateAttestation(att) {
     if (!att || typeof att !== 'object') return false;
     if (!isNonEmptyString(att.label) || !isNonEmptyString(att.date_or_period) || !isNonEmptyString(att.region)) {
@@ -1216,11 +1255,15 @@
     var domainCounts = {};
     DOMAIN_ORDER.forEach(function (d) { domainCounts[d] = 0; });
     var regionCounts = {};
+    var countryCounts = {};
     var conditionSet = {};
 
     state.items.forEach(function (item) {
       var d = item._domain || deriveClusterDomain(item);
       domainCounts[d] = (domainCounts[d] || 0) + 1;
+      getItemM49List(item).forEach(function (code) {
+        countryCounts[code] = (countryCounts[code] || 0) + 1;
+      });
       var seenInItem = {};
       item.regions.forEach(function (r) {
         if (isNonEmptyString(r)) {
@@ -1297,6 +1340,32 @@
     }
     regionSelect.value = state.region;
 
+    var countryEntries = Object.keys(countryCounts).map(function (code) {
+      return { code: code, label: getCountryLabel(code), count: countryCounts[code] };
+    }).sort(function (a, b) {
+      return a.label.localeCompare(b.label);
+    });
+    if (state.country !== 'ALL' && !countryCounts[state.country]) {
+      var cLower = state.country.toLowerCase();
+      var matchedCountry = '';
+      for (var ci = 0; ci < countryEntries.length; ci++) {
+        if (countryEntries[ci].label.toLowerCase() === cLower || countryEntries[ci].code.toLowerCase() === cLower) {
+          matchedCountry = countryEntries[ci].code;
+          break;
+        }
+      }
+      state.country = matchedCountry || 'ALL';
+    }
+    [$('countrySelect'), $('mapCountrySelect')].forEach(function (sel, sIdx) {
+      if (!sel) return;
+      clearNode(sel);
+      sel.appendChild(new Option((sIdx === 1 ? 'All countries (' + state.items.length + ')' : 'All countries (' + state.items.length + ')'), 'ALL'));
+      countryEntries.forEach(function (entry) {
+        sel.appendChild(new Option(entry.label + ' (' + entry.count + ')', entry.code));
+      });
+      sel.value = state.country;
+    });
+
     var condSelect = $('conditionSelect');
     clearNode(condSelect);
     condSelect.appendChild(new Option('All clusters (including unlinked)', 'ALL'));
@@ -1329,6 +1398,7 @@
   function isUnfilteredBrowse() {
     return state.role === 'all' &&
       state.domain === 'ALL' &&
+      state.country === 'ALL' &&
       state.region === 'ALL' &&
       state.condition === 'ALL' &&
       !state.query.trim();
@@ -1375,6 +1445,8 @@
 
     var domainKey = item._domain || deriveClusterDomain(item);
     if (state.domain !== 'ALL' && domainKey !== state.domain) return false;
+
+    if (state.country !== 'ALL' && getItemM49List(item).indexOf(state.country) === -1) return false;
 
     if (state.region !== 'ALL' && item.regions.indexOf(state.region) === -1) return false;
 
@@ -1448,6 +1520,8 @@
       else params.delete('role');
       if (state.domain && state.domain !== 'ALL') params.set('domain', state.domain);
       else params.delete('domain');
+      if (state.country && state.country !== 'ALL') params.set('country', state.country);
+      else params.delete('country');
       if (state.region && state.region !== 'ALL') params.set('region', state.region);
       else params.delete('region');
       if (state.condition && state.condition !== 'ALL') params.set('condition', state.condition);
@@ -2026,6 +2100,49 @@
     }
   }
 
+  function setCountryFilter(code) {
+    state.country = code || 'ALL';
+    if ($('countrySelect')) $('countrySelect').value = state.country;
+    if ($('mapCountrySelect')) $('mapCountrySelect').value = state.country;
+    onFilterChanged();
+  }
+
+  function syncMapFilter() {
+    if (!window.FolkloreMap || typeof window.FolkloreMap.update !== 'function') return;
+    var filteredList = state.items.filter(matchesFilters);
+    var filteredSet = new Set();
+    filteredList.forEach(function (it) { filteredSet.add(it.cluster_id); });
+    window.FolkloreMap.update({
+      items: state.items,
+      filteredIds: filteredSet,
+      activeCountry: state.country,
+      activeCountryName: state.country !== 'ALL' ? getCountryLabel(state.country) : '',
+      getPrimaryM49: getPrimaryM49,
+      getItemM49List: getItemM49List,
+      domainLabels: DOMAIN_LABELS,
+      onCountryChange: setCountryFilter,
+      onCompare: function (idA, idB) {
+        state.compareA = idA;
+        state.compareB = idB;
+        state.compareExplicit = true;
+        state.compareUseFiltered = false;
+        if ($('compareUseFilteredToggle')) $('compareUseFilteredToggle').checked = false;
+        if ($('compareSelectA')) $('compareSelectA').value = idA;
+        if ($('compareSelectB')) $('compareSelectB').value = idB;
+        renderComparator();
+        syncUrlState();
+        var cmpEl = $('comparatorSection');
+        if (cmpEl && typeof cmpEl.scrollIntoView === 'function') {
+          var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          cmpEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+        }
+      },
+      onFocusCluster: function (cid) {
+        focusClusterById(cid);
+      }
+    });
+  }
+
   function onFilterChanged() {
     state.page = 1;
     state.showAll = false;
@@ -2034,6 +2151,7 @@
       renderComparator();
     }
     renderClusters();
+    syncMapFilter();
     syncUrlState();
   }
 
@@ -2042,36 +2160,7 @@
     syncDensityToggle();
     renderComparator();
     renderClusters();
-    if (window.FolkloreMap && typeof window.FolkloreMap.update === 'function') {
-      var filteredList = state.items.filter(matchesFilters);
-      var filteredSet = new Set();
-      filteredList.forEach(function (it) { filteredSet.add(it.cluster_id); });
-      window.FolkloreMap.update({
-        items: state.items,
-        filteredIds: filteredSet,
-        getPrimaryM49: getPrimaryM49,
-        domainLabels: DOMAIN_LABELS,
-        onCompare: function (idA, idB) {
-          state.compareA = idA;
-          state.compareB = idB;
-          state.compareExplicit = true;
-          state.compareUseFiltered = false;
-          if ($('compareUseFilteredToggle')) $('compareUseFilteredToggle').checked = false;
-          if ($('compareSelectA')) $('compareSelectA').value = idA;
-          if ($('compareSelectB')) $('compareSelectB').value = idB;
-          renderComparator();
-          syncUrlState();
-          var cmpEl = $('comparatorSection');
-          if (cmpEl && typeof cmpEl.scrollIntoView === 'function') {
-            var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            cmpEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
-          }
-        },
-        onFocusCluster: function (cid) {
-          focusClusterById(cid);
-        }
-      });
-    }
+    syncMapFilter();
   }
 
   function applyInitialParams() {
@@ -2080,6 +2169,8 @@
     if (role && VALID_ROLES.indexOf(role) !== -1) state.role = role;
     var domain = params.get('domain');
     if (domain && Object.prototype.hasOwnProperty.call(DOMAIN_LABELS, domain)) state.domain = domain;
+    var country = params.get('country');
+    if (isNonEmptyString(country)) state.country = country.trim();
     var region = params.get('region');
     if (isNonEmptyString(region)) state.region = region;
     var cond = params.get('condition');
@@ -2121,6 +2212,16 @@
         onFilterChanged();
       });
     }
+    if ($('countrySelect')) {
+      $('countrySelect').addEventListener('change', function (ev) {
+        setCountryFilter(ev.target.value || 'ALL');
+      });
+    }
+    if ($('mapCountrySelect')) {
+      $('mapCountrySelect').addEventListener('change', function (ev) {
+        setCountryFilter(ev.target.value || 'ALL');
+      });
+    }
     $('regionSelect').addEventListener('change', function (ev) {
       state.region = ev.target.value || 'ALL';
       onFilterChanged();
@@ -2140,6 +2241,7 @@
     $('resetFiltersBtn').addEventListener('click', function () {
       state.role = 'all';
       state.domain = 'ALL';
+      state.country = 'ALL';
       state.region = 'ALL';
       state.condition = 'ALL';
       state.query = '';
@@ -2147,6 +2249,8 @@
       state.showAll = false;
       $('searchInput').value = '';
       if ($('domainSelect')) $('domainSelect').value = 'ALL';
+      if ($('countrySelect')) $('countrySelect').value = 'ALL';
+      if ($('mapCountrySelect')) $('mapCountrySelect').value = 'ALL';
       $('regionSelect').value = 'ALL';
       $('conditionSelect').value = 'ALL';
       syncRoleChips();
