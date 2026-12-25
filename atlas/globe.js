@@ -145,6 +145,7 @@
   let lineageFailed = false;
   let lineageItems = [];
   let lineageArcs = [];
+  let lastDrawnLineageArcCount = 0;
   let activeLineage = 'all';
   let selectedLineageId = '';
   let lineagePage = 0;
@@ -302,11 +303,33 @@
   function resolveReferenceNodeId(item) {
     const issuer = String(item.borrowed_from_issuer || '');
     if (/\bISH\b|International Society of Hypertension/i.test(issuer) && points['D:ISH']) return 'D:ISH';
+    if (/\bPAHO[\s_-]*HEARTS\b|HEARTS in the Americas/i.test(issuer) && points['D:PAHO_HEARTS']) return 'D:PAHO_HEARTS';
     if (/\bPAHO\b|Pan American Health/i.test(issuer) && points['D:PAHO']) return 'D:PAHO';
+    if (/\bPASCAR\b|Pan-African Society/i.test(issuer) && points['D:PASCAR']) return 'D:PASCAR';
+    if (/\bWHO[\s_-]*AFRO\b|WHO Regional Office for Africa/i.test(issuer) && points['D:WHO_AFRO']) return 'D:WHO_AFRO';
+    if (/\bWHO[\s_-]*EMRO\b|Eastern Mediterranean/i.test(issuer) && points['D:WHO_EMRO']) return 'D:WHO_EMRO';
+    if (/\bWHO[\s_-]*EURO\b|WHO Regional Office for Europe/i.test(issuer) && points['D:WHO_EURO']) return 'D:WHO_EURO';
+    if (/\bWHO[\s_-]*SEARO\b|South-East Asia/i.test(issuer) && points['D:WHO_SEARO']) return 'D:WHO_SEARO';
+    if (/\bWHO[\s_-]*WPRO\b|Western Pacific/i.test(issuer) && points['D:WHO_WPRO']) return 'D:WHO_WPRO';
+    if (/\bWHO[\s_-]*HEARTS\b/i.test(issuer) && points['D:WHO_HEARTS']) return 'D:WHO_HEARTS';
     if (/\bWHO\b|World Health Organization/i.test(issuer) && points['D:WHO']) return 'D:WHO';
-    if (/\bESC\b|\bEAS\b|\bEASL\b|\bEU\b|European/i.test(issuer) && points['D:EC']) return 'D:EC';
+    if (/\bWHL\b|World Hypertension League/i.test(issuer) && points['D:WHL']) return 'D:WHL';
+    if (/Africa\s*CDC/i.test(issuer) && points['D:AFRICA_CDC']) return 'D:AFRICA_CDC';
+    if (/\bECDC\b/i.test(issuer) && points['D:ECDC']) return 'D:ECDC';
+    if (/\bEMA\b|European Medicines Agency/i.test(issuer) && points['D:EMA']) return 'D:EMA';
+    if (/\bESC\b|\bESH\b|\bEAS\b|\bEASL\b|\bESPGHAN\b|\bEASD\b|\bEULAR\b|\bEU\b|European/i.test(issuer) && points['D:EC']) return 'D:EC';
     if (/\bIDF\b|FINDRISC/i.test(issuer) && points['D:EC']) return 'D:EC';
-    if (/\bADA\b|\bAHA\b|\bACC\b|\bUSPSTF\b|\bCDC\b|\bUS\b/i.test(issuer) && points['D:WHO_AMRO']) return 'D:WHO_AMRO';
+    if (/\bADA\b|\bAHA\b|\bACC\b|\bUSPSTF\b|\bCDC\b|\bNHLBI\b|\bNCEP\b|\bJNC\b|\bKDIGO\b|\bAASLD\b|\bACR\b|\bAGA\b|\bACG\b|\bAACE\b|\bNIH\b|\bNIDDK\b|\bUS\b|United States/i.test(issuer) && points['D:WHO_AMRO']) return 'D:WHO_AMRO';
+    if (/\bNICE\b|\bUKHSA\b|\bNHS\b|\bSIGN\b|United Kingdom|\bBritish\b/i.test(issuer) && points['m49:826']) return 'm49:826';
+    if (/\bHAS\b|Haute Autorit|Code de la sant|\bARS\b|\bFrance\b|\bFrench\b/i.test(issuer) && points['m49:250']) return 'm49:250';
+    if (/\bNHG\b|\bRIVM\b|Netherlands|\bDutch\b/i.test(issuer) && points['m49:528']) return 'm49:528';
+    if (/\bRACGP\b|\bNHMRC\b|Heart Foundation Australia|\bAustralia\b|\bAustralian\b/i.test(issuer) && points['m49:036']) return 'm49:036';
+    if (/\bNZSSD\b|Te Whatu Ora|\bBPAC\b|New Zealand/i.test(issuer) && points['m49:554']) return 'm49:554';
+    if (/Sundhedsstyrelsen|\bDenmark\b|\bDanish\b/i.test(issuer) && points['m49:208']) return 'm49:208';
+    if (/Helsedirektoratet|\bNorway\b|\bNorwegian\b/i.test(issuer) && points['m49:578']) return 'm49:578';
+    if (/Duodecim|Käypä hoito|\bFinland\b|\bFinnish\b/i.test(issuer) && points['m49:246']) return 'm49:246';
+    if (/Switzerland|\bSwiss\b/i.test(issuer) && points['m49:756']) return 'm49:756';
+    if (/\bItaly\b|\bItalian\b/i.test(issuer) && points['m49:380']) return 'm49:380';
     return '';
   }
 
@@ -317,12 +340,15 @@
       if (item.lineage_type !== 'borrowed_who_us_eu' && item.lineage_type !== 'adapted_regional') continue;
       const fromId = resolveReferenceNodeId(item);
       if (!fromId || !points[fromId]) continue;
+      const toAreaId = item.area_code ? ('m49:' + item.area_code) : '';
+      if (toAreaId && fromId === toAreaId) continue;
       const fromVec = points[fromId];
       const vertices = Array.from({ length: 37 }, (_, i) => interpolateLineage(fromVec, item.vec, i / 36));
       arcs.push({
         id: 'lineage-arc:' + item.export_id,
         exportId: item.export_id,
         fromId,
+        toAreaId,
         fromTitle: data.nodes[fromId].title,
         lineageType: item.lineage_type,
         condition: item.condition,
@@ -334,6 +360,81 @@
       });
     }
     return arcs;
+  }
+
+  function formatConditionLabel(cond) {
+    if (!cond) return '';
+    if (conditionLabels[cond]) return conditionLabels[cond];
+    if (cond === 'multi') return 'Multi-condition NCD';
+    if (cond === 'general') return 'General clinical framework';
+    return cond;
+  }
+
+  function resolveEgoAreaId(nodeId) {
+    if (!nodeId) return '';
+    if (nodeId.startsWith('m49:')) return nodeId;
+    const inst = institutionsById.get(nodeId);
+    const code = inst?.places?.[0]?.code;
+    return code ? ('m49:' + code) : '';
+  }
+
+  function computeDrawnLineageArcs(visibleLineageIds, egoNodeId) {
+    const eligible = lineageArcs.filter((arc) => visibleLineageIds.has(arc.exportId));
+    if (!eligible.length) return [];
+    const egoAreaId = resolveEgoAreaId(egoNodeId);
+    const isIncident = (arc) => Boolean(
+      egoNodeId && (
+        arc.fromId === egoNodeId
+        || arc.toAreaId === egoNodeId
+        || (egoAreaId && arc.toAreaId === egoAreaId)
+      )
+    );
+    // On focused ego-network, condition filter, or high zoom, show all matching arcs
+    if (lineageCondition.value || view.zoom >= 3.4) {
+      return eligible;
+    }
+    if (egoNodeId) {
+      const incident = eligible.filter(isIncident);
+      if (incident.length) return incident;
+    }
+    const baseCap = activeLineage === 'all' ? 30 : 44;
+    const cap = zoomEdgeCap(baseCap, view.zoom);
+    if (eligible.length <= cap) return eligible;
+
+    const picked = [];
+    const pickedIds = new Set();
+    if (selectedLineageId) {
+      const selArc = eligible.find((arc) => arc.exportId === selectedLineageId);
+      if (selArc) {
+        picked.push(selArc);
+        pickedIds.add(selArc.exportId);
+      }
+    }
+
+    // Round-robin stratify across reference hubs so every active hub stays balanced
+    const buckets = new Map();
+    for (const arc of eligible) {
+      if (pickedIds.has(arc.exportId)) continue;
+      if (!buckets.has(arc.fromId)) buckets.set(arc.fromId, []);
+      buckets.get(arc.fromId).push(arc);
+    }
+    const bucketLists = [...buckets.values()];
+    for (const list of bucketLists) {
+      list.sort((a, b) => a.seed - b.seed);
+    }
+    let round = 0;
+    while (picked.length < cap) {
+      let added = false;
+      for (const list of bucketLists) {
+        if (round < list.length && picked.length < cap) {
+          picked.push(list[round]);
+          added = true;
+        }
+      }
+      if (!added) break;
+      round += 1;
+    }
+    return picked;
   }
 
   function validateLineageItem(item) {
@@ -358,12 +459,33 @@
         .filter((item) => (!condFilter || item.condition === condFilter) && item.lineage_type !== 'unknown')
         .map((item) => item.country_iso)
     );
+    const auditedUnknownByIso = new Map();
+    for (const item of lineageItems) {
+      if (item.lineage_type !== 'unknown') continue;
+      if (condFilter && item.condition !== condFilter) continue;
+      if (!auditedUnknownByIso.has(item.country_iso)) {
+        auditedUnknownByIso.set(item.country_iso, item);
+      }
+    }
     const areas = atlasData?.areas || [];
     return areas
       .filter((area) => !coveredIsos.has(area.iso))
       .map((area) => {
         const gNode = data.nodes['m49:' + area.code];
         const hasPos = Array.isArray(gNode?.position);
+        const audited = auditedUnknownByIso.get(area.iso);
+        if (audited) {
+          return {
+            ...audited,
+            isUnknownArea: true,
+            area_code: area.code,
+            condition: condFilter || audited.condition || 'general',
+            coordinate_precision: hasPos ? 'interpolated' : audited.coordinate_precision,
+            longitude: hasPos ? gNode.position[0] : audited.longitude,
+            latitude: hasPos ? gNode.position[1] : audited.latitude,
+            vec: hasPos ? sphere(gNode.position) : audited.vec,
+          };
+        }
         return {
           export_id: 'unknown:' + area.code,
           isUnknownArea: true,
@@ -377,7 +499,7 @@
           latitude: hasPos ? gNode.position[1] : undefined,
           vec: hasPos ? sphere(gNode.position) : null,
           summary: 'Guideline provenance has not yet been reviewed for this area'
-            + (condFilter ? ' and condition (' + (conditionLabels[condFilter] || condFilter) + ')' : '')
+            + (condFilter ? ' and condition (' + formatConditionLabel(condFilter) + ')' : '')
             + ' in this snapshot.',
           scope_note: 'Unknown provenance does not imply absence of national guidelines or clinical research.',
           source_url: atlasData?.catalog || 'https://unstats.un.org/unsd/methodology/m49/overview/',
@@ -386,12 +508,13 @@
       .sort((a, b) => a.entity_name.localeCompare(b.entity_name));
   }
 
-  function drawLineageMarker(x, y, meta, active) {
-    const r = active ? 6.5 : 4.8;
+  function drawLineageMarker(x, y, meta, active, compact = false) {
+    const r = active ? 6.5 : compact ? 3.55 : 4.8;
+    const drawOuterRing = active || !compact;
     ctx.save();
     ctx.strokeStyle = meta.color;
     ctx.fillStyle = meta.color;
-    ctx.lineWidth = active ? 2.2 : 1.6;
+    ctx.lineWidth = active ? 2.2 : compact ? 1.1 : 1.6;
     if (active) {
       ctx.shadowBlur = 12;
       ctx.shadowColor = meta.color;
@@ -399,48 +522,54 @@
     if (meta.shape === 'hollow') {
       ctx.globalAlpha = active ? 1 : 0.72;
       ctx.beginPath();
-      ctx.arc(x, y, active ? 4.8 : 3.2, 0, 2 * Math.PI);
+      ctx.arc(x, y, active ? 4.8 : compact ? 2.6 : 3.2, 0, 2 * Math.PI);
       ctx.stroke();
     } else if (meta.shape === 'diamond') {
       ctx.beginPath();
-      ctx.moveTo(x, y - r - 1.5);
-      ctx.lineTo(x + r + 1.5, y);
-      ctx.lineTo(x, y + r + 1.5);
-      ctx.lineTo(x - r - 1.5, y);
+      ctx.moveTo(x, y - r - 1.2);
+      ctx.lineTo(x + r + 1.2, y);
+      ctx.lineTo(x, y + r + 1.2);
+      ctx.lineTo(x - r - 1.2, y);
       ctx.closePath();
       ctx.fill();
       ctx.strokeStyle = '#071320';
-      ctx.lineWidth = 1.2;
+      ctx.lineWidth = compact ? 0.9 : 1.2;
       ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(x, y, r + 4.5, 0, 2 * Math.PI);
-      ctx.strokeStyle = meta.color;
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
+      if (drawOuterRing) {
+        ctx.beginPath();
+        ctx.arc(x, y, r + 4.5, 0, 2 * Math.PI);
+        ctx.strokeStyle = meta.color;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+      }
     } else if (meta.shape === 'square') {
       ctx.fillRect(x - r, y - r, r * 2, r * 2);
       ctx.strokeStyle = '#071320';
-      ctx.lineWidth = 1.2;
+      ctx.lineWidth = compact ? 0.9 : 1.2;
       ctx.strokeRect(x - r, y - r, r * 2, r * 2);
-      ctx.setLineDash([3, 2]);
-      ctx.beginPath();
-      ctx.arc(x, y, r + 5, 0, 2 * Math.PI);
-      ctx.strokeStyle = meta.color;
-      ctx.lineWidth = 1.15;
-      ctx.stroke();
-      ctx.setLineDash([]);
+      if (drawOuterRing) {
+        ctx.setLineDash([3, 2]);
+        ctx.beginPath();
+        ctx.arc(x, y, r + 5, 0, 2 * Math.PI);
+        ctx.strokeStyle = meta.color;
+        ctx.lineWidth = 1.15;
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
     } else {
       ctx.beginPath();
       ctx.arc(x, y, r, 0, 2 * Math.PI);
       ctx.fill();
       ctx.strokeStyle = '#071320';
-      ctx.lineWidth = 1.2;
+      ctx.lineWidth = compact ? 0.9 : 1.2;
       ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(x, y, r + 4.2, 0, 2 * Math.PI);
-      ctx.strokeStyle = meta.color;
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
+      if (drawOuterRing) {
+        ctx.beginPath();
+        ctx.arc(x, y, r + 4.2, 0, 2 * Math.PI);
+        ctx.strokeStyle = meta.color;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+      }
     }
     ctx.restore();
   }
@@ -1142,9 +1271,13 @@
     const visibleLineageIds = showLineageLayer
       ? new Set(lineageMatched.map((item) => item.export_id))
       : new Set();
+    const drawnLineageArcs = showLineageLayer ? computeDrawnLineageArcs(visibleLineageIds, egoNodeId) : [];
+    lastDrawnLineageArcCount = drawnLineageArcs.length;
     if (showLineageLayer && (!bootActive || bootPhase >= 2)) {
-      for (const arc of lineageArcs) {
-        if (!visibleLineageIds.has(arc.exportId)) continue;
+      const drawnOriginHubs = new Set();
+      let pulseCount = 0;
+      const maxLineagePulses = 24;
+      for (const arc of drawnLineageArcs) {
         const drawFrac = bootActive && bootPhase === 2
           ? Math.max(0, Math.min(1, (phase2T - arc.seed * 0.45) / 0.55))
           : 1;
@@ -1153,22 +1286,26 @@
         ctx.save();
         ctx.setLineDash(arc.lineageType === 'borrowed_who_us_eu' ? [7, 4] : [4, 4]);
         ctx.strokeStyle = arc.color;
-        ctx.lineWidth = isSelected ? 2.6 : 1.7;
-        ctx.globalAlpha = isSelected ? 0.98 : selectedLineageId ? 0.3 : (egoNodeId ? 0.22 : 0.78);
+        ctx.lineWidth = isSelected ? 2.6 : (drawnLineageArcs.length > 60 ? 1.15 : 1.55);
+        ctx.globalAlpha = isSelected ? 0.98 : selectedLineageId ? 0.25 : (egoNodeId ? 0.85 : (drawnLineageArcs.length > 60 ? 0.48 : 0.72));
         polyline(arc.vertices, drawFrac);
         ctx.setLineDash([]);
-        if (drawFrac >= 0.98) {
+        if (drawFrac >= 0.98 && (isSelected || pulseCount < maxLineagePulses)) {
           const progress = (activePulseTime * (isSelected ? 0.34 : 0.24) + arc.seed) % 1;
-          drawPulse(arc.vertices, arc.color, progress, isSelected ? 1 : 0.85);
+          drawPulse(arc.vertices, arc.color, progress, isSelected ? 1 : 0.8);
+          pulseCount += 1;
         }
-        const originPt = project(arc.fromVec);
-        if (originPt[2] > .025 && originPt[0] >= 0 && originPt[0] <= width && originPt[1] >= 0 && originPt[1] <= height) {
-          ctx.globalAlpha = isSelected ? 0.92 : 0.65;
-          ctx.strokeStyle = arc.color;
-          ctx.lineWidth = 1.25;
-          ctx.beginPath();
-          ctx.arc(originPt[0], originPt[1], 7.5, 0, 2 * Math.PI);
-          ctx.stroke();
+        if (!drawnOriginHubs.has(arc.fromId) || isSelected) {
+          drawnOriginHubs.add(arc.fromId);
+          const originPt = project(arc.fromVec);
+          if (originPt[2] > .025 && originPt[0] >= 0 && originPt[0] <= width && originPt[1] >= 0 && originPt[1] <= height) {
+            ctx.globalAlpha = isSelected ? 0.92 : 0.65;
+            ctx.strokeStyle = arc.color;
+            ctx.lineWidth = 1.25;
+            ctx.beginPath();
+            ctx.arc(originPt[0], originPt[1], 7.5, 0, 2 * Math.PI);
+            ctx.stroke();
+          }
         }
         ctx.restore();
       }
@@ -1222,6 +1359,7 @@
 
     // Draw guideline provenance overlay markers
     const markersToDraw = showLineageLayer ? lineageMatched.filter((item) => item.vec) : [];
+    const compactMarkers = view.zoom < 1.35 && markersToDraw.length > 40;
     const seenCoordCounts = new Map();
     for (const item of markersToDraw) {
       const coordKey = item.longitude + ',' + item.latitude;
@@ -1233,7 +1371,8 @@
       const y = by - (offsetIdx ? offsetIdx * 7 : 0);
       const meta = lineageMeta[item.lineage_type] || lineageMeta.unknown;
       const isSelected = selectedLineageId === item.export_id;
-      drawLineageMarker(x, y, meta, isSelected);
+      if (view.zoom < 2.0 && offsetIdx >= 3 && !isSelected) continue;
+      drawLineageMarker(x, y, meta, isSelected, compactMarkers);
       hitLineage.push({ id: item.export_id, x, y, radius: item.isUnknownArea ? 7 : 10 });
     }
 
@@ -1502,7 +1641,7 @@
     const badges = el('p', '', 'badge-row');
     badges.append(lineageBadge(item.lineage_type), precisionBadge(item.coordinate_precision));
     const metaParts = [item.country_iso];
-    if (item.condition) metaParts.push(conditionLabels[item.condition] || item.condition);
+    if (item.condition) metaParts.push(formatConditionLabel(item.condition));
     if (item.guideline_year) metaParts.push(String(item.guideline_year));
     const metaLine = el('p', metaParts.join(' · '), 'detail-locations');
     const children = [heading, badges, metaLine];
@@ -1544,7 +1683,7 @@
       btn.setAttribute('aria-pressed', String(item.export_id === selectedLineageId));
       btn.append(el('span', item.entity_name));
       const subParts = [item.country_iso];
-      if (item.condition) subParts.push(conditionLabels[item.condition] || item.condition);
+      if (item.condition) subParts.push(formatConditionLabel(item.condition));
       subParts.push((lineageMeta[item.lineage_type] || lineageMeta.unknown).label);
       subParts.push(item.coordinate_precision);
       btn.append(el('small', subParts.join(' · ')));
@@ -2156,6 +2295,11 @@
         selectFolkloreCluster(folkHit.id);
         return;
       }
+      const nodeHit = nearbyNode(lx, ly);
+      if (nodeHit?.hub) {
+        selectEndpoint(nodeHit.id);
+        return;
+      }
       const lineageHit = activeLayers.has('lineage') ? nearbyLineage(lx, ly) : null;
       if (lineageHit) {
         const item = lineageMatched.find((entry) => entry.export_id === lineageHit.id);
@@ -2164,7 +2308,6 @@
           return;
         }
       }
-      const nodeHit = nearbyNode(lx, ly);
       if (nodeHit) {
         selectEndpoint(nodeHit.id);
         return;
@@ -2192,6 +2335,7 @@
     reducedMotion: prefersReducedMotion,
     transitioning: Boolean(flyAnim),
     lineageArcCount: lineageArcs.length,
+    drawnLineageArcCount: lastDrawnLineageArcCount,
     activeLayers: [...activeLayers],
     activeLineage,
     lineageCondition: lineageCondition.value,
