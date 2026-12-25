@@ -293,6 +293,11 @@
     itemById: {},
     filteredIds: null,
     getPrimaryM49: null,
+    getItemM49List: null,
+    onCountryChange: null,
+    activeCountry: 'ALL',
+    activeCountryName: '',
+    visiblePinCount: 0,
     domainLabels: {},
     onCompare: null,
     onFocusCluster: null,
@@ -669,6 +674,7 @@
         lon: lon,
         lat: lat,
         m49: m49,
+        m49List: (typeof state.getItemM49List === 'function' ? state.getItemM49List(item) : [m49]),
         isControl: ctrl,
         primaryFamily: defaultFam,
         haystack: buildPinHaystack(item),
@@ -910,18 +916,33 @@
     });
   }
 
+  function pinMatchesCountry(pin) {
+    if (state.activeCountry === 'ALL') return true;
+    return Array.isArray(pin.m49List) && pin.m49List.indexOf(state.activeCountry) !== -1;
+  }
+
+  function getCountryPins() {
+    if (state.activeCountry === 'ALL') return state.pins;
+    return state.pins.filter(pinMatchesCountry);
+  }
+
   function populateClusterLocator() {
     var sel = $('mapClusterSelect');
     if (!sel) return;
+    var countryActive = state.activeCountry !== 'ALL';
+    var pool = getCountryPins();
     var prev = state.selectedId || '';
     clearNode(sel);
-    var blank = el('option', '', 'Locate any cluster on map (' + state.pins.length + ')…');
+    var blankText = countryActive
+      ? ('Clusters in ' + (state.activeCountryName || state.activeCountry) + ' (' + pool.length + ')…')
+      : ('Locate any cluster on map (' + pool.length + ')…');
+    var blank = el('option', '', blankText);
     blank.value = '';
     sel.appendChild(blank);
 
     var groups = {};
     var groupOrder = [];
-    state.pins.forEach(function (p) {
+    pool.forEach(function (p) {
       var domKey = p.item._domain || (p.isControl ? 'negative_controls' : 'other');
       if (!groups[domKey]) {
         groups[domKey] = [];
@@ -953,7 +974,9 @@
 
   function getVisibleArcs() {
     var q = (state.mechanismQuery || '').trim().toLowerCase();
+    var countryActive = state.activeCountry !== 'ALL';
     return state.arcs.filter(function (arc) {
+      if (countryActive && !(pinMatchesCountry(arc.a) && pinMatchesCountry(arc.b))) return false;
       if (state.activeFamily !== 'ALL' && arc.family !== state.activeFamily) return false;
       if (q && arc.searchText.indexOf(q) === -1) return false;
       return true;
@@ -963,10 +986,15 @@
   function getArcsToDraw() {
     var focusId = state.hoveredId || state.selectedId;
     var q = (state.mechanismQuery || '').trim().toLowerCase();
+    var countryActive = state.activeCountry !== 'ALL';
     if (focusId) {
       return state.arcs.filter(function (arc) {
         return arc.a.id === focusId || arc.b.id === focusId;
       });
+    }
+    if (countryActive) {
+      var countryMatched = getVisibleArcs();
+      return countryMatched.length > FILTERED_ARC_CAP ? countryMatched.slice(0, FILTERED_ARC_CAP) : countryMatched;
     }
     if (state.activeFamily !== 'ALL' || q) {
       var matched = getVisibleArcs();
@@ -1404,9 +1432,11 @@
       });
     }
 
+    var countryActive = state.activeCountry !== 'ALL';
     var currentZoom = state.mode === 'globe' ? state.globeZoom : state.zoom;
-    var declutter = state.pins.length > 140 && currentZoom < 1.65;
+    var declutter = !countryActive && state.pins.length > 140 && currentZoom < 1.65;
     var declutterCells = declutter ? {} : null;
+    state.visiblePinCount = countryActive ? getCountryPins().length : state.pins.length;
 
     // Draw inactive pins first, then focused/selected/filtered pins on top
     var ordered = state.pins.slice().sort(function (a, b) {
@@ -1417,6 +1447,11 @@
 
     ordered.forEach(function (pin) {
       if (!pin.visible) return;
+      var inCountry = pinMatchesCountry(pin);
+      var isActive = pin.id === state.selectedId || pin.id === state.hoveredId;
+      var isConnected = focusId && connectedSet[pin.id];
+      if (countryActive && !inCountry && !isConnected) return;
+
       if (pin.sx >= 0 && pin.sx <= width && pin.sy >= 0 && pin.sy <= height) {
         var gx = Math.min(cols - 1, Math.max(0, Math.floor(pin.sx / HIT_GRID_SIZE)));
         var gy = Math.min(rows - 1, Math.max(0, Math.floor(pin.sy / HIT_GRID_SIZE)));
@@ -1427,8 +1462,6 @@
 
       var fam = FAMILY_MAP[pin.primaryFamily] || FAMILIES[0];
       var inFilter = !state.filteredIds || state.filteredIds.has(pin.id);
-      var isActive = pin.id === state.selectedId || pin.id === state.hoveredId;
-      var isConnected = focusId && connectedSet[pin.id];
       var mechMatch = !q || pin.haystack.toLowerCase().indexOf(q) !== -1 || (familyMemberSet && familyMemberSet[pin.id]);
       var famMatch = state.activeFamily === 'ALL' || pin.primaryFamily === state.activeFamily || (familyMemberSet && familyMemberSet[pin.id]);
 
@@ -1440,11 +1473,11 @@
         declutterCells[dkey] = true;
       }
 
-      var alpha = inFilter ? 0.94 : 0.22;
+      var alpha = (inFilter || isConnected) ? 0.94 : 0.22;
       if (focusId && !isConnected) alpha *= 0.28;
-      else if ((state.activeFamily !== 'ALL' && !famMatch) || (q && !mechMatch)) alpha *= 0.20;
+      else if (!countryActive && ((state.activeFamily !== 'ALL' && !famMatch) || (q && !mechMatch))) alpha *= 0.20;
 
-      var r = isActive ? 7.2 : (isConnected ? 5.6 : (state.pins.length > 250 ? 3.5 : 4.5));
+      var r = isActive ? 7.2 : (isConnected ? 5.6 : (countryActive ? 5.4 : (state.pins.length > 250 ? 3.5 : 4.5)));
 
       ctx.save();
       ctx.globalAlpha = alpha;
@@ -1541,6 +1574,9 @@
     canvas.style.width = width + 'px';
     canvas.style.height = height + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (state.activeCountry !== 'ALL' && state.mode === 'map' && !state.dragging) {
+      centerOnCountry(state.activeCountry);
+    }
     draw();
   }
 
@@ -1591,6 +1627,37 @@
     if (sel) sel.value = state.selectedId || '';
 
     var pin = state.selectedId ? state.pinById[state.selectedId] : null;
+    if (!pin && state.activeCountry !== 'ALL') {
+      var cPins = getCountryPins().slice().sort(function (a, b) {
+        return (a.item.title || a.id).localeCompare(b.item.title || b.id);
+      });
+      var cName = state.activeCountryName || state.activeCountry;
+      var cBox = el('div', 'map-hud-empty');
+      cBox.appendChild(el('p', 'map-hud-kicker', 'Country Filter Active'));
+      cBox.appendChild(el('h3', 'map-hud-title', cName + ' (' + cPins.length + ')'));
+      cBox.appendChild(el('p', 'map-hud-desc',
+        'Showing only folklore clusters attested in ' + cName +
+        '. Select any cluster below or click a seal on the map to inspect its cross-cultural links.'));
+      var clearBtn = el('button', 'map-action-btn is-primary', 'Show all countries');
+      clearBtn.type = 'button';
+      clearBtn.addEventListener('click', function () {
+        if (typeof state.onCountryChange === 'function') state.onCountryChange('ALL');
+      });
+      cBox.appendChild(clearBtn);
+
+      if (cPins.length > 0) {
+        var listWrap = el('div', 'map-hud-country-list');
+        cPins.forEach(function (cp) {
+          var btn = el('button', 'map-hud-country-item', (cp.item.title || cp.id));
+          btn.type = 'button';
+          btn.addEventListener('click', function () { focusCluster(cp.id); });
+          listWrap.appendChild(btn);
+        });
+        cBox.appendChild(listWrap);
+      }
+      hud.appendChild(cBox);
+      return;
+    }
     if (!pin) {
       var intro = el('div', 'map-hud-empty');
       intro.appendChild(el('p', 'map-hud-kicker', 'Cartographic Legend'));
@@ -1865,19 +1932,83 @@
     }
   }
 
+  function centerOnCountry(m49) {
+    var gd = window.AtlasGlobeData;
+    var node = gd && gd.nodes && gd.nodes[m49];
+    var lon = 14, lat = 18;
+    if (node && Array.isArray(node.position)) {
+      lon = node.position[0];
+      lat = node.position[1];
+    } else {
+      var cPins = getCountryPins();
+      if (cPins.length > 0) {
+        var sLon = 0, sLat = 0;
+        cPins.forEach(function (p) { sLon += p.lon; sLat += p.lat; });
+        lon = sLon / cPins.length;
+        lat = sLat / cPins.length;
+      }
+    }
+    state.zoom = 2.4;
+    var m = getFlatMetrics();
+    var xy = robinsonXY(lon, lat);
+    state.panX = -xy.x * m.scale;
+    state.panY = xy.y * m.scale;
+    state.lon = lon;
+    state.lat = Math.max(-60, Math.min(60, lat));
+    state.globeZoom = 1.85;
+    state.paused = true;
+    var pauseBtn = $('mapPauseBtn');
+    if (pauseBtn) {
+      pauseBtn.setAttribute('aria-pressed', 'true');
+      pauseBtn.textContent = 'Resume';
+    }
+  }
+
   function update(cfg) {
     wireEvents();
     if (!cfg || typeof cfg !== 'object') return;
-    state.items = Array.isArray(cfg.items) ? cfg.items : [];
+    var prevItems = state.items;
+    var prevCountry = state.activeCountry;
+    var nextItems = Array.isArray(cfg.items) ? cfg.items : [];
+    var itemsChanged = nextItems !== prevItems || nextItems.length !== state.pins.length;
+    state.items = nextItems;
     state.filteredIds = cfg.filteredIds instanceof Set ? cfg.filteredIds : null;
     if (typeof cfg.getPrimaryM49 === 'function') state.getPrimaryM49 = cfg.getPrimaryM49;
+    if (typeof cfg.getItemM49List === 'function') state.getItemM49List = cfg.getItemM49List;
+    if (typeof cfg.onCountryChange === 'function') state.onCountryChange = cfg.onCountryChange;
     if (cfg.domainLabels && typeof cfg.domainLabels === 'object') state.domainLabels = cfg.domainLabels;
     if (typeof cfg.onCompare === 'function') state.onCompare = cfg.onCompare;
     if (typeof cfg.onFocusCluster === 'function') state.onFocusCluster = cfg.onFocusCluster;
+    if (typeof cfg.activeCountry === 'string') state.activeCountry = cfg.activeCountry || 'ALL';
+    if (typeof cfg.activeCountryName === 'string') state.activeCountryName = cfg.activeCountryName;
+
+    var countryChanged = state.activeCountry !== prevCountry;
+    if (itemsChanged) {
+      buildPinsAndArcs();
+    } else if (countryChanged) {
+      populateClusterLocator();
+    }
+
+    if (countryChanged) {
+      if (state.activeCountry !== 'ALL') {
+        if (state.selectedId && state.pinById[state.selectedId] && !pinMatchesCountry(state.pinById[state.selectedId])) {
+          state.selectedId = null;
+        }
+        centerOnCountry(state.activeCountry);
+      } else {
+        state.panX = 0;
+        state.panY = 0;
+        state.zoom = 1;
+        state.lon = 14;
+        state.lat = 18;
+        state.globeZoom = 1;
+      }
+    }
+
     if (state.selectedId && !state.items.some(function (x) { return x.cluster_id === state.selectedId; })) {
       state.selectedId = null;
     }
-    buildPinsAndArcs();
+    state.visiblePinCount = state.activeCountry !== 'ALL' ? getCountryPins().length : state.pins.length;
     renderHud();
     resize();
   }
@@ -1886,6 +2017,8 @@
     return {
       mode: state.mode,
       clusterCount: state.pins.length,
+      visiblePinCount: state.visiblePinCount,
+      activeCountry: state.activeCountry,
       arcCount: state.arcs.length,
       visibleArcCount: getVisibleArcs().length,
       drawnArcCount: state.drawnArcCount,

@@ -897,6 +897,60 @@ test('folklore showcase: cross-links, pagination, domain/language provenance, co
         inp.dispatchEvent(new Event('input', { bubbles: true }));
       });
 
+      // Country dropdown (#mapCountrySelect & synced #countrySelect) isolates map + list strictly to selected country
+      const countryOpts = await driver.evaluate(() => {
+        const mapSel = document.getElementById('mapCountrySelect');
+        const filterSel = document.getElementById('countrySelect');
+        return {
+          hasMapSel: !!mapSel,
+          hasFilterSel: !!filterSel,
+          mapCount: mapSel ? mapSel.options.length : 0,
+          filterCount: filterSel ? filterSel.options.length : 0,
+          hasJapan: mapSel ? [...mapSel.options].some((o) => o.value === 'm49:392') : false
+        };
+      });
+      assert.equal(countryOpts.hasMapSel, true);
+      assert.equal(countryOpts.hasFilterSel, true);
+      assert.ok(countryOpts.mapCount > 20, `Expected > 20 country options, got ${countryOpts.mapCount}`);
+      assert.equal(countryOpts.mapCount, countryOpts.filterCount);
+      assert.equal(countryOpts.hasJapan, true);
+
+      await driver.evaluate(() => {
+        const sel = document.getElementById('mapCountrySelect');
+        sel.value = 'm49:392';
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      await driver.waitFor(() => globalThis.FolkloreMap.getState().activeCountry === 'm49:392');
+      const jpState = await driver.evaluate(() => ({
+        map: globalThis.FolkloreMap.getState(),
+        filterVal: document.getElementById('countrySelect')?.value,
+        cardCount: document.querySelectorAll('.cluster-card').length,
+        locatorBlank: document.getElementById('mapClusterSelect')?.options[0]?.textContent || '',
+        hudText: document.getElementById('folkloreMapHud')?.textContent || '',
+        hudItems: document.querySelectorAll('#folkloreMapHud .map-hud-country-item').length,
+        urlSearch: location.search
+      }));
+      assert.equal(jpState.filterVal, 'm49:392');
+      assert.ok(jpState.map.visiblePinCount > 0 && jpState.map.visiblePinCount < EXPECTED_TOTAL);
+      assert.equal(jpState.cardCount, jpState.map.visiblePinCount);
+      assert.match(jpState.locatorBlank, /Japan/i);
+      assert.match(jpState.hudText, /Country Filter Active/i);
+      assert.equal(jpState.hudItems, jpState.map.visiblePinCount);
+      assert.ok(jpState.urlSearch.includes('country=m49%3A392') || jpState.urlSearch.includes('country=m49:392'));
+
+      // Reset via HUD "Show all countries" button
+      await driver.evaluate(() => document.querySelector('#folkloreMapHud .map-action-btn')?.click());
+      await driver.waitFor((expected) => (
+        globalThis.FolkloreMap.getState().activeCountry === 'ALL' &&
+        globalThis.FolkloreMap.getState().visiblePinCount === expected
+      ), EXPECTED_TOTAL);
+      const resetCheck = await driver.evaluate(() => ({
+        mapVal: document.getElementById('mapCountrySelect')?.value,
+        filterVal: document.getElementById('countrySelect')?.value
+      }));
+      assert.equal(resetCheck.mapVal, 'ALL');
+      assert.equal(resetCheck.filterVal, 'ALL');
+
       // Select Hierapolis/Delphi via keyboard locator -> HUD shows Curated anchor tag & cross-cultural links -> Compare side-by-side
       await driver.evaluate(() => {
         const sel = document.getElementById('mapClusterSelect');
