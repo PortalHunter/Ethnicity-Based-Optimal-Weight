@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta name="description" content="CARE-compliant, strictly non-clinical explorer of cultural folklore, historical accounts, and testable biomedical hypotheses across 12 curated multi-variant clusters.">
+  <meta name="description" content="CARE-compliant, strictly non-clinical explorer of cultural folklore, historical accounts, and testable biomedical hypotheses across curated multi-variant clusters.">
   <title>Cultural Folklore &amp; Historical Health Signals | Ancestry Health</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="folklore.css">
@@ -64,7 +64,7 @@
       </div>
       <div class="stat-card">
         <span class="stat-value" id="statControls">—</span>
-        <span class="stat-label">Negative-control cluster</span>
+        <span class="stat-label">Negative-control clusters</span>
       </div>
     </section>
 
@@ -83,8 +83,14 @@
 
       <div class="filter-grid">
         <div class="filter-field">
-          <label for="searchInput">Search motifs, genes, regions, or sources</label>
-          <input id="searchInput" type="search" autocomplete="off" placeholder="e.g., G6PD, Bangungot, Dúchas, lactase">
+          <label for="searchInput">Search motifs, genes, regions, languages, or sources</label>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="e.g., G6PD, Bangungot, Dúchas, Sanskrit, Hanzi">
+        </div>
+        <div class="filter-field">
+          <label for="domainSelect">Thematic domain</label>
+          <select id="domainSelect">
+            <option value="ALL">All domains</option>
+          </select>
         </div>
         <div class="filter-field">
           <label for="regionSelect">Region</label>
@@ -101,8 +107,11 @@
       </div>
 
       <div class="filter-footer">
-        <p id="resultSummary" class="result-summary" aria-live="polite">Loading approved folklore dataset…</p>
-        <button type="button" id="resetFiltersBtn" class="btn-secondary">Reset filters</button>
+        <p id="resultSummary" class="result-summary" aria-live="polite" role="status" aria-atomic="true">Loading approved folklore dataset…</p>
+        <div class="filter-footer-actions">
+          <button type="button" id="densityToggleBtn" class="btn-secondary btn-compact" aria-pressed="false">Compact view</button>
+          <button type="button" id="resetFiltersBtn" class="btn-secondary">Reset filters</button>
+        </div>
       </div>
     </section>
 
@@ -116,10 +125,20 @@
         <button type="button" id="presetFavaVsControl" class="btn-secondary btn-compact">Historical Signal (Fava/G6PD) vs. Literary Negative Control (Ibong Adarna)</button>
       </div>
 
+      <div class="compare-options no-print">
+        <label class="compare-filter-toggle" for="compareUseFilteredToggle">
+          <input type="checkbox" id="compareUseFilteredToggle">
+          <span>Limit selector lists to currently filtered clusters</span>
+        </label>
+      </div>
+
       <div class="compare-selects no-print">
         <div class="filter-field">
           <label for="compareSelectA">Cluster A</label>
           <select id="compareSelectA"></select>
+        </div>
+        <div class="compare-swap-wrap">
+          <button type="button" id="compareSwapBtn" class="btn-secondary btn-compact compare-swap-btn" aria-label="Swap Cluster A and Cluster B">Swap A ↔ B</button>
         </div>
         <div class="filter-field">
           <label for="compareSelectB">Cluster B</label>
@@ -135,6 +154,7 @@
     <section id="showcaseSection" aria-labelledby="showcaseHeading">
       <h2 id="showcaseHeading" class="sr-only">Curated folklore clusters</h2>
       <div id="clustersContainer" class="clusters-list" aria-live="polite"></div>
+      <nav id="paginationBar" class="pagination-bar no-print" aria-label="Folklore cluster pages" hidden></nav>
     </section>
 
     <section id="resourcesSection" class="panel resources-panel no-print" aria-labelledby="resourcesHeading">

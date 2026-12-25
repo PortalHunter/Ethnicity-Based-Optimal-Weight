@@ -13,6 +13,13 @@ import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const BASE_PREFIX = '/Ethnicity-Based-Optimal-Weight';
 const SEED_PATH = resolve(ROOT, 'data/folklore-clusters.json');
+const SEED_BUNDLE = JSON.parse(readFileSync(SEED_PATH, 'utf8'));
+const EXPECTED_TOTAL = SEED_BUNDLE.items.length;
+const EXPECTED_ATTESTATIONS = SEED_BUNDLE.items.reduce((sum, item) => sum + item.attestations.length, 0);
+const EXPECTED_CONTROLS = SEED_BUNDLE.items.filter((item) => /negative[-_\s]control/i.test(`${item.cluster_id} ${item.title}`)).length;
+const EXPECTED_BRIDGE_LINKED = SEED_BUNDLE.items.filter((item) => Array.isArray(item.related_conditions) && item.related_conditions.length > 0).length;
+const PAGE_SIZE = 10;
+const INITIAL_VISIBLE = Math.min(PAGE_SIZE, EXPECTED_TOTAL);
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -329,7 +336,7 @@ async function openDriver(chromePath) {
 
 const CHROME = findChrome();
 
-test('folklore showcase: cross-links, 22 curated clusters, 5-layer separation, comparator, mobile & fail-closed guard', {
+test('folklore showcase: cross-links, pagination, domain/language provenance, compact view, comparator, mobile & fail-closed guard', {
   skip: !CHROME && 'Chrome missing (set CHROME_PATH)'
 }, async (t) => {
   const { server, origin } = await startStaticServer();
@@ -361,7 +368,7 @@ test('folklore showcase: cross-links, 22 curated clusters, 5-layer separation, c
       const homeHref = await driver.evaluate(() => document.querySelector('.topbar nav a[href="folklore/"]')?.getAttribute('href'));
       assert.equal(homeHref, 'folklore/');
       await driver.evaluate(() => document.querySelector('.topbar nav a[href="folklore/"]').click());
-      await driver.waitFor(() => location.pathname.endsWith('/folklore/') && document.querySelectorAll('.cluster-card').length === 22);
+      await driver.waitFor((expected) => location.pathname.endsWith('/folklore/') && document.querySelectorAll('.cluster-card').length === expected, INITIAL_VISIBLE);
 
       const banner = await driver.evaluate(() => {
         const el = document.getElementById('nonClinicalBanner');
@@ -377,7 +384,40 @@ test('folklore showcase: cross-links, 22 curated clusters, 5-layer separation, c
       assert.equal(banner.jsNoticeHidden, true);
     });
 
-    await t.test('renders all 22 clusters, 70 dated attestations, 5 separated layers, reciprocal globe links, and zero calculator globals', async () => {
+    await t.test('paginates unfiltered browse (PAGE_SIZE=10), expands via #toggleShowAllBtn to all live clusters with 5 layers, domain/language badges & globe links', async () => {
+      const initial = await driver.evaluate(() => ({
+        cardCount: document.querySelectorAll('.cluster-card').length,
+        statClusters: document.getElementById('statClusters')?.textContent,
+        statAttestations: document.getElementById('statAttestations')?.textContent,
+        statControls: document.getElementById('statControls')?.textContent,
+        paginationHidden: document.getElementById('paginationBar')?.hidden,
+        prevDisabled: document.getElementById('prevPageBtn')?.disabled,
+        nextDisabled: document.getElementById('nextPageBtn')?.disabled,
+        toggleText: document.getElementById('toggleShowAllBtn')?.textContent || '',
+        summaryRole: document.getElementById('resultSummary')?.getAttribute('role'),
+        summaryLive: document.getElementById('resultSummary')?.getAttribute('aria-live')
+      }));
+
+      assert.equal(initial.cardCount, INITIAL_VISIBLE);
+      assert.equal(initial.statClusters, String(EXPECTED_TOTAL));
+      assert.equal(initial.statAttestations, String(EXPECTED_ATTESTATIONS));
+      assert.equal(initial.statControls, String(EXPECTED_CONTROLS));
+      assert.equal(initial.summaryRole, 'status');
+      assert.equal(initial.summaryLive, 'polite');
+      if (EXPECTED_TOTAL > PAGE_SIZE) {
+        assert.equal(initial.paginationHidden, false);
+        assert.equal(initial.prevDisabled, true);
+        assert.equal(initial.nextDisabled, false);
+        assert.ok(initial.toggleText.includes(`Show all ${EXPECTED_TOTAL}`));
+
+        await driver.evaluate(() => document.getElementById('nextPageBtn').click());
+        await driver.waitFor(() => (document.getElementById('paginationBar')?.textContent || '').includes('Page 2 of'));
+        assert.equal(await driver.evaluate(() => document.getElementById('prevPageBtn')?.disabled), false);
+
+        await driver.evaluate(() => document.getElementById('toggleShowAllBtn').click());
+        await driver.waitFor((n) => document.querySelectorAll('.cluster-card').length === n, EXPECTED_TOTAL);
+      }
+
       const summary = await driver.evaluate(() => {
         const cards = [...document.querySelectorAll('.cluster-card')];
         const allLayersPresent = cards.every((card) => (
@@ -391,6 +431,11 @@ test('folklore showcase: cross-links, 22 curated clusters, 5-layer separation, c
           card.textContent.includes('CARE stewardship:') &&
           card.textContent.includes('Uncertainty:')
         ));
+        const allHaveDomainBadge = cards.every((card) => !!card.querySelector('.badge-domain'));
+        const allHaveLangBadges = cards.every((card) => (
+          !!card.querySelector('.language-provenance-row') &&
+          card.querySelectorAll('.badge-lang').length >= 1
+        ));
         const allHaveGlobeLink = cards.every((card) => {
           const link = [...card.querySelectorAll('a')].find((a) => /View on Globe/i.test(a.textContent || ''));
           if (!link) return false;
@@ -400,54 +445,105 @@ test('folklore showcase: cross-links, 22 curated clusters, 5-layer separation, c
         return {
           cardCount: cards.length,
           attestationCount: document.querySelectorAll('.attestation-item').length,
-          statClusters: document.getElementById('statClusters')?.textContent,
-          statAttestations: document.getElementById('statAttestations')?.textContent,
-          statControls: document.getElementById('statControls')?.textContent,
           allLayersPresent,
+          allHaveDomainBadge,
+          allHaveLangBadges,
+          dirAutoCount: document.querySelectorAll('[lang][dir="auto"]').length,
+          attestationLangCount: document.querySelectorAll('.attestation-lang').length,
           allHaveGlobeLink,
           hasCalculatorGlobal: typeof window.E !== 'undefined',
-          hasCoreScript: !!document.querySelector('script[src*="core.js"]')
+          hasCoreScript: !!document.querySelector('script[src*="core.js"]'),
+          toggleTextAfterExpand: document.getElementById('toggleShowAllBtn')?.textContent || ''
         };
       });
 
-      assert.equal(summary.cardCount, 22);
-      assert.equal(summary.attestationCount, 70);
-      assert.equal(summary.statClusters, '22');
-      assert.equal(summary.statAttestations, '70');
-      assert.equal(summary.statControls, '1');
+      assert.equal(summary.cardCount, EXPECTED_TOTAL);
+      assert.equal(summary.attestationCount, EXPECTED_ATTESTATIONS);
       assert.equal(summary.allLayersPresent, true);
+      assert.equal(summary.allHaveDomainBadge, true);
+      assert.equal(summary.allHaveLangBadges, true);
+      assert.ok(summary.dirAutoCount > 0, 'Expected <span lang="..." dir="auto"> elements for non-Latin/RTL terms');
+      assert.ok(summary.attestationLangCount > 0, 'Expected per-attestation .attestation-lang badges');
       assert.equal(summary.allHaveGlobeLink, true);
       assert.equal(summary.hasCalculatorGlobal, false);
       assert.equal(summary.hasCoreScript, false);
+
+      if (EXPECTED_TOTAL > PAGE_SIZE) {
+        assert.ok(summary.toggleTextAfterExpand.includes('Paginate'));
+        await driver.evaluate(() => document.getElementById('toggleShowAllBtn').click());
+        await driver.waitFor((n) => document.querySelectorAll('.cluster-card').length === n, INITIAL_VISIBLE);
+      }
     });
 
-    await t.test('interactive filters: negative controls, Guideline Bridge cross-links, region, search, and reset', async () => {
+    await t.test('interactive filters: thematic domain (#domainSelect), negative controls, Guideline Bridge, region, language search, pagination bypass & reset', async () => {
+      const domainMeta = await driver.evaluate(() => {
+        const sel = document.getElementById('domainSelect');
+        return {
+          exists: !!sel,
+          optionValues: sel ? [...sel.options].map((o) => o.value) : []
+        };
+      });
+      assert.equal(domainMeta.exists, true);
+      assert.deepEqual(domainMeta.optionValues, [
+        'ALL',
+        'geological_atmospheric',
+        'environmental_botanical',
+        'neuropsychiatric_sociological',
+        'nutritional_metabolic',
+        'infectious_ecological',
+        'developmental_rare',
+        'negative_controls'
+      ]);
+
+      await driver.evaluate(() => {
+        const sel = document.getElementById('domainSelect');
+        sel.value = 'nutritional_metabolic';
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      await driver.waitFor(() => (
+        document.getElementById('paginationBar')?.hidden === true &&
+        document.querySelectorAll('.cluster-card').length >= 1 &&
+        [...document.querySelectorAll('.cluster-card')].every((c) => c.getAttribute('data-domain') === 'nutritional_metabolic')
+      ));
+      const domainUrl = await driver.evaluate(() => location.search);
+      assert.ok(domainUrl.includes('domain=nutritional_metabolic'));
+
+      await driver.evaluate(() => document.getElementById('resetFiltersBtn').click());
+      await driver.waitFor((n) => (
+        document.getElementById('domainSelect')?.value === 'ALL' &&
+        document.querySelectorAll('.cluster-card').length === n
+      ), INITIAL_VISIBLE);
+
       await driver.evaluate(() => document.querySelector('.role-chip[data-role="control"]').click());
-      await driver.waitFor(() => document.querySelectorAll('.cluster-card').length === 1);
+      await driver.waitFor((n) => document.querySelectorAll('.cluster-card').length === n, EXPECTED_CONTROLS);
       const ctrl = await driver.evaluate(() => ({
-        id: document.querySelector('.cluster-card')?.getAttribute('data-cluster-id'),
-        hasBadge: !!document.querySelector('.cluster-card .badge-control')
+        ids: [...document.querySelectorAll('.cluster-card')].map((c) => c.getAttribute('data-cluster-id')),
+        hasBadge: !!document.querySelector('.cluster-card .badge-control'),
+        paginationHidden: document.getElementById('paginationBar')?.hidden
       }));
-      assert.equal(ctrl.id, 'literary-magical-cure-and-animal-fable-controls');
+      assert.ok(ctrl.ids.includes('literary-magical-cure-and-animal-fable-controls'));
       assert.equal(ctrl.hasBadge, true);
+      assert.equal(ctrl.paginationHidden, true);
 
       await driver.evaluate(() => document.querySelector('.role-chip[data-role="bridge_linked"]').click());
-      await driver.waitFor(() => document.querySelectorAll('.cluster-card').length === 5);
+      await driver.waitFor((n) => document.querySelectorAll('.cluster-card').length === n, EXPECTED_BRIDGE_LINKED);
       const bridgeLinks = await driver.evaluate(() => (
         [...new Set(
           [...document.querySelectorAll('.cluster-crosslinks a[href^="../bridge/?condition="]')]
             .map((a) => a.getAttribute('href'))
         )].sort()
       ));
-      assert.deepEqual(bridgeLinks, [
+      for (const expectedLink of [
         '../bridge/?condition=diabetes',
         '../bridge/?condition=gout',
         '../bridge/?condition=hemochromatosis',
         '../bridge/?condition=lactose'
-      ]);
+      ]) {
+        assert.ok(bridgeLinks.includes(expectedLink), `Missing bridge cross-link ${expectedLink}`);
+      }
 
       await driver.evaluate(() => document.getElementById('resetFiltersBtn').click());
-      await driver.waitFor(() => document.querySelectorAll('.cluster-card').length === 22);
+      await driver.waitFor((n) => document.querySelectorAll('.cluster-card').length === n, INITIAL_VISIBLE);
 
       await driver.evaluate(() => {
         const sel = document.getElementById('regionSelect');
@@ -462,17 +558,75 @@ test('folklore showcase: cross-links, 22 curated clusters, 5-layer separation, c
         input.value = 'G6PD';
         input.dispatchEvent(new Event('input', { bubbles: true }));
       });
-      await driver.waitFor(() => document.querySelectorAll('.cluster-card').length === 2);
+      await driver.waitFor(() => document.querySelectorAll('.cluster-card').length >= 2);
       const g6pdIds = await driver.evaluate(() => (
         [...document.querySelectorAll('.cluster-card')].map((el) => el.getAttribute('data-cluster-id'))
       ));
       assert.ok(g6pdIds.includes('pythagorean-mediterranean-fava-bean-g6pd'));
 
+      // Verify language/script provenance is indexed in search haystack
+      await driver.evaluate(() => {
+        const input = document.getElementById('searchInput');
+        input.value = 'Sanskrit';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      await driver.waitFor(() => (
+        [...document.querySelectorAll('.cluster-card')].some((el) => el.getAttribute('data-cluster-id') === 'south-asian-madhumeha-honey-urine-lore')
+      ));
+
       await driver.evaluate(() => document.getElementById('resetFiltersBtn').click());
-      await driver.waitFor(() => document.querySelectorAll('.cluster-card').length === 22);
+      await driver.waitFor((n) => document.querySelectorAll('.cluster-card').length === n, INITIAL_VISIBLE);
     });
 
-    await t.test('side-by-side motif variant comparator presets update both columns cleanly', async () => {
+    await t.test('compact density toggle (#densityToggleBtn) toggles .clusters-compact while preserving 5-layer DOM selectors', async () => {
+      const before = await driver.evaluate(() => ({
+        pressed: document.getElementById('densityToggleBtn')?.getAttribute('aria-pressed'),
+        hasCompact: document.getElementById('clustersContainer')?.classList.contains('clusters-compact')
+      }));
+      assert.equal(before.pressed, 'false');
+      assert.equal(before.hasCompact, false);
+
+      await driver.evaluate(() => document.getElementById('densityToggleBtn').click());
+      const after = await driver.evaluate(() => {
+        const cards = [...document.querySelectorAll('.cluster-card')];
+        return {
+          pressed: document.getElementById('densityToggleBtn')?.getAttribute('aria-pressed'),
+          label: document.getElementById('densityToggleBtn')?.textContent,
+          hasCompact: document.getElementById('clustersContainer')?.classList.contains('clusters-compact'),
+          allLayersIntact: cards.length > 0 && cards.every((card) => (
+            !!card.querySelector('.layer-box-experience') &&
+            !!card.querySelector('.layer-box-narrative') &&
+            !!card.querySelector('.layer-box-practice') &&
+            !!card.querySelector('.layer-box-hypothesis') &&
+            !!card.querySelector('.layer-box-alternatives') &&
+            !!card.querySelector('.cluster-footer')
+          ))
+        };
+      });
+      assert.equal(after.pressed, 'true');
+      assert.equal(after.label, 'Detailed view');
+      assert.equal(after.hasCompact, true);
+      assert.equal(after.allLayersIntact, true);
+
+      await driver.evaluate(() => document.getElementById('densityToggleBtn').click());
+      const restored = await driver.evaluate(() => ({
+        pressed: document.getElementById('densityToggleBtn')?.getAttribute('aria-pressed'),
+        hasCompact: document.getElementById('clustersContainer')?.classList.contains('clusters-compact')
+      }));
+      assert.equal(restored.pressed, 'false');
+      assert.equal(restored.hasCompact, false);
+    });
+
+    await t.test('side-by-side motif variant comparator: domain optgroups, presets, #compareSwapBtn & filtered toggle', async () => {
+      const optgroupInfo = await driver.evaluate(() => ({
+        groupsA: document.querySelectorAll('#compareSelectA optgroup').length,
+        groupsB: document.querySelectorAll('#compareSelectB optgroup').length,
+        optionsA: document.querySelectorAll('#compareSelectA option').length
+      }));
+      assert.ok(optgroupInfo.groupsA >= 6, `Expected domain <optgroup> grouping in #compareSelectA, got ${optgroupInfo.groupsA}`);
+      assert.equal(optgroupInfo.groupsA, optgroupInfo.groupsB);
+      assert.equal(optgroupInfo.optionsA, EXPECTED_TOTAL);
+
       await driver.evaluate(() => document.getElementById('presetSundsVsSleep').click());
       const comp = await driver.evaluate(() => {
         const cols = [...document.querySelectorAll('#comparatorGrid .compare-col')];
@@ -487,9 +641,36 @@ test('folklore showcase: cross-links, 22 curated clusters, 5-layer separation, c
       assert.ok(comp.titles[0].includes('Bangungot'));
       assert.ok(comp.titles[1].includes('Alpdrücken'));
       assert.ok(comp.leftB > comp.leftA + 100);
+
+      await driver.evaluate(() => document.getElementById('compareSwapBtn').click());
+      const swapped = await driver.evaluate(() => (
+        [...document.querySelectorAll('#comparatorGrid .compare-col h3')].map((h) => h.textContent || '')
+      ));
+      assert.ok(swapped[0].includes('Alpdrücken'));
+      assert.ok(swapped[1].includes('Bangungot'));
+
+      // Verify optional #compareUseFilteredToggle scopes comparator lists to active filter
+      await driver.evaluate(() => {
+        const dom = document.getElementById('domainSelect');
+        dom.value = 'environmental_botanical';
+        dom.dispatchEvent(new Event('change', { bubbles: true }));
+        const toggle = document.getElementById('compareUseFilteredToggle');
+        toggle.checked = true;
+        toggle.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      const filteredCompOptions = await driver.evaluate(() => document.querySelectorAll('#compareSelectA option').length);
+      assert.ok(filteredCompOptions >= 1 && filteredCompOptions < EXPECTED_TOTAL);
+
+      await driver.evaluate(() => {
+        const toggle = document.getElementById('compareUseFilteredToggle');
+        toggle.checked = false;
+        toggle.dispatchEvent(new Event('change', { bubbles: true }));
+        document.getElementById('resetFiltersBtn').click();
+      });
+      await driver.waitFor((n) => document.querySelectorAll('#compareSelectA option').length === n, EXPECTED_TOTAL);
     });
 
-    await t.test('desktop 2-column layer grid and mobile 390px zero horizontal overflow', async () => {
+    await t.test('desktop 2-column layer grid and mobile 390x844 zero horizontal overflow (detailed and compact)', async () => {
       await driver.setViewport(1280, 900);
       const desktop = await driver.evaluate(() => {
         const card = document.querySelector('.cluster-card');
@@ -506,23 +687,46 @@ test('folklore showcase: cross-links, 22 curated clusters, 5-layer separation, c
       assert.equal(desktop.hasSkipLink, true);
 
       await driver.setViewport(390, 844);
-      const mobile = await driver.evaluate(() => ({
+      const mobileDetailed = await driver.evaluate(() => ({
         scrollWidth: document.documentElement.scrollWidth,
         innerWidth: window.innerWidth
       }));
       assert.ok(
-        mobile.scrollWidth <= mobile.innerWidth + 1,
-        `Mobile horizontal overflow detected: scrollWidth=${mobile.scrollWidth} > innerWidth=${mobile.innerWidth}`
+        mobileDetailed.scrollWidth <= mobileDetailed.innerWidth + 1,
+        `Mobile detailed horizontal overflow detected: scrollWidth=${mobileDetailed.scrollWidth} > innerWidth=${mobileDetailed.innerWidth}`
       );
+
+      await driver.evaluate(() => document.getElementById('densityToggleBtn').click());
+      const mobileCompact = await driver.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth
+      }));
+      assert.ok(
+        mobileCompact.scrollWidth <= mobileCompact.innerWidth + 1,
+        `Mobile compact horizontal overflow detected: scrollWidth=${mobileCompact.scrollWidth} > innerWidth=${mobileCompact.innerWidth}`
+      );
+      await driver.evaluate(() => document.getElementById('densityToggleBtn').click());
       await driver.setViewport(1280, 900);
     });
 
-    await t.test('hash navigation highlights target cluster card and scrolls into view', async () => {
+    await t.test('hash navigation resolves target cluster page cleanly (page 2+ and page 1), highlights card, and scrolls into view', async () => {
+      // Cluster on page 2+ under PAGE_SIZE=10
+      await driver.evaluate(() => {
+        window.location.hash = '#persian-anatolian-sard-o-garm-humoral-diet-lore';
+      });
+      await driver.waitFor(() => {
+        const el = document.querySelector('.cluster-card.cluster-card-focused[data-cluster-id="persian-anatolian-sard-o-garm-humoral-diet-lore"]');
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        return r.bottom > 0 && r.top < window.innerHeight;
+      });
+
+      // Cluster on page 1
       await driver.evaluate(() => {
         window.location.hash = '#bangungot-lai-tai-pokkuri-nocturnal-death';
       });
       await driver.waitFor(() => {
-        const el = document.querySelector('.cluster-card.cluster-card-focused');
+        const el = document.querySelector('.cluster-card.cluster-card-focused[data-cluster-id="bangungot-lai-tai-pokkuri-nocturnal-death"]');
         if (!el) return false;
         const r = el.getBoundingClientRect();
         return r.bottom > 0 && r.top < window.innerHeight;
@@ -544,13 +748,19 @@ test('folklore showcase: cross-links, 22 curated clusters, 5-layer separation, c
 
     await t.test('fail-closed client filter drops unapproved, restricted, insecure, and single-attestation records', async () => {
       await driver.goto(`${origin}${BASE_PREFIX}/folklore/?data=../__test__/unapproved-folklore.json`);
-      await driver.waitFor(() => document.querySelectorAll('.cluster-card').length === 22);
+      await driver.waitFor((n) => document.querySelectorAll('.cluster-card').length === n, INITIAL_VISIBLE);
+      if (EXPECTED_TOTAL > PAGE_SIZE) {
+        await driver.evaluate(() => document.getElementById('toggleShowAllBtn').click());
+        await driver.waitFor((n) => document.querySelectorAll('.cluster-card').length === n, EXPECTED_TOTAL);
+      }
       const check = await driver.evaluate(() => ({
         count: document.querySelectorAll('.cluster-card').length,
+        statClusters: document.getElementById('statClusters')?.textContent,
         bodyText: document.body.textContent,
         summary: document.getElementById('resultSummary')?.textContent || ''
       }));
-      assert.equal(check.count, 22);
+      assert.equal(check.count, EXPECTED_TOTAL);
+      assert.equal(check.statClusters, String(EXPECTED_TOTAL));
       assert.ok(!check.bodyText.includes('SHOULD_NOT_RENDER_STATUS'));
       assert.ok(!check.bodyText.includes('SHOULD_NOT_RENDER_INDIGENOUS'));
       assert.ok(!check.bodyText.includes('SHOULD_NOT_RENDER_HTTP'));
