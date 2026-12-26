@@ -221,9 +221,8 @@ test('Distilled journals.json is valid and /atlas/ contains zero internal agent 
     'publisher_bilingual_title',
   ]);
   assert.equal(journalsPayload.schema_version, '1.0.0');
-  assert.equal(journalsPayload.journal_count, 27);
-  assert.equal(journalsPayload.journals.length, 27);
-  assert.equal(journalsPayload.index_link_count, 14);
+  assert.ok(journalsPayload.journal_count >= 180, `Expected >= 180 journals, got ${journalsPayload.journal_count}`);
+  assert.equal(journalsPayload.journals.length, journalsPayload.journal_count);
   assert.equal(journalsPayload.discovery_index_count, 13);
   assert.equal(journalsPayload.discovery_indexes.length, 13);
   const indexIds = new Set(journalsPayload.discovery_indexes.map((ix) => ix.id));
@@ -232,13 +231,24 @@ test('Distilled journals.json is valid and /atlas/ contains zero internal agent 
     publicHttps(ix.source_url);
   }
   const seen = new Set();
+  const macroRegions = new Set();
+  let origJournalCount = 0;
   let totalIndexLinks = 0;
   for (const journal of journalsPayload.journals) {
     assert.ok(!seen.has(journal.id), journal.id);
     seen.add(journal.id);
-    const inst = instById.get(journal.id);
-    assert.ok(inst, `Missing institution for journal ${journal.id}`);
-    assert.equal(inst.type, 'journal');
+    if (journal.id.startsWith('C:journal:')) {
+      const inst = instById.get(journal.id);
+      assert.ok(inst, `Missing institution for original journal ${journal.id}`);
+      assert.equal(inst.type, 'journal');
+      origJournalCount += 1;
+    } else {
+      assert.ok(
+        journal.id.startsWith('OA:journal:') || journal.id.startsWith('DOAJ:journal:'),
+        `Unexpected journal id prefix: ${journal.id}`
+      );
+      if (journal.macro_region) macroRegions.add(journal.macro_region);
+    }
     assert.ok(m49.has(journal.publisher_area_m49), journal.publisher_area_m49);
     assert.ok(journal.publisher_area_name, journal.id);
     assert.ok(Array.isArray(journal.conditions), journal.id);
@@ -255,7 +265,10 @@ test('Distilled journals.json is valid and /atlas/ contains zero internal agent 
     }
     assert.ok(!journal.name.includes('translated_by_reviewer'), journal.id);
   }
-  assert.equal(totalIndexLinks, 14);
+  assert.equal(origJournalCount, 27, 'All 27 original C:journal:* entries must be preserved');
+  assert.ok(macroRegions.size >= 6, `Expected >= 6 macro-regions, got ${macroRegions.size}: ${[...macroRegions].join(', ')}`);
+  assert.equal(journalsPayload.index_link_count, totalIndexLinks);
+  assert.ok(totalIndexLinks >= 14, `Expected >= 14 index links, got ${totalIndexLinks}`);
 
   assert.equal(existsSync(resolve(ROOT, 'docs/atlas/' + 'handoffs')), false);
   assert.equal(existsSync(resolve(ROOT, 'atlas-preview')), false);
@@ -1153,20 +1166,48 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     });
     await driver.waitFor(() => /248 areas/.test(document.getElementById('result-status').textContent));
 
-    // Regional journals view & discovery index filters
+    // Regional journals view: pagination (20/page), Show all toggle, search & discovery index filters
     await driver.evaluate(() => {
       document.getElementById('journals-view').click();
     });
-    await driver.waitFor(() => (
+    await driver.waitFor((n) => (
       document.getElementById('journals-view').getAttribute('aria-pressed') === 'true'
-      && /27 journals/.test(document.getElementById('result-status').textContent)
+      && new RegExp(`Showing 1–20 of ${n} journals`).test(document.getElementById('result-status').textContent)
       && document.querySelectorAll('#discovery-indexes-list a').length === 13
+    ), journalsPayload.journal_count);
+    assert.equal(await driver.evaluate(() => document.querySelectorAll('#table-body tr').length), 20);
+    assert.equal(await driver.evaluate(() => document.getElementById('show-all-toggle').hidden), false);
+
+    // Toggle Show all and back to Paginate
+    await driver.evaluate(() => document.getElementById('show-all-toggle').click());
+    await driver.waitFor((n) => (
+      document.querySelectorAll('#table-body tr').length === n
+      && document.getElementById('show-all-toggle').getAttribute('aria-pressed') === 'true'
+    ), journalsPayload.journal_count);
+    await driver.evaluate(() => document.getElementById('show-all-toggle').click());
+    await driver.waitFor(() => (
+      document.querySelectorAll('#table-body tr').length === 20
+      && document.getElementById('show-all-toggle').getAttribute('aria-pressed') === 'false'
     ));
+
+    // Keyword search in Regional journals view
+    await driver.evaluate(() => {
+      const q = document.getElementById('query');
+      q.value = 'Diabetes';
+      q.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await driver.waitFor(() => /[1-9]\d* journals/.test(document.getElementById('result-status').textContent));
+    await driver.evaluate(() => {
+      document.getElementById('clear').click();
+    });
+    await driver.waitFor((n) => new RegExp(`${n} journals`).test(document.getElementById('result-status').textContent), journalsPayload.journal_count);
+
     const indexFilterChecks = [
-      ['C:index:SCIELO', /5 journals/],
-      ['C:index:AJOL', /3 journals/],
-      ['C:index:THAIJO', /2 journals/],
-      ['C:index:JSTAGE', /1 journals/],
+      ['C:index:SCIELO', /[1-9]\d* journals/],
+      ['C:index:AJOL', /[1-9]\d* journals/],
+      ['C:index:THAIJO', /[1-9]\d* journals/],
+      ['C:index:DOAJ', /[1-9]\d* journals/],
+      ['C:index:JSTAGE', /[1-9]\d* journals/],
     ];
     for (const [val, pattern] of indexFilterChecks) {
       await driver.evaluate((idxVal) => {

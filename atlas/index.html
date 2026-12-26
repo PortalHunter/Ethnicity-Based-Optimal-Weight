@@ -199,6 +199,7 @@
             <option value="C:index:DOAJ">DOAJ</option>
             <option value="C:index:MAGIRAN">Magiran</option>
             <option value="C:index:DERGIPARK">DergiPark</option>
+            <option value="C:index:LILACS">LILACS</option>
             <option value="none">Not recorded</option>
           </select>
         </div>
@@ -229,9 +230,12 @@
       </div>
       <p id="empty" class="empty" hidden>No records match these filters. Try another search or clear the filters.</p>
       <nav class="pagination" aria-label="Directory pages">
-        <button id="previous" type="button">Previous</button>
-        <span id="page-number"></span>
-        <button id="next" type="button">Next</button>
+        <button id="show-all-toggle" type="button" class="quiet show-all-btn" aria-pressed="false" hidden>Show all</button>
+        <div class="pagination-controls">
+          <button id="previous" type="button">Previous</button>
+          <span id="page-number"></span>
+          <button id="next" type="button">Next</button>
+        </div>
       </nav>
       <section id="discovery-indexes-panel" class="discovery-indexes" aria-labelledby="discovery-indexes-heading" hidden>
         <h3 id="discovery-indexes-heading">Regional biomedical discovery indexes (13 platforms)</h3>
