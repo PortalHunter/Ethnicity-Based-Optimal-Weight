@@ -9,6 +9,7 @@
   }
 
   const PAGE_SIZE = 14;
+  const JOURNAL_PAGE_SIZE = 20;
   const REPO_URL = 'https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight';
   const areas = new Map(data.areas.map((area) => [area.code, area]));
   const areasByIso = new Map(data.areas.map((area) => [area.iso, area]));
@@ -80,6 +81,7 @@
   let mode = 'institutions';
   let page = 1;
   let sort = 'ascending';
+  let showAllJournals = false;
   let openButton;
 
   let lineageItems = [];
@@ -265,14 +267,18 @@
 
   function renderRows() {
     const records = resultRows();
-    const pages = Math.max(1, Math.ceil(records.length / PAGE_SIZE));
+    const isJour = mode === 'journals';
+    const effectivePageSize = isJour
+      ? (showAllJournals ? Math.max(records.length, JOURNAL_PAGE_SIZE) : JOURNAL_PAGE_SIZE)
+      : PAGE_SIZE;
+    const pages = Math.max(1, Math.ceil(records.length / effectivePageSize));
     page = Math.min(page, pages);
-    const start = (page - 1) * PAGE_SIZE;
+    const start = (page - 1) * effectivePageSize;
     const condition = get('condition').value;
     const table = get('table-body');
     table.replaceChildren();
 
-    for (const record of records.slice(start, start + PAGE_SIZE)) {
+    for (const record of records.slice(start, start + effectivePageSize)) {
       const row = element('tr');
       const heading = element('td');
       const button = element('button', record.name, 'text-button name');
@@ -321,20 +327,38 @@
         row.append(stateCell, lineageCell, citeCell);
       } else {
         if (record.local) heading.append(element('bdi', record.local, 'local'));
-        row.append(element('td', record.publisher_area_name + ' · ' + (record.un_region || 'Unassigned')));
+        if (record.publisher) heading.append(element('span', record.publisher, 'local'));
+        if (record.languages && record.languages.length) {
+          const langWrap = element('div', '', 'lineage-cell journal-meta-pills');
+          for (const lang of record.languages.slice(0, 4)) {
+            langWrap.append(element('span', lang, 'lang-pill'));
+          }
+          if (record.languages.length > 4) {
+            langWrap.append(element('span', `+${record.languages.length - 4}`, 'lang-pill'));
+          }
+          heading.append(langWrap);
+        }
+        const areaCell = element('td', record.publisher_area_name + ' · ' + (record.un_region || 'Unassigned'));
+        if (record.macro_region) {
+          areaCell.append(element('span', record.macro_region, 'local'));
+        }
+        row.append(areaCell);
         const issnText = [record.issn ? 'ISSN ' + record.issn : '', record.eissn ? 'eISSN ' + record.eissn : '']
           .filter(Boolean).join(' / ') || 'Not recorded';
         row.append(element('td', issnText));
         const idxCell = element('td');
+        const wrap = element('div', '', 'lineage-cell');
         if (record.indexes && record.indexes.length) {
-          const wrap = element('div', '', 'lineage-cell');
           for (const ix of record.indexes) {
             wrap.append(element('span', ix.id.replace('C:index:', ''), 'index-pill'));
           }
-          idxCell.append(wrap);
         } else {
-          idxCell.append(element('span', 'Not recorded', 'state gap'));
+          wrap.append(element('span', 'Not recorded', 'state gap'));
         }
+        if (record.access_model && record.access_model.startsWith('open_access')) {
+          wrap.append(element('span', 'OA', 'oa-pill'));
+        }
+        idxCell.append(wrap);
         const citeCell = element('td');
         const citation = link(record.source_url, 'Source');
         citation.setAttribute('aria-label', 'Source for ' + record.name);
@@ -345,8 +369,9 @@
     }
 
     const noun = mode === 'institutions' ? 'records' : mode === 'coverage' ? 'areas' : 'journals';
+    const shownEnd = Math.min(start + effectivePageSize, records.length);
     get('result-status').textContent = records.length
-      ? `Showing ${start + 1}–${Math.min(start + PAGE_SIZE, records.length)} of ${records.length.toLocaleString('en')} ${noun}`
+      ? `Showing ${start + 1}–${shownEnd} of ${records.length.toLocaleString('en')} ${noun}`
       : mode === 'journals' && !journalsLoaded
         ? 'Loading regional journals…'
         : '0 results';
@@ -354,6 +379,12 @@
     get('page-number').textContent = `Page ${page} of ${pages}`;
     get('previous').disabled = page === 1;
     get('next').disabled = page === pages;
+    const showAllBtn = get('show-all-toggle');
+    if (showAllBtn) {
+      showAllBtn.hidden = !isJour || records.length <= JOURNAL_PAGE_SIZE;
+      showAllBtn.setAttribute('aria-pressed', String(showAllJournals));
+      showAllBtn.textContent = showAllJournals ? `Paginate (${JOURNAL_PAGE_SIZE}/page)` : `Show all (${records.length})`;
+    }
   }
 
   function paragraph(text) {
@@ -467,7 +498,11 @@
           (cell.count ? ` (${cell.count} in this snapshot)` : ''))));
     } else {
       if (record.local) body.append(element('bdi', record.local, 'local'));
-      paragraph('Publisher area: ' + record.publisher_area_name + ' (M49 ' + record.publisher_area_m49 + ') · UN region: ' + (record.un_region || 'Unassigned') + (record.who_region ? ' · WHO region: ' + (whoRegions[record.who_region] || record.who_region) : ''));
+      paragraph('Publisher area: ' + record.publisher_area_name + ' (M49 ' + record.publisher_area_m49 + ') · UN region: ' + (record.un_region || 'Unassigned') + (record.macro_region ? ' · Region: ' + record.macro_region : '') + (record.who_region ? ' · WHO region: ' + (whoRegions[record.who_region] || record.who_region) : ''));
+      if (record.publisher) paragraph('Publisher: ' + record.publisher);
+      if (record.languages && record.languages.length) {
+        paragraph('Languages: ' + record.languages.join(', '));
+      }
       paragraph('Identifiers: ' + (record.issn ? 'ISSN ' + record.issn : 'ISSN not verified') + ' · ' + (record.eissn ? 'eISSN ' + record.eissn : 'eISSN not verified'));
       paragraph('Title basis: ' + (translationLabels[record.translation_basis] || record.translation_basis) + ' · Access model: ' + (record.access_model || 'Not independently verified'));
       paragraph('Editorial policy presence is distinct from enforcement or individual article validity.');
@@ -499,6 +534,10 @@
   function renderDiscoveryIndexes() {
     const list = get('discovery-indexes-list');
     if (!list) return;
+    const heading = get('discovery-indexes-heading');
+    if (heading) {
+      heading.textContent = `Regional biomedical discovery indexes (${discoveryIndexes.length} platforms)`;
+    }
     list.replaceChildren();
     for (const ix of discoveryIndexes) {
       const li = element('li');
@@ -511,6 +550,7 @@
   function setView(view) {
     mode = view;
     page = 1;
+    if (view !== 'journals') showAllJournals = false;
     const isInst = view === 'institutions';
     const isCov = view === 'coverage';
     const isJour = view === 'journals';
@@ -530,7 +570,7 @@
         ? 'Coverage and guideline lineage by country and area'
         : 'Regional biomedical journals';
     get('query').placeholder = isJour
-      ? 'Title, ISSN, country or index'
+      ? 'Title, country, publisher, language or ISSN'
       : 'Name, country or M49 code';
     if (!isJour) resetEvidenceOptions();
     renderHead();
@@ -561,8 +601,17 @@
   get('journals-view').addEventListener('click', () => setView('journals'));
   get('clear').addEventListener('click', () => {
     controls.forEach((control) => { control.value = ''; });
+    showAllJournals = false;
     setView(mode);
   });
+  const showAllToggle = get('show-all-toggle');
+  if (showAllToggle) {
+    showAllToggle.addEventListener('click', () => {
+      showAllJournals = !showAllJournals;
+      page = 1;
+      renderRows();
+    });
+  }
   get('previous').addEventListener('click', () => {
     page -= 1;
     renderRows();
@@ -639,10 +688,13 @@
           searchable: folded([
             j.name,
             j.local || '',
+            j.publisher || '',
             j.issn || '',
             j.eissn || '',
             j.publisher_area_name || '',
             j.un_region || '',
+            j.macro_region || '',
+            ...(j.languages || []),
             ...(j.indexes || []).flatMap((ix) => [ix.id.replace('C:index:', ''), ix.name]),
           ].join(' ')),
         }));
