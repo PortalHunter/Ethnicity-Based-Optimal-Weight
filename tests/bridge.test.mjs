@@ -626,11 +626,17 @@ test('bridge UI: navigation, 7-condition comparisons, gaps, clinician worksheet,
       assert.ok(mobileMetrics.selectMinHeight >= 44, `Select touch target too small: ${mobileMetrics.selectMinHeight}`);
       assert.equal(mobileMetrics.unlabeledControls, 0);
 
-      await driver.evaluate(() => {
+      await driver.evaluate(async () => {
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         document.getElementById('resetFiltersBtn').click();
-        document.querySelector('.condition-chip[data-condition="diabetes"]').focus();
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const diabetesChip = document.querySelector('.condition-chip[data-condition="diabetes"]');
+        diabetesChip.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        diabetesChip.focus();
       });
+      await driver.waitFor(() => document.activeElement?.dataset?.condition === 'diabetes');
       await driver.pressKey('ArrowRight', 'ArrowRight', 39);
+      await driver.waitFor(() => document.activeElement?.dataset?.condition === 'hypertension');
       await driver.pressKey('Enter', 'Enter', 13);
       await driver.waitFor(() => document.getElementById('conditionSelect').value === 'hypertension');
       assert.equal(
