@@ -448,7 +448,7 @@ test('integrated site: ancestry selection, research, mixed ancestry, context-bri
     assert.match(blendState.blendRow, /Experimental Blend/);
     assert.match(blendState.basisMix, /Experimental blend/);
 
-    // T7.3: Verify evidence-gap fallback subgroup renders transparently
+    // Wave 8: sea_cambodia upgraded from evidence_gap -> cited_context (WHO STEPS PubMed citations)
     await session.click('input[name="ancestryMode"][value="single"]');
     await session.select('#singleRegion', 'southeastasia');
     await session.select('#singleDetail', 'sea_cambodia');
@@ -460,10 +460,45 @@ test('integrated site: ancestry selection, research, mixed ancestry, context-bri
         if (card) return true;
         await new Promise((r) => setTimeout(r, 50));
       }
-      throw new Error('Timed out waiting for sea_cambodia evidence-gap card');
+      throw new Error('Timed out waiting for sea_cambodia cited_context card');
+    });
+    const cambodiaCardState = await session.evaluate(() => {
+      const card = document.querySelector('#subgroupNotesBlock .subgroup-note-card[data-subgroup-key="sea_cambodia"]');
+      const hrefs = card ? [...card.querySelectorAll('.subgroup-note-sources a')].map((a) => a.href) : [];
+      return { status: card?.getAttribute('data-basis-status') || '', text: card?.textContent || '', hrefs };
+    });
+    assert.equal(cambodiaCardState.status, 'cited_context');
+    assert.match(cambodiaCardState.text, /Cited context/);
+    assert.match(cambodiaCardState.text, /STEPS/);
+    assert.ok(cambodiaCardState.hrefs.some((h) => h.startsWith('https://pubmed.ncbi.nlm.nih.gov/')));
+
+    // Wave 8: sea_vietnam + diabetes surfaces newly promoted VN APPROVED_SCOPED guideline card
+    await session.select('#singleDetail', 'sea_vietnam');
+    await session.click('#calcBtn');
+    await session.evaluate(async () => {
+      const deadline = Date.now() + 5000;
+      while (Date.now() < deadline) {
+        const vnCard = document.querySelector('#homelandGuidelinesPanel .bridge-card[data-approval-status="APPROVED_SCOPED"]');
+        if (vnCard && /Vietnam/i.test(vnCard.textContent || '')) return true;
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      throw new Error('Timed out waiting for Wave 8 Vietnam diabetes guideline card');
+    });
+
+    // Wave 8: verify retained genuine evidence_gap subgroup (sea_other) renders transparently
+    await session.select('#singleDetail', 'sea_other');
+    await session.click('#calcBtn');
+    await session.evaluate(async () => {
+      const deadline = Date.now() + 5000;
+      while (Date.now() < deadline) {
+        const card = document.querySelector('#subgroupNotesBlock .subgroup-note-card[data-subgroup-key="sea_other"]');
+        if (card) return true;
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      throw new Error('Timed out waiting for sea_other evidence-gap card');
     });
     const gapCardState = await session.evaluate(() => {
-      const card = document.querySelector('#subgroupNotesBlock .subgroup-note-card[data-subgroup-key="sea_cambodia"]');
+      const card = document.querySelector('#subgroupNotesBlock .subgroup-note-card[data-subgroup-key="sea_other"]');
       return { status: card?.getAttribute('data-basis-status') || '', text: card?.textContent || '' };
     });
     assert.equal(gapCardState.status, 'evidence_gap');

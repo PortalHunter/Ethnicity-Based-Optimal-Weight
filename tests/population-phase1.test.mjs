@@ -100,12 +100,15 @@ for (const { key, parent } of all) {
   assert.ok(typeof entry.gap_note === 'string' && entry.gap_note.trim().length > 10, `Empty gap_note for ${key}`);
   assert.ok(Array.isArray(entry.sources) && entry.sources.length >= 1, `Missing sources for ${key}`);
   for (const s of entry.sources) {
+    assert.ok(typeof s.title === 'string' && s.title.trim().length > 5, `Empty source title for ${key}`);
     assert.ok(typeof s.url === 'string' && /^https:\/\/[^\s]+$/i.test(s.url), `Invalid source URL for ${key}: ${s.url}`);
   }
   if (entry.basis_status === 'cited_context') citedCount++;
   else gapCount++;
 }
 assert.equal(subgroupNotes.counts.total, 62);
+assert.equal(subgroupNotes.counts.cited_context, 56);
+assert.equal(subgroupNotes.counts.evidence_gap, 6);
 assert.equal(subgroupNotes.counts.cited_context, citedCount);
 assert.equal(subgroupNotes.counts.evidence_gap, gapCount);
 
