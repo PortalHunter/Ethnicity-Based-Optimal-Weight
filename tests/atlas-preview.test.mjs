@@ -1225,6 +1225,13 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     await driver.setViewport(1280, 850);
     await driver.goto(`${origin}${BASE_PREFIX}/atlas/`);
     await driver.waitFor(() => document.getElementById('area-total')?.textContent === '248');
+    // Wait for initial async overlay fetches (lineage/folklore) and layout to settle
+    // so one-shot load renders are not mistaken for a continuous rAF loop.
+    await driver.waitFor(() => {
+      const s = globalThis.AtlasGlobeState?.();
+      return Boolean(s && s.lineageArcCount > 0 && s.folkloreCount > 0);
+    });
+    await new Promise((r) => setTimeout(r, 100));
     const rmStart = await driver.evaluate(() => ({
       ariaPressed: document.getElementById('globe-play-toggle')?.getAttribute('aria-pressed'),
       state: globalThis.AtlasGlobeState?.(),
