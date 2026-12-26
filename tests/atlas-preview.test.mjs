@@ -104,8 +104,8 @@ test('Globe connections have unique identifiers, public citations and valid endp
   const allowed = new Set(['authority', 'coverage', 'membership', 'cooperation', 'office', 'organization', 'research']);
   const used = new Set();
   const ids = new Set();
-  assert.equal(Object.keys(nodes).length, 581);
-  assert.equal(edges.length, 765);
+  assert.equal(Object.keys(nodes).length, 616);
+  assert.equal(edges.length, 850);
   assert.equal(coasts.length, 127);
   assert.equal(dots.length, 1338);
   let mappable = 0;
@@ -122,7 +122,7 @@ test('Globe connections have unique identifiers, public citations and valid endp
     else unmappedEdges.push({ id, left, right, kind });
   }
   assert.ok(mappable / edges.length >= 0.85, `Expected >=85% mappable edges, got ${mappable}/${edges.length}`);
-  assert.equal(mappable, 763);
+  assert.equal(mappable, 848);
   assert.equal(edges.length - mappable, 2);
   assert.ok(
     unmappedEdges.every((e) => e.left === 'D:EU' || e.right === 'D:EU'),
@@ -174,12 +174,15 @@ test('Globe connections have unique identifiers, public citations and valid endp
 
 test('Globe shows source attribution separately from medical evidence appraisal', () => {
   const research = globe.edges.filter((edge) => edge.kind === 'research');
-  assert.ok(research.length > 0);
+  assert.ok(research.length >= 60, `Expected >= 60 research collaboration edges, got ${research.length}`);
+  assert.equal(research.length, 87);
   for (const edge of research) {
     assert.match(edge.id, /^research:pub:/);
     assert.ok(edge.left.startsWith('B:') && edge.right.startsWith('B:'));
+    assert.ok(globe.nodes[edge.left].position && globe.nodes[edge.right].position, `Unpositioned research edge endpoint: ${edge.id}`);
     assert.notEqual(globe.nodes[edge.left].area, globe.nodes[edge.right].area);
     assert.equal(edge.label, 'Attributed authorship in a shared research publication');
+    publicHttps(edge.source);
   }
   assert.doesNotMatch(JSON.stringify(globe.edges), /APPROVED_EDUCATIONAL|ancestry_key|candidate_claim/);
   const indonesia = globe.edges.filter((edge) => edge.left === 'm49:360' && edge.kind === 'coverage');
@@ -704,7 +707,7 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
       };
     });
     assert.ok(desktopInit.canvasWidth > 200 && desktopInit.canvasHeight > 200);
-    assert.match(desktopInit.globeCount, /763 mappable.*2 list only/);
+    assert.match(desktopInit.globeCount, /848 mappable.*2 list only/);
     assert.equal(desktopInit.legendCount, 7);
     assert.match(desktopInit.snapshotTag, /Pinned snapshot 71c2a92/);
     assert.ok(desktopInit.navLinks.some((l) => l.href === '../index.html'));
@@ -947,7 +950,7 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
 
     // Zoom-adaptive edge decluttering: zooming in reveals strictly more drawn edges
     const overviewCount = await driver.evaluate(() => globalThis.AtlasGlobeState().drawnEdgeCount);
-    assert.ok(overviewCount > 0 && overviewCount < 763, `Expected capped overview edge count, got ${overviewCount}`);
+    assert.ok(overviewCount > 0 && overviewCount < 848, `Expected capped overview edge count, got ${overviewCount}`);
     await driver.evaluate(() => {
       for (let i = 0; i < 6; i++) document.getElementById('globe-zoom-in').click();
     });
@@ -981,7 +984,7 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     assert.ok(multiToggle.activeLayers.includes('cooperation'));
     assert.ok(multiToggle.activeLayers.includes('lineage'));
     assert.match(multiToggle.search, /layers=/);
-    assert.ok(multiToggle.matchedEdgeCount < 765, 'Filtering out 3 layers must reduce matched edges');
+    assert.ok(multiToggle.matchedEdgeCount < 850, 'Filtering out 3 layers must reduce matched edges');
 
     // Reset all layers
     await driver.evaluate(() => document.getElementById('globe-layers-all').click());
