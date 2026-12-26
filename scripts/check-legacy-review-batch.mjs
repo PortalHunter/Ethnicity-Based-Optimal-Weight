@@ -38,3 +38,53 @@ for (const n of [7, 19, 22, 27, 29, 30, 37]) {
 assert.ok(audit.includes('No public diet, lab, BMI or drug logic was changed.'),
   'Audit must not authorize public clinical changes');
 console.log('Independent audit batch 01: five bounded appraisals, 89 pending, seven LAB gaps and LAB-040 withheld.');
+
+// Extended coverage check: verify all 94 ANC/NUT/PGX claims across Batches 01-05
+const batchFiles = [
+  'docs/research/evidence/ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_01_2026-11-04.md',
+  'docs/research/evidence/ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_02_2026-11-04.md',
+  'docs/research/evidence/ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_03_2026-12-26.md',
+  'docs/research/evidence/ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_04_2026-12-26.md',
+  'docs/research/evidence/ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_05_2026-12-26.md'
+];
+const expectedAll94 = new Set(
+  rows
+    .slice(1)
+    .map(line => line.match(/^"((?:ANC|NUT|PGX)-\d{3})",/)?.[1])
+    .filter(Boolean)
+);
+assert.equal(expectedAll94.size, 94, 'Unified claim index must contain exactly 94 ANC/NUT/PGX claims');
+
+const seen = new Map();
+const validDisps = [
+  'CORROBORATED_NARROW',
+  'QUALIFIED_GUIDELINE_SCOPE',
+  'QUALIFIED_OBSERVATIONAL',
+  'EXPLORATORY_ONLY',
+  'PENDING_PRIMARY_CHECK',
+  'SOURCE_GAP',
+  'QUALIFIED'
+];
+
+for (const file of batchFiles) {
+  const text = read(file);
+  const re = /^### ((?:ANC|NUT|PGX)-\d{3}) —/gm;
+  let match;
+  while ((match = re.exec(text)) !== null) {
+    const id = match[1];
+    assert.ok(!seen.has(id), `Duplicate appraisal heading for ${id} in ${file} (already in ${seen.get(id)})`);
+    assert.ok(expectedAll94.has(id), `Unexpected claim ID ${id} in ${file}`);
+    const next = text.indexOf('\n### ', match.index + 1);
+    const section = text.slice(match.index, next < 0 ? text.length : next).trim();
+    assert.ok(section.includes('Disposition:'), `Missing Disposition: in ${id} (${file})`);
+    assert.ok(validDisps.some(d => section.includes(d)), `Missing valid disposition label in ${id} (${file})`);
+    assert.ok(section.length >= 450, `Appraisal section too short for ${id} (${file}): ${section.length} chars`);
+    seen.set(id, file);
+  }
+}
+
+for (const id of expectedAll94) {
+  assert.ok(seen.has(id), `Missing appraisal for legacy claim ${id} across Batches 01-05`);
+}
+assert.equal(seen.size, 94, 'Batches 01-05 must cover exactly 94 unique ANC/NUT/PGX claims');
+console.log('Independent audit coverage Batches 01-05: 94/94 unique ANC/NUT/PGX claims verified.');

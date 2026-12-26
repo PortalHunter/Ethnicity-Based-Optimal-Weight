@@ -17,6 +17,11 @@ What the research found, kept as originally written. The evidence matrices give 
 | [04_Nutrition_Intervention_Matrix.md](04_Nutrition_Intervention_Matrix.md) | Original dietary intervention and biomarker research |
 | [LAB_SOURCE_GAP_FOLLOWUP_2026-11-04.md](LAB_SOURCE_GAP_FOLLOWUP_2026-11-04.md) | Seven original LAB gaps examined against more specific clinical guidelines; all remain SOURCE_GAP until exact-claim appraisal. |
 | [04_LAB_CLAIM_AUDIT_2026-11-04.md](04_LAB_CLAIM_AUDIT_2026-11-04.md) | Later targeted **42-claim source audit** with 7 citation gaps and 1 expressly withheld personalized inference |
+| [ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_01_2026-11-04.md](ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_01_2026-11-04.md) | Independent companion audit — Batch 01 (5 claims: `ANC-001`, `ANC-002`, `NUT-001`, `PGX-002`, `PGX-003`) |
+| [ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_02_2026-11-04.md](ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_02_2026-11-04.md) | Independent companion audit — Batch 02 (16 claims: `ANC-003`–`ANC-018`) |
+| [ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_03_2026-12-26.md](ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_03_2026-12-26.md) | Independent companion audit — Batch 03 (24 claims: `ANC-019`–`ANC-028`, `NUT-002`–`NUT-015`) |
+| [ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_04_2026-12-26.md](ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_04_2026-12-26.md) | Independent companion audit — Batch 04 (26 claims: `NUT-016`–`NUT-030`, `PGX-001`, `PGX-004`–`PGX-013`) |
+| [ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_05_2026-12-26.md](ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_05_2026-12-26.md) | Independent companion audit — Batch 05 (23 claims: `PGX-014`–`PGX-036`; completes 94/94 ANC/NUT/PGX coverage) |
 | [03_Population_Medication_Response.md](03_Population_Medication_Response.md) | Medication response differences between populations |
 
-Team 4 original files are preserved as submitted. The 42-claim audit is a **separate review**, not a revision of the source reports or authorization to issue diagnoses, treatment plans or lab-derived ideal-weight changes.
+Team 4 original files are preserved as submitted. The 42-claim LAB audit and ANC/NUT/PGX companion audit Batches 01–05 are **separate reviews**, not revisions of the source reports or authorization to issue diagnoses, treatment plans or lab-derived ideal-weight changes.
