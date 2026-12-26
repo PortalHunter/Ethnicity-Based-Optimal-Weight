@@ -722,7 +722,8 @@ test('bridge UI: navigation, 7-condition comparisons, gaps, clinician worksheet,
       assert.equal(a11y.questionCountLive, 'polite');
     });
 
-    await t.test('Wave 5 scale: chip counts, pagination, region filter, keyword search, and compact view work at 100+ items', async () => {
+    await t.test('Wave 8 scale: chip counts (203), Wave 8 jurisdictions, pagination, region filter, keyword search, and compact view', async () => {
+      const seedGuidelines = JSON.parse(readFileSync(SEED_PATH, 'utf8'));
       await driver.setViewport(1280, 850);
       await driver.goto(`${origin}${BASE_PREFIX}/bridge/`);
       await driver.waitFor(() => document.querySelectorAll('.comparison-card').length === 8);
@@ -734,11 +735,48 @@ test('bridge UI: navigation, 7-condition comparisons, gaps, clinician worksheet,
         hasNextBtn: !!document.getElementById('nextPageBtn'),
         hasShowAllBtn: !!document.getElementById('toggleShowAllBtn')
       }));
-      assert.ok(initScale.chipTotal >= 80, `Expected >= 80 total items across chip counts, got ${initScale.chipTotal}`);
+      assert.ok(initScale.chipTotal >= 203, `Expected >= 203 total items across chip counts, got ${initScale.chipTotal}`);
+      assert.equal(initScale.chipTotal, seedGuidelines.items.length);
       assert.equal(initScale.pageCards, 8);
       assert.equal(initScale.hasPagination, true);
       assert.equal(initScale.hasNextBtn, true);
       assert.equal(initScale.hasShowAllBtn, true);
+
+      // Verify newly added Wave 8 jurisdictions render with human-readable labels and HTTPS citations
+      const wave8Checks = [
+        { cond: 'diabetes', iso: 'SG', labelRe: /Singapore/ },
+        { cond: 'hypertension', iso: 'PL', labelRe: /Poland/ },
+        { cond: 'celiac', iso: 'CL', labelRe: /Chile/ }
+      ];
+      for (const { cond, iso, labelRe } of wave8Checks) {
+        await driver.evaluate(({ c, code }) => {
+          document.getElementById('resetFiltersBtn').click();
+          const sel = document.getElementById('conditionSelect');
+          sel.value = c;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+          const ctry = document.getElementById('countrySelect');
+          ctry.value = code;
+          ctry.dispatchEvent(new Event('change', { bubbles: true }));
+        }, { c: cond, code: iso });
+        await driver.waitFor((code) => document.querySelectorAll(`.comparison-card[data-country-iso="${code}"]`).length >= 1, iso);
+        const snap = await driver.evaluate((code) => {
+          const opt = document.querySelector(`#countrySelect option[value="${code}"]`);
+          const card = document.querySelector(`.comparison-card[data-country-iso="${code}"]`);
+          return {
+            optText: opt ? opt.textContent : '',
+            href: card?.querySelector('.primary-citation a')?.href || '',
+            cardText: card?.textContent || '',
+            exportId: card?.dataset?.exportId || ''
+          };
+        }, iso);
+        assert.match(snap.optText, labelRe, `Expected human-readable country label for ${iso}, got "${snap.optText}"`);
+        assert.match(snap.href, /^https:\/\//);
+        assert.match(snap.cardText, /APPROVED_SCOPED/);
+        assert.match(snap.exportId, /^(?:SEED-BRIDGE-|DEC-)/);
+      }
+
+      await driver.evaluate(() => document.getElementById('resetFiltersBtn').click());
+      await driver.waitFor(() => document.querySelectorAll('.comparison-card').length === 8);
 
       await driver.evaluate(() => document.getElementById('nextPageBtn').click());
       await driver.waitFor(() => (document.querySelector('#paginationBar .pagination-info')?.textContent || '').includes('Page 2 of'));

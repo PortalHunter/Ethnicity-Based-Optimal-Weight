@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+import { loadCore } from './load-core.mjs';
 import {
   DEFAULT_DATA_PATH,
   DEFAULT_SCHEMA_PATH,
@@ -10,6 +12,7 @@ import {
 
 const schema = JSON.parse(readFileSync(DEFAULT_SCHEMA_PATH, 'utf8'));
 const seedBundle = JSON.parse(readFileSync(DEFAULT_DATA_PATH, 'utf8'));
+const contextBridgeSrc = readFileSync(new URL('../preview-assets/context-bridge.js', import.meta.url), 'utf8');
 
 function clone(obj) {
   return JSON.parse(JSON.stringify(obj));
@@ -19,10 +22,10 @@ test('seed country-guidelines.json passes strict Draft 2020-12 schema and 7-cond
   const res = validateCountryGuidelinesBundle(seedBundle, schema, { requireFullSeedCoverage: true });
   assert.equal(res.ok, true, res.errors.join('\n'));
   assert.equal(res.stats.itemCount, seedBundle.items.length);
-  assert.ok(res.stats.itemCount >= 80, `Expected >= 80 Wave 5 guideline items, got ${res.stats.itemCount}`);
+  assert.ok(res.stats.itemCount >= 203, `Expected >= 203 Wave 8 guideline items, got ${res.stats.itemCount}`);
   assert.equal(res.stats.conditionCount, 7);
   assert.deepEqual(res.stats.conditionsCovered, [...SEVEN_CONDITIONS].sort());
-  assert.ok(res.stats.countryCount >= 30, `Expected >= 30 jurisdictions, got ${res.stats.countryCount}`);
+  assert.ok(res.stats.countryCount >= 84, `Expected >= 84 jurisdictions, got ${res.stats.countryCount}`);
   const countsByCond = new Map();
   let pgxCount = 0;
   for (const item of seedBundle.items) {
@@ -30,13 +33,60 @@ test('seed country-guidelines.json passes strict Draft 2020-12 schema and 7-cond
     if (Array.isArray(item.external_pgx_links) && item.external_pgx_links.length > 0) pgxCount += 1;
   }
   for (const cond of SEVEN_CONDITIONS) {
-    assert.ok((countsByCond.get(cond) || 0) >= 10, `Expected >= 10 items for ${cond}, got ${countsByCond.get(cond) || 0}`);
+    assert.ok((countsByCond.get(cond) || 0) >= 20, `Expected >= 20 items for ${cond}, got ${countsByCond.get(cond) || 0}`);
   }
   assert.ok(pgxCount >= 20, `Expected >= 20 items with external_pgx_links, got ${pgxCount}`);
   const lineages = new Set(seedBundle.items.map((item) => item.lineage_type));
   assert.ok(lineages.has('native_cohort'));
   assert.ok(lineages.has('adapted_regional'));
   assert.ok(lineages.has('borrowed_who_us_eu'));
+});
+
+test('all 84 country-guidelines jurisdictions map cleanly in AncestryContextBridge for calculator results', () => {
+  const ctx = {
+    globalThis: null,
+    Intl,
+    URLSearchParams,
+    console
+  };
+  ctx.globalThis = ctx;
+  vm.runInNewContext(contextBridgeSrc, ctx, { filename: 'context-bridge.js' });
+  const bridge = ctx.AncestryContextBridge;
+  assert.ok(bridge && bridge.getSelectedCountries && bridge.matchGuidelines);
+
+  const { E } = loadCore();
+  const ancestryKeys = new Set(Object.keys(E.ANCESTRIES || {}));
+  for (const r of E.POP_REGIONS || []) {
+    ancestryKeys.add(r[2]);
+    for (const entry of r[3] || []) ancestryKeys.add(entry[0]);
+  }
+  const heritageKeys = ['finnish', 'frenchcanadian', 'ashkenazi', 'sephardic'];
+
+  const reachableIsos = new Set();
+  for (const key of ancestryKeys) {
+    for (const iso of bridge.getSelectedCountries({ ancestries: [{ key }] }, null)) {
+      reachableIsos.add(iso);
+    }
+  }
+  for (const h of heritageKeys) {
+    for (const iso of bridge.getSelectedCountries({ ancestries: [] }, h)) {
+      reachableIsos.add(iso);
+    }
+  }
+
+  const allBundleIsos = [...new Set(seedBundle.items.map((item) => item.country_iso))].sort();
+  assert.ok(allBundleIsos.length >= 84, `Expected >= 84 bundle jurisdictions, got ${allBundleIsos.length}`);
+
+  const missingIsos = allBundleIsos.filter((iso) => !reachableIsos.has(iso));
+  assert.deepEqual(missingIsos, [], `Unreachable country_iso codes in context-bridge.js: ${missingIsos.join(', ')}`);
+
+  // Spot-check that newly promoted Wave 8 jurisdictions match APPROVED_SCOPED items
+  const sgMatched = bridge.matchGuidelines(seedBundle.items, ['SG'], ['diabetes']);
+  assert.ok(sgMatched.some((it) => it.country_iso === 'SG' && it.condition === 'diabetes'));
+  const plMatched = bridge.matchGuidelines(seedBundle.items, ['PL'], ['hypertension']);
+  assert.ok(plMatched.some((it) => it.country_iso === 'PL' && it.condition === 'hypertension'));
+  const clMatched = bridge.matchGuidelines(seedBundle.items, ['CL'], ['celiac']);
+  assert.ok(clMatched.some((it) => it.country_iso === 'CL' && it.condition === 'celiac'));
 });
 
 test('exporter-shaped minimal bundle without us_baselines validates cleanly', () => {
