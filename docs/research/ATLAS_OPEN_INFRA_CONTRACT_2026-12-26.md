@@ -17,7 +17,7 @@ As of commit `2377de0` (post PR `#174`, `#175`, `#176`):
 | `data/atlas-lineage.json` | 268 items, 9 condition keys, 251 ISO areas | `APPROVED_SCOPED` only; validated by `scripts/check-atlas-lineage.mjs` |
 | `atlas/journals.json` | 255 verified regional OA journals across 13 discovery indexes | PR `#174` (DOAJ / OpenAlex provenance + HTTPS checks) |
 | `atlas/data.js` & `atlas/globe-data.js` | 248 UN M49 areas, 85/302 `B:*` orgs ROR-matched, 18 enriched via Europe PMC, 85 cross-border `research` collaboration edges (`2 → 87`) | PR `#175` (live PubMed/DOI HTTPS checks; 95/95 probed) |
-| `data/folklore-clusters.json` | 343 CARE-compliant cultural/historical clusters | `scripts/check-folklore.mjs` |
+| `data/folklore-clusters.json` | 389 CARE-compliant cultural/historical clusters | `scripts/check-folklore.mjs` |
 
 Zero calculator formulas (`preview-assets/core.js`, `optimal_body_weight_calculator-9.html`), clinical thresholds, or release gates are modified under `#74`.
 

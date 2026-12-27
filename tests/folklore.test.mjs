@@ -840,7 +840,7 @@ test('folklore showcase: cross-links, pagination, domain/language provenance, co
       assert.ok(initMap.arcCount >= 40, `Expected >= 40 cross-cultural arcs, got ${initMap.arcCount}`);
       assert.ok(initMap.curatedArcCount >= 40, `Expected >= 40 curated anchor arcs, got ${initMap.curatedArcCount}`);
       assert.ok(initMap.drawnArcCount <= 65, `Expected overview arc budget <= 65, got ${initMap.drawnArcCount}`);
-      assert.ok(initMap.connectedClusterCount >= Math.floor(EXPECTED_TOTAL * 0.9), `Expected >= 90% connected clusters, got ${initMap.connectedClusterCount}/${EXPECTED_TOTAL}`);
+      assert.equal(initMap.connectedClusterCount, EXPECTED_TOTAL, `Expected 100% connected clusters, got ${initMap.connectedClusterCount}/${EXPECTED_TOTAL}`);
       assert.ok(initMap.cw > 0 && initMap.ch > 0);
 
       // Verify #mapClusterSelect uses <optgroup>s and #regionSelect uses <optgroup>s
@@ -901,19 +901,26 @@ test('folklore showcase: cross-links, pagination, domain/language provenance, co
       const countryOpts = await driver.evaluate(() => {
         const mapSel = document.getElementById('mapCountrySelect');
         const filterSel = document.getElementById('countrySelect');
+        const vals = mapSel ? [...mapSel.options].map((o) => o.value) : [];
         return {
           hasMapSel: !!mapSel,
           hasFilterSel: !!filterSel,
           mapCount: mapSel ? mapSel.options.length : 0,
           filterCount: filterSel ? filterSel.options.length : 0,
-          hasJapan: mapSel ? [...mapSel.options].some((o) => o.value === 'm49:392') : false
+          hasJapan: vals.includes('m49:392'),
+          wave9Sample: [
+            'm49:020', 'm49:408', 'm49:784', 'm49:344', 'm49:446',
+            'm49:580', 'm49:016', 'm49:624', 'm49:212', 'm49:275',
+            'm49:376', 'm49:756', 'm49:112'
+          ].filter((c) => !vals.includes(c))
         };
       });
       assert.equal(countryOpts.hasMapSel, true);
       assert.equal(countryOpts.hasFilterSel, true);
-      assert.ok(countryOpts.mapCount > 20, `Expected > 20 country options, got ${countryOpts.mapCount}`);
+      assert.ok(countryOpts.mapCount >= 209, `Expected >= 209 options (ALL + >= 208 countries), got ${countryOpts.mapCount}`);
       assert.equal(countryOpts.mapCount, countryOpts.filterCount);
       assert.equal(countryOpts.hasJapan, true);
+      assert.deepEqual(countryOpts.wave9Sample, [], `Missing M49 country options: ${countryOpts.wave9Sample.join(', ')}`);
 
       await driver.evaluate(() => {
         const sel = document.getElementById('mapCountrySelect');
@@ -982,6 +989,22 @@ test('folklore showcase: cross-links, pagination, domain/language provenance, co
       });
       assert.ok(ncCheck.count >= 1);
       assert.equal(ncCheck.allIsolated, true, 'Negative-control HUD must show zero cross-type biomedical arcs');
+
+      // Spot-check Wave 9 negative controls remain strictly isolated
+      for (const ncId of ['american-samoa-sina-eel-negative-control', 'faroe-islands-kvaedi-huldufolk-negative-control']) {
+        await driver.evaluate((id) => {
+          const sel = document.getElementById('mapClusterSelect');
+          sel.value = id;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }, ncId);
+        await driver.waitFor(() => document.querySelectorAll('#folkloreMapHud .map-link-row').length >= 1);
+        const iso = await driver.evaluate(() => {
+          const notes = [...document.querySelectorAll('#folkloreMapHud .map-link-note')].map((el) => el.textContent || '');
+          return { count: notes.length, allIsolated: notes.every((n) => /negative[-_\s]control/i.test(n)) };
+        });
+        assert.ok(iso.count >= 1, `Expected >= 1 link for ${ncId}`);
+        assert.equal(iso.allIsolated, true, `Cross-type arc detected on ${ncId}`);
+      }
 
       // Re-select Hierapolis for comparator check
       await driver.evaluate(() => {
