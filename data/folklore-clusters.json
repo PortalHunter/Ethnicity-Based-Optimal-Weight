@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
   "pillar": "folklore",
-  "generated_at": "2026-12-25T19:59:44Z",
+  "generated_at": "2026-12-27T00:19:40Z",
   "approval_policy": "APPROVED_SCOPED_ONLY",
   "approval_status": "APPROVED_SCOPED",
-  "item_count": 343,
+  "item_count": 389,
   "items": [
     {
       "export_id": "SEED-FOLKLORE-001",
@@ -21093,6 +21093,2439 @@
       ],
       "related_conditions": [],
       "uncertainty_note": "Mid-20th-century francophone editions by Diop, Senghor, and Sadji stylistically reshaped diverse spoken Wolof léeb performances into unified literary French, obscuring regional oral variation."
+    },
+    {
+      "export_id": "DEC-000796",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase of Pyrenean thermal-spring bathing traditions at Les Escaldes and Andorran wild-fungi and herbal ethnobotany; non-clinical cultural record.",
+      "cluster_id": "andorra-les-escaldes-thermal-pyrenean-lore",
+      "title": "Andorra Les Escaldes Thermal Springs and Pyrenean Ethnomycological Folk Traditions",
+      "regions": [
+        "Andorra",
+        "Escaldes-Engordany (Pyrenees)"
+      ],
+      "reported_experience": "Mountain residents and travelers historically reported chronic musculoskeletal stiffness, joint aches, respiratory congestion, and winter digestive fatigue following demanding Pyrenean pastoral and agricultural labor.",
+      "narrative_explanation": "Pyrenean Catalan folk tradition framed warm geothermal waters issuing from Les Escaldes ('scalding' springs) and wild mountain flora and fungi as earth-warmed restoratives tied to seasonal mountain cycles and local parish heritage.",
+      "practice_or_remedy": "Historical accounts describe bathing in sulfurous thermal springs up to 66 °C and preparing traditional wild-mushroom broths or alpine plant infusions. Described strictly as historical cultural practice, not medical guidance.",
+      "biomedical_hypothesis": "Balneological and ethnopharmacological studies test whether warm sulfur-sodium waters modulate transient peripheral vasodilation and whether Pyrenean edible fungi and herbs supply bioactive polysaccharides and phenolics.",
+      "alternative_nonmedical_explanations": [
+        "Thermal relaxation, social rest, and seasonal recovery during spa visits can alter perceived soreness independently of mineral composition.",
+        "High-altitude wild-fungi and plant naming overlaps across Catalan-speaking Pyrenean valleys reflect shared linguistic diffusion rather than isolated local discovery.",
+        "Modern spa tourism and commercial wellness framing retrospectively standardize diverse older parish bathing customs."
+      ],
+      "attestations": [
+        {
+          "label": "Historical encyclopedia overview of Les Escaldes sulfurous thermal springs (22-66 °C) and communal bathing heritage",
+          "date_or_period": "Roman era to 19th-20th century parish records",
+          "region": "Andorra",
+          "source_url": "https://en.wikipedia.org/wiki/Les_Escaldes"
+        },
+        {
+          "label": "Andorran ethnomycology: culinary uses and beyond (field survey of traditional wild-fungi knowledge in Andorra)",
+          "date_or_period": "2025 peer-reviewed ethnomycological survey",
+          "region": "Andorra",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12606818/"
+        },
+        {
+          "label": "Wild Edible Fungi in the Catalan Linguistic Area: scoping review linking nutritional and cultural traditions",
+          "date_or_period": "2025 scoping review",
+          "region": "Pyrenees and Catalan Linguistic Area",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12385691/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases grounded in Wikipedia and open-access PMC ethnomycology publications; zero copyrighted full text or living-informant PII."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical record only; not medical advice, diagnosis, or clinical balneotherapy guidance.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12606818/",
+      "negative_controls": [
+        "Thermal-spring folklore and seasonal mushroom foraging must not be interpreted as clinical proof of arthritis remission or infection cure."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Modern Andorran ethnomycological surveys document surviving memory alongside recent culinary revival; historical Roman-to-modern spring records lack standardized clinical outcomes."
+    },
+    {
+      "export_id": "DEC-000797",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "CARE-compliant summary of Cypriot wild-greens foraging (chorta/şxex), village medicinal plant traditions, and historical malaria-control context; separates folk practice from public-health history.",
+      "cluster_id": "cyprus-chorta-foraging-and-folk-remedy-lore",
+      "title": "Cyprus Wild-Greens Foraging (Chorta and Şxex), Herbal Lore, and Historical Fever Context",
+      "regions": [
+        "Cyprus",
+        "Kormakitis (Cyprus)"
+      ],
+      "reported_experience": "Rural Cypriot communities historically described recurring seasonal fevers, gastrointestinal discomfort, and minor skin complaints alongside dietary reliance on wild seasonal greens during periods of limited formal clinic access.",
+      "narrative_explanation": "Cypriot folk traditions linked wild mountain and coastal greens (chorta and Maronite şxex), aromatic Lamiaceae herbs, and household protective beliefs to seasonal vitality and resilience against environmental harms.",
+      "practice_or_remedy": "Ethnobotanical records note boiling or dressing wild gathered greens with olive oil, brewing aromatic herb infusions, and using topical plant poultices. Recorded as cultural heritage only, not clinical advice.",
+      "biomedical_hypothesis": "Nutritional and ethnobotanical research examines whether polyphenol- and fiber-rich wild Mediterranean greens support cardiometabolic lipid and glycemic markers within broader Mediterranean dietary patterns.",
+      "alternative_nonmedical_explanations": [
+        "Seasonal wild-plant foraging historically buffered food scarcity and caloric seasonality rather than serving solely as targeted pharmacotherapy.",
+        "Island-wide malaria decline in the late 1940s resulted from organized mosquito-larviciding campaigns rather than folk fever remedies.",
+        "Cross-community borrowing between Greek Cypriot and Maronite village customs reflects shared rural ecology and resettlement history."
+      ],
+      "attestations": [
+        {
+          "label": "The Status of Ethnobotanical Knowledge of Medicinal Plants and the Impacts of Resettlement in Cyprus",
+          "date_or_period": "2016 ethnobotanical field study",
+          "region": "Cyprus",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4737471/"
+        },
+        {
+          "label": "From Şxex to Chorta: The Adaptation of Maronite Foraging Customs to the Greek Ones in Kormakitis, Cyprus",
+          "date_or_period": "2022 ethnobotanical study",
+          "region": "Cyprus",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9609634/"
+        },
+        {
+          "label": "Historical biography of Mehmet Aziz and the 1946-1950 Cyprus malaria eradication campaign",
+          "date_or_period": "1946-1950 public health campaign",
+          "region": "Cyprus",
+          "source_url": "https://en.wikipedia.org/wiki/Mehmet_Aziz"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases from open-access PMC ethnobotanical studies and Wikipedia historical biography; no personal informant identifiers included."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and ethnobotanical reference only; not medical advice, disease prevention, or dietary prescription.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4737471/",
+      "negative_controls": [
+        "Apotropaic evil-eye protective rituals and folk fever charms must not be conflated with biomedical malaria eradication or clinical cardiometabolic therapy."
+      ],
+      "related_conditions": [
+        "dyslipidemia",
+        "hypertension",
+        "diabetes"
+      ],
+      "uncertainty_note": "Post-1974 resettlement and generational shifts altered Cypriot village plant transmission; retrospective dietary recall cannot isolate single wild species from overall lifestyle."
+    },
+    {
+      "export_id": "DEC-000798",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "CARE-compliant metadata on Walser Alpine pastoral culture in Triesenberg, Liechtenstein, and broader Walser/Swiss-Alpine wild herbal tea and livestock-care traditions.",
+      "cluster_id": "liechtenstein-walser-alpine-herb-tea-lore",
+      "title": "Liechtenstein Walser Alpine Pastoral Heritage and Mountain Herbal Tea Traditions",
+      "regions": [
+        "Liechtenstein",
+        "Triesenberg"
+      ],
+      "reported_experience": "High-altitude Walser pastoralists in Alpine valleys historically reported winter colds, sore throats, digestive upset, and minor skin abrasions during isolated mountain pasture seasons.",
+      "narrative_explanation": "Walser Alpine lore connected vertical seasonal transhumance between valley settlements and high pastures with empirical observation of mountain weather, flowering cycles, and protective household herbs.",
+      "practice_or_remedy": "Ethnographic sources document gathering wild alpine leaves and blossoms during summer grazing to dry for household winter herbal teas and livestock salves. Reported purely as cultural custom, not medical instruction.",
+      "biomedical_hypothesis": "Phytochemical and ethnobotanical studies test whether dried Alpine Lamiaceae, Asteraceae, and Rosaceae infusions yield volatile essential oils and flavonoids with mild soothing or antioxidant properties.",
+      "alternative_nonmedical_explanations": [
+        "Warm boiled herbal teas provided safe, hydrated beverages and indoor warmth during cold alpine winters independent of specific plant bioactivity.",
+        "Walser herbal tea customs often overlap across Liechtenstein, Vorarlberg, and Swiss Graubünden due to shared medieval Alemannic migration.",
+        "Modern heritage revival and biosphere-reserve branding selectively preserve pleasant-tasting teas over older bitter remedies."
+      ],
+      "attestations": [
+        {
+          "label": "Historical encyclopedia entry on Triesenberg, Liechtenstein, documenting medieval Walser settlement around 1300 CE",
+          "date_or_period": "c. 1300 CE settlement onward",
+          "region": "Liechtenstein",
+          "source_url": "https://en.wikipedia.org/wiki/Triesenberg"
+        },
+        {
+          "label": "Gathering 'tea' from necessity to connectedness with nature: local knowledge about wild plant gathering in the Walsertal",
+          "date_or_period": "2012 Alpine ethnobotanical study",
+          "region": "Walser Alpine region (Vorarlberg-Liechtenstein corridor)",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3480914/"
+        },
+        {
+          "label": "Swiss ethnoveterinary knowledge on medicinal plants across Alpine linguistic regions",
+          "date_or_period": "2017 comparative Alpine study",
+          "region": "Alpine Swiss-Liechtenstein borderland",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5209851/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases anchored to Wikipedia and open-access PMC Alpine ethnobotanical articles; excludes living-informant PII."
+      },
+      "non_clinical_disclaimer": "Exploratory historical and ethnobotanical summary only; not clinical advice, diagnosis, or herbal dosing guidance.",
+      "source_url": "https://en.wikipedia.org/wiki/Triesenberg",
+      "negative_controls": [
+        "Traditional Alpine weather rhymes (Bauernregeln) and seasonal pastoral calendars are cultural forecasting lore, not clinical or physiological predictors."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Peer-reviewed Alpine tea surveys cover neighboring Walser valleys directly adjacent to Liechtenstein; Liechtenstein-specific village inventories rely partly on local museum records."
+    },
+    {
+      "export_id": "DEC-000799",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "CARE-compliant historical metadata on Luxembourg's Echternach Hopping Procession (Saint Willibrord pilgrimage) and Mondorf-les-Bains 19th-century mineral spring discovery.",
+      "cluster_id": "luxembourg-echternach-pilgrimage-mondorf-springs",
+      "title": "Luxembourg Echternach Hopping Procession and Mondorf-les-Bains Mineral Spring Heritage",
+      "regions": [
+        "Luxembourg",
+        "Echternach and Mondorf-les-Bains"
+      ],
+      "reported_experience": "Medieval and early modern pilgrims at Echternach sought relief from spasmodic or convulsive movement afflictions, while 19th-century visitors to Mondorf sought comfort for chronic joint, digestive, and respiratory complaints.",
+      "narrative_explanation": "Catholic pilgrimage tradition attributed protective intercession against neurological spasms ('Saint Vitus' dance') to Saint Willibrord's tomb, whereas Mondorf lore attributed restorative potency to deep warm mineral waters discovered in 1841.",
+      "practice_or_remedy": "Historical records describe rhythmic side-stepping group processions through Echternach on Whit Tuesday and supervised thermal mineral-water bathing at Mondorf. Recorded strictly as historical heritage, not therapeutic guidance.",
+      "biomedical_hypothesis": "Medical-historical reviews assess whether medieval dancing-pilgrimage accounts bundled heterogeneous movement disorders, functional neurological states, or ergotism, while balneology examines warm mineralized water immersion effects on joint stiffness.",
+      "alternative_nonmedical_explanations": [
+        "Collective rhythmic music and communal pilgrimage rituals generate strong social cohesion and emotional catharsis unrelated to underlying neurology.",
+        "Mondorf's transition from an 1841 salt-drilling borehole to a thermal resort reflects 19th-century European spa economics and medical tourism.",
+        "Hagiographical miracle accounts from medieval abbey chronicles reflect devotional genre conventions rather than clinical follow-up."
+      ],
+      "attestations": [
+        {
+          "label": "UNESCO Intangible Cultural Heritage dossier for the Hopping Procession of Echternach (inscribed 2010)",
+          "date_or_period": "Documented since 1100 CE; inscribed 2010",
+          "region": "Luxembourg",
+          "source_url": "https://ich.unesco.org/en/RL/hopping-procession-of-echternach-00392"
+        },
+        {
+          "label": "Neurology historical review: Relicts of dancing mania and the dancing procession of Echternach",
+          "date_or_period": "1999 medical-historical study",
+          "region": "Luxembourg",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/10599799/"
+        },
+        {
+          "label": "Official Luxembourg heritage account of Mondorf-les-Bains 1841 deep mineral-spring discovery and spa history",
+          "date_or_period": "1841 borehole discovery onward",
+          "region": "Luxembourg",
+          "source_url": "https://luxembourgofficial.com/mondorf-les-bains-26"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases from UNESCO ICH, PubMed Neurology abstract metadata, and official Luxembourg heritage documentation; zero PII."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and medical-historical summary only; not medical advice, neurological evaluation, or spa therapy recommendation.",
+      "source_url": "https://ich.unesco.org/en/RL/hopping-procession-of-echternach-00392",
+      "negative_controls": [
+        "Devotional Saint Willibrord miracle accounts and Whit Tuesday dance rituals must not be interpreted as clinical interventions for epilepsy or movement disorders."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Medieval chronicles do not allow retrospective differential diagnosis of historical dancing-mania descriptions; modern Echternach participation is primarily civic and religious heritage."
+    },
+    {
+      "export_id": "DEC-000800",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase of Monégasque coastal dietary heritage (olive oil, leafy greens, herbs, barbajuan) within broader Ligurian-Provençal Mediterranean diet scholarship.",
+      "cluster_id": "monaco-monegasque-mediterranean-diet-herb-lore",
+      "title": "Monaco Coastal Culinary Heritage, Olive Oil, and Ligurian-Provençal Dietary Lore",
+      "regions": [
+        "Monaco",
+        "French Riviera-Ligurian Coast"
+      ],
+      "reported_experience": "Historic coastal households in Monaco and neighboring Liguria-Provence framed daily meals of olive oil, wild or garden greens, chickpeas, seafood, and aromatic herbs as foundational for everyday vigor and seasonal nourishment.",
+      "narrative_explanation": "Monégasque culinary tradition links local festival foods such as Swiss-chard and herb-filled barbajuan and maritime patronage feasts with Mediterranean seasonal abundance and household thrift.",
+      "practice_or_remedy": "Culinary records describe preparing leafy-green pastries (barbajuan), chickpea flatbreads (socca), and herb-seasoned olive-oil dishes rather than heavy animal fats. Presented strictly as food-history heritage, not dietary prescription.",
+      "biomedical_hypothesis": "Nutritional biochemistry studies evaluate whether virgin olive oil oleic acid and phenolic compounds, paired with herb-rich Mediterranean dishes, support favorable blood lipid and vascular endothelial biomarkers.",
+      "alternative_nonmedical_explanations": [
+        "Historical reliance on olive oil, pulses, and garden greens reflected coastal agricultural availability and maritime trade rather than conscious preventive medicine.",
+        "Deep-fried festival pastries such as barbajuan remain energy-dense celebratory dishes whose metabolic impact depends on total diet and portion context.",
+        "Cross-border Monégasque, Ligurian, and Provençal culinary overlap blurs national boundaries in coastal recipe attribution."
+      ],
+      "attestations": [
+        {
+          "label": "Encyclopedia overview of Monégasque cuisine blending Provençal and northern Italian coastal ingredients",
+          "date_or_period": "19th-21st century culinary heritage",
+          "region": "Monaco",
+          "source_url": "https://en.wikipedia.org/wiki/Mon%C3%A9gasque_cuisine"
+        },
+        {
+          "label": "UNESCO Intangible Cultural Heritage dossier: Mediterranean diet skills, knowledge, and communal food rituals",
+          "date_or_period": "2013 UNESCO inscription",
+          "region": "Mediterranean Basin",
+          "source_url": "https://ich.unesco.org/en/RL/mediterranean-diet-00884"
+        },
+        {
+          "label": "Olive Oil in the Mediterranean Diet and Its Biochemical and Molecular Effects on Cardiovascular Health",
+          "date_or_period": "2022 biochemical review",
+          "region": "Mediterranean Basin",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9782563/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases from Wikipedia, UNESCO ICH, and open-access PMC review literature; zero copyrighted recipes or personal data."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and nutritional-history overview only; not individualized medical nutrition therapy or cardiovascular advice.",
+      "source_url": "https://en.wikipedia.org/wiki/Mon%C3%A9gasque_cuisine",
+      "negative_controls": [
+        "Festive Sainte Dévote maritime boat-burning rituals and National Day pastry customs are civic and religious heritage, not clinical health interventions."
+      ],
+      "related_conditions": [
+        "dyslipidemia",
+        "hypertension"
+      ],
+      "uncertainty_note": "UNESCO Mediterranean diet recognition covers broad multinational heritage and does not isolate Monaco-specific epidemiological cohorts or modern dietary shifts."
+    },
+    {
+      "export_id": "DEC-000801",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "CARE-compliant metadata on Montenegrin Dinaric highland herbal tea ethnobotany (Prokletije Mountains and Balkan Thymus traditions); separates empirical plant surveys from apotropaic lore.",
+      "cluster_id": "montenegro-prokletije-dinaric-herbal-tea-lore",
+      "title": "Montenegro Prokletije Mountain Herbal Tea and Dinaric Folk Pharmacopoeia",
+      "regions": [
+        "Montenegro",
+        "Prokletije Mountains (Montenegro)"
+      ],
+      "reported_experience": "Highland villagers in the Montenegrin Prokletije Mountains reported frequent seasonal coughs, sore throats, gastrointestinal upset, and digestive cramps managed at home with wild mountain plant infusions.",
+      "narrative_explanation": "Dinaric highland culture treated wild mountain flora such as wild thyme, yarrow, and mountain tea as seasonal household safeguards alongside traditional protective beliefs against sudden unexplained misfortune or envy (urok).",
+      "practice_or_remedy": "Ethnobotanical surveys document harvesting aerial parts of wild Rosaceae, Asteraceae, and Lamiaceae plants to prepare boiled decoctions or steeped herbal teas. Recorded as cultural ethnography only, not medical dosing.",
+      "biomedical_hypothesis": "Ethnopharmacological studies investigate whether thymol, carvacrol, and flavonoid constituents in Balkan Thymus and mountain tea species exhibit mild antimicrobial, spasmolytic, or mucosal-soothing activity.",
+      "alternative_nonmedical_explanations": [
+        "Many mountain herbs are consumed primarily as pleasant daily recreational beverages rather than strictly as targeted clinical remedies.",
+        "Highland isolation and limited pharmacy access historically encouraged reliance on abundant local karst flora.",
+        "Published European Pharmacopoeia overlap does not verify efficacy for unstandardized wild-harvested home infusions."
+      ],
+      "attestations": [
+        {
+          "label": "Ethnobotanical study on traditional uses of wild medicinal plants in Prokletije Mountains (Montenegro), J Ethnopharmacol",
+          "date_or_period": "2011 ethnobotanical field study",
+          "region": "Montenegro",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/20837123/"
+        },
+        {
+          "label": "Traditional Uses of Thymus Species in the Balkans: Ethnopharmacology, Food, and Cultural Heritage",
+          "date_or_period": "2026 Balkan review",
+          "region": "Balkans including Montenegro",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/41900970/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases from peer-reviewed PubMed ethnobotanical abstracts covering Montenegro; zero living-informant PII."
+      },
+      "non_clinical_disclaimer": "Exploratory ethnobotanical and cultural summary only; not medical advice, diagnosis, or herbal treatment guidance.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/20837123/",
+      "negative_controls": [
+        "Dinaric charcoal-quenching (gašenje ugljevlja) and yew-wood apotropaic customs against urok are protective folk rituals, not diagnostic or clinical procedures."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Field ethnobotanical inventories record reported folk indications across 94 wild species in Prokletije without controlled clinical trials on human preparation safety or efficacy."
+    },
+    {
+      "export_id": "DEC-000802",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "CARE-compliant summary of Moldovan and Romanian fermented wheat-bran borș, wild-hops leavened baking, and herbal plant traditions; distinguishes food preservation from clinical claims.",
+      "cluster_id": "moldova-fermented-bors-and-herbal-traditions",
+      "title": "Republic of Moldova Fermented Borș, Wild-Hops Baking, and Regional Herbal Traditions",
+      "regions": [
+        "Republic of Moldova",
+        "Moldova-Bukovina Cultural Corridor"
+      ],
+      "reported_experience": "Rural households in Moldova and adjacent Romanian-speaking regions historically described seasonal fatigue, sluggish digestion, and mild winter respiratory complaints following heavy preserved winter diets.",
+      "narrative_explanation": "Moldovan and Romanian folk tradition regarded sour fermented wheat-bran liquid (borș), wild-hop bread starters, and wild herbal infusions such as thyme or artichoke as purifying seasonal tonics and kitchen staples.",
+      "practice_or_remedy": "Traditional accounts describe fermenting wheat or barley bran with water and aromatic twigs into sour borș for soups or tonics, and brewing local herbal decoctions. Described strictly as culinary/folk history, not clinical advice.",
+      "biomedical_hypothesis": "Food-microbiology and phytochemical research investigates whether lactic-acid fermented cereal brans and Moldovan plant extracts (such as Cynara scolymus and Lamiaceae) supply organic acids, fermentation metabolites, and polyphenols.",
+      "alternative_nonmedical_explanations": [
+        "Lactic fermentation of cereal bran and wild-hop starters originated primarily as practical preservation and leavening methods before refrigeration and commercial yeast.",
+        "Cross-border cultural continuity across Moldova, Romania, and Bukovina spreads shared culinary terms and home remedies across neighboring regions.",
+        "In vitro antimicrobial or probiotic screening of plant extracts does not establish clinical benefit from traditional soups or teas."
+      ],
+      "attestations": [
+        {
+          "label": "Encyclopedia summary of Borș (fermented wheat/barley bran liquid) in Moldovan and Romanian culinary and folk tonic use",
+          "date_or_period": "19th-21st century culinary record",
+          "region": "Republic of Moldova and Romania",
+          "source_url": "https://en.wikipedia.org/wiki/Bor%C8%99_(bran)"
+        },
+        {
+          "label": "Borders as Crossroads: Diverging Routes of Herbal Knowledge of Romanians Living on the Romanian and Ukrainian Sides of Bukovina",
+          "date_or_period": "2020 cross-border ethnobotanical study",
+          "region": "Moldova-Bukovina borderland",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7928418/"
+        },
+        {
+          "label": "Antimicrobial Profile of Moldovan Cynara scolymus L.: phytochemical characterization of Moldovan cultivar",
+          "date_or_period": "2025 Moldovan phytochemical study",
+          "region": "Republic of Moldova",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12729854/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases from Wikipedia and open-access PMC publications on Moldovan and regional traditions; zero PII or copyrighted text."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and food-science summary only; not medical advice, probiotic therapy, or celiac/gluten dietary guidance.",
+      "source_url": "https://en.wikipedia.org/wiki/Bor%C8%99_(bran)",
+      "negative_controls": [
+        "Wheat- or barley-bran fermented borș must not be assumed safe for individuals with celiac disease without verified gluten-free testing."
+      ],
+      "related_conditions": [
+        "celiac"
+      ],
+      "uncertainty_note": "Ethnobotanical surveys along the Bukovina borderland and laboratory studies of Moldovan crops provide indirect context and cannot substitute for historical village clinical records."
+    },
+    {
+      "export_id": "DEC-000803",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "CARE-compliant metadata on San Marino's Monte Titano heritage, Sammarinese dietary/herbal liqueur customs, and wider Apennine medicinal plant ethnobotany; distinguishes legend from phytotherapy.",
+      "cluster_id": "san-marino-monte-titano-apennine-herbal-lore",
+      "title": "San Marino Monte Titano Monastic Heritage and Apennine Herbal Traditions",
+      "regions": [
+        "San Marino",
+        "Monte Titano (Apennines)"
+      ],
+      "reported_experience": "Rural communities in San Marino and the surrounding Apennine hills historically reported digestive heaviness, seasonal respiratory ailments, and minor wounds managed with mountain herbs and household preparations.",
+      "narrative_explanation": "Sammarinese tradition traces civic and monastic life on limestone Monte Titano to Saint Marinus's 4th-century hermitage, linking cliff-top Apennine flora, monastic garden stewardship, and Romagna-Marche seasonal customs.",
+      "practice_or_remedy": "Historical and regional accounts note cultivating or gathering Apennine aromatic herbs for infusions and traditional digestif liqueurs alongside rustic hillside foods. Recorded as cultural heritage only, not medical recommendation.",
+      "biomedical_hypothesis": "Apennine ethnobotanical studies examine whether wild limestone-mountain Lamiaceae and Asteraceae species contain volatile terpenes and bitter sesquiterpenes studied for digestive motility or mild antimicrobial effects.",
+      "alternative_nonmedical_explanations": [
+        "San Marino's shared culinary and botanical repertoire with Emilia-Romagna and Marche reflects geographic contiguity rather than an isolated microstate pharmacopoeia.",
+        "Fourth-century Saint Marinus hermitage legends and medieval monastery charters serve civic identity and devotional history rather than medical documentation.",
+        "Alcoholic herbal digestifs and festive confections such as Torta Tre Monti are cultural gastronomy rather than health tonics."
+      ],
+      "attestations": [
+        {
+          "label": "Encyclopedia overview of Monte Titano limestone ecology and medieval monastic settlements in San Marino",
+          "date_or_period": "4th-9th century origins to modern",
+          "region": "San Marino",
+          "source_url": "https://en.wikipedia.org/wiki/Monte_Titano"
+        },
+        {
+          "label": "Encyclopedia overview of Sammarinese cuisine, Apennine ingredients, and traditional herbal/aniseed liqueurs",
+          "date_or_period": "Traditional to 21st century",
+          "region": "San Marino",
+          "source_url": "https://en.wikipedia.org/wiki/Sammarinese_cuisine"
+        },
+        {
+          "label": "Ethnobotanical study on the medicinal plants in the Mainarde Mountains (central-southern Apennine, Italy)",
+          "date_or_period": "2016 Apennine ethnobotanical study",
+          "region": "Apennine Mountains (regional comparative reference)",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/26969402/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases from Wikipedia and PubMed Apennine ethnobotany abstract metadata; zero PII or copyrighted material."
+      },
+      "non_clinical_disclaimer": "Exploratory historical and cultural summary only; not medical advice, herbal prescription, or clinical evidence.",
+      "source_url": "https://en.wikipedia.org/wiki/Monte_Titano",
+      "negative_controls": [
+        "Saint Marinus hagiographical wildlife legends and Torta Tre Monti wafer-cake symbolism are civic folklore and gastronomy, not biomedical signals."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Dedicated peer-reviewed ethnobotanical field surveys inside San Marino itself are scarce; Apennine comparisons rely on neighboring Italian mountain ranges."
+    },
+    {
+      "export_id": "DEC-000804",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "Dedicated non-biomedical negative-control cluster for Faroe Islands oral balladry (kvæði) and Huldufólk hidden-folk legend motifs; calibrates pipelines against retrospective medical interpretation.",
+      "cluster_id": "faroe-islands-kvaedi-huldufolk-negative-control",
+      "title": "Faroe Islands Negative Control: Kvæði Heroic Ballads and Huldufólk Legend Motifs",
+      "regions": [
+        "Faroe Islands"
+      ],
+      "reported_experience": "Explicitly mythic and oral-narrative motifs: heroic saga battles chanted in centuries-long kvæði chain dances, enchanted cattle exchanges, and travelers led astray near turf mounds by grey-clad Huldufólk.",
+      "narrative_explanation": "Faroese oral tradition frames landscape hazards, social taboos around mound boundaries, and North Atlantic Norse heroic memory through supernatural hidden-people cosmology and medieval ballad poetics.",
+      "practice_or_remedy": "Chanting multi-stanza kvæði during winter chain dances or avoiding disturbance of supposed elf-mounds are strictly cultural performance and folklore motifs with zero therapeutic intent.",
+      "biomedical_hypothesis": "Explicit negative-control calibration: no biomedical disease, genetic trait, or clinical hypothesis is warranted. Oral saga wounds, disorientation in fog, or supernatural changeling motifs must not be retro-diagnosed.",
+      "alternative_nonmedical_explanations": [
+        "Kvæði ballads preserve medieval Norse and Continental heroic literature transmitted orally and compiled in 19th-century philological editions.",
+        "Huldufólk narratives share migratory West Nordic legend types (ML/ATU indices) with Icelandic and Norwegian elf-mound lore.",
+        "V. U. Hammershaimb's 19th-century orthography and print compilations shaped modern canonical versions of oral texts."
+      ],
+      "attestations": [
+        {
+          "label": "V. U. Hammershaimb, Færöiske kvæder (1851) digitized Faroese heroic ballad collection on Internet Archive",
+          "date_or_period": "1851 print edition",
+          "region": "Faroe Islands",
+          "source_url": "https://archive.org/details/bub_gb_mewNAAAAYAAJ"
+        },
+        {
+          "label": "N. Kershaw, Stories and Ballads of the Far Past (1921) English translations including Faroese ballads (Gutenberg #33471)",
+          "date_or_period": "1921 print edition",
+          "region": "Faroe Islands",
+          "source_url": "https://www.gutenberg.org/files/33471/33471-h/33471-h.htm"
+        },
+        {
+          "label": "Encyclopedia overview of Huldufólk (hidden people) in Faroese and Icelandic oral folklore",
+          "date_or_period": "19th-21st century folkloric record",
+          "region": "Faroe Islands",
+          "source_url": "https://en.wikipedia.org/wiki/Hulduf%C3%B3lk"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases referencing public-domain 1851/1921 editions on Internet Archive and Project Gutenberg plus Wikipedia; zero PII."
+      },
+      "non_clinical_disclaimer": "Dedicated non-biomedical negative control only; presents literary and oral-folklore history with zero medical advice or health claims.",
+      "source_url": "https://archive.org/details/bub_gb_mewNAAAAYAAJ",
+      "negative_controls": [
+        "Huldufólk mound taboos and enchanted mist disorientation are West Nordic legend motifs, not neurological or psychiatric case reports.",
+        "Kvæði saga battles and heroic endurance stanzas are literary epic performance, not physiological records."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Printed 19th-century Faroese collections reflect editorial standardization by V. U. Hammershaimb and later translators rather than verbatim clinical observation."
+    },
+    {
+      "export_id": "DEC-000805",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "Dedicated non-biomedical negative-control cluster for Isle of Man oral folklore motifs (Moddey Dhoo spectral black dog of Peel Castle and Mooinjer Veggey fairy lore); rejects retrospective clinical diagnosis.",
+      "cluster_id": "isle-of-man-moddey-dhoo-mooinjer-negative-control",
+      "title": "Isle of Man Negative Control: Moddey Dhoo and Mooinjer Veggey Oral Folklore Motifs",
+      "regions": [
+        "Isle of Man"
+      ],
+      "reported_experience": "Explicitly legendary and supernatural narrative events: a shaggy spectral black dog (Moddey Dhoo) appearing nightly by the Peel Castle guardroom fire, and tiny red-capped Mooinjer Veggey fairies riding miniature horses at night.",
+      "narrative_explanation": "Manx Celtic-Norse oral folklore attributed uncanny castle apparitions, sudden speechlessness after confronting a phantom hound, and nocturnal domestic mischief to territorial spirits and fairy-folk etiquette.",
+      "practice_or_remedy": "Historical Manx customs such as leaving clean water crocks, hearth embers, or avoiding Saturday-evening spinning to appease Mooinjer Veggey are strictly household folklore motifs with zero therapeutic meaning.",
+      "biomedical_hypothesis": "Explicit negative-control calibration: no biomedical disease or clinical hypothesis is warranted. Literary ghost-dog terror, sudden muteness in Waldron's 1731 tale, and fairy-music enchantment are gothic and folkloric tropes.",
+      "alternative_nonmedical_explanations": [
+        "The Moddey Dhoo legend entered print via George Waldron's 1731 Description of the Isle of Man and was further popularized by Walter Scott's Peveril of the Peak (1822).",
+        "Mooinjer Veggey ('little people') customs reflect pan-Insular Celtic fairy-etiquette motifs shared across Ireland, Scotland, and Wales.",
+        "Early 20th-century comparative interviews (Evans-Wentz 1911) framed rural Manx storytelling within late-Victorian psychical and Celtic-revival scholarship."
+      ],
+      "attestations": [
+        {
+          "label": "Encyclopedia summary of Moddey Dhoo (Peel Castle black dog legend recorded by George Waldron, 1731)",
+          "date_or_period": "1731 print account; 1822 literary adaptation",
+          "region": "Isle of Man",
+          "source_url": "https://en.wikipedia.org/wiki/Moddey_Dhoo"
+        },
+        {
+          "label": "Encyclopedia summary of Mooinjer Veggey (Manx fairy folklore and hearth-offering customs)",
+          "date_or_period": "19th-20th century Manx folklore",
+          "region": "Isle of Man",
+          "source_url": "https://en.wikipedia.org/wiki/Mooinjer_veggey"
+        },
+        {
+          "label": "W. Y. Evans-Wentz, The Fairy-Faith in Celtic Countries (1911), Manx fairy-lore chapter (Gutenberg #34853)",
+          "date_or_period": "1911 print edition",
+          "region": "Isle of Man",
+          "source_url": "https://www.gutenberg.org/files/34853/34853-h/34853-h.htm"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases grounded in public-domain 1911 Project Gutenberg text and Wikipedia encyclopedic summaries; zero living-informant PII."
+      },
+      "non_clinical_disclaimer": "Dedicated non-biomedical negative control only; presents Manx literary and oral folklore history with zero medical advice or diagnostic claims.",
+      "source_url": "https://en.wikipedia.org/wiki/Moddey_Dhoo",
+      "negative_controls": [
+        "The soldier's sudden muteness after encountering the Moddey Dhoo at Peel Castle is a gothic cautionary legend, not a neurological case study.",
+        "Mooinjer Veggey hearth-water and fire offerings are Insular Celtic fairy-etiquette folklore, not health interventions."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Eighteenth-century antiquarian prose (Waldron) and early twentieth-century Celtic-revival interviews (Evans-Wentz) reflect literary mediation rather than verbatim primary ethnography."
+    },
+    {
+      "export_id": "DEC-000806",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "Publicly documented Burundian market and traditional-healer ethnobotanical literature; metadata and brief paraphrase only.",
+      "cluster_id": "burundi-bujumbura-herbal-decoctions",
+      "title": "Burundi Market Herbal Decoctions for Fever and Skin or Gut Complaints",
+      "regions": [
+        "Burundi"
+      ],
+      "reported_experience": "Urban and rural residents in Burundi frequently report skin eruptions, childhood respiratory congestion, persistent diarrhea, and recurrent febrile episodes managed outside formal clinics.",
+      "narrative_explanation": "Recognized Burundian traditional healers describe illness through symptom groupings tied to internal impurity or seasonal contagion, holding that combinations of bitter forest and hillside herbs restore bodily balance when adjusted to a person's age or pregnancy status.",
+      "practice_or_remedy": "Market herbalists and association-affiliated healers compound multi-herbal and single-herb decoctions, macerations, and topical powders from leaves, roots, and bark of species such as Platostoma rotundifolium, Virectaria major, Kalanchoe crenata, and Pentas longiflora.",
+      "biomedical_hypothesis": "Preliminary in vitro broth microdilution assays of five frequently cited Burundian species (Justicia subsessilis, Platostoma rotundifolium, Pavetta ternifolia, Stomatanthes africanus, and Virectaria major) reported direct antibacterial activity and reductions in antibiotic minimum inhibitory concentrations against Staphylococcus and Escherichia coli isolates, though clinical efficacy in humans remains unestablished.",
+      "alternative_nonmedical_explanations": [
+        "Socioeconomic barriers and limited proximity to primary clinics encourage reliance on accessible urban market herbalists.",
+        "Co-administration of warm boiled water and dietary rest during acute self-limiting viral or gastrointestinal episodes can coincide with spontaneous recovery.",
+        "Structured consultation with recognized community healers provides reassurance and social support."
+      ],
+      "attestations": [
+        {
+          "label": "Bujumbura market and healer survey of 155 medicinal plant species (PMID 26232628)",
+          "date_or_period": "2015",
+          "region": "Burundi",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/26232628/"
+        },
+        {
+          "label": "In vitro antibacterial and resistance-modifying screening of five Burundian herbs (PMID 28816369)",
+          "date_or_period": "2017",
+          "region": "Burundi",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/28816369/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Synthesized from public peer-reviewed ethnobotanical market surveys conducted with Ministry-recognized traditional healer associations in Bujumbura, Burundi."
+      },
+      "non_clinical_disclaimer": "Educational and cultural folklore documentation only; not medical advice, diagnosis, or clinical guidance. Unstandardized multi-herbal preparations can carry toxicity or drug-interaction risks.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/26232628/",
+      "negative_controls": [
+        "Does not establish clinical cure or dosage safety for bacterial infections, malaria, or tuberculosis.",
+        "Distinguishes in vitro laboratory screening from human clinical outcomes."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Ethnobotanical citations reflect self-reported symptom categories and in vitro extract screens; species composition varies across markets and lacks clinical trial validation."
+    },
+    {
+      "export_id": "DEC-000807",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "Publicly documented Cabo Verde Creole ethnobotanical tisana tradition from Santiago Island market and laboratory literature.",
+      "cluster_id": "cabo-verde-santiago-herbal-tisanas",
+      "title": "Cabo Verde Creole Tisana Infusions of Native Island Flora",
+      "regions": [
+        "Cabo Verde"
+      ],
+      "reported_experience": "Island residents across rural and urban Cabo Verde commonly describe digestive discomfort, recurrent fevers, fatigue, and elevated blood-sugar concerns addressed with household herbal teas.",
+      "narrative_explanation": "Within Afro-Portuguese Creole folk health traditions, hot aqueous infusions known locally as tisanas are viewed as gentle daily regulators that cool febrile heat, settle the stomach, and cleanse the blood using endemic and naturalized island shrubs.",
+      "practice_or_remedy": "Vendors and households prepare aqueous infusions and decoctions from leaves, bark, and aerial parts of native species including Tamarix senegalensis, Sideroxylon marginatum, Artemisia gorgonum, and Lavandula rotundifolia traded in Santiago markets.",
+      "biomedical_hypothesis": "Laboratory assays of Santiago Island tree extracts (Tamarix senegalensis and Sideroxylon marginatum) demonstrated in vitro antioxidant capacity and dose-dependent inhibition of alpha-glucosidase and alpha-amylase enzymes, while aqueous infusions of T. senegalensis and ethanolic extracts of A. gorgonum showed in vitro antiplasmodial activity; human metabolic or antimalarial effectiveness has not been clinically tested.",
+      "alternative_nonmedical_explanations": [
+        "Warm herbal tisanas support oral hydration and dietary routine independent of specific phytochemical mechanisms.",
+        "Creole market trade preserves intergenerational island identity and local agricultural livelihoods.",
+        "Mild seasonal illnesses frequently resolve naturally over the period in which household teas are consumed."
+      ],
+      "attestations": [
+        {
+          "label": "Santiago Island native medicinal plant market survey and enzyme inhibition study (PMC10060590)",
+          "date_or_period": "2023",
+          "region": "Cabo Verde",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10060590/"
+        },
+        {
+          "label": "In vitro antiplasmodial and cytotoxicity evaluation of Cabo Verde traditional infusions (PMC9964634)",
+          "date_or_period": "2023",
+          "region": "Cabo Verde",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9964634/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Paraphrased from open-access ethnobotanical and ethnopharmacological literature documenting public markets on Santiago Island, Cabo Verde."
+      },
+      "non_clinical_disclaimer": "Cultural and ethnobotanical reference only; not intended to diagnose, treat, or replace diabetes or infectious-disease care.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10060590/",
+      "negative_controls": [
+        "In vitro alpha-glucosidase inhibition does not equate to clinical glycemic control in humans.",
+        "Conservation concerns apply to slow-growing endemic island flora harvested from the wild."
+      ],
+      "related_conditions": [
+        "diabetes"
+      ],
+      "uncertainty_note": "Aqueous folk tisanas differ chemically from laboratory hydroethanolic extracts, and no randomized human studies verify blood-glucose or antiparasitic outcomes."
+    },
+    {
+      "export_id": "DEC-000808",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "Publicly documented Lake Chad Kanembu seasonal dietary practice of harvesting sun-dried Arthrospira cakes (dihe).",
+      "cluster_id": "chad-lake-chad-dihe-harvest",
+      "title": "Chad Lake Chad Kanembu Dihe Sun-Dried Algae Dietary Tradition",
+      "regions": [
+        "Chad"
+      ],
+      "reported_experience": "Communities living along the arid northeastern shores of Lake Chad face seasonal lean periods marked by protein scarcity and physical exhaustion, during which dihe-enriched sauces are eaten to sustain household stamina.",
+      "narrative_explanation": "In Kanembu culinary and seasonal food-lore, the green alkaline-pool blooms harvested from temporary oasis depressions (ouaddis) are regarded as a vital recurring gift of the lakebed that fortifies mothers, children, and pastoralists when millet harvests run low.",
+      "practice_or_remedy": "Kanembu women scoop filamentous cyanobacteria blooms from alkaline Lake Chad ponds, strain the biomass through shallow sand basins, sun-dry the paste into crumbly dark-green cakes called dihe, and crumble the dried squares into spicy tomato or millet sauces.",
+      "biomedical_hypothesis": "Compositional analyses identify dihe as predominantly Arthrospira platensis (commonly termed spirulina), containing dense plant-accessible protein, iron, and carotenoids that could plausibly buffer seasonal micronutrient and protein deficits, though local preparation hygiene and heavy-metal or microcystin contamination risks vary by pond.",
+      "alternative_nonmedical_explanations": [
+        "Dihe functions primarily as an affordable regional food staple and condiment rather than a discrete medicinal intervention.",
+        "Women-led harvesting and market sale of dihe provide critical household income that improves overall food purchasing power.",
+        "Co-consumed grains, vegetables, and oils in sauces contribute substantially to total caloric intake."
+      ],
+      "attestations": [
+        {
+          "label": "Historical documentation of Kanembu dihe harvesting in 1940 and 1960s expeditions (Wikipedia)",
+          "date_or_period": "1940-1960s",
+          "region": "Chad",
+          "source_url": "https://en.wikipedia.org/wiki/Spirulina_(dietary_supplement)"
+        },
+        {
+          "label": "Taxonomic review noting 1940 Lake Chad dihe sample and 1960s trans-Saharan study (PMC11395459)",
+          "date_or_period": "2024",
+          "region": "Chad",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11395459/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Based on publicly documented phycological and nutritional histories of Kanembu dihe harvesting near Lake Chad."
+      },
+      "non_clinical_disclaimer": "Traditional foodways summary only; wild-harvested algal products are not clinically standardized and can carry contamination risks if improperly dried or sourced.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11395459/",
+      "negative_controls": [
+        "Dihe is a traditional dietary foodstuff rather than a clinical cure for systemic disease.",
+        "Iron content in dried algae should not be conflated with targeted iron-overload or metabolic therapy."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Nutritional composition and contaminant profiles of wild Lake Chad dihe vary with seasonal evaporation, sand filtration methods, and pond ecology."
+    },
+    {
+      "export_id": "DEC-000809",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "Publicly documented ethnomedical and health-systems literature from Eswatini (formerly Swaziland), strictly non-restricted.",
+      "cluster_id": "eswatini-manzini-herbal-recipes",
+      "title": "Eswatini Manzini Region Traditional Herbal Preparations",
+      "regions": [
+        "Eswatini"
+      ],
+      "reported_experience": "Patients in the Manzini region and rural homesteads in Eswatini describe seeking traditional remedies for asthma, chronic cough, diarrhea, joint aches, candidiasis, and perceived cardiac or circulatory distress.",
+      "narrative_explanation": "Swazi pluralistic health beliefs distinguish everyday physiological complaints treatable by herbalists (inyanga) from ancestral or social disharmonies consulted with diviners (tangoma), framing plant preparations as holistic agents that cleanse and strengthen the body.",
+      "practice_or_remedy": "Traditional medical practitioners prepare 41 documented multi-part herbal mixtures drawn from 47 plant species across 32 families—including decoctions, infusions, and topical washes—alongside structured patient consultations and referral practices.",
+      "biomedical_hypothesis": "Botanical inventories linked to Eswatini and neighboring southern African flora report secondary metabolites such as alkaloids, tannins, and flavonoids with plausible antimicrobial or spasmolytic activity in vitro, while human safety, dose consistency, and clinical outcomes remain largely unverified.",
+      "alternative_nonmedical_explanations": [
+        "Pluralistic care-seeking reflects geographic accessibility, cultural familiarity, and trust in established community practitioners.",
+        "Many respiratory, dermatological, and diarrheal episodes follow natural remitting courses regardless of herbal administration.",
+        "Practitioner-patient counseling offers psychosocial reassurance during chronic or distressing symptoms."
+      ],
+      "attestations": [
+        {
+          "label": "Manzini region ethnomedical survey of 41 herbal remedies from 47 species (PMID 11744303)",
+          "date_or_period": "2002",
+          "region": "Eswatini",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/11744303/"
+        },
+        {
+          "label": "Swaziland Ministry of Health survey of traditional healers and pluralistic care (PMID 6463675)",
+          "date_or_period": "1984",
+          "region": "Eswatini",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/6463675/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Summarized from publicly indexed Swaziland Ministry of Health and Manzini ethnomedical publications; excludes restricted ritual knowledge."
+      },
+      "non_clinical_disclaimer": "Ethnographic and botanical documentation only; does not constitute medical advice or validate safety of unstandardized herbal mixtures.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/11744303/",
+      "negative_controls": [
+        "Traditional remedies for cardiac or respiratory complaints are not substitutes for emergency or chronic biomedical care.",
+        "Uncontrolled wild harvesting and unknown alkaloid toxicity prevent clinical generalization."
+      ],
+      "related_conditions": [
+        "hypertension"
+      ],
+      "uncertainty_note": "Published surveys catalog vernacular indications and voucher identifications rather than controlled clinical efficacy or toxicological dosing studies."
+    },
+    {
+      "export_id": "DEC-000810",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "Publicly documented Gabonese forest market and antidiabetic ethnobotanical surveys, excluding restricted initiatory traditions.",
+      "cluster_id": "gabon-forest-bark-market-botanicals",
+      "title": "Gabon Forest Bark and Market Botanicals for Metabolic Complaints",
+      "regions": [
+        "Gabon"
+      ],
+      "reported_experience": "Residents across rural and urban Gabonese provinces report excessive thirst, frequent urination, fatigue, and digestive complaints associated with diabetes mellitus and general malaise.",
+      "narrative_explanation": "Public Gabonese forest-healing traditions attribute restorative strength to bitter tree barks, aromatic seeds, and forest leaves, viewing decoctions of perennial rainforest trees as cooling and purifying agents for sweet blood and bodily weakness.",
+      "practice_or_remedy": "Market vendors and households boil stem barks (the predominant plant part harvested) and leaves into aqueous decoctions or macerations, drawing on species such as Tetrapleura tetraptera fruits, Monodora myristica seeds, and around 50 ethnobotanically cited antidiabetic forest plants.",
+      "biomedical_hypothesis": "Phenolic, flavonoid, and saponin constituents identified in several surveyed Gabonese bark and seed species are hypothesized to modulate postprandial carbohydrate digestion or oxidative stress in preclinical assays, though clinical hypoglycemic efficacy and renal/hepatic safety in humans remain unproven.",
+      "alternative_nonmedical_explanations": [
+        "Urban herbal markets supply low-cost, culturally trusted botanicals where pharmaceutical access or continuity is limited.",
+        "Increased water intake through aqueous decoctions and dietary moderation during illness can transiently alter perceived fatigue or thirst.",
+        "Market stalls serve broader culinary and spice-trade roles alongside health-seeking behavior."
+      ],
+      "attestations": [
+        {
+          "label": "Three-province Gabonese ethnobotanical survey of ~50 antidiabetic plant species (PMC5429081)",
+          "date_or_period": "2017",
+          "region": "Gabon",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5429081/"
+        },
+        {
+          "label": "Quantitative survey of 14 major herbal medicine markets in Gabon (PMID 24995835)",
+          "date_or_period": "2014",
+          "region": "Gabon",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/24995835/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Derived solely from public market and provincial ethnobotanical studies in Gabon; no restricted ritual or sacred forest knowledge included."
+      },
+      "non_clinical_disclaimer": "Public ethnobotanical summary only; not medical advice. Substituting unmonitored bark decoctions for diabetes management risks severe hyperglycemia or organ toxicity.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5429081/",
+      "negative_controls": [
+        "Market prevalence of a bark product reflects cultural demand rather than clinical efficacy.",
+        "Does not address or validate any initiatory or restricted ceremonial practices."
+      ],
+      "related_conditions": [
+        "diabetes"
+      ],
+      "uncertainty_note": "Evidence rests on cross-sectional interviews and market-stall inventories without controlled clinical trials or standardized bark extract dosing."
+    },
+    {
+      "export_id": "DEC-000811",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "Publicly documented Guinea-Bissau ethnobotanical and wild leafy-vegetable food-lore surveys across regional markets.",
+      "cluster_id": "guinea-bissau-wild-leafy-food-lore",
+      "title": "Guinea-Bissau Wild Leafy Vegetables and Creole Ethnobotanical Lore",
+      "regions": [
+        "Guinea-Bissau"
+      ],
+      "reported_experience": "Rural and urban communities in Guinea-Bissau describe seasonal dietary scarcity, digestive distress, and weakness alleviated through wild leafy greens and household botanical preparations.",
+      "narrative_explanation": "Across Fula, Balanta, and Guinean Creole food-lore and healing traditions, wild and semi-cultivated leaves bridge food and everyday medicine, valued as accessible strength-giving greens that settle intestinal complaints and sustain families between staple harvests.",
+      "practice_or_remedy": "Households gather and purchase 24 documented wild or semi-cultivated leafy species at markets in Bissau—notably dried leaves of Adansonia digitata, Bombax costatum, and Sesamum radiatum alongside fresh Amaranthus hybridus and Hibiscus sabdariffa—cooked into sauces or prepared as simple aqueous infusions.",
+      "biomedical_hypothesis": "Compositional analyses of five Bissau-marketed leafy vegetables report substantial dry-weight protein (10.1-21.0 g/100 g), dietary minerals, and phenolic antioxidants that could plausibly support nutritional status and gut mucosal resilience, though therapeutic effects on specific diseases remain unverified clinically.",
+      "alternative_nonmedical_explanations": [
+        "Wild leafy vegetables serve primarily as affordable, culturally preferred culinary staples during dry-season food gaps.",
+        "Trade in dried leaves provides steady income for rural harvesters and urban market women.",
+        "Shared Creole and inter-ethnic plant names facilitate pragmatic culinary and household knowledge exchange."
+      ],
+      "attestations": [
+        {
+          "label": "Bissau market survey and nutritional analysis of 24 wild edible leafy vegetables (PMC6836000)",
+          "date_or_period": "2019",
+          "region": "Guinea-Bissau",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6836000/"
+        },
+        {
+          "label": "Country-wide survey of 218 medicinal plants across ethnic groups in Guinea-Bissau (PMID 26923540)",
+          "date_or_period": "2016",
+          "region": "Guinea-Bissau",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/26923540/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Summarized from open-access nutritional and country-wide ethnobotanical publications documenting Guinea-Bissau markets and vernacular flora."
+      },
+      "non_clinical_disclaimer": "Cultural nutrition and ethnobotanical summary only; not clinical dietary prescription or treatment for gastrointestinal disease.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6836000/",
+      "negative_controls": [
+        "High micronutrient density in leafy foods does not constitute a standalone therapy for infectious diarrhea.",
+        "Excludes esoteric or restricted ritual healing protocols."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Nutritional assays measure raw or dried leaf composition without accounting for cooking losses, bioavailability, or clinical endpoints."
+    },
+    {
+      "export_id": "DEC-000812",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "Publicly documented ethnobotanical fieldwork on fever-lore and traditional plant remedies in Sao Tome and Principe.",
+      "cluster_id": "sao-tome-principe-creole-fever-flora",
+      "title": "Sao Tome and Principe Island Creole Fever-Lore and Bitter Herb Decoctions",
+      "regions": [
+        "Sao Tome and Principe"
+      ],
+      "reported_experience": "Islanders on Sao Tome and Principe report episodic chills, high fevers, body aches, and convalescent weakness often attributed locally to paludismo (malarial fever).",
+      "narrative_explanation": "Within island Creole healing heritage practiced by elders, midwives, and local herbalists (stlijons), intensely bitter plants grown in home gardens and secondary forests are thought to drive out internal heat and clear fever-causing impurities from the body.",
+      "practice_or_remedy": "Traditional healers prepare bitter aqueous decoctions and washes from aerial parts, leaves, and bark of locally cultivated or forest species including Tithonia diversifolia and twelve other fever-associated island plants.",
+      "biomedical_hypothesis": "In vitro and murine screenings of 13 Sao Tome and Principe remedies identified four extracts with antiplasmodial activity against chloroquine-resistant Plasmodium falciparum and isolated the sesquiterpene lactone tagitinin C from Tithonia diversifolia; however, observed in vitro cytotoxicity highlights potential toxicity and the absence of human clinical safety data.",
+      "alternative_nonmedical_explanations": [
+        "Convalescent rest, tepid herbal washes, and fluid intake from decoctions accompany natural fever fluctuations.",
+        "Domestic-garden cultivation ensures immediate neighborhood availability during seasonal rains when clinic travel is difficult.",
+        "Local diagnostic terms for fever encompass diverse viral and bacterial illnesses beyond malaria."
+      ],
+      "attestations": [
+        {
+          "label": "1993-1999 ethnobotanical and antimalarial screening with 37 healers in Sao Tome and Principe (PMID 12020924)",
+          "date_or_period": "1993-1999 (published 2002)",
+          "region": "Sao Tome and Principe",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/12020924/"
+        },
+        {
+          "label": "Isolation of tagitinin C and cytotoxicity assessment of Tithonia diversifolia from Sao Tome e Principe (PMID 12094301)",
+          "date_or_period": "2002",
+          "region": "Sao Tome and Principe",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/12094301/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Paraphrased from peer-reviewed ethnopharmacological fieldwork conducted with 37 traditional healers in Sao Tome and Principe."
+      },
+      "non_clinical_disclaimer": "Folklore and ethnopharmacological archive only; not medical advice. Sesquiterpene lactone cytotoxicity underscores that unstandardized fever decoctions are not safe substitutes for malaria diagnosis and care.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/12020924/",
+      "negative_controls": [
+        "In vitro antiplasmodial activity with concurrent cellular cytotoxicity does not support human therapeutic use.",
+        "Folk fever categories cannot distinguish Plasmodium infection from other acute febrile illnesses."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Findings derive from in vitro parasite assays, mouse models, and non-aqueous ether extracts rather than clinical trials of traditional water decoctions."
+    },
+    {
+      "export_id": "DEC-000813",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "Dedicated non-biomedical negative control documenting Seychellois Kreol cultural performance heritage.",
+      "cluster_id": "seychelles-moutya-sega-negative-control",
+      "title": "Seychelles Moutya Bonfire Dance and Kreol Sega Tradition (Negative Control)",
+      "regions": [
+        "Seychelles"
+      ],
+      "reported_experience": "Participants in Seychellois community gatherings describe rhythmic physical engagement, emotional release, and collective solidarity while singing and dancing around evening bonfires.",
+      "narrative_explanation": "Seychellois Kreol oral history interprets Moutya and Sega as ancestral expressions of resilience, dignity, and shared memory forged by enslaved African and Malagasy communities on Indian Ocean plantations since the 18th century.",
+      "practice_or_remedy": "Dancers and drummers gather around an open fire to warm goatskin frame drums, moving from slow swaying steps to energetic hip and foot rhythms accompanied by call-and-response Kreol verses recounting daily island life.",
+      "biomedical_hypothesis": "No biomedical hypothesis applies: Moutya and Sega are strictly expressive music, dance, and oral storytelling traditions rather than health interventions or clinical remedies.",
+      "alternative_nonmedical_explanations": [
+        "Serves as an intangible cultural heritage art form celebrating Seychellois Kreol language, history, and community identity.",
+        "Provides communal recreation, artistic transmission across generations, and social cohesion during festivals and gatherings."
+      ],
+      "attestations": [
+        {
+          "label": "Moutya traditional dance and 2021 UNESCO Intangible Cultural Heritage documentation (Wikipedia)",
+          "date_or_period": "18th century-2021",
+          "region": "Seychelles",
+          "source_url": "https://en.wikipedia.org/wiki/Moutya"
+        },
+        {
+          "label": "Sega Indian Ocean Creole music and dance genre overview including Seychelles (Wikipedia)",
+          "date_or_period": "18th-21st century",
+          "region": "Seychelles",
+          "source_url": "https://en.wikipedia.org/wiki/Sega_(genre)"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Synthesized from public encyclopedic and UNESCO heritage summaries of Seychellois Kreol performing arts."
+      },
+      "non_clinical_disclaimer": "Non-biomedical cultural negative control; documented solely as performing-arts and oral heritage with no medical or therapeutic claims.",
+      "source_url": "https://en.wikipedia.org/wiki/Moutya",
+      "negative_controls": [
+        "Strictly non-biomedical negative control: expressive dance and music must not be misclassified as clinical therapy.",
+        "No disease association or pharmacological mechanism is proposed."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Included deliberately as a non-medical cultural benchmark; historical 18th-century performance details rely on oral tradition and later archival records."
+    },
+    {
+      "export_id": "DEC-000814",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "Dedicated non-biomedical negative control documenting Nilotic pastoralist oral narratives and fables in South Sudan.",
+      "cluster_id": "south-sudan-dinka-pastoral-folktales-negative-control",
+      "title": "South Sudan Dinka and Nuer Pastoral Oral Narratives (Negative Control)",
+      "regions": [
+        "South Sudan"
+      ],
+      "reported_experience": "Listeners at evening homestead gatherings experience moral reflection, humor, and intergenerational continuity through recited animal fables, creation myths, and cattle-camp songs.",
+      "narrative_explanation": "Nilotic pastoralist oral tradition frames social duties, kinship reciprocity, and respect for elders through symbolic stories featuring cattle, trickster animals, and sky-earth creation motifs rather than medical causation.",
+      "practice_or_remedy": "Elders and storytellers narrate folktales and proverbs in Dinka and Nuer communities around evening hearth fires, passing down customary ethics, historical lineages, and pastoral identity.",
+      "biomedical_hypothesis": "No biomedical hypothesis applies: these Nilotic pastoralist folktales and oral narratives are non-medical literary, moral, and ethnographic traditions.",
+      "alternative_nonmedical_explanations": [
+        "Functions as oral literature, ethical instruction for youth, and preservation of pastoralist kinship history.",
+        "Reinforces linguistic artistry and communal solidarity across seasonal cattle-camp movements."
+      ],
+      "attestations": [
+        {
+          "label": "Francis Mading Deng, Dinka Folktales: African Stories from the Sudan (Internet Archive)",
+          "date_or_period": "1974",
+          "region": "South Sudan",
+          "source_url": "https://archive.org/details/dinkafolktalesaf0000deng"
+        },
+        {
+          "label": "Ethnographic overview of Dinka pastoralist culture and oral traditions (Wikipedia)",
+          "date_or_period": "19th-21st century",
+          "region": "South Sudan",
+          "source_url": "https://en.wikipedia.org/wiki/Dinka_people"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Referenced from published Dinka oral-literature collections by Francis Mading Deng and public ethnographic summaries."
+      },
+      "non_clinical_disclaimer": "Non-biomedical cultural negative control; represents oral storytelling and pastoral heritage with no clinical or health-intervention role.",
+      "source_url": "https://archive.org/details/dinkafolktalesaf0000deng",
+      "negative_controls": [
+        "Strictly non-biomedical negative control: pastoralist fables and oral narratives carry no physiological or therapeutic claims.",
+        "Prevents false-positive medicalization of South Sudanese oral literature."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Included deliberately as a non-medical cultural benchmark; English translations and summaries reflect 20th-century literary transcriptions of dynamic oral storytelling."
+    },
+    {
+      "export_id": "DEC-000815",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; summarizes documented Bahraini halophytic botanical surveys and patient-reported herbal/CAM use within strict non-clinical bounds.",
+      "cluster_id": "bahrain-halophytic-herbal-and-metabolic-folk-lore",
+      "title": "Bahraini Coastal Halophyte Botanicals and Traditional Herbal-Dietary Practices",
+      "regions": [
+        "Bahrain",
+        "Arabian Gulf"
+      ],
+      "reported_experience": "Hospital clinic surveys in Bahrain report frequent use of traditional herbs and complementary dietary preparations alongside conventional care for metabolic complaints such as elevated blood sugar, fatigue, and gastrointestinal discomfort.",
+      "narrative_explanation": "Gulf Arab and island household traditions attribute therapeutic balance to native arid-coastal flora, imported botanical mixtures, and humoral or Prophetic dietary customs transmitted across families and local herbalists.",
+      "practice_or_remedy": "Ethnobotanical and regulatory accounts describe infusions, whole-plant ethanol extracts studied from native Bahraini halophytes (Sesuvium verrucosum, Salsola baryosma, Zygophyllum qatarense), and regulated traditional-use herbal preparations. Recorded strictly as cultural documentation, not medical guidance.",
+      "biomedical_hypothesis": "Pharmacognosy and clinical epidemiology research tests whether phytochemicals in Gulf halophytes exhibit measurable bioactivity in vitro and evaluates herb-drug interaction and safety profiles in populations with high diabetes prevalence.",
+      "alternative_nonmedical_explanations": [
+        "Self-reported clinic survey prevalence (63% in one 402-patient cohort) reflects cultural familiarity and healthcare-seeking behavior rather than clinical efficacy.",
+        "Brine shrimp lethality bioassays on Sesuvium verrucosum extracts indicate general cytotoxicity screening, not therapeutic validation in humans.",
+        "Regional regulatory harmonization across the Arabian Gulf standardizes imported botanicals without confirming traditional folk etiology."
+      ],
+      "attestations": [
+        {
+          "label": "Cross-sectional survey of complementary and alternative medicine use among 402 diabetes clinic respondents in Bahrain",
+          "date_or_period": "2010",
+          "region": "Bahrain",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/20630070/"
+        },
+        {
+          "label": "Phytotherapeutics bioassay of Bahraini halophytic medicinal plants Sesuvium verrucosum, Salsola baryosma, and Zygophyllum qatarense",
+          "date_or_period": "2000",
+          "region": "Bahrain",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/10641049/"
+        },
+        {
+          "label": "Comparative regulatory review of traditional-use herbal medicine registration in the Kingdom of Bahrain and four comparator jurisdictions",
+          "date_or_period": "2018",
+          "region": "Bahrain",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/29456449/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases anchored to PubMed-indexed peer-reviewed studies of Bahraini ethnobotany, clinic surveys, and herbal regulation; no copyrighted full text or living-informant PII included."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice, diagnosis, or ancestry-based risk scoring.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/20630070/",
+      "negative_controls": [
+        "Cytotoxic activity in a brine shrimp bioassay does not establish clinical benefit or safe human dosing for diabetes or any metabolic condition."
+      ],
+      "related_conditions": [
+        "diabetes"
+      ],
+      "uncertainty_note": "Cross-sectional clinic questionnaires and preliminary plant extract bioassays cannot separate cultural preference, placebo expectations, or concurrent prescription pharmacotherapy."
+    },
+    {
+      "export_id": "DEC-000816",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; documents Kuwaiti traditional headache and herbal practices (hijama, sabkha, diet modification) without clinical endorsement.",
+      "cluster_id": "kuwait-hijama-sabkha-herbal-headache-traditions",
+      "title": "Kuwaiti Hijama Cupping, Sabkha Herbal Paste, and Traditional Headache Remedies",
+      "regions": [
+        "Kuwait",
+        "Arabian Gulf"
+      ],
+      "reported_experience": "Adults attending specialty headache clinics in Kuwait frequently report prior use of traditional therapies for recurrent throbbing head pain, migraine episodes, and cranial tension before seeking neurological evaluation.",
+      "narrative_explanation": "Kuwaiti and wider Gulf Arab folk frameworks interpret persistent head pain through notions of congested blood, seasonal chill or heat, and Prophetic healing customs favoring wet cupping and topical herbal compresses.",
+      "practice_or_remedy": "Clinical survey records describe blood cupping (hijama), head banding, topical herbal paste applications (sabkha), and dietary adjustments, alongside imported herbal mixtures assessed by Kuwaiti regulators. Documented strictly as ethnographic and public-health context.",
+      "biomedical_hypothesis": "Neurological and health-policy studies evaluate whether perceived relief after hijama or herbal compresses stems from localized counter-irritation, nociceptive gating, or placebo conditioning while monitoring infection and regulatory gaps.",
+      "alternative_nonmedical_explanations": [
+        "Self-reported questionnaire responses in headache clinics are vulnerable to recall bias and natural migraine episode remission.",
+        "Religious and familial endorsement of Prophetic medicine motivates persistent use independent of objective headache-day reduction.",
+        "Imported herbal products in Kuwait historically lacked a unified statutory classification framework, complicating composition verification."
+      ],
+      "attestations": [
+        {
+          "label": "Cross-sectional study of hijama cupping, head banding, sabkha herbal paste, and diet modification in Kuwaiti headache clinic patients",
+          "date_or_period": "2018",
+          "region": "Kuwait",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6755714/"
+        },
+        {
+          "label": "Qualitative regulatory study of imported herbal medicine assessment and classification readiness in Kuwait",
+          "date_or_period": "2019",
+          "region": "Kuwait",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6784343/"
+        },
+        {
+          "label": "Herbal medicine classification policy recommendations grounded in Kuwaiti regulatory practice",
+          "date_or_period": "2020",
+          "region": "Kuwait",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/32118016/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases anchored to open-access PMC and PubMed publications from Kuwaiti clinical and regulatory research; zero copyrighted full text or personal data included."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice, diagnosis, or ancestry-based risk scoring.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6755714/",
+      "negative_controls": [
+        "Self-reported satisfaction with wet cupping or herbal sabkha compresses does not validate efficacy or replace neurological assessment for primary or secondary headache disorders."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Clinic-based self-report surveys lack randomized sham controls and cannot distinguish spontaneous migraine resolution from cultural expectation or concurrent analgesic use."
+    },
+    {
+      "export_id": "DEC-000817",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; summarizes ethnographic and ethnobotanical studies of Traditional Arabic and Islamic Medicine (TAIM) in Qatar.",
+      "cluster_id": "qatar-taim-herbal-and-dietary-wellness-lore",
+      "title": "Qatari Traditional Arabic and Islamic Medicine (TAIM) Herbal and Dietary Lore",
+      "regions": [
+        "Qatar",
+        "Arabian Gulf"
+      ],
+      "reported_experience": "Residents surveyed in Qatari ethnographic and primary-care studies report turning to kitchen spices, herbal decoctions, and traditional dietary habits for respiratory discomfort, seasonal wellness, and chronic-illness support.",
+      "narrative_explanation": "Within the Traditional Arabic and Islamic Medicine (TAIM) conceptual framework, physical vitality is understood as an interplay of prophetic dietary staples, botanical remedies, spiritual healing, and mind-body balance.",
+      "practice_or_remedy": "Ethnographic interviews, Doha herbalist surveys, and clinic questionnaires document household infusions, culinary botanicals, and herbalist-dispensed plant preparations used alongside allopathic care. Summarized strictly as cultural heritage, not clinical prescription.",
+      "biomedical_hypothesis": "Health-services and pharmacognosy research investigates bioactive phytochemicals in Gulf botanicals and assesses patient-provider communication, perceived safety, and potential herb-drug interactions in Qatari primary and oncology care.",
+      "alternative_nonmedical_explanations": [
+        "Cross-cultural residence in Qatar blends Arab, South Asian, and East African herbal traditions under a shared TAIM umbrella.",
+        "High herbal uptake during acute respiratory outbreaks reflects precautionary coping and family advice rather than demonstrated antiviral action.",
+        "Small herbalist interview samples in Doha reflect localized commercial inventories rather than standardized clinical protocols."
+      ],
+      "attestations": [
+        {
+          "label": "Ethnographic validation of the Traditional Arabic and Islamic Medicine (TAIM) conceptual model across 84 multilingual residents in Qatar",
+          "date_or_period": "2017",
+          "region": "Qatar",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5351166/"
+        },
+        {
+          "label": "Ethnobotanical survey of 13 traditional herbalists in Doha regarding medicinal plants cited in breast cancer care",
+          "date_or_period": "2025",
+          "region": "Qatar",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11869100/"
+        },
+        {
+          "label": "Cross-sectional primary-care survey of 882 respondents on herbal medicine patterns and drivers in Qatar",
+          "date_or_period": "2025",
+          "region": "Qatar",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12288189/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases anchored to open-access PMC articles studying TAIM ethnography, Doha herbalists, and Qatari primary care; zero PII or full-text reproduction."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice, diagnosis, or ancestry-based risk scoring.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5351166/",
+      "negative_controls": [
+        "Herbalist attributions regarding cancer or viral respiratory illness must not be interpreted as clinical oncology or infectious-disease evidence."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Ethnographic interviews and self-selected clinic surveys capture perceived cultural utility and health beliefs without controlled outcome or phytochemical standardization data."
+    },
+    {
+      "export_id": "DEC-000818",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; summarizes peer-reviewed documentation of Emirati folk medicine (Al-Tabb al-Sha'abi) and household plant remedies.",
+      "cluster_id": "uae-emirati-al-tabb-al-shaabi-folk-remedies",
+      "title": "United Arab Emirates Emirati Folk Medicine (Al-Tabb al-Sha'abi) and Herbal Lore",
+      "regions": [
+        "United Arab Emirates",
+        "Arabian Gulf"
+      ],
+      "reported_experience": "Qualitative interviews with mothers and cross-sectional public surveys in the United Arab Emirates report frequent reliance on traditional home remedies and medicinal plants for pediatric discomfort, respiratory symptoms, and everyday wellness.",
+      "narrative_explanation": "Traditional Emirati medicine (Al-Tabb al-Sha'abi) historically survived as unwritten oral knowledge conveyed through proverbs, poetry, and Islamic healing beliefs emphasizing harmony between desert botanicals, faith, and bodily resilience.",
+      "practice_or_remedy": "Documented household and community customs include botanical infusions, herbal home treatments administered by caregivers, cupping, cautery traditions, and traditional bone-setting. Described strictly as historical-cultural records, not clinical advice.",
+      "biomedical_hypothesis": "Public-health and ethnopharmacology researchers study how Emirati medicinal plant knowledge aligns with measurable antioxidant or antimicrobial properties while evaluating pediatric safety, dosing variability, and pharmacovigilance needs.",
+      "alternative_nonmedical_explanations": [
+        "Intergenerational transmission through mothers and elders sustains home remedies via social trust and cultural identity.",
+        "High knowledge-attitude-practice (KAP) survey scores reflect broad cultural familiarity rather than pharmacological verification.",
+        "Modern UAE regulatory licensing of complementary medicine practitioners coexists with informal domestic plant use, creating reporting heterogeneity."
+      ],
+      "attestations": [
+        {
+          "label": "Scholarly review of Traditional Emirati Medicine oral transmission, cultural foundations, and integration challenges",
+          "date_or_period": "2025",
+          "region": "United Arab Emirates",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12612508/"
+        },
+        {
+          "label": "Qualitative interview study of 25 mothers in the UAE on traditional remedies and cultural practices in children's health",
+          "date_or_period": "2023",
+          "region": "United Arab Emirates",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10593472/"
+        },
+        {
+          "label": "Cross-sectional survey of 418 UAE participants assessing knowledge, attitudes, and practices toward medicinal plants",
+          "date_or_period": "2026",
+          "region": "United Arab Emirates",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13033477/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases anchored to open-access PMC studies on Traditional Emirati Medicine and household plant practices; zero copyrighted excerpts or living-informant PII included."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice, diagnosis, or ancestry-based risk scoring.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12612508/",
+      "negative_controls": [
+        "High public familiarity or caregiver use of traditional home remedies in pediatric complaints does not establish safety or efficacy for children."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Qualitative caregiver interviews and online KAP surveys capture attitudes and cultural persistence rather than clinical outcomes or standardized botanical preparations."
+    },
+    {
+      "export_id": "DEC-000819",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; summarizes peer-reviewed ethnobotanical surveys of Palestinian wild edible plants and traditional herbal foods.",
+      "cluster_id": "palestine-wild-edible-greens-herbal-food-lore",
+      "title": "Palestinian Wild Edible Greens and Traditional Medicinal Food Lore",
+      "regions": [
+        "State of Palestine",
+        "Levant"
+      ],
+      "reported_experience": "Rural communities surveyed across West Bank districts report gathering and consuming seasonal wild greens and aromatic herbs to support digestion, seasonal vitality, and metabolic comfort as part of everyday subsistence diets.",
+      "narrative_explanation": "Levantine Palestinian traditional ecological knowledge blurs culinary and therapeutic boundaries, framing wild spring greens, wild marjoram (za'atar), and olive-oil preparations as protective seasonal foods inherited across generations.",
+      "practice_or_remedy": "Ethnobotanical surveys document 100 wild edible species—prominently Majorana syriaca, Foeniculum vulgare, Malva sylvestris, Salvia fruticosa, Gundelia tournefortii, and Arum palaestinum—prepared in teas, boiled dishes, or sautéed culinary preparations. Cultural record only, not dietary therapy.",
+      "biomedical_hypothesis": "Biochemical and nutritional studies test whether polyphenols and extracts from traditional Palestinian edible plants (such as Vitis vinifera, Rhus coriaria, and Origanum dayi) inhibit pancreatic lipase or modulate lipid absorption in vitro.",
+      "alternative_nonmedical_explanations": [
+        "Higher cultural-importance scores in agricultural sub-districts such as Salfit and Qalqilia reflect subsistence foraging and ecological access rather than clinical proof.",
+        "Culinary preparation methods like boiling and detoxification are required primarily for palatability and safety of raw wild plants.",
+        "In vitro pancreatic lipase inhibition assays measure enzyme kinetics in solvents rather than human metabolic outcomes."
+      ],
+      "attestations": [
+        {
+          "label": "Comparative ethnobotanical survey of 100 wild edible plants across 15 Palestinian communities in five northern West Bank districts",
+          "date_or_period": "2008",
+          "region": "State of Palestine",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/18474107/"
+        },
+        {
+          "label": "In vitro anti-lipase assay of ten traditional Palestinian edible and medicinal plant extracts compared with orlistat",
+          "date_or_period": "2017",
+          "region": "State of Palestine",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5750613/"
+        },
+        {
+          "label": "Annotated native vascular flora checklist of the West Bank and Gaza Strip cataloging wild edible and herbal species",
+          "date_or_period": "2022",
+          "region": "State of Palestine",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9848539/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases anchored to PubMed and open-access PMC ethnobotanical and floristic surveys of the State of Palestine; zero living-informant PII or copyrighted text included."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice, diagnosis, or ancestry-based risk scoring.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/18474107/",
+      "negative_controls": [
+        "In vitro anti-lipase enzyme inhibition by plant extracts does not demonstrate human weight loss, lipid lowering, or dyslipidemia treatment."
+      ],
+      "related_conditions": [
+        "dyslipidemia"
+      ],
+      "uncertainty_note": "Ethnobotanical informant consensus indices and spectrophotometric enzyme assays cannot establish in vivo bioavailability, human metabolic endpoints, or safe culinary dosing."
+    },
+    {
+      "export_id": "DEC-000820",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; summarizes Hong Kong Cantonese cooling herbal tea (liangcha) ethnopharmacology and metabolic research within non-clinical bounds.",
+      "cluster_id": "hong-kong-cantonese-liangcha-cooling-tea-lore",
+      "title": "Hong Kong Cantonese Cooling Herbal Tea (Liangcha) and Heat-Dampness Dietary Lore",
+      "regions": [
+        "Hong Kong",
+        "South China"
+      ],
+      "reported_experience": "Residents in Hong Kong and South China routinely report drinking bitter or mildly sweet herbal decoctions after rich meals, late nights, or humid weather to ease perceived throat dryness, sluggishness, and digestive heaviness.",
+      "narrative_explanation": "Cantonese folk dietary theory frames seasonal malaise as excess internal 'heat' (jit hei) and 'dampness' induced by subtropical humidity and heating foods, motivating regular consumption of cooling botanical teas.",
+      "practice_or_remedy": "Traditional herbal tea shops and households decoct multi-herb blends such as Five Flowers Tea (Ng Fa Cha) containing chrysanthemum, honeysuckle, bombax, plumeria, and sophora flowers, alongside wider complementary practices. Cultural documentation only, not medical prescription.",
+      "biomedical_hypothesis": "Ethnopharmacology and NMR-based metabonomics studies evaluate flavonoid, alkaloid, and terpenoid constituents in Cantonese herbal teas and test short-term shifts in carbohydrate, lipoprotein, and lactate metabolism in animal models.",
+      "alternative_nonmedical_explanations": [
+        "Everyday herbal tea shop culture in Hong Kong serves social, hydration, and culinary roles independent of pharmacological activity.",
+        "Wide variation in flower species and proportions across commercial Five Flowers Tea recipes precludes uniform bioactive composition.",
+        "Observed 30-day glucose, pyruvate, lactate, and lipoprotein changes in rat serum suggest potential metabolic stress rather than benign cooling."
+      ],
+      "attestations": [
+        {
+          "label": "Ethnopharmacological review of Five Flowers herbal tea traditions in Hong Kong and South China",
+          "date_or_period": "2024",
+          "region": "Hong Kong",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10943788/"
+        },
+        {
+          "label": "1H-NMR metabonomic characterization of temporary serum metabolic shifts in rats following 10- to 30-day Cantonese herbal tea intake",
+          "date_or_period": "2012",
+          "region": "Hong Kong and South China",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/22228579/"
+        },
+        {
+          "label": "Cross-sectional survey of personal use and recommendations of complementary and traditional practices among 187 Hong Kong registered nurses",
+          "date_or_period": "2008",
+          "region": "Hong Kong",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/18382017/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases anchored to open-access PMC and PubMed ethnopharmacological and survey studies on Hong Kong herbal tea traditions; zero copyrighted text or PII included."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice, diagnosis, or ancestry-based risk scoring.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10943788/",
+      "negative_controls": [
+        "Traditional 'heat-clearing' categories are humoral cultural classifications, not clinical fever, infection, or metabolic disease diagnoses, and prolonged rat intake showed markers of metabolic dysfunction."
+      ],
+      "related_conditions": [
+        "dyslipidemia",
+        "diabetes"
+      ],
+      "uncertainty_note": "Recipe heterogeneity across Hong Kong herbal tea shops and rodent metabonomic studies at high intake durations cannot validate human safety or therapeutic effects."
+    },
+    {
+      "export_id": "DEC-000821",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "Dedicated methodological negative-control cluster documenting Macanese A-Ma (Mazu) maritime legend, temple heritage, and etymology to calibrate pipelines against false biomedicalization.",
+      "cluster_id": "macao-a-ma-mazu-maritime-legend-negative-control",
+      "title": "Negative Control: Macanese A-Ma Temple and Mazu Maritime Guardian Legend",
+      "regions": [
+        "Macao",
+        "South China Coast"
+      ],
+      "reported_experience": "Maritime folklore and temple narratives describe seafarers and coastal fishing communities reporting safe passage through storms, calm seas, and communal reassurance after invoking A-Ma (Mazu) at harbourside shrines.",
+      "narrative_explanation": "Coastal Chinese religious legend attributes maritime protection to Lin Moniang, a deified 10th-century Meizhou shamaness and sea goddess venerated at Macao's 1488 CE A-Ma Temple, whose local name A-Ma-Gau ('Bay of A-Ma') is linked to the toponym Macao.",
+      "practice_or_remedy": "UNESCO and Macao cultural heritage records describe annual temple fairs, incense and floral offerings, Mazu lantern processions, and prayers for peace and safe voyages. Purely devotional and maritime heritage practices with zero clinical meaning.",
+      "biomedical_hypothesis": "Explicit negative-control calibration: no biomedical disease, physiological mechanism, or clinical treatment hypothesis is warranted. This cluster ensures automated pipelines do not misclassify religious sea-guardian legends or prayers for well-being as somatic pathology.",
+      "alternative_nonmedical_explanations": [
+        "Historical coastal navigation risk, temple patronage by Fujianese and Cantonese mariners, and Ming-era port settlement explain A-Ma Temple's prominence.",
+        "Linguistic contact between local Cantonese/Hokkien harbour naming ('A-Ma-Gau') and 16th-century Portuguese transliteration explains the Macao toponym.",
+        "Community festivals and lantern rituals reinforce maritime social solidarity rather than any biological intervention."
+      ],
+      "attestations": [
+        {
+          "label": "Official Historic Centre of Macao World Heritage documentation of A-Ma Temple (Barra Temple) and A-Ma-Gau etymology",
+          "date_or_period": "1488 CE temple origin (2005 UNESCO World Heritage listing)",
+          "region": "Macao",
+          "source_url": "https://www.wh.mo/en/site/detail/1"
+        },
+        {
+          "label": "UNESCO Intangible Cultural Heritage dossier for Mazu belief and customs (originating in 10th-century Meizhou maritime legend)",
+          "date_or_period": "10th century legend (2009 UNESCO inscription)",
+          "region": "Macao and coastal China",
+          "source_url": "https://ich.unesco.org/en/RL/mazu-belief-and-customs-00227"
+        },
+        {
+          "label": "Macao Government Tourism Office heritage record of the Barra Square A-Ma Temple architectural complex",
+          "date_or_period": "2024 heritage guide",
+          "region": "Macao",
+          "source_url": "https://www.macaotourism.gov.mo/en/sightseeing/temples/a-ma-temple"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases anchored to official UNESCO Intangible Cultural Heritage and Macao Cultural Affairs Bureau World Heritage public records; zero copyrighted full texts or PII."
+      },
+      "non_clinical_disclaimer": "Dedicated negative-control cultural heritage record only; offers zero medical advice, clinical guidance, or biomedical hypotheses.",
+      "source_url": "https://www.wh.mo/en/site/detail/1",
+      "negative_controls": [
+        "Devotional maritime petitions for 'well-being' or storm survival are religious and symbolic heritage motifs, not clinical health outcomes or physiological therapies."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Toponymic accounts of A-Ma-Gau and oral Mazu hagiography reflect historical legend and devotional heritage rather than empirical historical or biomedical measurement."
+    },
+    {
+      "export_id": "DEC-000822",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "Dedicated methodological negative-control cluster documenting classical Korean literary folk tales attested in northern provinces (Pyong-an, Pyongyang, Songdo) and DPRK Arirang heritage to reject retrospective clinical diagnosis.",
+      "cluster_id": "dprk-northern-korean-folk-tales-negative-control",
+      "title": "Negative Control: Northern Korean Classical Folk Tales (Pyong-an & Songdo) and Arirang Heritage",
+      "regions": [
+        "Democratic People's Republic of Korea",
+        "Korean Peninsula"
+      ],
+      "reported_experience": "Explicitly literary and legendary motifs in northern Korean anthologies and lyrical folk songs: a Songdo wizard blowing rice grains into butterflies, ghostly visits seeking lost books, romantic constancy in Pyong-an Province, and communal singing of hardship and reunion.",
+      "narrative_explanation": "Late Joseon literary tale collections (Im Bang and Yi Yuk) and Korean lyrical folk-song traditions frame magical transformations, spectral encounters, and separation through Confucian morality, Daoist wonder-tale tropes, and poetic allegory.",
+      "practice_or_remedy": "Reading or reciting classical literati tales from Pyong-an, Pyongyang, and Songdo (Kaesong) or singing regional Arirang verses represents literary storytelling and intangible musical heritage with zero therapeutic or medical intent.",
+      "biomedical_hypothesis": "Explicit negative-control calibration: no biomedical disease or treatment hypothesis is warranted. This cluster verifies that automated extraction rejects retrospective clinical diagnosis when literary tales mention spirits, ghosts, swooning, or transformation.",
+      "alternative_nonmedical_explanations": [
+        "15th- to 17th-century Korean literati collections (Yi Yuk, 1438-1498; Im Bang, 1640-1724) follow East Asian chuanqi and yadam wonder-tale literary conventions.",
+        "1913 English translation by James Scarth Gale mediates classical Korean and Sino-Korean prose for early 20th-century Anglophone readers.",
+        "DPRK Arirang folk singing reflects regional oral lyricism and communal labor/festival performance rather than somatic symptoms."
+      ],
+      "attestations": [
+        {
+          "label": "Project Gutenberg edition of Korean Folk Tales: Imps, Ghosts and Fairies (Im Bang & Yi Yuk, tr. J. S. Gale), featuring Pyong-an, Pyongyang, and Songdo tales",
+          "date_or_period": "15th-17th century tales (1913 translation)",
+          "region": "Democratic People's Republic of Korea (Pyong-an, Pyongyang, Songdo)",
+          "source_url": "https://www.gutenberg.org/ebooks/51002"
+        },
+        {
+          "label": "Internet Archive digitized 1913 print edition of Korean Folk Tales: Imps, Ghosts and Fairies",
+          "date_or_period": "1913 print edition",
+          "region": "Korean Peninsula (northern provincial settings)",
+          "source_url": "https://archive.org/details/koreanfolktalesi00impaiala"
+        },
+        {
+          "label": "UNESCO Intangible Cultural Heritage listing for Arirang lyrical folk song in the Democratic People's Republic of Korea",
+          "date_or_period": "2014 UNESCO inscription",
+          "region": "Democratic People's Republic of Korea",
+          "source_url": "https://ich.unesco.org/en/RL/arirang-lyrical-folk-song-in-the-democratic-peoples-republic-of-korea-00914"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases anchored to the public-domain 1913 edition on Project Gutenberg and the Internet Archive, plus official UNESCO Intangible Cultural Heritage documentation; zero copyrighted text or PII."
+      },
+      "non_clinical_disclaimer": "Dedicated negative-control literary and cultural heritage record only; offers zero medical advice, retrospective diagnoses, or clinical hypotheses.",
+      "source_url": "https://www.gutenberg.org/ebooks/51002",
+      "negative_controls": [
+        "Magical rice-to-butterfly illusions in Songdo (Chon U-chi, c. 1550), ghostly book visits, and lyrical folk songs are purely literary and musical motifs, not clinical phenomena."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Early 20th-century English translations of classical Joseon literary miscellanies reflect editorial selection and narrative folklore conventions rather than empirical ethnography."
+    },
+    {
+      "export_id": "DEC-000823",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; documents Honduran empacho folk-illness narratives and Pech/Mestizo herbal pharmacopoeia without clinical endorsement or prescription.",
+      "cluster_id": "honduras-empacho-herbal-humoral-lore",
+      "title": "Honduran Empacho, Sobada Manipulation, and Pech/Mestizo Herbal Lore",
+      "regions": [
+        "Honduras",
+        "Mesoamerica"
+      ],
+      "reported_experience": "Household and pediatric accounts describe abdominal fullness, bloating, cramping, nausea, vomiting, diarrhea, or loss of appetite attributed to digestive distress after eating heavy, cold, or undercooked foods.",
+      "narrative_explanation": "Central American and Honduran folk nosology frames empacho as ingested food adhering to the gastrointestinal wall within a hot-cold humoral balance model.",
+      "practice_or_remedy": "Ethnographic and clinical-historical reports describe aromatic carminative or bitter herbal infusions and abdominal manipulation (sobada) performed by relatives or local healers. These are documented strictly as cultural practices, not safe or effective care.",
+      "biomedical_hypothesis": "Ethnopharmacological and pediatric surgical studies test whether Mesoamerican herbs contain antimicrobial or spasmolytic constituents in vitro, while examining how mistaking acute appendicitis for empacho delays surgical presentation and increases perforation risk after forceful abdominal manipulation.",
+      "alternative_nonmedical_explanations": [
+        "Vernacular syndrome labels group self-limiting viral gastroenteritis, functional dyspepsia, and surgical emergencies under one cultural category.",
+        "Hospital case series reflect tertiary-care referral bias toward severe complicated appendicitis rather than typical household episodes.",
+        "Shared Spanish colonial and Mesoamerican humoral diffusion explains parallel empacho concepts across neighboring countries."
+      ],
+      "attestations": [
+        {
+          "label": "Honduran pediatric case series characterizing diagnostic delay and complications after sobada manipulation for suspected empacho in San Pedro Sula",
+          "date_or_period": "2021 clinical case series",
+          "region": "Honduras",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/34106187/"
+        },
+        {
+          "label": "Lentz et al. ethnobotanical inventory and antimicrobial screening of 92 Pech and Mestizo medicinal plants in central Honduras",
+          "date_or_period": "1998 ethnobotanical survey",
+          "region": "Honduras",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/10030730/"
+        },
+        {
+          "label": "Regional review of Mesoamerican traditional herbal medicine and primary-care integration",
+          "date_or_period": "2020 ethnopharmacological review",
+          "region": "Honduras (Mesoamerica)",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7411306/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Brief non-verbatim metadata paraphrases anchored to open PubMed/PMC ethnobotanical and pediatric publications; excludes living-informant PII and restricted Indigenous ritual formulas."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice, diagnosis, or ancestry-based risk scoring.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/34106187/",
+      "negative_controls": [
+        "Acute abdominal pain in children requires prompt clinical evaluation rather than folk massage; empacho must not be treated as a benign diagnostic category."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Published Honduran clinical series highlight severe surgical complications, whereas community ethnobotanical inventories aggregate broad plant uses without standardized clinical efficacy trials."
+    },
+    {
+      "export_id": "DEC-000824",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; summarizes publicly indexed Panamanian and Afro-Caribbean Basin ethnobotanical documentation without clinical claims.",
+      "cluster_id": "panama-afro-panamanian-mestizo-herbal-tradition",
+      "title": "Panamanian Afro-Caribbean and Mestizo Ethnobotanical Health Traditions",
+      "regions": [
+        "Panama",
+        "Caribbean Basin"
+      ],
+      "reported_experience": "Rural, coastal, and urban communities in Panama describe recurring episodes of seasonal fevers, respiratory congestion, skin eruptions, and digestive discomfort managed outside formal clinics.",
+      "narrative_explanation": "Historical Afro-Colonial, Afro-Antillean, Indigenous, and Mestizo exchanges frame illness through humoral equilibrium, tropical miasma or seasonal dampness, and protective plant stewardship.",
+      "practice_or_remedy": "Ethnobotanical surveys document household leaf infusions, bitter decoctions (including Momordica charantia preparations), and aromatic poultices drawn from home gardens and forest margins. Recorded strictly as historical and cultural practices, not medical guidance.",
+      "biomedical_hypothesis": "Pharmacognostic and TRAMIL comparative studies evaluate whether high-consensus Panamanian and Afro-Caribbean flora exhibit in vitro antimicrobial, antiplasmodial, or vasoactive bioactivity, while testing how migration shapes native versus introduced species selection.",
+      "alternative_nonmedical_explanations": [
+        "Access barriers and geographic isolation in coastal provinces historically favored local botanical self-care over distant clinics.",
+        "Pan-Caribbean labor migration during railway and canal construction diffused Anglo-Caribbean bush-medicine repertoires into Panama.",
+        "High botanical biodiversity around the isthmus increases chance overlap of abundant ruderal weeds across household surveys."
+      ],
+      "attestations": [
+        {
+          "label": "Comparative TRAMIL study of Afrocaribbean, Amerindian, and Mestizo medicinal plant repertoires across the Caribbean Basin including Panama",
+          "date_or_period": "2015 comparative ethnobotanical study",
+          "region": "Panama",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4347915/"
+        },
+        {
+          "label": "Caballero-George and Gupta 25-year pharmacognostic review of Panamanian medicinal flora (CIFLORPAN)",
+          "date_or_period": "1986-2011 pharmacognostic review",
+          "region": "Panama",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/21674433/"
+        },
+        {
+          "label": "Historical synthesis of Afro-Colonial and Afro-Antillean communities in Panama",
+          "date_or_period": "16th-20th century historical overview",
+          "region": "Panama",
+          "source_url": "https://en.wikipedia.org/wiki/Afro-Panamanians"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases referencing open PMC/PubMed pharmacognosy reviews and Wikipedia historical summaries; no living-informant identifiers or restricted sacred knowledge included."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice, diagnosis, or ancestry-based risk scoring.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4347915/",
+      "negative_controls": [
+        "Laboratory screening of crude Panamanian plant extracts in vitro does not establish clinical safety, dosing, or therapeutic efficacy in humans."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Comparative regional datasets aggregate heterogeneous local surveys across ethnic groups; Panamanian pharmacognostic screens mostly assess isolated extracts rather than traditional household preparations."
+    },
+    {
+      "export_id": "DEC-000825",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; documents Venezuelan curanderismo, mal de ojo beliefs, and folkloric herbalism without clinical endorsement.",
+      "cluster_id": "venezuela-curanderismo-mal-de-ojo-herbal-lore",
+      "title": "Venezuelan Curanderismo, Mal de Ojo, and Rural Herbal Traditions",
+      "regions": [
+        "Venezuela"
+      ],
+      "reported_experience": "Rural and plains community accounts describe sudden unexplained infant crying, restlessness, feverishness, poor sleep, or digestive upset alongside everyday household complaints.",
+      "narrative_explanation": "Venezuelan folk tradition attributes acute infant distress to mal de ojo (an overpowering or envious gaze) or energetic imbalance, situating healing within curanderismo, prayer, and regional folk cosmology.",
+      "practice_or_remedy": "Ethnographic monographs record curandero prayers, ritual cleansings with aromatic herbs such as rue or basil, protective amulets, and domestic herbal infusions. These accounts document cultural heritage only and are not medical advice.",
+      "biomedical_hypothesis": "Medical anthropology and ethnobotanical documentation research examines how culture-bound syndrome labels organize help-seeking for acute pediatric infections or colic, while cataloguing Venezuelan botanicals for secondary metabolites.",
+      "alternative_nonmedical_explanations": [
+        "Infant colic, teething, and self-limiting viral fevers occur frequently in early childhood and invite retrospective causal narratives.",
+        "Syncretic Iberian Catholic and Afro-Indigenous traditions transmitted mal de ojo motifs across Spanish-speaking South America.",
+        "Folklore anthologies often record idealized traditional scripts rather than contemporaneous clinical outcomes."
+      ],
+      "attestations": [
+        {
+          "label": "Alfredo Chacón and Miguel Cardona ethnographic study 'Curanderismo en Venezuela' (Internet Archive)",
+          "date_or_period": "1970 ethnographic monograph",
+          "region": "Venezuela",
+          "source_url": "https://archive.org/details/curanderismoenve0000chac"
+        },
+        {
+          "label": "Miguel Acosta Saignes 'Estudios de Folklore Venezolano' documenting regional Venezuelan folk customs (Internet Archive)",
+          "date_or_period": "1962 folklore study",
+          "region": "Venezuela",
+          "source_url": "https://archive.org/details/estudiosdefolklo0000migu"
+        },
+        {
+          "label": "BMJ report on Venezuela's BioZulua database cataloging indigenous and traditional medicinal plant knowledge",
+          "date_or_period": "2002 documentation report",
+          "region": "Venezuela",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1123720/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Bibliographic metadata and brief paraphrases from archived Venezuelan folklore monographs and open BMJ/PMC reporting; respects community sovereignty by excluding restricted formulas."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice, diagnosis, or ancestry-based risk scoring.",
+      "source_url": "https://archive.org/details/curanderismoenve0000chac",
+      "negative_controls": [
+        "Mal de ojo beliefs are cultural idioms of distress and misfortune; they must not be equated with a biological pathogen or delay pediatric medical evaluation."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Historical 1960s-1970s Venezuelan folklore monographs vary across Llanos, coastal, and Andean communities and lack systematic biomedical diagnostics."
+    },
+    {
+      "export_id": "DEC-000826",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; summarizes Trinidadian bush medicine, cooling teas, and diabetes survey literature without clinical claims.",
+      "cluster_id": "trinidad-tobago-bush-medicine-cooling-teas",
+      "title": "Trinidad and Tobago Bush Medicine and Humoral Cooling Teas",
+      "regions": [
+        "Trinidad and Tobago"
+      ],
+      "reported_experience": "Rural and clinic-attending residents report feelings of internal bodily heat, skin rashes, hives, feverishness, urinary discomfort, and elevated blood sugar managed alongside domestic self-care.",
+      "narrative_explanation": "Trinidadian folk physiology draws on humoral hot-cold balance concepts, classifying rashes, inflammation, and fevers as hot conditions requiring periodic internal cooling or blood cleansing.",
+      "practice_or_remedy": "National ethnobotanical surveys document dilute herbal infusions and decoctions (cooling teas) prepared from backyard or wild plants such as Stachytarpheta jamaicensis, Senna alata, and Momordica charantia. Described strictly as folk traditions, not medical advice.",
+      "biomedical_hypothesis": "Ethnobotanical and health-services studies test whether plants cited for cooling or metabolic complaints contain bioactive phenolics or hypoglycemic constituents, and assess concurrent bush-medicine use among diabetic clinic patients for herb-drug interaction risks.",
+      "alternative_nonmedical_explanations": [
+        "Preventive seasonal tea drinking serves as a culturally normative family hygiene and hydration routine independent of acute disease.",
+        "Lower household income and historical rural clinic distances correlate with higher reliance on accessible backyard botanicals.",
+        "Self-reported relief for minor rashes or colds often reflects spontaneous resolution over days."
+      ],
+      "attestations": [
+        {
+          "label": "Clement et al. national TRAMIL-method ethnobotanical survey of 450 households in Trinidad documenting cooling and cleanser teas",
+          "date_or_period": "2007-2008 survey (published 2015)",
+          "region": "Trinidad and Tobago",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4570261/"
+        },
+        {
+          "label": "Mahabir and Gulliford cross-sectional survey of 622 diabetic patients across 17 Trinidad health centers using bush medicines",
+          "date_or_period": "1997 clinical-ethnobotanical survey",
+          "region": "Trinidad and Tobago",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/9128111/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Brief paraphrases anchored to open-access PMC and PubMed ethnobotanical surveys in Trinidad and Tobago; no personal patient or informant data included."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice, diagnosis, or ancestry-based risk scoring.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4570261/",
+      "negative_controls": [
+        "Humoral cooling categories do not correspond to clinical thermoregulation or glycemic control, and bitter bush teas may interact unpredictably with prescribed diabetes medications."
+      ],
+      "related_conditions": [
+        "diabetes"
+      ],
+      "uncertainty_note": "Household and clinic surveys document prevalence and plant citation frequencies, but standardized randomized human efficacy and toxicity data for mixed bush teas remain limited."
+    },
+    {
+      "export_id": "DEC-000827",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; documents Bahamian bush medicine ethnography and botanical history without clinical claims.",
+      "cluster_id": "bahamas-bush-medicine-herbal-teas",
+      "title": "Bahamian Bush Medicine, Herbal Teas, and Family Island Ethnography",
+      "regions": [
+        "Bahamas"
+      ],
+      "reported_experience": "Island residents report managing everyday colds, fevers, stomach complaints, fatigue, and minor pains through home-based botanical preparations alongside imported pharmaceuticals.",
+      "narrative_explanation": "Bahamian oral tradition frames bush medicine as ancestral African, Lucayan-influenced, and colonial botanical literacy sustained by elder herbalists and family healers across isolated Family Islands.",
+      "practice_or_remedy": "Ethnographic and historical accounts describe boiling wild or yard leaves, barks, and roots into morning or restorative bush teas, topical coolings, and poultices. Recorded strictly as historical and ethnographic heritage, not clinical advice.",
+      "biomedical_hypothesis": "Medical anthropology and phytochemistry research examines how empirical plant selection on Bahamian islands targeted bioactive antimicrobial or anti-inflammatory flora, and how traditional herbalism persisted smoothly alongside modernizing clinical care.",
+      "alternative_nonmedical_explanations": [
+        "Geographic isolation across Out Islands historically necessitated self-reliant domestic first-aid before routine clinic access.",
+        "Warm aromatic herbal infusions provide comfort, hydration, and expectancy relief during self-limiting respiratory illnesses.",
+        "Published 19th- and 20th-century botanical lists often catalog flora broadly rather than verifying uniform island-wide medical use."
+      ],
+      "attestations": [
+        {
+          "label": "Halberstein and Saunders ethnomedical survey of 83% of the Bimini population examining native herbalists and medicinal plant usage",
+          "date_or_period": "1978 ethnomedical survey",
+          "region": "Bahamas (Bimini)",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/710170/"
+        },
+        {
+          "label": "Biographical and bibliographic summary of Bahamian botanical illustrator Helen Burns Higgs ('Bush Medicine in the Bahamas', 1969/1974)",
+          "date_or_period": "1969-1974 publications",
+          "region": "Bahamas",
+          "source_url": "https://en.wikipedia.org/wiki/Helen_Burns_Higgs"
+        },
+        {
+          "label": "John Gardiner 'Provisional List of the Plants of the Bahama Islands' historical botanical inventory (Internet Archive)",
+          "date_or_period": "1889 botanical inventory",
+          "region": "Bahamas",
+          "source_url": "https://archive.org/details/biostor-119450"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases referencing PubMed, Wikipedia biography, and public-domain 1889 Internet Archive botanical records; zero living-informant PII."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice, diagnosis, or ancestry-based risk scoring.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/710170/",
+      "negative_controls": [
+        "Historical survival of Bahamian bush-tea traditions during periods of limited clinic access does not validate safety or efficacy for serious or chronic medical conditions."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Most publicly indexed Bahamian ethnomedical surveys predate modern clinical trials or focus on single islands such as Bimini, limiting nationwide botanical standardization."
+    },
+    {
+      "export_id": "DEC-000828",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; anchors Antiguan and Barbudan bush-tea and Colubrina bark-drink traditions to 19th-century medical and cultural sources.",
+      "cluster_id": "antigua-barbuda-bush-tea-folk-herbal-tradition",
+      "title": "Antigua and Barbuda Bush Tea, Mauby Bark, and Historical Simples",
+      "regions": [
+        "Antigua and Barbuda",
+        "Eastern Caribbean"
+      ],
+      "reported_experience": "Historical medical correspondence and island culinary accounts describe household use of local herbal infusions and bittersweet bark beverages for colds, fevers, digestive upset, and daily refreshment.",
+      "narrative_explanation": "Antiguan and Barbudan folk tradition blends West African herbal knowledge, plantation-era survival practices, and Eastern Caribbean customs framing local bush infusions and bark tonics as restorative household staples.",
+      "practice_or_remedy": "Documented customs include steeping local leaves and boiling Colubrina tree bark with spices such as cinnamon or aniseed to prepare mauby, alongside soursop and ginger-based drinks. Presented strictly as cultural history, not medical advice.",
+      "biomedical_hypothesis": "Historical pharmacognosy and Caribbean ethnobotany examine 19th-century colonial medical correspondence alongside modern studies of Colubrina bark saponins and aromatic leaf infusions to distinguish nutritional or mild symptomatic effects from unsubstantiated tonic claims.",
+      "alternative_nonmedical_explanations": [
+        "Mauby and ginger beer evolved primarily as widely consumed refreshing beverages and social market staples rather than formal medicines.",
+        "Nineteenth-century British Medical Journal correspondence reflects colonial physician curiosity rather than systematic local household sampling.",
+        "Pan-Antillean trade and shared Creole foodways explain overlapping bark and leaf beverages across neighboring Leeward Islands."
+      ],
+      "attestations": [
+        {
+          "label": "George E. Pierez correspondence 'Medicinal Plants of Antigua' in the British Medical Journal (Vol. 1, Issue 1323, p. 907)",
+          "date_or_period": "1886 medical correspondence",
+          "region": "Antigua and Barbuda",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2257100/"
+        },
+        {
+          "label": "Overview of Antiguan and Barbudan beverages including mauby, seamoss, ginger beer, sorrel, and soursop",
+          "date_or_period": "19th-21st century culinary-cultural record",
+          "region": "Antigua and Barbuda",
+          "source_url": "https://en.wikipedia.org/wiki/Cuisine_of_Antigua_and_Barbuda"
+        },
+        {
+          "label": "Ethnobotanical and culinary overview of Colubrina bark mauby traditions in the Caribbean",
+          "date_or_period": "18th-21st century historical tradition",
+          "region": "Eastern Caribbean",
+          "source_url": "https://en.wikipedia.org/wiki/Mauby"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases referencing open-access 1886 BMJ/PMC correspondence and Wikipedia cultural summaries; excludes private community lore or living-informant PII."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice, diagnosis, or ancestry-based risk scoring.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2257100/",
+      "negative_controls": [
+        "Traditional Antiguan bark drinks and bush teas serve culinary and cultural roles and must not be interpreted as clinically validated therapies."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Island-specific peer-reviewed household ethnobotanical surveys for Antigua and Barbuda are sparse in PubMed/PMC compared with larger neighbors, requiring reliance on 19th-century medical notes and regional synthesis."
+    },
+    {
+      "export_id": "DEC-000829",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; summarizes Marsha Quinlan's rural Dominican ethnomedical research on humoral fright and menstrual bush teas.",
+      "cluster_id": "dominica-humoral-bush-medicine-fright-menstruation",
+      "title": "Dominican Bush Teas, Humoral Balance, Fright, and Menstrual Ethnomedicine",
+      "regions": [
+        "Dominica"
+      ],
+      "reported_experience": "Rural Dominican villagers report menstrual cramps, delayed or heavy menstruation, and persistent somatic or emotional distress following acute shock, fear, or grief.",
+      "narrative_explanation": "Dominican humoral ethnophysiology treats menstruation as inherently hot and traumatic shock as inducing a cold state that makes blood sluggish or coagulate, causing menstrual troubles or 'fright' when excess cold enters the body.",
+      "practice_or_remedy": "Ethnographic freelist surveys record hot bush teas brewed from culturally salient plants such as Cinnamomum verum, Pimenta racemosa, Mentha suaveolens, Sphagneticola trilobata, Gossypium barbadense, and Plectranthus amboinicus alongside prayer. Documented strictly as cultural practice, not medical advice.",
+      "biomedical_hypothesis": "Medical anthropology and ethnopharmacology evaluate whether high-consensus Dominican warming herbs exhibit anti-inflammatory, antinociceptive, or smooth-muscle-modulating activity in vitro, while distinguishing culturally framed distress idioms from psychiatric or gynecologic pathology.",
+      "alternative_nonmedical_explanations": [
+        "Hot warm-water herbal infusions paired with rest and social support reduce perceived cramping and stress regardless of specific plant pharmacology.",
+        "High consensus across village freelist tasks reflects shared social learning rather than randomized biological verification.",
+        "Fright narratives share structural parallels with Hispanic susto and French Antillean sesisma through regional cultural exchange."
+      ],
+      "attestations": [
+        {
+          "label": "Quinlan and Flores freelist ethnomedical study of menstruation and hot-cold humoral theory in rural Dominica",
+          "date_or_period": "2014 ethnomedical field study",
+          "region": "Dominica",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/24637192/"
+        },
+        {
+          "label": "Quinlan ethnobotanical study of 'fright' as a Caribbean culture-bound distress syndrome in rural Dominica",
+          "date_or_period": "2010 ethnobotanical survey",
+          "region": "Dominica",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3583188/"
+        },
+        {
+          "label": "Summary of Dominican bush-tea traditions blending Kalinago, African, and colonial customs",
+          "date_or_period": "19th-21st century cultural overview",
+          "region": "Dominica",
+          "source_url": "https://en.wikipedia.org/wiki/Dominican_tea_culture"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Brief paraphrases from published PubMed/PMC ethnomedical studies and Wikipedia summaries; excludes individual villager identities and restricted Kalinago knowledge."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice, diagnosis, or ancestry-based risk scoring.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/24637192/",
+      "negative_controls": [
+        "Dominican hot-cold humoral blood-coagulation models are ethno-physiological metaphors rather than hematological or psychiatric diagnoses."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Cultural salience scores from village freelist interviews establish shared community beliefs, not clinical safety or efficacy for menorrhagia, dysmenorrhea, or post-traumatic distress."
+    },
+    {
+      "export_id": "DEC-000830",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; documents Grenadian nutmeg folk practices, bonoeman bush-tea narratives, and occupational/toxicity evidence.",
+      "cluster_id": "grenada-nutmeg-spice-bush-tea-lore",
+      "title": "Grenadian Nutmeg Folk Lore, Bonoeman Bush Tea, and Spice-Island Traditions",
+      "regions": [
+        "Grenada"
+      ],
+      "reported_experience": "Grenadian clinical-narrative and occupational accounts describe headaches, perceived blood-pressure elevations, abdominal pains, and respiratory symptoms among nutmeg-processing workers.",
+      "narrative_explanation": "On the Isle of Spice, local folk beliefs attribute protective or blood-pressure-calming properties to holding whole nutmeg in the mouth, alongside consulting traditional bonoeman healers for bush teas.",
+      "practice_or_remedy": "Published clinical narrative reports from Grenada describe holding a whole nutmeg seed in the oral vestibule for headaches or taking bonoeman-prepared bush teas alongside biomedical pills. Recorded solely as ethnographic narrative, not medical advice.",
+      "biomedical_hypothesis": "Pharmacological and occupational-health research investigates Myristica fragrans phenylpropanoids (such as myristicin and elemicin) for antimicrobial or anti-inflammatory mechanisms in vitro, while documenting acute neurotoxicity at high ingested doses and allergic respiratory irritation from nutmeg processing dust.",
+      "alternative_nonmedical_explanations": [
+        "Nutmeg's prominence as Grenada's flagship crop and national emblem reinforces symbolic faith in its protective household properties.",
+        "Concurrent use of biomedical antihypertensives or analgesics confounds patient attribution of symptom relief to bush teas or oral nutmeg.",
+        "Occupational asthma or rhinitis in nutmeg factories stems from airborne spice dust and mold exposure rather than therapeutic use."
+      ],
+      "attestations": [
+        {
+          "label": "St. George's University narrative-medicine report documenting Grenadian oral-nutmeg blood-pressure beliefs and bonoeman bush tea",
+          "date_or_period": "2021 clinical narrative study",
+          "region": "Grenada",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8267029/"
+        },
+        {
+          "label": "Cross-sectional respiratory health study of 92 nutmeg production workers in Grenada",
+          "date_or_period": "2017 occupational health survey",
+          "region": "Grenada",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6060845/"
+        },
+        {
+          "label": "Comprehensive pharmacological and toxicological review of Myristica fragrans nutmeg seed bioactives",
+          "date_or_period": "2024 pharmacological review",
+          "region": "Grenada (global Myristica fragrans literature)",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11059288/"
+        },
+        {
+          "label": "Botanical, Grenadian cultivation, and toxicological overview of nutmeg (Myristica fragrans)",
+          "date_or_period": "19th-21st century historical overview",
+          "region": "Grenada",
+          "source_url": "https://en.wikipedia.org/wiki/Nutmeg"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Brief paraphrases from open-access PMC narrative-medicine, occupational-health, and pharmacology articles plus Wikipedia; zero personal patient identifiers included."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice, diagnosis, or ancestry-based risk scoring.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8267029/",
+      "negative_controls": [
+        "Holding nutmeg in the mouth or ingesting concentrated nutmeg preparations does not manage clinical hypertension and high doses carry documented myristicin toxicity."
+      ],
+      "related_conditions": [
+        "hypertension"
+      ],
+      "uncertainty_note": "Published Grenadian evidence relies on clinical narrative case observations and occupational dust studies; no clinical trials support nutmeg or mixed bonoeman teas for blood pressure."
+    },
+    {
+      "export_id": "DEC-000831",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "CARE-compliant metadata and brief paraphrase only; documents Saint Lucian Creole bush-medicine and breadfruit folk-knowledge surveys without clinical endorsement.",
+      "cluster_id": "saint-lucia-creole-bush-medicine-tradition",
+      "title": "Saint Lucian Kwéyòl Bush Medicine and Traditional Botanical Knowledge",
+      "regions": [
+        "Saint Lucia"
+      ],
+      "reported_experience": "Saint Lucian and migrant Caribbean households report using locally named herbs, barks, and staple crops to address everyday fevers, digestive discomfort, fatigue, and household wellness.",
+      "narrative_explanation": "Saint Lucian Kwéyòl heritage preserves oral Afro-Caribbean, French Antillean, and Indigenous plant nomenclature, transmitting bush-tea practices through family elders and annual Creole cultural observances.",
+      "practice_or_remedy": "Ethnobotanical surveys document leaf infusions, bitter bark tonics, and culturally categorized breadfruit preparations maintained across home gardens and diaspora communities. Recorded strictly as ethnographic heritage, not medical advice.",
+      "biomedical_hypothesis": "Ethnobotanical comparative studies test how Saint Lucian migrant and island pharmacopoeias adapt to new floras through plant-use convergence and hybridization, while evaluating nutritional and phytochemical profiles of Caribbean staples.",
+      "alternative_nonmedical_explanations": [
+        "Cultural preservation during diaspora migration reinforces shared Kwéyòl botanical names as markers of identity rather than clinical efficacy.",
+        "Dietary staples such as breadfruit provide caloric and micronutrient value through ordinary nutrition rather than pharmacological cure.",
+        "Shared Lesser Antillean colonial and linguistic history explains overlapping plant names between Saint Lucia, Dominica, and Martinique."
+      ],
+      "attestations": [
+        {
+          "label": "Tareau et al. ethnobotanical survey of migrant Caribbean pharmacopoeias including Saint Lucian communities in French Guiana",
+          "date_or_period": "2021-2022 ethnobotanical survey",
+          "region": "Saint Lucia (and Saint Lucian diaspora)",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8528477/"
+        },
+        {
+          "label": "Comparative survey of folk nomenclature and traditional knowledge of breadfruit (Artocarpus altilis) in four Anglophone Caribbean countries including St. Lucia",
+          "date_or_period": "2022 Caribbean ethnobotanical survey",
+          "region": "Saint Lucia",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9650817/"
+        },
+        {
+          "label": "Cultural synthesis of Saint Lucian Kwéyòl heritage, Jounen Kwéyòl, and folk traditions",
+          "date_or_period": "19th-21st century cultural overview",
+          "region": "Saint Lucia",
+          "source_url": "https://en.wikipedia.org/wiki/Culture_of_Saint_Lucia"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Brief non-verbatim paraphrases of open-access PMC ethnobotanical surveys and Wikipedia cultural summaries; excludes living-informant PII."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and historical signal only; not medical advice, diagnosis, or ancestry-based risk scoring.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8528477/",
+      "negative_controls": [
+        "Preservation of Creole plant nomenclature and bush-tea habits in diaspora communities reflects cultural continuity rather than clinical proof of efficacy."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Available PMC ethnobotanical evidence on Saint Lucian bush medicine largely derives from diaspora comparisons and crop-specific studies rather than island-wide clinical outcomes."
+    },
+    {
+      "export_id": "DEC-000832",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "Dedicated cultural and festival negative-control cluster calibrating reviewers and automated tools to reject retrospective clinical or biomedical interpretation of Kittitian and Nevisian masquerade and jumbie/storytelling motifs.",
+      "cluster_id": "saint-kitts-nevis-masquerade-anansi-negative-control",
+      "title": "Saint Kitts and Nevis Masquerade, Moko Jumbie, and Oral Folklore (Negative Control)",
+      "regions": [
+        "Saint Kitts and Nevis"
+      ],
+      "reported_experience": "Explicitly artistic, festive, and narrative motifs: tall stilt-walking Moko Jumbies towering above street parades, mirrored-and-feathered Masquerade dancers performing Christmas Sports suites, and oral trickster tales.",
+      "narrative_explanation": "West African guardian-spirit symbolism, colonial-era satirical mimicry, and Afro-Caribbean oral storytelling genres govern festival aesthetics and moral fables rather than bodily illness or medical causation.",
+      "practice_or_remedy": "Carving wooden stilts, sewing ribboned masquerade costumes, dancing quadrille-and-African suites during Sugar Mas and Culturama, and recounting Caribbean short stories are performing arts and literary traditions with zero therapeutic intent.",
+      "biomedical_hypothesis": "Explicit negative-control calibration: no biomedical disease or treatment hypothesis is warranted. This cluster verifies that automated pipelines reject clinical retro-diagnosis when spirit words (jumbie), wild dances, or protective parade blessings appear in carnival and literary genres.",
+      "alternative_nonmedical_explanations": [
+        "Three centuries of Afro-Creole syncretism blended West African stilt-masking and European quadrille dances into Kittitian-Nevisian holiday street theater.",
+        "Oral trickster and community stories function as social satire, historical memory, and entertainment.",
+        "Published literary anthologies preserve creative fiction and poetry rather than empirical health records."
+      ],
+      "attestations": [
+        {
+          "label": "Cultural synthesis of Saint Kitts and Nevis masquerade, Christmas Sports, and West African-British heritage",
+          "date_or_period": "18th-21st century cultural history",
+          "region": "Saint Kitts and Nevis",
+          "source_url": "https://en.wikipedia.org/wiki/Culture_of_Saint_Kitts_and_Nevis"
+        },
+        {
+          "label": "Historical overview of Caribbean Moko Jumbie stilt-walking festival traditions",
+          "date_or_period": "19th-21st century carnival tradition",
+          "region": "Saint Kitts and Nevis (Eastern Caribbean)",
+          "source_url": "https://en.wikipedia.org/wiki/Moko_jumbie"
+        },
+        {
+          "label": "Annette Walwyn Michael 'Sugar is All: Caribbean Short Stories and Poems from St. Kitts and Nevis' (Internet Archive)",
+          "date_or_period": "2001 literary anthology",
+          "region": "Saint Kitts and Nevis",
+          "source_url": "https://archive.org/details/sugarisallcaribb0000mich"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Bibliographic metadata and brief summaries from Wikipedia and Internet Archive literary holdings; strictly non-clinical and free of living-informant PII."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural negative control only; contains zero medical advice, clinical evidence, or biomedical risk claims.",
+      "source_url": "https://en.wikipedia.org/wiki/Culture_of_Saint_Kitts_and_Nevis",
+      "negative_controls": [
+        "Carnival masquerades, Moko Jumbie spirit protectors, and Caribbean trickster stories are strictly non-biomedical performing arts and oral literature."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Negative-control benchmark entry: cultural heritage records document festival and literary history and provide no empirical health signal."
+    },
+    {
+      "export_id": "DEC-000833",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "Dedicated archaeological-legend and carnival negative-control cluster calibrating reviewers and automated tools to reject retrospective clinical or biomedical interpretation of Vincentian petroglyph lore and Vincy Mas.",
+      "cluster_id": "saint-vincent-grenadines-carnival-legend-negative-control",
+      "title": "Saint Vincent and the Grenadines Petroglyph Lore and Vincy Mas (Negative Control)",
+      "regions": [
+        "Saint Vincent and the Grenadines"
+      ],
+      "reported_experience": "Explicitly archaeological, mythological, and festive motifs: pre-colonial rock carvings of stylized faces along island rivers and valleys, indigenous creation stories, and annual Vincy Mas street masquerades.",
+      "narrative_explanation": "Kalinago and Garifuna ancestral heritage, colonial-era emancipation resistance, and Caribbean carnival aesthetics organize Vincentian origin legends and festival pageantry rather than physiological pathology.",
+      "practice_or_remedy": "Designing wire-and-feather masquerade costumes, playing steelpan and calypso during summer Vincy Mas parades, and preserving pre-Columbian petroglyph heritage are cultural and artistic practices with zero therapeutic meaning.",
+      "biomedical_hypothesis": "Explicit negative-control calibration: no biomedical disease or treatment hypothesis is warranted. This cluster verifies that automated pipelines reject clinical retro-diagnosis when ancestral spirits, masks, or ritual carvings appear in archaeological and carnival heritage.",
+      "alternative_nonmedical_explanations": [
+        "Pre-Columbian petroglyphs documented by early 20th-century archaeologists reflect indigenous rock-art traditions rather than medical iconography.",
+        "Vincy Mas evolved from post-emancipation street celebrations and 19th-century resistance to colonial procession bans.",
+        "UNESCO intangible heritage registries track living cultural expressions independently of biomedical frameworks."
+      ],
+      "attestations": [
+        {
+          "label": "Thomas Huckerby 'Petroglyphs of Saint Vincent, British West Indies' archaeological-ethnographic monograph (Internet Archive)",
+          "date_or_period": "1914 archaeological monograph",
+          "region": "Saint Vincent and the Grenadines",
+          "source_url": "https://archive.org/details/petroglyphsofsai00huck"
+        },
+        {
+          "label": "Cultural overview of Saint Vincent and the Grenadines, Vincy Mas carnival, and heritage traditions",
+          "date_or_period": "19th-21st century cultural overview",
+          "region": "Saint Vincent and the Grenadines",
+          "source_url": "https://en.wikipedia.org/wiki/Culture_of_Saint_Vincent_and_the_Grenadines"
+        },
+        {
+          "label": "UNESCO Intangible Cultural Heritage state registry for Saint Vincent and the Grenadines",
+          "date_or_period": "2003-2026 UNESCO ICH convention record",
+          "region": "Saint Vincent and the Grenadines",
+          "source_url": "https://ich.unesco.org/en/state/saint-vincent-and-the-grenadines-VC"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrases from public-domain 1914 Internet Archive monograph, Wikipedia, and UNESCO ICH registry; zero living-informant PII."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural negative control only; contains zero medical advice, clinical evidence, or biomedical risk claims.",
+      "source_url": "https://archive.org/details/petroglyphsofsai00huck",
+      "negative_controls": [
+        "Vincentian petroglyph heritage and Vincy Mas carnival pageantry are strictly non-biomedical cultural artifacts and must not be conflated with volcanic-gas or clinical folklore."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Negative-control benchmark entry: archaeological monographs and carnival histories contain zero clinical or epidemiological data."
+    },
+    {
+      "export_id": "DEC-000834",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "Publicly documented Marshallese atoll food-preservation ethnography (bwiro fermented breadfruit and pandanus staples) and modern dietary transition context; exploratory cultural evidence only.",
+      "cluster_id": "marshall-islands-bwiro-breadfruit-pandanus-lore",
+      "title": "Marshallese Fermented Breadfruit (Bwiro) & Atoll Pandanus Food-Preservation Traditions",
+      "regions": [
+        "Marshall Islands",
+        "Micronesia",
+        "Oceania"
+      ],
+      "reported_experience": "Ethnographic and public-health accounts across the Marshall Islands record seasonal breadfruit surpluses transformed into shelf-stable fermented paste (bwiro) alongside dried pandanus preparations, contrasted in modern assessments with rising metabolic strain following shifts toward imported refined staples.",
+      "narrative_explanation": "Marshallese atoll foodways frame preserved breadfruit and pandanus as cyclical sustenance tied to voyaging resilience, typhoon recovery, and community stewardship of limited coral-atoll soil rather than isolated biomedical therapy.",
+      "practice_or_remedy": "Ripe or mature breadfruit is peeled, cored, soaked, and anaerobically fermented in leaf-lined pits or wrapped parcels to produce bwiro, which is later kneaded with coconut milk and baked in an earth oven; pandanus fruit is likewise cooked and sun-dried for long-term storage.",
+      "biomedical_hypothesis": "Traditional high-fiber complex carbohydrates from hybrid Micronesian Artocarpus altilis/mariannensis cultivars and carotenoid-rich pandanus offer lower glycemic load and higher micronutrient density than imported white rice and ultra-processed foods, though fermented bwiro itself has not been evaluated in controlled clinical trials for metabolic disease.",
+      "alternative_nonmedical_explanations": [
+        "Anaerobic pit fermentation (bwiro) and sun-drying evolved primarily as caloric preservation strategies for storm-prone coral atolls and long canoe voyages.",
+        "Modern type 2 diabetes prevalence reflects broader socioeconomic urbanization, imported commodity pricing, and reduced subsistence labor rather than any single traditional food loss."
+      ],
+      "attestations": [
+        {
+          "label": "Marshallese cuisine overview documenting breadfruit, pandanus, and bwiro fermentation and earth-oven preparation",
+          "date_or_period": "20th-21st century ethnographic & culinary synthesis",
+          "region": "Marshall Islands",
+          "source_url": "https://en.wikipedia.org/wiki/Marshallese_cuisine"
+        },
+        {
+          "label": "Zerega et al. AFLP genetic study of breadfruit (Artocarpus altilis and A. mariannensis) origins and Micronesian atoll hybridization",
+          "date_or_period": "2004",
+          "region": "Marshall Islands / Micronesia",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/21653430/"
+        },
+        {
+          "label": "Mixed-methods exploration of sociocultural and structural factors in type 2 diabetes self-management in the Marshall Islands",
+          "date_or_period": "2026",
+          "region": "Marshall Islands",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577470/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Synthesizes publicly accessible encyclopedic and peer-reviewed bibliographic metadata with brief non-verbatim summaries; excludes restricted sacred knowledge and living-informant PII."
+      },
+      "non_clinical_disclaimer": "Exploratory ethnographic and historical foodways record only; not medical advice and not a substitute for professional diabetes or nutrition care.",
+      "source_url": "https://en.wikipedia.org/wiki/Marshallese_cuisine",
+      "negative_controls": [
+        "Bwiro fermentation is a historical food-security preservation technique and is not a clinical intervention for glycemic control.",
+        "Pandanus and breadfruit cultivar descriptions document agricultural heritage rather than therapeutic efficacy."
+      ],
+      "related_conditions": [
+        "diabetes"
+      ],
+      "uncertainty_note": "Controlled clinical trials comparing traditional bwiro-inclusive Marshallese diets against contemporary diets are lacking; attribution of metabolic outcomes to individual traditional foods remains confounded by physical activity and broader dietary shifts."
+    },
+    {
+      "export_id": "DEC-000835",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "Publicly documented Palauan ethnomedicine (Phaleria nisidai aqueous leaf tea preparation) from peer-reviewed ethnopharmacological literature; non-clinical exploratory summary.",
+      "cluster_id": "palau-phaleria-nisidai-delal-a-kar-tea",
+      "title": "Palauan Traditional Leaf Decoction (Phaleria nisidai) & Aqueous Detoxification Lore",
+      "regions": [
+        "Palau",
+        "Micronesia",
+        "Oceania"
+      ],
+      "reported_experience": "Ethnobotanical surveys in Palau document widespread traditional use of Phaleria nisidai leaf tea as a strengthening tonic, immune-supporting beverage, and folk adjunct for managing elevated blood sugar.",
+      "narrative_explanation": "In Palauan herbal tradition, Phaleria nisidai (locally revered as Delal a Kar, 'Mother of Medicine') is conceptualized as a restorative botanical tonic whose safe preparation depends on inherited healer knowledge of boiling and infusion.",
+      "practice_or_remedy": "Leaves of Phaleria nisidai are brewed as an aqueous decoction or hot water infusion by traditional healers or households, rather than consumed as raw plant matter or organic solvent extracts.",
+      "biomedical_hypothesis": "Preclinical and analytical studies report that aqueous boiling markedly reduces lipophilic toxic daphnane-type diterpene esters compared with methanol extracts while retaining immunomodulatory fractions and genkwanin glycosides that stimulate adipocyte glucose uptake in experimental models; clinical safety and dosing remain unestablished.",
+      "alternative_nonmedical_explanations": [
+        "Aqueous tea preparation may reflect general Micronesian herbal brewing conventions that incidentally lower extraction of poorly water-soluble diterpene toxins.",
+        "Perceived tonic benefits in community settings can stem from hydration, placebo expectation, and concurrent dietary or medical care."
+      ],
+      "attestations": [
+        {
+          "label": "Kulakowski et al. ethnopharmacological evaluation showing traditional aqueous tea preparation of Phaleria nisidai reduces daphnane diterpene ester exposure",
+          "date_or_period": "2015",
+          "region": "Palau",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/26102551/"
+        },
+        {
+          "label": "Reverse-pharmacology study identifying genkwanin glycosides in Phaleria nisidai leaf decoction affecting glucose homeostasis in preclinical models",
+          "date_or_period": "2025",
+          "region": "Palau",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/40818962/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Summarizes publicly indexed peer-reviewed ethnopharmacology abstracts with brief non-verbatim paraphrase; respects community attribution without disclosing restricted practitioner lineages."
+      },
+      "non_clinical_disclaimer": "Exploratory ethnobotanical summary only; Phaleria nisidai contains potentially toxic diterpene esters and must not be used to self-treat diabetes or replace clinical therapy.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/26102551/",
+      "negative_controls": [
+        "In vitro adipocyte glucose-uptake assays and mouse models do not establish human clinical safety or efficacy.",
+        "Presence of toxic daphnane diterpene esters underscores potential harm from non-standardized or concentrated preparations."
+      ],
+      "related_conditions": [
+        "diabetes"
+      ],
+      "uncertainty_note": "Human trial data remain sparse and small-scale, while batch-to-batch variation in toxic daphnane diterpene esters across wild-harvested leaves creates unresolved safety uncertainty."
+    },
+    {
+      "export_id": "DEC-000836",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "Publicly documented Nauruan marine-and-pandanus subsistence diet history and 20th-century epidemiological transition; non-clinical historical synthesis.",
+      "cluster_id": "nauru-coconut-pandanus-dietary-transition",
+      "title": "Nauruan Coastal Subsistence Diet (Coconut, Pandanus, Reef Fish) & 20th-Century Nutrition Transition",
+      "regions": [
+        "Nauru",
+        "Micronesia",
+        "Oceania"
+      ],
+      "reported_experience": "Historical and epidemiological records from Nauru describe an abrupt late-20th-century surge in obesity, impaired glucose tolerance, and elevated blood pressure as traditional marine and plant foodways gave way to imported processed commodities.",
+      "narrative_explanation": "Nauruan food history links traditional health to coastal coconut groves, pandanus harvests, Buada Lagoon milkfish, and ocean fishing, whereas phosphate-era ecological disruption and cash-economy imports reshaped daily meals and physical routines.",
+      "practice_or_remedy": "Historical Nauruan subsistence centered on fresh reef and pelagic fish, coconut water and milk preparations, and fresh or preserved pandanus fruit, alongside contemporary public-health efforts encouraging a return to local whole foods and active lifestyles.",
+      "biomedical_hypothesis": "Rapid transition from low-energy-density, marine-protein and fiber-rich subsistence diets with high physical expenditure to imported refined carbohydrates, sugar-sweetened beverages, and sedentary living interacted with baseline metabolic susceptibility to drive severe population-level type 2 diabetes and hypertension risk.",
+      "alternative_nonmedical_explanations": [
+        "Strip-mining of Nauru's interior plateau physically eliminated local arable land, forcing structural dependence on imported shelf-stable groceries.",
+        "Longitudinal changes in survey diagnostic thresholds and survival bias affect comparisons between 1975-1982 surveys and 2004 national prevalence estimates."
+      ],
+      "attestations": [
+        {
+          "label": "Balkau, King, Zimmet, & Raper longitudinal survey (1975-1982) of diabetes incidence and glucose intolerance in adult Nauruans",
+          "date_or_period": "1975-1985",
+          "region": "Nauru",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/3895898/"
+        },
+        {
+          "label": "Phongsavan et al. nationwide 2004 survey of diabetes and impaired fasting glucose prevalence and risk factors in Nauru",
+          "date_or_period": "2004-2011",
+          "region": "Nauru",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3187757/"
+        },
+        {
+          "label": "Encyclopedic summary of traditional Nauruan cuisine featuring coconut, pandanus, fish, and dietary shifts",
+          "date_or_period": "20th-21st century historical dietary record",
+          "region": "Nauru",
+          "source_url": "https://en.wikipedia.org/wiki/Nauruan_cuisine"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Derived solely from publicly indexed epidemiological publications and encyclopedic summaries without living-participant identifiers."
+      },
+      "non_clinical_disclaimer": "Exploratory epidemiological and dietary-history record only; does not provide clinical screening, genetic counseling, or individualized nutrition guidance.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/3895898/",
+      "negative_controls": [
+        "Population-level ecological associations between dietary westernization and diabetes do not isolate a single protective ancestral food.",
+        "Historical accounts of pre-mining Nauruan health lack standardized baseline metabolic biomarkers."
+      ],
+      "related_conditions": [
+        "diabetes",
+        "hypertension"
+      ],
+      "uncertainty_note": "Disentangling total caloric surplus, reduced physical activity, and genetic or epigenetic factors from specific food items remains methodologically limited in ecological transition cohorts."
+    },
+    {
+      "export_id": "DEC-000837",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "Publicly documented Cook Islands Polynesian herbal medicine (ta'unga traditions and Morinda citrifolia / noni) from published ethnobotanical surveys; non-clinical reference.",
+      "cluster_id": "cook-islands-noni-maori-herbal-tradition",
+      "title": "Cook Islands Ta'unga Herbal Medicine & Polynesian Noni (Morinda citrifolia) Lore",
+      "regions": [
+        "Cook Islands",
+        "Polynesia",
+        "Oceania"
+      ],
+      "reported_experience": "Field surveys of Cook Islands traditional healthcare record community use of herbal mixtures prepared by native healers (ta'unga) for skin lesions, localized inflammation, urinary complaints, and culturally recognized spirit-illness.",
+      "narrative_explanation": "Traditional Cook Islands ('Maori') healing integrates botanical preparations with social and spiritual diagnostic categories such as maki tupapaku ('ghost sickness'), operating alongside Western clinical care in a dual healthcare landscape.",
+      "practice_or_remedy": "Ethnobotanical inventories document 49 commonly used medicinal species in the Cook Islands, including crushed leaves, bark, and fruit of Morinda citrifolia (noni) applied topically to wounds or steeped in multi-plant infusions, alongside noni's historical use as dye and famine food.",
+      "biomedical_hypothesis": "Iridoids, scopoletin, and polysaccharides isolated from Morinda citrifolia exhibit mild antioxidant and immunomodulatory biomarker changes in experimental or short-term studies, yet traditional Cook Islands multi-herb mixtures remain largely unvalidated by rigorous clinical efficacy trials.",
+      "alternative_nonmedical_explanations": [
+        "Many recorded applications target self-limiting skin abrasions, minor infections, or culturally bound distress (maki tupapaku) that resolve spontaneously or respond to social caregiving.",
+        "Polynesian canoe-plant diffusion carried Morinda citrifolia across islands primarily for bark dye, timber, and emergency food alongside medicinal uses."
+      ],
+      "attestations": [
+        {
+          "label": "W. A. Whistler ethnobotanical monograph 'Traditional and herbal medicine in the Cook Islands' (49 medicinal plants and ta'unga practices)",
+          "date_or_period": "1985",
+          "region": "Cook Islands",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/3903354/"
+        },
+        {
+          "label": "Botanical and Polynesian ethnobotanical overview of Morinda citrifolia (noni) traditional uses and famine-food history",
+          "date_or_period": "19th-21st century Polynesian ethnobotanical record",
+          "region": "Cook Islands / Polynesia",
+          "source_url": "https://en.wikipedia.org/wiki/Morinda_citrifolia"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Paraphrases publicly indexed 1985 Journal of Ethnopharmacology bibliography and encyclopedic botany without reproducing protected oral chants or secret healer formulas."
+      },
+      "non_clinical_disclaimer": "Exploratory ethnobotanical and cultural-history entry only; commercial or traditional noni preparations are not clinical therapies and excessive noni intake has been linked to rare hepatotoxicity warnings.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/3903354/",
+      "negative_controls": [
+        "Culturally bound illness categories such as maki tupapaku are social-spiritual constructs rather than biomedical diagnoses.",
+        "Historical famine-food and dye utility of Morinda citrifolia demonstrates broad non-therapeutic roles."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Whistler's 1985 inventory catalogs reported uses and frequency across informants without clinical outcome verification, and contemporary commercial noni juice differs substantially from traditional topical or mixed-herb preparations."
+    },
+    {
+      "export_id": "DEC-000838",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "Publicly documented New Caledonian Melanesian/Kanak ethnobotanical screening and niaouli (Melaleuca quinquenervia) botanical history; exploratory non-clinical summary.",
+      "cluster_id": "new-caledonia-kanak-ethnobotany-niaouli",
+      "title": "New Caledonian Kanak Medicinal Plant Survey & Niaouli (Melaleuca quinquenervia) Ethnobotany",
+      "regions": [
+        "New Caledonia",
+        "Melanesia",
+        "Oceania"
+      ],
+      "reported_experience": "Ethnopharmacological surveys in New Caledonia document traditional Kanak plant preparations used for fevers, respiratory discomfort, skin soothing, and parasitic or inflammatory complaints across Grande Terre and nearby Melanesian islands.",
+      "narrative_explanation": "Situated in an island biodiversity hotspot with high floral endemism, Kanak traditional plant knowledge links forested and savanna landscapes—dominated by iconic niaouli (Melaleuca quinquenervia) stands—to customary healing and seasonal stewardship.",
+      "practice_or_remedy": "Traditional remedies draw predominantly on leaf infusions, poultices, and aromatic applications from local genera such as Melaleuca quinquenervia, Gardenia urvillei, Terminalia catappa, and Acronychia laevis, while colonial-era distillation also popularized niaouli oil externally.",
+      "biomedical_hypothesis": "In vitro screening of 47 traditional plant extracts from New Caledonia and Vanuatu identified measurable antiplasmodial activity against chloroquine-resistant and -sensitive Plasmodium falciparum strains in select extracts, and volatile cineole-rich Melaleuca oils show antimicrobial activity in vitro; human clinical safety and efficacy remain untested.",
+      "alternative_nonmedical_explanations": [
+        "Observed relief from aromatic leaf steam or topical poultices may reflect soothing sensory effects and local hygiene rather than systemic antiparasitic action.",
+        "Colonial commercialization of niaouli essence ('Gomenol') reframed localized plant familiarity into European pharmaceutical marketing narratives."
+      ],
+      "attestations": [
+        {
+          "label": "Hnawia et al. in vitro antiplasmodial screening of 47 plant extracts used in New Caledonia and Vanuatu Melanesian traditional medicine",
+          "date_or_period": "2011",
+          "region": "New Caledonia",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/21284535/"
+        },
+        {
+          "label": "Botanical and regional overview of Melaleuca quinquenervia (niaouli) native ecology and aromatic uses in New Caledonia",
+          "date_or_period": "19th-21st century New Caledonian botanical record",
+          "region": "New Caledonia",
+          "source_url": "https://en.wikipedia.org/wiki/Melaleuca_quinquenervia"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Uses publicly indexed peer-reviewed screening metadata and botanical summaries with brief paraphrase; avoids disclosing restricted customary clan knowledge."
+      },
+      "non_clinical_disclaimer": "Exploratory ethnopharmacological record only; in vitro screening of plant extracts does not establish antimalarial or antimicrobial safety or efficacy in humans.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/21284535/",
+      "negative_controls": [
+        "In vitro Plasmodium falciparum inhibition assays frequently identify cytotoxic extracts that fail selectivity or human safety thresholds.",
+        "Ecological dominance of niaouli in New Caledonian savannas explains widespread household familiarity independent of clinical efficacy."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Published screening pools extracts across New Caledonia and Vanuatu without standardized human dosing, toxicity profiling, or controlled clinical follow-up."
+    },
+    {
+      "export_id": "DEC-000839",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "Publicly documented Niuean Polynesian subsistence agriculture, taro-papaya coconut bake (takihi), and root-crop dietary heritage; non-clinical cultural record.",
+      "cluster_id": "niue-taro-takihi-umu-dietary-tradition",
+      "title": "Niuean Root-Crop Subsistence (Talo, Pia) & Takihi Earth-Oven Culinary Tradition",
+      "regions": [
+        "Niue",
+        "Polynesia",
+        "Oceania"
+      ],
+      "reported_experience": "Ethnographic and nutritional profiles of Niue highlight a traditional raised-coral-atoll diet built on taro (talo), yams (ufi), arrowroot (pia), coconut, and deep-sea fish, contrasting with modern increases in diet-related metabolic strain as imported foods expanded.",
+      "narrative_explanation": "Niuean culinary culture treats plantation taro cultivation and communal umu (earth-oven) preparation of takihi as expressions of land stewardship, social hospitality, and resilience on an island lacking surface rivers.",
+      "practice_or_remedy": "Thinly sliced raw taro (Colocasia esculenta) and ripe papaya are layered and dressed with freshly pressed coconut cream to prepare takihi, wrapped in leaves and slow-baked in an umu earth oven alongside arrowroot porridges (nane pia) and fresh marine catch.",
+      "biomedical_hypothesis": "Whole-food taro and root-crop staples supply resistant starch, dietary fiber, and micronutrients with lower postprandial glycemic excursions than refined imported flours and sugars, although rich coconut-cream dishes like takihi also contribute substantial saturated fat within overall caloric balance.",
+      "alternative_nonmedical_explanations": [
+        "Takihi and umu cooking evolved around locally available raised-atoll crops and communal feasting logistics rather than metabolic disease prevention.",
+        "High physical labor in coral-crevice taro gardening and offshore fishing historically offset high-calorie coconut-cream meals."
+      ],
+      "attestations": [
+        {
+          "label": "Encyclopedic culinary entry on Takihi (Niue's national dish of layered taro, papaya, and coconut cream baked in an umu)",
+          "date_or_period": "20th-21st century Niuean culinary record",
+          "region": "Niue",
+          "source_url": "https://en.wikipedia.org/wiki/Takihi"
+        },
+        {
+          "label": "Overview of Niuean cuisine detailing talo, ufi, arrowroot (pia), coconut beverages, umu cooking, and deep-sea fish staples",
+          "date_or_period": "20th-21st century Niuean dietary record",
+          "region": "Niue",
+          "source_url": "https://en.wikipedia.org/wiki/Niuean_cuisine"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Summarizes publicly available cultural and culinary reference entries with brief non-verbatim paraphrase; no restricted knowledge or personal data."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and dietary-history entry only; not individualized medical nutrition therapy.",
+      "source_url": "https://en.wikipedia.org/wiki/Takihi",
+      "negative_controls": [
+        "Takihi is a traditional celebratory and everyday dish rather than a medicinal or therapeutic recipe.",
+        "Modern oven-baked and onion-seasoned adaptations illustrate culinary evolution unrelated to clinical intent."
+      ],
+      "related_conditions": [
+        "diabetes"
+      ],
+      "uncertainty_note": "Island-specific clinical nutrition trials isolating traditional Niuean taro-and-coconut meals from overall energy intake and physical activity changes are absent."
+    },
+    {
+      "export_id": "DEC-000840",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "Dedicated negative-control cluster for American Samoa oral origin mythology (Sina and the Eel) to ensure automated extractors reject biomedical inference in etiological folktales.",
+      "cluster_id": "american-samoa-sina-eel-negative-control",
+      "title": "Negative Control: Samoan Origin Tale of Sina and the Eel (Sina ma le Tuna)",
+      "regions": [
+        "American Samoa",
+        "Samoa",
+        "Polynesia"
+      ],
+      "reported_experience": "Explicitly mythic origin narrative: a young woman named Sina keeps a small eel (tuna) that grows into a giant, persistent suitor (in some tellings the transformed King of Fiji, Tui Fiti), flees across villages, and buries the dying eel's severed head, which sprouts into the first coconut palm.",
+      "narrative_explanation": "Polynesian etiological mythology and symbolic landscape storytelling explain the origin of the coconut tree and the three facial indentations on a husked coconut shell rather than empirical human physiology or disease.",
+      "practice_or_remedy": "Burying an enchanted eel's head or symbolically 'kissing the eel' when piercing a coconut's eye to drink coconut water are strictly mythic and cultural motifs with zero medical or therapeutic meaning.",
+      "biomedical_hypothesis": "Explicit negative-control calibration: no biomedical disease or treatment hypothesis is warranted. This cluster verifies that reviewers and extraction pipelines do not misclassify botanical origin myths or anatomical metaphors ('eyes', 'mouth', 'kiss') as health claims.",
+      "alternative_nonmedical_explanations": [
+        "Pareidolia of the three germination pores on a coconut endocarp anchors an oral mnemonic explaining coconut origins across Samoan and wider Polynesian storytelling.",
+        "Nineteenth-century missionary ethnography (such as George Turner's 1884 volume) and modern park heritage interpretation preserve the tale as cultural literature."
+      ],
+      "attestations": [
+        {
+          "label": "Encyclopedic summary of 'Sina and the Eel' (Sina ma le Tuna) Samoan coconut-origin mythology",
+          "date_or_period": "Pre-contact oral tradition; 19th-21st century ethnographic record",
+          "region": "American Samoa / Samoa",
+          "source_url": "https://en.wikipedia.org/wiki/Sina_and_the_Eel"
+        },
+        {
+          "label": "George Turner 'Samoa, a Hundred Years Ago and Long Before' (Project Gutenberg #14224), classical 19th-century collection of Samoan oral traditions",
+          "date_or_period": "1884 print edition",
+          "region": "American Samoa / Samoa",
+          "source_url": "https://www.gutenberg.org/ebooks/14224"
+        },
+        {
+          "label": "National Park of American Samoa official cultural and natural heritage portal",
+          "date_or_period": "20th-21st century cultural heritage portal",
+          "region": "American Samoa",
+          "source_url": "https://www.nps.gov/npsa/index.htm"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "References public-domain 1884 print bibliography, National Park Service public heritage pages, and encyclopedic summaries with brief non-verbatim paraphrase."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and mythological negative control only; contains zero clinical claims and is not medical advice.",
+      "source_url": "https://en.wikipedia.org/wiki/Sina_and_the_Eel",
+      "negative_controls": [
+        "Sina and the Eel is an etiological coconut-origin folktale, not a dietary or medical testimony.",
+        "Anatomical references to the eel's head and the coconut's eyes/mouth are purely figurative folklore motifs."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Oral variants differ across Tutuila, Manu'a, Upolu, and Savai'i regarding the eel's identity and exact villages visited; mythic variation does not imply empirical observation."
+    },
+    {
+      "export_id": "DEC-000841",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-26T22:00:00Z",
+      "scope_note": "Dedicated negative-control cluster for Northern Mariana Islands and Chamorro architectural/cliff folklore (House of Taga and Puntan Dos Amantes) confirming strict non-biomedical boundary handling.",
+      "cluster_id": "northern-mariana-islands-taga-lovers-negative-control",
+      "title": "Negative Control: Chamorro Megalithic & Cliff Legends (House of Taga and Puntan Dos Amantes)",
+      "regions": [
+        "Northern Mariana Islands",
+        "Tinian",
+        "Mariana Islands"
+      ],
+      "reported_experience": "Explicitly legendary and architectural motifs: on Tinian, giant chief Taga is credited in oral tradition with raising massive limestone latte pillars (haligi and tasa) for his house, while regional Mariana folklore of Puntan Dos Amantes (Two Lovers Point) recounts two forbidden lovers tying their hair together and leaping from a seaside cliff.",
+      "narrative_explanation": "Chamorro ancestral hero legends and romantic tragedy topoi explain megalithic Latte Era architecture, earthquake-toppled ruins, and dramatic coastal cliffs across the Mariana Archipelago rather than bodily illness or remedy.",
+      "practice_or_remedy": "Quarrying prehistoric latte house-support pillars or tying hair together in tragic cliff-leap legends are cultural heritage and literary motifs with zero therapeutic or biomedical function.",
+      "biomedical_hypothesis": "Explicit negative-control calibration: no biomedical disease or treatment hypothesis is warranted. This cluster verifies that archaeological hero tales and romantic cliff legends are excluded from health-related inference.",
+      "alternative_nonmedical_explanations": [
+        "Prehistoric Latte Era (c. 900-1700 CE) limestone pillars functioned as elevated residential and community building foundations protecting structures from damp ground and pests.",
+        "Regional dissemination of the Puntan Dos Amantes motif—recorded as early as 1819 by Louis de Freycinet—reflects Chamorro social-stratification and colonial-era storytelling across the Marianas."
+      ],
+      "attestations": [
+        {
+          "label": "Encyclopedic record of the House of Taga latte-stone site on Tinian, Northern Mariana Islands, and the legend of Chief Taga",
+          "date_or_period": "Latte Era (c. 900-1700 CE); 20th-21st century archaeological record",
+          "region": "Northern Mariana Islands",
+          "source_url": "https://en.wikipedia.org/wiki/House_of_Taga"
+        },
+        {
+          "label": "Encyclopedic account of Two Lovers Point (Puntan Dos Amantes) Chamorro cliff legend in the Mariana Archipelago (recorded 1819)",
+          "date_or_period": "1819 colonial record; Spanish-era & pre-contact oral tradition",
+          "region": "Mariana Islands",
+          "source_url": "https://en.wikipedia.org/wiki/Two_Lovers_Point"
+        },
+        {
+          "label": "Archaeological overview of prehistoric Chamorro latte stone pillars (haligi and tasa) across the Mariana Islands",
+          "date_or_period": "Latte Era (c. 900-1700 CE)",
+          "region": "Northern Mariana Islands / Mariana Islands",
+          "source_url": "https://en.wikipedia.org/wiki/Latte_stone"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Synthesizes publicly accessible archaeological and cultural heritage summaries with brief non-verbatim paraphrase; excludes restricted ancestral beliefs and living-informant PII."
+      },
+      "non_clinical_disclaimer": "Exploratory cultural and archaeological negative control only; contains zero clinical claims and is not medical advice.",
+      "source_url": "https://en.wikipedia.org/wiki/House_of_Taga",
+      "negative_controls": [
+        "The legend of Chief Taga's superhuman strength explains megalithic architecture rather than physiological traits.",
+        "Puntan Dos Amantes (Two Lovers Point) is a tragic romance legend with zero clinical or pharmacological relevance."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Oral variants of Chief Taga and Puntan Dos Amantes differ across Tinian, Rota, Saipan, and Guam between pre-colonial caste tellings and 19th-century colonial transcripts."
     }
   ]
 }
