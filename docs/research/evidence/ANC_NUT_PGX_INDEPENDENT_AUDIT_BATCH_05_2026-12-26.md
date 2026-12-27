@@ -38,7 +38,7 @@ Each claim is checked against the exact assertion recorded in its original evide
 | **PGX-032** | `QUALIFIED_GUIDELINE_SCOPE` | `PMID:40974042` | Restrict to educational NAT2-hydralazine guideline awareness without patient dosing instructions until outcome utility is verified. |
 | **PGX-033** | `QUALIFIED_GUIDELINE_SCOPE` | `PMC8249478` | Display in a nonactionable claims register stating CPIC does not support OPRM1 or COMT opioid prescribing rules. |
 | **PGX-034** | `QUALIFIED_OBSERVATIONAL` | `PMID:40841814` | Use only as a relative odds-ratio footnote paired with explicit warnings that odds ratios are not personal penetrance. |
-| **PGX-035** | `PENDING_PRIMARY_CHECK` | `clinpgx.org/PA166264281` | Hold specific SLCO1B1 star-allele reclassification details until primary CPIC and PharmVar tables are verified directly. |
+| **PGX-035** | `CORROBORATED_NARROW` | `clinpgx.org/PA166264281 / PMID:35152405 / PMC9035072` | CPIC API verifies all 5 `No function` (*9/*31 transitioned from `Decreased`) & 2025-09-25 log; prior history for *39/*41/*45 unexposed. |
 | **PGX-036** | `CORROBORATED_NARROW` | `PMID:42050374` | Flag as a version-control alert linked to TPMT/NUDT15 entries after verifying pre- and post-correction Table 1 text. |
 
 ## Claim-specific appraisal
@@ -208,10 +208,10 @@ Each claim is checked against the exact assertion recorded in its original evide
 ### PGX-035 — Time-Versioned SLCO1B1 Star-Allele Function Assignments
 
 - **Original assertion:** SLCO1B1 alleles *9, *31, *39, *41, and *45 underwent functional assignment changes in 2025, demonstrating that star-allele phenotype calls are time-versioned and legacy translations can produce spurious statements.
-- **Source anchor in matrix:** `https://www.clinpgx.org/guideline/PA166264281`
-- **Design & limitations:** Matrix classifies this as an official allele function database maintenance change (`E2`, `exploratory`). Version shifts can invalidate legacy test reports and downstream phenotype labels; no direct treatment selection is performed in this versioning registry entry.
-- **Verification note:** `https://www.clinpgx.org/guideline/PA166264281` returned HTTP 200 (client-rendered ClinPGx page). External search confirmed recent CPIC/PharmVar SLCO1B1 curation updates involving *9, *31, *41, and *45, but could not verify *39 or the exact 2025 allele-function change dates from static metadata alone. Direct inspection of the CPIC allele function and PharmVar tables remains pending.
-- **Disposition:** `PENDING_PRIMARY_CHECK`. General versioning caution is sound, but primary CPIC/PharmVar table inspection is required before citing the specific 2025 allele-by-allele reclassifications.
+- **Source anchor in matrix:** `https://www.clinpgx.org/guideline/PA166264281` (linked to `PMID:35152405`, `PMC9035072`, `DOI:10.1002/cpt.2557`).
+- **Primary-source verification (2026-12-26):** Live `ClinPGx API` (`api.clinpgx.org/v1/data/guideline/PA166264281`) records a guideline-history update on **`2025-09-25`** (`"Update summary text to include updates to selected SLCO1B1 alleles."`). Live `CPIC API` (`api.cpicpgx.org/v1/allele?genesymbol=eq.SLCO1B1`, 47 allele records) verifies current clinical function for all five cited alleles as **`No function`**: **`*9`** (`ver 398`, `Moderate`, `c.1463G>C` / `p.G488A`, prior `functionalstatus` field = **`Decreased function`**); **`*31`** (`ver 398`, `Moderate`, `c.388A>G` + `c.1463G>C`, prior `functionalstatus` field = **`Decreased function`**); **`*39`** (`ver 391`, `Limited`, `c.388A>G` + `c.757C>T` / `p.R253X` premature stop, prior field `null`); **`*41`** (`ver 391`, `Strong`, `c.481+1G>T` canonical splice site, prior field `null`); and **`*45`** (`ver 391`, `Moderate`, `c.1738C>T` / `p.R580X` premature stop, prior field `null`).
+- **Design & limitations:** Official allele-function database versioning check. While `*9` and `*31` explicitly reflect `Decreased function` → `No function` shifts and `PA166264281` documents the `2025-09-25` allele summary update, the live CPIC JSON endpoint does not expose historical per-allele transition timestamps or prior labels for `*39`, `*41`, and `*45`, and PharmVar's API returned HTTP `401`. No treatment selection is authorized from this versioning record.
+- **Disposition:** `CORROBORATED_NARROW`. Narrowly corroborates the time-versioned `2025-09-25` update, all five current `No function` assignments, and the `*9`/`*31` reclassifications; retain explicit caveat that exact prior-assignment dates/labels for `*39`, `*41`, and `*45` require archived table snapshots or authenticated PharmVar access.
 
 ### PGX-036 — 2026 Correction to CPIC 2025 TPMT/NUDT15 Phenotype Table
 

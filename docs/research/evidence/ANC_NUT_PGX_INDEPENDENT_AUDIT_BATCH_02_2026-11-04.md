@@ -23,10 +23,10 @@ Each claim is checked against the exact assertion recorded in `01_Ancestry_Evide
 | **ANC-008** | `EXPLORATORY_ONLY` | `10.1038/nature07331` | Population-genetic structure only; zero clinical risk or BMI cutoff authorization. |
 | **ANC-009** | `QUALIFIED_OBSERVATIONAL` | `PMID:33989535` | Single-outcome UK EHR equivalence; must not silently replace ADA/NICE cutoffs. |
 | **ANC-010** | `QUALIFIED_OBSERVATIONAL` | `10.2337/dc13-2939` | US urban prevalence heterogeneity; confounded by age/SES/residence duration. |
-| **ANC-011** | `PENDING_PRIMARY_CHECK` | `10.1155/2015/186276` | Exact adjusted associations not extracted in matrix; prevalence context only. |
+| **ANC-011** | `QUALIFIED_OBSERVATIONAL` | `10.1155/2015/186276` | Full-text PMC4393894 verified; prevalence and multivariable ORs (residency/site/income) only, non-causal. |
 | **ANC-012** | `EXPLORATORY_ONLY` | `10.2337/dc19-1855` | Cross-sectional ROC waist cut-point candidate; NOT a guideline threshold. |
 | **ANC-013** | `QUALIFIED_OBSERVATIONAL` | `PMID:31404923` | J-shaped mortality nadir is not a healthy BMI target; central adiposity context only. |
-| **ANC-014** | `PENDING_PRIMARY_CHECK` | `10.1016/S2468-2667(25)00305-6` | Research-only genomic association (2026); requires external verification before public use. |
+| **ANC-014** | `QUALIFIED_OBSERVATIONAL` | `10.1016/S2468-2667(25)00305-6` | Full-text PMC12873227 verified; cross-sectional research association only, does not support BMI percentage blending. |
 | **ANC-015** | `QUALIFIED_OBSERVATIONAL` | `PMID:19526211` | Small historical case-control illustrating SES confounding; never scale per 1% ancestry. |
 | **ANC-016** | `EXPLORATORY_ONLY` | `10.1016/j.xhgg.2025.100451` | Stratified pooled association becomes null; no BMI adjustment or diet advice. |
 | **ANC-017** | `QUALIFIED_OBSERVATIONAL` | `10.1371/journal.pone.0138968` | Illustrates BMI-only under-recognition in Peru; does not validate lower BMI cutoffs. |
@@ -94,9 +94,10 @@ Each claim is checked against the exact assertion recorded in `01_Ancestry_Evide
 ### ANC-011 — Latino environment and adiposity
 
 - **Original assertion:** In HCHS/SOL (n=16,415), obesity prevalence was 42.4% in women and 36.5% in men, varying by recruitment site and background.
-- **Source anchor in matrix:** DOI `10.1155/2015/186276`.
-- **Design & limitations:** Cross-sectional observational study with imperfect acculturation proxies; **matrix explicitly notes exact adjusted associations were not extracted**. Cannot support causal claims.
-- **Disposition:** `PENDING_PRIMARY_CHECK`.
+- **Source anchor in matrix:** DOI `10.1155/2015/186276` (`PMID:25893114`, `PMC4393894`, Isasi et al., *Journal of Obesity*, 2015).
+- **Primary-source verification (2026-12-26):** Open-access full text (`PMC4393894`, NCBI E-utilities XML) verified `n=16,415` US Hispanic/Latino adults aged 18–74 across four urban centers. Overall age-adjusted obesity prevalence (BMI ≥30 kg/m²) was **42.4% (95% CI 40.7–44.0) in women** and **36.5% (95% CI 34.7–38.3) in men**; extreme obesity (BMI ≥40 kg/m²) was **7.4%** (women) and **3.7%** (men). Site-level obesity ranged from **44.7% (42.1–47.2)** in the Bronx and **42.1% (39.9–44.4)** in Chicago to **38.6% (35.4–41.7)** in San Diego and **36.7% (34.9–38.6)** in Miami (extreme obesity: **7.1% [5.6–8.6]** Bronx vs **4.2% [3.4–5.0]** Miami), highest among Puerto Rican and lowest among South American backgrounds. Table 1 reports **multivariable adjusted odds ratios (ORs)** from a generalized logit model (not prevalence ratios): relative to `<20` years in the US, residency `≥20` years had moderate-obesity OR **1.30 (1.10–1.54)** and extreme-obesity OR **2.12 (1.59–2.83)**; mainland US-born had moderate OR **1.30 (1.00–1.69)** and extreme OR **2.77 (1.88–4.08)**; household income `≤$20,000` (vs `>$40,000`) had extreme-obesity OR **1.62 (1.17–2.26)** and `$20,001–$40,000` had **1.65 (1.16–2.34)**. SASH language (moderate OR **1.06 [0.94–1.18]**, extreme **1.16 [1.00–1.35]**) and social relations (moderate **0.91 [0.80–1.05]**, extreme **0.95 [0.78–1.17]**) were not associated with obesity. Site-by-background heterogeneity persisted (e.g., South American Bronx vs Miami moderate OR **2.15 [1.06–4.37]**; Mexican San Diego vs Bronx moderate OR **0.47 [0.26–0.83]** vs extreme **5.48 [1.23–24.50]**).
+- **Design & limitations:** Cross-sectional urban cohort; secular weight trends cannot be separated from duration of residency, acculturation proxies are imperfect, and findings cannot justify causal claims or ancestry-specific BMI cutoffs.
+- **Disposition:** `QUALIFIED_OBSERVATIONAL`.
 
 ### ANC-012 — Latino waist validation (ROC cut-points)
 
@@ -115,9 +116,10 @@ Each claim is checked against the exact assertion recorded in `01_Ancestry_Evide
 ### ANC-014 — Genomic ancestry and diabetes in Mexico
 
 - **Original assertion:** In the Mexico City Prospective Study (n=134,548 genetically profiled adults; mean Indigenous American genomic ancestry 66.2%), each +20 percentage-point Indigenous American genomic ancestry carried adjusted OR 1.33 (95% CI 1.31–1.36) for T2D and 1.18 (1.16–1.20) for prediabetes.
-- **Source anchor in matrix:** DOI `10.1016/S2468-2667(25)00305-6`.
-- **Design & limitations:** Recent 2026 cross-sectional genetic/clinical analysis; residual stratification and SES confounding remain possible. Not proof of causal ancestry or support for percentage-blend BMI formulas. External publisher verification pending.
-- **Disposition:** `PENDING_PRIMARY_CHECK`.
+- **Source anchor in matrix:** DOI `10.1016/S2468-2667(25)00305-6` (`PMID:41611361`, `PMC12873227`, *The Lancet Public Health*, 2026).
+- **Primary-source verification (2026-12-26):** Open-access full text (`PMC12873227`, Europe PMC XML) verified `n=134,548` genetically profiled adults recruited 1998–2004 (mean age 52 years [SD 12.6]; 90,688 [67.4%] women, 43,860 [32.6%] men; mean Indigenous American genomic ancestry [AMR] **66.2% [SD 17.9]**; 25,252 [18.8%] T2D; 30,011 [22.3%] prediabetes). Across AMR tenths (mean **34.8% [SD 7.9]** to **94.7% [SD 2.7]**), prediabetes prevalence rose from **19.2% (2,573/13,376)** to **26.3% (3,529/13,421)** and T2D from **13.5% (1,805/13,376)** to **23.4% (3,142/13,421)**. Per **+20 percentage-point AMR**, age/sex-adjusted ORs were **1.45 (95% CI 1.43–1.48)** for T2D and **1.28 (1.26–1.30)** for prediabetes; fully adjusted ORs (SES, lifestyle, BMI, and waist-to-hip ratio) were **1.33 (95% CI 1.31–1.36)** for T2D and **1.18 (95% CI 1.16–1.20)** for prediabetes. Sex-stratified age-adjusted ORs were larger in women than men (T2D **1.51 [1.48–1.55]** vs **1.34 [1.31–1.38]**; prediabetes **1.35 [1.32–1.38]** vs **1.16 [1.13–1.19]**). Model-extrapolated fully adjusted ORs vs 0% AMR were **2.59 (2.44–2.75)** for T2D and **1.75 (1.65–1.85)** for prediabetes at mean AMR (66.2%), and **4.23 (3.85–4.64)** / **2.33 (2.14–2.54)** at 100% AMR; magnitudes attenuated further after adding a T2D polygenic risk score.
+- **Design & limitations:** Cross-sectional genetic/clinical analysis; residual social and population stratification, HbA1c-based case definition, and recruitment-era confounding remain possible. **Crucially, this study does NOT validate linear ancestry-percentage blending of BMI thresholds (`cutoffMode === 'blend'`) or individual weight targets.**
+- **Disposition:** `QUALIFIED_OBSERVATIONAL`.
 
 ### ANC-015 — Ancestry and socioeconomic confounding
 
@@ -151,5 +153,5 @@ Each claim is checked against the exact assertion recorded in `01_Ancestry_Evide
 
 - **73 other original ANC/NUT/PGX claims** remain outside Batch 01 (5 claims) and Batch 02 (16 claims). Preserve all 94 original index rows and SHA-locked research files unchanged.
 - All **seven LAB gaps** (`LAB-007`, `LAB-019`, `LAB-022`, `LAB-027`, `LAB-029`, `LAB-030`, `LAB-037`) remain `SOURCE_GAP`; **`LAB-040` stays `WITHHELD`**.
-- Claims marked `PENDING_PRIMARY_CHECK` (`ANC-011`, `ANC-014`) and all Batch 02 items still require direct external publisher/PubMed full-text verification and retraction/errata checks before any future clinical copy promotion.
+- **Primary-source follow-up (2026-12-26):** `ANC-011` (`PMC4393894`) and `ANC-014` (`PMC12873227`) were verified against open-access full text and updated from `PENDING_PRIMARY_CHECK` to `QUALIFIED_OBSERVATIONAL`. Remaining Batch 02 items still require direct primary-text and retraction/errata checks before any future clinical copy promotion.
 - No public diet, lab, BMI, or drug logic was changed. This record is for research audit traceability only.
