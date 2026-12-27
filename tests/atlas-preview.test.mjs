@@ -50,7 +50,7 @@ function publicHttps(value) {
 test('Atlas exports only reviewed directory fields and public citation links', () => {
   const { areas, institutions, types, conditions } = projection;
   const known = new Set(areas.map(({ code }) => code));
-  assert.equal(institutions.length, 672);
+  assert.equal(institutions.length, 674);
   assert.equal(new Set(institutions.map(({ id }) => id)).size, institutions.length);
   assert.equal(Object.keys(types).length, 9);
   for (const item of institutions) {
@@ -95,6 +95,60 @@ test('Atlas area coverage preserves M49 keys and distinguishes gaps', () => {
   assert.equal(areas.find(({ code }) => code === '010').status, 'SOURCE_SUPPORTED_SHARED_OR_DEVOLVED_AUTHORITY');
   assert.equal(areas.find(({ code }) => code === '732').status, 'UNRESOLVED_CONFLICT_EXTERNAL_REVIEW');
   assert.equal(areas.find(({ code }) => code === '260').status, 'SOURCE_SUPPORTED_DELEGATED_AUTHORITY');
+});
+
+test('Atlas coverage counts and statuses maintain 100% parity across all 1,736 cells', () => {
+  const { areas, coverage, institutions, conditions } = projection;
+  const conditionKeys = Object.keys(conditions);
+  assert.equal(areas.length * conditionKeys.length, 1736);
+
+  const actualByCell = new Map();
+  for (const { code } of areas) {
+    for (const cond of conditionKeys) actualByCell.set(`${code}:${cond}`, new Set());
+  }
+  for (const inst of institutions) {
+    const placeCodes = new Set(inst.places.map(({ code }) => code));
+    for (const [cond, links] of Object.entries(inst.conditions)) {
+      if (!Array.isArray(links) || links.length === 0) continue;
+      for (const code of placeCodes) {
+        const key = `${code}:${cond}`;
+        if (actualByCell.has(key)) actualByCell.get(key).add(inst.id);
+      }
+    }
+  }
+
+  let checked = 0;
+  for (const { code } of areas) {
+    for (const cond of conditionKeys) {
+      const cell = coverage[code][cond];
+      const expectedCount = actualByCell.get(`${code}:${cond}`).size;
+      assert.equal(cell.count, expectedCount, `Coverage count mismatch at ${code}/${cond}: got ${cell.count}, expected ${expectedCount}`);
+      assert.equal(
+        cell.status === 'qualified',
+        expectedCount > 0,
+        `Coverage status mismatch at ${code}/${cond}: status=${cell.status}, count=${expectedCount}`
+      );
+      if (expectedCount === 0) {
+        assert.ok(['bounded', 'historical', 'limited'].includes(cell.status), `Unexpected zero-count status at ${code}/${cond}: ${cell.status}`);
+      }
+      checked += 1;
+    }
+  }
+  assert.equal(checked, 1736);
+
+  // Spot-check #145 joint Argentine co-issuers and #148 bounded M49 areas
+  for (const id of ['B:B-AR-SAHA', 'B:B-AR-SAC', 'B:B-AR-FAC']) {
+    const entry = institutions.find((item) => item.id === id);
+    assert.ok(entry, `Missing Argentine co-issuer ${id}`);
+    assert.match(entry.places[0].role, /joint co-issuer/i, id);
+  }
+  assert.equal(coverage['032'].hypertension.count, 4);
+  assert.equal(coverage['032'].hypertension.status, 'qualified');
+  for (const code of ['086', '162', '166', '238', '336', '408', '520', '570', '574', '581', '612', '652', '654', '732', '744', '772']) {
+    for (const cond of conditionKeys) {
+      assert.deepEqual(coverage[code][cond], { count: 0, status: 'bounded' }, `#148 area ${code}/${cond} must stay bounded`);
+    }
+  }
 });
 
 test('Globe connections have unique identifiers, public citations and valid endpoints', () => {
@@ -688,7 +742,7 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     await driver.goto(`${origin}${BASE_PREFIX}/atlas/`);
     await driver.waitFor(() => (
       document.getElementById('area-total')?.textContent === '248'
-      && document.getElementById('entity-total')?.textContent === '672'
+      && document.getElementById('entity-total')?.textContent === '674'
       && document.querySelectorAll('#connection-list button').length > 0
     ));
 
@@ -1101,7 +1155,7 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     await driver.goto(`${origin}${BASE_PREFIX}/atlas/?boot=0`);
     await driver.waitFor(() => (
       document.getElementById('area-total')?.textContent === '248'
-      && document.getElementById('entity-total')?.textContent === '672'
+      && document.getElementById('entity-total')?.textContent === '674'
     ));
 
     // Directory search, journal filter, coverage view & modal dialog
