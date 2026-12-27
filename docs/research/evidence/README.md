@@ -22,6 +22,8 @@ What the research found, kept as originally written. The evidence matrices give 
 | [ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_03_2026-12-26.md](ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_03_2026-12-26.md) | Independent companion audit — Batch 03 (24 claims: `ANC-019`–`ANC-028`, `NUT-002`–`NUT-015`) |
 | [ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_04_2026-12-26.md](ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_04_2026-12-26.md) | Independent companion audit — Batch 04 (26 claims: `NUT-016`–`NUT-030`, `PGX-001`, `PGX-004`–`PGX-013`) |
 | [ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_05_2026-12-26.md](ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_05_2026-12-26.md) | Independent companion audit — Batch 05 (23 claims: `PGX-014`–`PGX-036`; completes 94/94 ANC/NUT/PGX coverage) |
+| [ATLAS_AUTHORITY_SOURCE_AUDIT_154_2026-12-26.md](ATLAS_AUTHORITY_SOURCE_AUDIT_154_2026-12-26.md) | Read-only 51-item authority, network, and local-organization source audit (`#154`, `#76`–`#126`) |
+| [REGIONAL_CLAIM_ORG_CROSSWALK_153_2026-12-26.md](REGIONAL_CLAIM_ORG_CROSSWALK_153_2026-12-26.md) | Read-only 35-item regional claim reconciliation (`#153`, `#28`–`#62`) and `#64` Batch D organization crosswalk (`authored_by` / `endorsed_by` / `hosted_by`) |
 | [03_Population_Medication_Response.md](03_Population_Medication_Response.md) | Medication response differences between populations |
 
 Team 4 original files are preserved as submitted. The 42-claim LAB audit and ANC/NUT/PGX companion audit Batches 01–05 are **separate reviews**, not revisions of the source reports or authorization to issue diagnoses, treatment plans or lab-derived ideal-weight changes.
