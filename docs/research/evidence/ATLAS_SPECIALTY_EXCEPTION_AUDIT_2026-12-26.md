@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-26  
 **Parent Issue:** `#155` (keeping **open** pending human, specialist, legal, and primary-source follow-up)  
-**Scope:** Read-only audit of all **16 remaining** consolidated specialty, wording, primary-source, organizational-identity, and disputed-authority items (`#127`, `#128`, `#129`, `#132`, `#133`, `#134`, `#135`, `#139`, `#140`, `#142`, `#143`, `#144`, `#145`, `#146`, `#148`, `#149`) against live `main` (`data/atlas-lineage.json`, `data/country-guidelines.json`, `atlas/data.js`, `atlas/globe-data.js`).  
+**Scope:** Read-only audit of all **16 remaining** consolidated specialty, wording, primary-source, organizational-identity, and disputed-authority items (`#127`, `#128`, `#129`, `#132`, `#133`, `#134`, `#135`, `#139`, `#140`, `#142`, `#143`, `#144`, `#145`, `#146`, `#148`, `#149`) against live `main` (`data/atlas-lineage.json`: `328` `APPROVED_SCOPED` entries; `data/country-guidelines.json`: `275` `APPROVED_SCOPED` comparisons across `137` jurisdictions; `atlas/data.js`: `685` institutions across `248` UN M49 areas including `+11` Wave 11 external orgs; `atlas/globe-data.js`: `616` nodes / `850` edges).  
 **Previously reconciled under `#155` (uninhabited territory scope exceptions):** `#130` (`HM`), `#131` (`BV`), `#136` (`TF`), `#137` (`GS`), `#138` (`AQ`).  
 **Governance boundary:** Zero edits were made to `data/atlas-lineage.json`, `data/country-guidelines.json`, or `data/folklore-clusters.json`. No item is clinically approved by this audit; all clinical appraisals remain gated under `#27`.
 
@@ -13,21 +13,21 @@
 | Item | Country / M49 | Condition / Topic | Category | `data/atlas-lineage.json` | `atlas/data.js` Status | Disposition |
 | --- | --- | --- | --- | --- | --- | --- |
 | `#127` | `GU` (`316`) | Gout feasibility study (`B-GU-UOG`) | Community data-governance | Absent (`DEC-000159` is hypertension) | Absent (`coverage` = `0 / limited`, parity reconciled) | Open — Indigenous/community governance review |
-| `#128` | `IE` (`372`) | Hemochromatosis (`B-IE-IHA`) | Genetics wording & denominators | Absent (`DEC-000169` is Connolly Hosp.) | **Present** (`S2` link on `B:B-IE-IHA`) | Open — genetics/hepatology review |
+| `#128` | `IE` (`372`) | Hemochromatosis (`B-IE-IHA`) | Genetics wording & denominators | Absent (`DEC-000169` is Connolly Hosp.) | **Present** (`S2` link on `B:B-IE-IHA`; `haemochromatosis.ie` absent from CG/AL; `DEC-000861` covers distinct IE guideline in CG) | Open — genetics/hepatology review |
 | `#129` | `AF` (`004`) | Herat diabetes survey (`PMC13134255`) | Sample flow & thresholds | Absent (`DEC-000078` is MoPH WHO) | Absent (`coverage` = `0 / limited`, parity reconciled) | Open — epidemiology/statistics review |
 | `#132` | `GA` (`266`) | Gabon HH abstract (`Yaounde2004,p124`) | Primary-source retrieval (`D3`) | Absent (`DEC-000145` is WHO HEARTS) | Absent (`coverage` = `0 / limited`) | Open — primary-source retrieval |
 | `#133` | `HU` (`348`) | Hungarian HH (`B-HU-HBE`) | Ancestry exclusions & nomenclature | Absent (`DEC-000167` is diabetes) | **Present** (`S2` link on `B:B-HU-HBE`) | Open — genetics/hepatology review |
 | `#134` | `CA` (`124`) | Canadian HH (`B-CA-CHS`) | Dated genetics & exclusions | Absent (`CA-BC` used instead) | **Present** (`S2` link on `B:B-CA-CHS`) | Open — hematology/genetics review |
 | `#135` | `KG`/`RU` (`417`/`643`) | Russian HH textbook hosted in KG | External host & dated genetics | Absent | Absent (`coverage` = `0 / limited`, parity reconciled) | Open — specialist & rights review |
-| `#139` | `MT` (`470`) | Malta 2012 HH abstract (`P13.03`) | Abstract denominators & genotype | Absent (`DEC-000215` is diabetes) | Absent (`coverage` = `0 / limited`, parity reconciled) | Open — genetics/clinical review |
+| `#139` | `MT` (`470`) | Malta 2012 HH abstract (`P13.03`) | Abstract denominators & genotype | Absent (`DEC-000215` is diabetes) | Absent (`coverage` = `0 / limited`, parity reconciled; Wave 10 `DEC-000872` in CG is celiac) | Open — genetics/clinical review |
 | `#140` | `KN`/`BB` (`659`/`052`) | *EC Paediatrics* HH review | Units, `TRF2` & screening claims | Absent | **Present** (`S2` on `B-KN-MUA`/`B-BB-UWIFMS` + research edge) | Open — hematology/genetics review |
 | `#142` | `BM` (`060`) | Bermuda coeliac support group | First-party identity (`D3`) | Absent (`DEC-000100` is hypertension) | Absent (`coverage` = `0 / limited`) | Open — maintainer/identity follow-up |
-| `#143` | `PK` (`586`) | Pakistani Celiac Society (`celiac.com.pk`) | Contact-template & domicile conflict | Absent (`DEC-000236` is diabetes) | Absent (`coverage` = `0 / historical`) | Open — identity & GI wording review |
-| `#144` | `PA` (`591`) | FUCEPA celiac (`celiacospanama.org`) | Prevalence projection & wording | Absent (`DEC-000232` is hypertension) | Absent (`coverage` = `0 / limited`, parity reconciled) | Open — gastroenterology review |
-| `#145` | `AR` (`032`) | 2025 HTN consensus (`COMPLETO-E-41.pdf`) | Gout estimates & co-authorship | Absent (`DEC-000084` is MoH/PAHO) | **Present** (`S1` on `B:B-AR-SAHA`, `B:B-AR-SAC`, `B:B-AR-FAC`; attribution reconciled) | Open — clinical review |
+| `#143` | `PK` (`586`) | Pakistani Celiac Society (`celiac.com.pk`) | Contact-template & domicile conflict | Absent (`DEC-000236` is diabetes) | Absent (`coverage` = `0 / historical`; Wave 10 `DEC-000906` in CG is gout) | Open — identity & GI wording review |
+| `#144` | `PA` (`591`) | FUCEPA celiac (`celiacospanama.org`) | Prevalence projection & wording | Absent (`DEC-000232` is hypertension) | Absent (`coverage` = `0 / limited`, parity reconciled; Wave 10 `DEC-000851`/`DEC-000852` in CG are HTN/diabetes) | Open — gastroenterology review |
+| `#145` | `AR` (`032`) | 2025 HTN consensus (`COMPLETO-E-41.pdf`) | Gout estimates & co-authorship | Absent (`DEC-000084` MoH/PAHO; Wave 10 `DEC-000942`/`DEC-000968` are celiac/dyslipidemia) | **Present** (`S1` on `B:B-AR-SAHA`, `B:B-AR-SAC`, `B:B-AR-FAC`; attribution reconciled) | Open — clinical review |
 | `#146` | `BY`/`KZ` (`112`/`398`) | 2021 *LCT* expression (`PMID:33920682`) | Cohort scope & genetics | Absent | **Present** (`S1` on `B-BY-GRSMU`/`B-KZ-WKMOMU`) | Open — full-text & genetics review |
 | `#148` | 16 M49 areas | Evidence-limited local org identities | Local org eligibility gaps | Scoped gap/gov records only | All 16 have `0` `B:` orgs (`bounded`) | Open — primary charters/registries |
-| `#149` | 22 M49 areas | Disputed authorities & legal instruments | Sovereignty & statutory gaps | All 22 carry qualified/gap scope | Qualified/delegated/unresolved preserved | Open — statutory/legal instruments |
+| `#149` | 22 M49 areas | Disputed authorities & legal instruments | Sovereignty & statutory gaps | All 22 carry qualified/gap scope | Qualified/delegated/unresolved preserved (`7/22` in CG) | Open — statutory/legal instruments |
 
 ### Cross-Cutting Technical Observations (Non-Clinical QA)
 1. **Six items appear live in `atlas/data.js` strictly as `S1`/`S2` organization/source links** (`#128`, `#133`, `#134`, `#140`, `#145`, `#146`) and are properly excluded from `data/atlas-lineage.json` and `data/country-guidelines.json` clinical/guideline release bundles.
@@ -63,7 +63,7 @@
 - **Live Repo Status**:
   - `atlas/data.js`: **Present** in `institutions` as `id: "B:B-IE-IHA"` (`Irish Haemochromatosis Association C.L.G.`, `type: "biomedical_research_org"`, `status: "identity"`, `places: [{"code": "372", ...}]`, `source: "https://haemochromatosis.ie/about-us"`, `checked: "2026-11-05"`), with `conditions.hemochromatosis` linking directly to `{"source": "https://haemochromatosis.ie/what-is-haemochromatosis", "evidence": "S2"}`. Area `372` (`Ireland`, `iso: "IE"`, `iso3: "IRL"`) lists `coverage["372"].hemochromatosis` as `{"count": 1, "status": "qualified"}`.
   - `data/atlas-lineage.json`: `B-IE-IHA` and `haemochromatosis.ie` are **absent**. The only `country_iso: "IE"` record is `DEC-000169` (`Academic Department of Endocrinology and Diabetes, Connolly Hospital Blanchardstown`, `condition: "hemochromatosis"`, `https://pmc.ncbi.nlm.nih.gov/articles/PMC11256261/`, `guideline_year: 2023`), alongside EU-scoped `SEED-ATLAS-012` (EASL 2022).
-  - `data/country-guidelines.json`: No `country_iso: "IE"` records.
+  - `data/country-guidelines.json`: `haemochromatosis.ie` and `B-IE-IHA` remain **absent**. Wave 10 added distinct `country_iso: "IE"` record `DEC-000861` (*The landscape of hereditary haemochromatosis risk and diagnosis across the British Isles and Ireland*, 2026 *Nature Communications*, `https://pmc.ncbi.nlm.nih.gov/articles/PMC12868708/`). Note: Wave 11 also added `B:B-IE-CSI` (Coeliac Society of Ireland, `celiac`/`lactose` `S2`), unrelated to `#128` hemochromatosis.
 - **Primary-Source & Issue Check Summary**:
   - Primary URL: `https://haemochromatosis.ie/what-is-haemochromatosis` (Record: `B-IE-IHA`, M49 `372`, hemochromatosis; substantive first-party patient education page, evidence tier `S2`; genetic and population assertions are not clinically approved).
   - Issue details: The page describes *HFE* inheritance using "copies of the gene," gives Irish carrier/predisposition frequencies, and characterizes ferritin as degree of iron overload.
@@ -160,7 +160,7 @@
 
 - **Category**: Hemochromatosis (`MT`); conference-abstract denominator, genotype subgroup, and population wording review
 - **Live Repo Status**:
-  - `data/atlas-lineage.json` & `data/country-guidelines.json`: Absent for `MT` hemochromatosis and `um.edu.mt`.
+  - `data/atlas-lineage.json` & `data/country-guidelines.json`: Absent for `MT` hemochromatosis and `um.edu.mt`. (Wave 10 added distinct `country_iso: "MT"` record `DEC-000872`, `condition: "celiac"`, PMID `15005971`, 2004 *Annals of Tropical Paediatrics*.)
   - `atlas/data.js`: Absent from institution records. **Parity reconciled (2026-12-26):** `coverage["470"].hemochromatosis` (`MT`) now reports `{"count": 0, "status": "limited"}` (previously `{"count": 1, "status": "qualified"}`), matching zero `470`-linked institutions listing hemochromatosis.
 - **Primary-Source & Issue Check Summary**:
   - Source PDF: `https://www.um.edu.mt/umms/mmj/PDF/391.pdf` — *Malta Medical Journal* Vol. 24 suppl., Nov 2012, abstract `P13.03` (p. 167 / PDF p. 204), Azzopardi & Ellul (Mater Dei Hospital).
@@ -199,7 +199,7 @@
 
 - **Category**: Organizational identity, local-domicile & clinical wording conflict (`PK` / `586`, Celiac)
 - **Live Repo Status**:
-  - `data/atlas-lineage.json`, `data/country-guidelines.json`, `atlas/data.js`: Absent for `celiac.com.pk` and `B-PK-KCS` (`coverage["586"].celiac` = `{"count": 0, "status": "historical"}`).
+  - `data/atlas-lineage.json`, `data/country-guidelines.json`, `atlas/data.js`: Absent for `celiac.com.pk` and `B-PK-KCS` (`coverage["586"].celiac` = `{"count": 0, "status": "historical"}`). (Wave 10 added distinct `country_iso: "PK"` record `DEC-000906`, `condition: "gout"`, PMID `38664128`, in `country-guidelines.json`; Wave 11 added `B:B-PK-PES` diabetes society with empty `conditions` in `atlas/data.js` — neither relates to `celiac.com.pk`.)
 - **Primary-Source & Issue Check Summary**:
   - URLs: `https://celiac.com.pk/en/history/`, `https://celiac.com.pk/en/celiac-disease/`, `https://celiac.com.pk/en/contact-us/`.
   - Conflict: Contact page displays apparent template text (`200 Sutter St Suite 602, San Francisco CA 94108`, `info@flexora@.com`, implausible phone/review counts). Must not be conflated with historical Karachi Celiac Society (`B-PK-KCS`), nor should local domicile be inferred solely from `.pk` domain.
@@ -212,7 +212,7 @@
 
 - **Category**: Clinical wording & prevalence projection review (`PA` / `591`, Celiac)
 - **Live Repo Status**:
-  - `data/atlas-lineage.json`, `data/country-guidelines.json`: Absent for FUCEPA and `celiacospanama.org`.
+  - `data/atlas-lineage.json`, `data/country-guidelines.json`: Absent for FUCEPA and `celiacospanama.org`. (Wave 10 added distinct `country_iso: "PA"` records `DEC-000851`, `condition: "hypertension"`, 2024 PAHO/WHO HEARTS, and `DEC-000852`, `condition: "diabetes"`, 2026 PAHO/WHO HEARTS-D, in `country-guidelines.json`.)
   - `atlas/data.js`: Absent from institution records. **Parity reconciled (2026-12-26):** `coverage["591"].celiac` (`PA`) now reports `{"count": 0, "status": "limited"}` (previously `{"count": 1, "status": "qualified"}`), matching zero `591`-linked institutions listing celiac.
 - **Primary-Source & Issue Check Summary**:
   - URLs: `https://celiacospanama.org/conoce-sobre-la-enfermedad/`, `https://celiacospanama.org/fucepa/`, `https://celiacospanama.org/`.
@@ -227,7 +227,7 @@
 - **Category**: Clinical consensus verification, prevalence denominator & co-authorship attribution (`AR` / `032`)
 - **Live Repo Status**:
   - `atlas/data.js`: **Present** (`2026-12-26` co-issuer attribution reconciled): `B:B-AR-SAHA` (`hypertension`, `gout`, `high_chol`, `evidence: "S1"`), `B:B-AR-SAC` (`https://www.sac.org.ar/`, `hypertension`, `evidence: "S1"`), and `B:B-AR-FAC` (`https://fac.org.ar/`, `hypertension`, `evidence: "S1"`) all link `https://www.sac.org.ar/wp-content/uploads/2025/08/COMPLETO-E-41.pdf` with joint co-issuer roles (`coverage["032"].hypertension` = `{"count": 4, "status": "qualified"}` including `B:B-AR-SAR`).
-  - `data/atlas-lineage.json` & `data/country-guidelines.json`: `COMPLETO-E-41.pdf` is **absent** (`DEC-000084` covers MoH/PAHO hypertension; `DEC-000745` covers gout via SAD/CEREHA 2019).
+  - `data/atlas-lineage.json` & `data/country-guidelines.json`: `COMPLETO-E-41.pdf` is **absent** (`DEC-000084` covers MoH/PAHO hypertension; `DEC-000745` covers gout via SAD/CEREHA 2019; Wave 10 added `DEC-000942` Argentina MoH 2017 celiac expert consensus and `DEC-000968` 2025 Latin American Multi-Society FCS Delphi Consensus `PMC12483350` in `atlas-lineage.json`).
 - **Primary-Source & Issue Check Summary**:
   - PDF: `https://www.sac.org.ar/wp-content/uploads/2025/08/COMPLETO-E-41.pdf` (81 pp., *Rev Argent Cardiol* 93, Suppl. 10, Aug 2025; joint SAC/FAC/SAHA consensus).
   - Issues: Explicitly notes precise Argentine gout statistics do not exist, yet prints estimated 15% hyperuricemia / 5–7% gout figures (must not enter risk calculators). Front-matter template inconsistencies remain on PDF pp. 5 (MINOCA heading), 6 (pulmonary HTN), and 8–9 (vascular abbreviations).
@@ -273,7 +273,7 @@
     - Enactment/portfolio title gaps: `226` GQ (`DEC-000155`), `430` LR (`DEC-000193`).
     - External/shared/delegated territories: `010` AQ (`DEC-000083`), `074` BV (`DEC-000106`), `086` IO (`DEC-000172`), `239` GS (`DEC-000157`), `334` HM (`DEC-000163`), `581` UM (`DEC-000285`), `744` SJ (`DEC-000256`).
     - Unauthenticated domestic/statutory mandates: `408` KP (`DEC-000184`), `364` IR (`DEC-000061`), `624` GW (`DEC-000160`).
-  - `data/country-guidelines.json`: Only 3 of the 22 appear (`IR`, `MD`, `SD`); the other 19 are absent.
+  - `data/country-guidelines.json`: **7 of the 22** now appear as scoped `APPROVED_SCOPED` comparisons: `IR` (`DEC-000337`, `DEC-000365`), `MD` (`DEC-000728`), `SD` (`DEC-000790`, `DEC-000791`), plus Wave 10 additions `LY` (`DEC-000882`, `DEC-000886`), `PS` (`DEC-000903`, `DEC-000910`), `VE` (`DEC-000857`), and `YE` (`DEC-000907`); the other **15** (`AQ`, `BV`, `EH`, `GQ`, `GS`, `GW`, `HM`, `IO`, `KP`, `LR`, `MM`, `SJ`, `SO`, `SY`, `UM`) remain absent.
 - **Primary-Source & Issue Check Summary**:
   - Preserves rival claimants (`104`, `275`, `732`, `887`) and effective-control limits (`434`, `498`, `706`, `729`, `760`, `862`), plus 10 source-blocked legal instruments (numbered BOE/rename instruments for `226`/`430`, post-1985 `239` ordinance adaptations, `334` ACT law applicability, signed Wake `935.10` redelegations for `581`, authentic Korean/Persian establishing laws for `408`/`364`, `624` organics, and `744` Jan Mayen amendments).
 - **Current Disposition**: `OPEN — statutory & legal-instrument verification pending` (consolidated into `#155`)
