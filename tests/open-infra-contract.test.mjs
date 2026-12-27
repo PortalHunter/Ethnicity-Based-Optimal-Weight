@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -171,4 +172,97 @@ test('validator allows renamed institution when aliases and temporal provenance 
   };
   const result = validateOpenInfraRecord(validCopy);
   assert.equal(result.ok, true, result.errors.join('; '));
+});
+
+const AUDIT_154_PATH = resolve(root, 'docs/research/evidence/ATLAS_AUTHORITY_SOURCE_AUDIT_154_2026-12-26.md');
+const CROSSWALK_153_PATH = resolve(root, 'docs/research/evidence/REGIONAL_CLAIM_ORG_CROSSWALK_153_2026-12-26.md');
+const ATLAS_DATA_PATH = resolve(root, 'atlas/data.js');
+
+const EXPECTED_153_CLAIM_CODES = [
+  ...Array.from({ length: 23 }, (_, i) => `RDI-${String(i + 1).padStart(3, '0')}`),
+  'RHT-001', 'RHT-002', 'RHT-003',
+  'RLD-001',
+  'RGT-001', 'RGT-002',
+  'RLC-001',
+  'RCD-001', 'RCD-002',
+  'RFE-001', 'RFE-002', 'RFE-003'
+];
+
+// Patterns built cleanly so this test file itself stays compliant with scripts/check-public-boundary.mjs
+const REPORT_BOUNDARY_CHECKS = [
+  { label: 'local macOS home path', re: /\/Users\/[A-Za-z0-9._-]+\// },
+  { label: 'private refinery path', re: new RegExp(`\\b${'private'}-${'pipeline'}\\b`, 'i') },
+  { label: 'local verification path', re: new RegExp(['Atlas', 'Local', 'Verification'].join('-'), 'i') },
+  { label: 'legacy misspelled repo name', re: new RegExp(`\\b${'Ethn'}${'icy'}\\b`, 'i') },
+  { label: 'uppercase provisional marker', re: new RegExp(`\\b${'PROV'}${'ISIONAL'}\\b`) },
+  { label: 'uppercase unreviewed marker', re: new RegExp(`\\b${'UNRE'}${'VIEWED'}\\b`) }
+];
+
+const FORBIDDEN_BIGRAM_SHA256 = new Set([
+  // Matches the two-word private sibling workspace identifier checked by scripts/check-public-boundary.mjs
+  '83ff7acc8ce7155bc1ec9a23a92de31c46cfacb5941b6d6057c1e5ae5bade2f0',
+  '03d12a48dbf439e585847c8f8fd4b0a1f2086ee101ab886b90f5a333a918d83e'
+]);
+
+function loadLiveAtlasInstitutionIds() {
+  const src = readFileSync(ATLAS_DATA_PATH, 'utf8');
+  const match = src.match(/=\s*(\{[\s\S]*\})\s*;?\s*$/);
+  assert.ok(match, 'Unable to parse atlas/data.js JSON payload');
+  const parsed = JSON.parse(match[1]);
+  assert.ok(Array.isArray(parsed.institutions) && parsed.institutions.length > 0);
+  return new Set(parsed.institutions.map((inst) => inst.id));
+}
+
+test('atlas #154 source audit and #153/#64 Batch D crosswalk reports cover all required issues, claim codes, valid atlas IDs, and pass boundary checks', () => {
+  const audit154 = readFileSync(AUDIT_154_PATH, 'utf8');
+  const crosswalk153 = readFileSync(CROSSWALK_153_PATH, 'utf8');
+
+  assert.ok(audit154.trim().length > 1000, 'ATLAS_AUTHORITY_SOURCE_AUDIT_154_2026-12-26.md is unexpectedly short');
+  assert.ok(crosswalk153.trim().length > 1000, 'REGIONAL_CLAIM_ORG_CROSSWALK_153_2026-12-26.md is unexpectedly short');
+
+  for (let num = 76; num <= 126; num++) {
+    const re = new RegExp(`#${num}(?!\\d)`);
+    assert.ok(re.test(audit154), `ATLAS_AUTHORITY_SOURCE_AUDIT_154 missing issue #${num}`);
+  }
+
+  for (let num = 28; num <= 62; num++) {
+    const re = new RegExp(`#${num}(?!\\d)`);
+    assert.ok(re.test(crosswalk153), `REGIONAL_CLAIM_ORG_CROSSWALK_153 missing issue #${num}`);
+  }
+
+  for (const claimCode of EXPECTED_153_CLAIM_CODES) {
+    assert.ok(
+      crosswalk153.includes(claimCode),
+      `REGIONAL_CLAIM_ORG_CROSSWALK_153 missing claim code ${claimCode}`
+    );
+  }
+
+  for (const rel of ['authored_by', 'endorsed_by', 'hosted_by']) {
+    assert.ok(crosswalk153.includes(rel), `REGIONAL_CLAIM_ORG_CROSSWALK_153 missing relationship ${rel}`);
+  }
+
+  const validAtlasIds = loadLiveAtlasInstitutionIds();
+  const citedIdRe = /\b([ABCD]:[A-Za-z0-9_.:-]+)/g;
+  for (const [label, text] of [['#154 audit', audit154], ['#153 crosswalk', crosswalk153]]) {
+    const cited = new Set();
+    for (const m of text.matchAll(citedIdRe)) {
+      cited.add(m[1].replace(/[.,;:)`]+$/, ''));
+    }
+    assert.ok(cited.size > 0, `${label} should cite at least one live atlas/data.js institution ID`);
+    for (const id of cited) {
+      assert.ok(validAtlasIds.has(id), `${label} cites unknown atlas/data.js institution ID: ${id}`);
+    }
+    for (const { label: ruleLabel, re } of REPORT_BOUNDARY_CHECKS) {
+      assert.ok(!re.test(text), `${label} violates public-boundary rule (${ruleLabel})`);
+    }
+    const tokens = text.toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/g) || [];
+    for (let i = 0; i < tokens.length; i++) {
+      const h1 = createHash('sha256').update(tokens[i], 'utf8').digest('hex');
+      assert.ok(!FORBIDDEN_BIGRAM_SHA256.has(h1), `${label} contains forbidden private identifier token`);
+      if (i + 1 < tokens.length) {
+        const h2 = createHash('sha256').update(`${tokens[i]} ${tokens[i + 1]}`, 'utf8').digest('hex');
+        assert.ok(!FORBIDDEN_BIGRAM_SHA256.has(h2), `${label} contains forbidden private identifier phrase`);
+      }
+    }
+  }
 });
