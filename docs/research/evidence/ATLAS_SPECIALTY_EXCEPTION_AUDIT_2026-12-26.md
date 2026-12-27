@@ -12,27 +12,27 @@
 
 | Item | Country / M49 | Condition / Topic | Category | `data/atlas-lineage.json` | `atlas/data.js` Status | Disposition |
 | --- | --- | --- | --- | --- | --- | --- |
-| `#127` | `GU` (`316`) | Gout feasibility study (`B-GU-UOG`) | Community data-governance | Absent (`DEC-000159` is hypertension) | Absent (no `B-GU-UOG` entry) | Open — Indigenous/community governance review |
+| `#127` | `GU` (`316`) | Gout feasibility study (`B-GU-UOG`) | Community data-governance | Absent (`DEC-000159` is hypertension) | Absent (`coverage` = `0 / limited`, parity reconciled) | Open — Indigenous/community governance review |
 | `#128` | `IE` (`372`) | Hemochromatosis (`B-IE-IHA`) | Genetics wording & denominators | Absent (`DEC-000169` is Connolly Hosp.) | **Present** (`S2` link on `B:B-IE-IHA`) | Open — genetics/hepatology review |
-| `#129` | `AF` (`004`) | Herat diabetes survey (`PMC13134255`) | Sample flow & thresholds | Absent (`DEC-000078` is MoPH WHO) | Absent (no Jami Univ. entry) | Open — epidemiology/statistics review |
+| `#129` | `AF` (`004`) | Herat diabetes survey (`PMC13134255`) | Sample flow & thresholds | Absent (`DEC-000078` is MoPH WHO) | Absent (`coverage` = `0 / limited`, parity reconciled) | Open — epidemiology/statistics review |
 | `#132` | `GA` (`266`) | Gabon HH abstract (`Yaounde2004,p124`) | Primary-source retrieval (`D3`) | Absent (`DEC-000145` is WHO HEARTS) | Absent (`coverage` = `0 / limited`) | Open — primary-source retrieval |
 | `#133` | `HU` (`348`) | Hungarian HH (`B-HU-HBE`) | Ancestry exclusions & nomenclature | Absent (`DEC-000167` is diabetes) | **Present** (`S2` link on `B:B-HU-HBE`) | Open — genetics/hepatology review |
 | `#134` | `CA` (`124`) | Canadian HH (`B-CA-CHS`) | Dated genetics & exclusions | Absent (`CA-BC` used instead) | **Present** (`S2` link on `B:B-CA-CHS`) | Open — hematology/genetics review |
-| `#135` | `KG`/`RU` (`417`/`643`) | Russian HH textbook hosted in KG | External host & dated genetics | Absent | Absent (**coverage parity note**) | Open — specialist & rights review |
-| `#139` | `MT` (`470`) | Malta 2012 HH abstract (`P13.03`) | Abstract denominators & genotype | Absent (`DEC-000215` is diabetes) | Absent (**coverage parity note**) | Open — genetics/clinical review |
+| `#135` | `KG`/`RU` (`417`/`643`) | Russian HH textbook hosted in KG | External host & dated genetics | Absent | Absent (`coverage` = `0 / limited`, parity reconciled) | Open — specialist & rights review |
+| `#139` | `MT` (`470`) | Malta 2012 HH abstract (`P13.03`) | Abstract denominators & genotype | Absent (`DEC-000215` is diabetes) | Absent (`coverage` = `0 / limited`, parity reconciled) | Open — genetics/clinical review |
 | `#140` | `KN`/`BB` (`659`/`052`) | *EC Paediatrics* HH review | Units, `TRF2` & screening claims | Absent | **Present** (`S2` on `B-KN-MUA`/`B-BB-UWIFMS` + research edge) | Open — hematology/genetics review |
 | `#142` | `BM` (`060`) | Bermuda coeliac support group | First-party identity (`D3`) | Absent (`DEC-000100` is hypertension) | Absent (`coverage` = `0 / limited`) | Open — maintainer/identity follow-up |
 | `#143` | `PK` (`586`) | Pakistani Celiac Society (`celiac.com.pk`) | Contact-template & domicile conflict | Absent (`DEC-000236` is diabetes) | Absent (`coverage` = `0 / historical`) | Open — identity & GI wording review |
-| `#144` | `PA` (`591`) | FUCEPA celiac (`celiacospanama.org`) | Prevalence projection & wording | Absent (`DEC-000232` is hypertension) | Absent (**coverage parity note**) | Open — gastroenterology review |
-| `#145` | `AR` (`032`) | 2025 HTN consensus (`COMPLETO-E-41.pdf`) | Gout estimates & co-authorship | Absent (`DEC-000084` is MoH/PAHO) | **Present** (`S1` on `B:B-AR-SAHA` only) | Open — attribution & clinical review |
+| `#144` | `PA` (`591`) | FUCEPA celiac (`celiacospanama.org`) | Prevalence projection & wording | Absent (`DEC-000232` is hypertension) | Absent (`coverage` = `0 / limited`, parity reconciled) | Open — gastroenterology review |
+| `#145` | `AR` (`032`) | 2025 HTN consensus (`COMPLETO-E-41.pdf`) | Gout estimates & co-authorship | Absent (`DEC-000084` is MoH/PAHO) | **Present** (`S1` on `B:B-AR-SAHA`, `B:B-AR-SAC`, `B:B-AR-FAC`; attribution reconciled) | Open — clinical review |
 | `#146` | `BY`/`KZ` (`112`/`398`) | 2021 *LCT* expression (`PMID:33920682`) | Cohort scope & genetics | Absent | **Present** (`S1` on `B-BY-GRSMU`/`B-KZ-WKMOMU`) | Open — full-text & genetics review |
 | `#148` | 16 M49 areas | Evidence-limited local org identities | Local org eligibility gaps | Scoped gap/gov records only | All 16 have `0` `B:` orgs (`bounded`) | Open — primary charters/registries |
 | `#149` | 22 M49 areas | Disputed authorities & legal instruments | Sovereignty & statutory gaps | All 22 carry qualified/gap scope | Qualified/delegated/unresolved preserved | Open — statutory/legal instruments |
 
 ### Cross-Cutting Technical Observations (Non-Clinical QA)
 1. **Six items appear live in `atlas/data.js` strictly as `S1`/`S2` organization/source links** (`#128`, `#133`, `#134`, `#140`, `#145`, `#146`) and are properly excluded from `data/atlas-lineage.json` and `data/country-guidelines.json` clinical/guideline release bundles.
-2. **Co-authorship attribution follow-up (`#145`):** `COMPLETO-E-41.pdf` is linked solely under `B:B-AR-SAHA` in `atlas/data.js`; co-issuers SAC and FAC do not have separate institution entries in `atlas/data.js`.
-3. **Coverage-count parity check (`#135`, `#139`, `#144`):** In `atlas/data.js`, `coverage["417"].hemochromatosis` (`KG`), `coverage["470"].hemochromatosis` (`MT`), and `coverage["591"].celiac` (`PA`) report `{"count": 1, "status": "qualified"}` even though no mapped institution record for those M49 codes lists the corresponding condition source. These should be reconciled in a dedicated future Atlas metadata QA PR.
+2. **Co-authorship attribution reconciled (`#145`, 2026-12-26):** Added `B:B-AR-SAC` (`https://www.sac.org.ar/`) and `B:B-AR-FAC` (`https://fac.org.ar/`) to `atlas/data.js` (`672` → `674` institutions, exact 9-key schema) linking `COMPLETO-E-41.pdf` (`hypertension`, `evidence: "S1"`), and updated `B:B-AR-SAHA`'s `places[0].role` to reflect joint SAC/FAC/SAHA co-issuance. Clinical/specialist appraisal of consensus content remains open under `#155` and `#27`.
+3. **Coverage-count parity reconciled (`1,736` cells, 2026-12-26):** Reconciled all **133** `coverage[m49][condition]` mismatches across the `248 × 7 = 1,736` cells in `atlas/data.js` (`94` orphan `qualified` → `count: 0, status: "limited"`, `25` `qualified` count updates including `032` hypertension `1` → `4`, `6` `bounded` → `qualified`, `8` `historical` → `qualified`), permanently guarded by a structural test in `tests/atlas-preview.test.mjs`. Specifically, `coverage["316"].gout` (`GU`, `#127`), `coverage["004"].diabetes` (`AF`, `#129`), `coverage["417"].hemochromatosis` (`KG`, `#135`), `coverage["470"].hemochromatosis` (`MT`, `#139`), and `coverage["591"].celiac` (`PA`, `#144`) now report `{"count": 0, "status": "limited"}`, while all 16 `#148` M49 areas remain `{"count": 0, "status": "bounded"}`.
 
 ---
 
@@ -43,7 +43,7 @@
 - **Category**: Data-governance & Indigenous/community-research review
 - **Live Repo Status**:
   - `data/atlas-lineage.json`: **Absent** for University of Guam (`B-GU-UOG`), Guam gout records, or `https://link.springer.com/article/10.1186/s12889-025-21643-5`. The only `country_iso: "GU"` record is `DEC-000159` (`Guam Department of Public Health and Social Services (DPHSS) - Hypertension Prevention and Control Project`, `condition: "hypertension"`, `lineage_type: "borrowed_who_us_eu"`).
-  - `atlas/data.js`: Area `316` (`Guam`, `iso: "GU"`, `iso3: "GUM"`) is present with `coverage["316"].gout` set to `{"count": 1, "status": "qualified"}`; however, the two institutions mapped to `316` (`A:gov-316-001` DPHSS and `B:B-GU-GDA` Guam Diabetes Association) have empty `conditions` objects. No `B-GU-UOG` institution entry or `s12889-025-21643-5` URL is present.
+  - `atlas/data.js`: Area `316` (`Guam`, `iso: "GU"`, `iso3: "GUM"`) is present. As of 2026-12-26 parity reconciliation, `coverage["316"].gout` is set to `{"count": 0, "status": "limited"}` (previously `{"count": 1, "status": "qualified"}` before orphan-count reconciliation), matching the two institutions mapped to `316` (`A:gov-316-001` DPHSS and `B:B-GU-GDA` Guam Diabetes Association), which have empty `conditions` objects. No `B-GU-UOG` institution entry or `s12889-025-21643-5` URL is present.
   - `data/country-guidelines.json`: No `country_iso: "GU"` records.
 - **Primary-Source & Issue Check Summary**:
   - Primary URL: `https://link.springer.com/article/10.1186/s12889-025-21643-5` (2025 feasibility paper; M49 `316`; University of Guam academic researchers; condition: gout; S1 research lead).
@@ -80,7 +80,7 @@
 - **Category**: Primary-source sample flow, exclusion accounting & threshold reconciliation
 - **Live Repo Status**:
   - `data/atlas-lineage.json`: **Absent** for the Herat diabetes survey, Jami University, `PMC13134255`, or `doi:10.1186/s12889-026-27103-y`. The only `country_iso: "AF"` record is `DEC-000078` (`Ministry of Public Health of Afghanistan`, `condition: "multi"`, `lineage_type: "borrowed_who_us_eu"`, `guideline_year: 2019`).
-  - `atlas/data.js`: Area `004` (`Afghanistan`, `iso: "AF"`, `iso3: "AFG"`) is present with `coverage["004"].diabetes` set to `{"count": 1, "status": "qualified"}`; however, `A:gov-004-001` (`Ministry of Public Health`, `https://moph.gov.af/en/`) has an empty `conditions` object. Neither Jami University nor `PMC13134255` appears in `atlas/data.js`.
+  - `atlas/data.js`: Area `004` (`Afghanistan`, `iso: "AF"`, `iso3: "AFG"`) is present. As of 2026-12-26 parity reconciliation, `coverage["004"].diabetes` is set to `{"count": 0, "status": "limited"}` (previously `{"count": 1, "status": "qualified"}` before orphan-count reconciliation), matching `A:gov-004-001` (`Ministry of Public Health`, `https://moph.gov.af/en/`), which has an empty `conditions` object. Neither Jami University nor `PMC13134255` appears in `atlas/data.js`.
   - `data/country-guidelines.json`: No `country_iso: "AF"` records.
 - **Primary-Source & Issue Check Summary**:
   - Primary URL & DOI: `https://pmc.ncbi.nlm.nih.gov/articles/PMC13134255/` (`doi:10.1186/s12889-026-27103-y`), local Jami University authorship (rural Herat, Afghanistan).
@@ -145,7 +145,7 @@
 - **Category**: Hemochromatosis (`KG` host of `RU` 2013 textbook); hosting provenance, dated genetics, and treatment review
 - **Live Repo Status**:
   - `data/atlas-lineage.json` & `data/country-guidelines.json`: Absent for `jasulib.org.kg` and Volkova/Borovkov.
-  - `atlas/data.js`: Absent from institution records. **Metadata parity note:** `coverage["417"].hemochromatosis` (`KG`) shows `{"count": 1, "status": "qualified"}` even though `A:gov-417-001` has empty `conditions`.
+  - `atlas/data.js`: Absent from institution records. **Parity reconciled (2026-12-26):** `coverage["417"].hemochromatosis` (`KG`) now reports `{"count": 0, "status": "limited"}` (previously `{"count": 1, "status": "qualified"}`), matching `A:gov-417-001`'s empty `conditions`.
 - **Primary-Source & Issue Check Summary**:
   - Textbook PDF (400 pp., 2013; HH pp. 157–161): `https://jasulib.org.kg/wp-content/uploads/2024/05/3230.pdf` (Volkova & Borovkov, Nizhny Novgorod State Medical Academy, Russia, ISBN `978-5-7032-0882-3`).
   - Host provenance: `https://jasulib.org.kg/?p=20122` (Kyrgyz university library — verified external host only, not author or clinical jurisdiction).
@@ -154,21 +154,21 @@
 - **Required Human / Specialist Follow-Up**:
   - [ ] Independent specialist review resolving `TRF2`/ferroportin nomenclature and checking 2013 treatment/ferritin thresholds against current guidance.
   - [ ] Ensure Russian 2013 population claims are not extrapolated to Kyrgyzstan; keep rights/licensing review separate.
-  - [ ] Reconcile `atlas/data.js` `coverage["417"].hemochromatosis.count` parity.
+  - [x] Reconcile `atlas/data.js` `coverage["417"].hemochromatosis.count` parity (`2026-12-26`, now `{"count": 0, "status": "limited"}`).
 
 ### #139 — Team B: verify Malta2012 HH abstract denominators, genotype and population wording
 
 - **Category**: Hemochromatosis (`MT`); conference-abstract denominator, genotype subgroup, and population wording review
 - **Live Repo Status**:
   - `data/atlas-lineage.json` & `data/country-guidelines.json`: Absent for `MT` hemochromatosis and `um.edu.mt`.
-  - `atlas/data.js`: Absent from institution records. **Metadata parity note:** `coverage["470"].hemochromatosis` (`MT`) shows `{"count": 1, "status": "qualified"}` despite zero `470`-linked institutions listing hemochromatosis.
+  - `atlas/data.js`: Absent from institution records. **Parity reconciled (2026-12-26):** `coverage["470"].hemochromatosis` (`MT`) now reports `{"count": 0, "status": "limited"}` (previously `{"count": 1, "status": "qualified"}`), matching zero `470`-linked institutions listing hemochromatosis.
 - **Primary-Source & Issue Check Summary**:
   - Source PDF: `https://www.um.edu.mt/umms/mmj/PDF/391.pdf` — *Malta Medical Journal* Vol. 24 suppl., Nov 2012, abstract `P13.03` (p. 167 / PDF p. 204), Azzopardi & Ellul (Mater Dei Hospital).
   - Issues: Must separate `80` referred tested patients and `15` venesection patients from population prevalence denominators; evaluate UK `>90%` `C282Y` homozygosity statement and speculative non-HFE conclusion; parents' nationality is not individual genotype evidence.
 - **Current Disposition**: `OPEN — genetics/clinical review required` (consolidated into `#155`; no quantitative reuse authorized)
 - **Required Human / Specialist Follow-Up**:
   - [ ] Specialist review reconciling `80` tested / `15` venesection subgroups, UK `>90%` denominator, and checking whether a subsequent full peer-reviewed paper was published.
-  - [ ] Reconcile `atlas/data.js` `coverage["470"].hemochromatosis.count` parity.
+  - [x] Reconcile `atlas/data.js` `coverage["470"].hemochromatosis.count` parity (`2026-12-26`, now `{"count": 0, "status": "limited"}`).
 
 ### #140 — Team B: verify EC Paediatrics HH review units, genetics and screening claims
 
@@ -213,27 +213,27 @@
 - **Category**: Clinical wording & prevalence projection review (`PA` / `591`, Celiac)
 - **Live Repo Status**:
   - `data/atlas-lineage.json`, `data/country-guidelines.json`: Absent for FUCEPA and `celiacospanama.org`.
-  - `atlas/data.js`: Absent from institution records. **Metadata parity note:** `coverage["591"].celiac` reports `{"count": 1, "status": "qualified"}` despite zero `591`-linked institutions listing celiac.
+  - `atlas/data.js`: Absent from institution records. **Parity reconciled (2026-12-26):** `coverage["591"].celiac` (`PA`) now reports `{"count": 0, "status": "limited"}` (previously `{"count": 1, "status": "qualified"}`), matching zero `591`-linked institutions listing celiac.
 - **Primary-Source & Issue Check Summary**:
   - URLs: `https://celiacospanama.org/conoce-sobre-la-enfermedad/`, `https://celiacospanama.org/fucepa/`, `https://celiacospanama.org/`.
   - Issues: Homepage extrapolates a global 1% assumption to 40,000 Panama cases (not a measured national prevalence study); blanket oats/gluten, no-biopsy currency, and universal intestinal-healing claims need specialist review.
 - **Current Disposition**: `OPEN — gastroenterology review required` (consolidated into `#155`)
 - **Required Human / Specialist Follow-Up**:
   - [ ] Independent gastroenterology review of clinical wording and the 1% / 40,000 projection.
-  - [ ] Reconcile `atlas/data.js` `coverage["591"].celiac.count` parity.
+  - [x] Reconcile `atlas/data.js` `coverage["591"].celiac.count` parity (`2026-12-26`, now `{"count": 0, "status": "limited"}`).
 
 ### #145 — Verify gout prevalence estimates and front-matter inconsistencies (`Argentina 2025 hypertension consensus`)
 
 - **Category**: Clinical consensus verification, prevalence denominator & co-authorship attribution (`AR` / `032`)
 - **Live Repo Status**:
-  - `atlas/data.js`: **Present** solely under `B:B-AR-SAHA` (`hypertension`, `gout`, `high_chol`, `evidence: "S1"`), linking `https://www.sac.org.ar/wp-content/uploads/2025/08/COMPLETO-E-41.pdf`. Co-issuers SAC and FAC lack separate entries.
+  - `atlas/data.js`: **Present** (`2026-12-26` co-issuer attribution reconciled): `B:B-AR-SAHA` (`hypertension`, `gout`, `high_chol`, `evidence: "S1"`), `B:B-AR-SAC` (`https://www.sac.org.ar/`, `hypertension`, `evidence: "S1"`), and `B:B-AR-FAC` (`https://fac.org.ar/`, `hypertension`, `evidence: "S1"`) all link `https://www.sac.org.ar/wp-content/uploads/2025/08/COMPLETO-E-41.pdf` with joint co-issuer roles (`coverage["032"].hypertension` = `{"count": 4, "status": "qualified"}` including `B:B-AR-SAR`).
   - `data/atlas-lineage.json` & `data/country-guidelines.json`: `COMPLETO-E-41.pdf` is **absent** (`DEC-000084` covers MoH/PAHO hypertension; `DEC-000745` covers gout via SAD/CEREHA 2019).
 - **Primary-Source & Issue Check Summary**:
   - PDF: `https://www.sac.org.ar/wp-content/uploads/2025/08/COMPLETO-E-41.pdf` (81 pp., *Rev Argent Cardiol* 93, Suppl. 10, Aug 2025; joint SAC/FAC/SAHA consensus).
   - Issues: Explicitly notes precise Argentine gout statistics do not exist, yet prints estimated 15% hyperuricemia / 5–7% gout figures (must not enter risk calculators). Front-matter template inconsistencies remain on PDF pp. 5 (MINOCA heading), 6 (pulmonary HTN), and 8–9 (vascular abbreviations).
-- **Current Disposition**: `OPEN — attribution & specialist review required` (consolidated into `#155`; `S1` link in `atlas/data.js`)
+- **Current Disposition**: `OPEN — specialist review required` (consolidated into `#155`; SAC/FAC/SAHA attribution reconciled in `atlas/data.js`, clinical content unapproved)
 - **Required Human / Specialist Follow-Up**:
-  - [ ] Add/clarify shared SAC/FAC/SAHA attribution if retained in `atlas/data.js`.
+  - [x] Add/clarify shared SAC/FAC/SAHA attribution in `atlas/data.js` (`2026-12-26`, `B:B-AR-SAC` and `B:B-AR-FAC` added; `B:B-AR-SAHA` role updated).
   - [ ] Independent clinical appraisal (`#27`) of urate thresholds, antihypertensive/urate drug statements, LDL lowering, COI, and front-matter correction status.
 
 ### #146 — Verify 2021 *LCT*-expression study scope and genetic interpretation (`Belarus/Kazakhstan lactose`)
