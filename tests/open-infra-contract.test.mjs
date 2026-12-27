@@ -266,3 +266,56 @@ test('atlas #154 source audit and #153/#64 Batch D crosswalk reports cover all r
     }
   }
 });
+
+const DOSSIER_PATH = resolve(root, 'docs/research/evidence/CLINICIAN_REVIEW_DOSSIER_2026-12-26.md');
+const LAB_APPRAISAL_PATH = resolve(root, 'docs/research/evidence/LAB_SOURCE_GAP_PRIMARY_APPRAISAL_2026-12-26.md');
+
+test('clinician dossier and LAB SOURCE_GAP primary appraisal pass boundary checks, cover H1-H5 & LAB IDs, and stay reconciled to 275/94', () => {
+  const dossier = readFileSync(DOSSIER_PATH, 'utf8');
+  const labAppraisal = readFileSync(LAB_APPRAISAL_PATH, 'utf8');
+
+  assert.ok(dossier.trim().length > 1000, 'CLINICIAN_REVIEW_DOSSIER_2026-12-26.md is unexpectedly short');
+  assert.ok(labAppraisal.trim().length > 1000, 'LAB_SOURCE_GAP_PRIMARY_APPRAISAL_2026-12-26.md is unexpectedly short');
+
+  for (const [label, text] of [['clinician dossier', dossier], ['LAB primary appraisal', labAppraisal]]) {
+    for (const { label: ruleLabel, re } of REPORT_BOUNDARY_CHECKS) {
+      assert.ok(!re.test(text), `${label} violates public-boundary rule (${ruleLabel})`);
+    }
+    const tokens = text.toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/g) || [];
+    for (let i = 0; i < tokens.length; i++) {
+      const h1 = createHash('sha256').update(tokens[i], 'utf8').digest('hex');
+      assert.ok(!FORBIDDEN_BIGRAM_SHA256.has(h1), `${label} contains forbidden private identifier token`);
+      if (i + 1 < tokens.length) {
+        const h2 = createHash('sha256').update(`${tokens[i]} ${tokens[i + 1]}`, 'utf8').digest('hex');
+        assert.ok(!FORBIDDEN_BIGRAM_SHA256.has(h2), `${label} contains forbidden private identifier phrase`);
+      }
+    }
+  }
+
+  for (const h of ['H1.', 'H2.', 'H3.', 'H4.', 'H5.']) {
+    assert.ok(dossier.includes(h), `Clinician dossier missing Issue #2 heuristic ${h}`);
+  }
+  for (const labId of ['LAB-007', 'LAB-019', 'LAB-022', 'LAB-027', 'LAB-029', 'LAB-030', 'LAB-037']) {
+    assert.ok(labAppraisal.includes(labId), `LAB primary appraisal missing ${labId}`);
+    assert.ok(dossier.includes(labId), `Clinician dossier missing ${labId}`);
+  }
+  assert.ok(/LAB-040[\s\S]{0,120}WITHHELD/.test(dossier), 'Clinician dossier must confirm LAB-040 WITHHELD');
+  assert.ok(/LAB-040[\s\S]{0,120}WITHHELD/.test(labAppraisal), 'LAB primary appraisal must confirm LAB-040 WITHHELD');
+
+  const compMatch = dossier.match(/\|\s*Total Guideline Comparisons\s*\|\s*\*\*(\d+)\*\*\s*\|/);
+  assert.ok(compMatch, 'Clinician dossier missing Total Guideline Comparisons numeric row');
+  const totalComparisons = Number.parseInt(compMatch[1], 10);
+  assert.ok(totalComparisons >= 275, `Expected Total Guideline Comparisons >= 275, got ${totalComparisons}`);
+
+  const batchRowRe = /^\|\s*\[Batch 0[1-5][^\]]*\]\([^)]*\)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|$/gm;
+  const batchRows = [...dossier.matchAll(batchRowRe)];
+  assert.equal(batchRows.length, 5, 'Clinician dossier must include exactly 5 Batch 01-05 disposition rows');
+  let batchTotal = 0;
+  for (const row of batchRows) {
+    const claimed = Number.parseInt(row[1], 10);
+    const dispSum = row.slice(2).reduce((acc, v) => acc + Number.parseInt(v, 10), 0);
+    assert.equal(dispSum, claimed, `Batch row disposition sum (${dispSum}) != claimed (${claimed})`);
+    batchTotal += claimed;
+  }
+  assert.equal(batchTotal, 94, `Batch 01-05 row totals must sum to 94, got ${batchTotal}`);
+});

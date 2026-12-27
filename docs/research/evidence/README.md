@@ -23,6 +23,9 @@ What the research found, kept as originally written. The evidence matrices give 
 | [ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_04_2026-12-26.md](ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_04_2026-12-26.md) | Independent companion audit — Batch 04 (26 claims: `NUT-016`–`NUT-030`, `PGX-001`, `PGX-004`–`PGX-013`) |
 | [ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_05_2026-12-26.md](ANC_NUT_PGX_INDEPENDENT_AUDIT_BATCH_05_2026-12-26.md) | Independent companion audit — Batch 05 (23 claims: `PGX-014`–`PGX-036`; completes 94/94 ANC/NUT/PGX coverage) |
 | [ATLAS_AUTHORITY_SOURCE_AUDIT_154_2026-12-26.md](ATLAS_AUTHORITY_SOURCE_AUDIT_154_2026-12-26.md) | Read-only 51-item authority, network, and local-organization source audit (`#154`, `#76`–`#126`) |
+| [ATLAS_SPECIALTY_EXCEPTION_AUDIT_2026-12-26.md](ATLAS_SPECIALTY_EXCEPTION_AUDIT_2026-12-26.md) | Read-only audit of 16 remaining specialty, wording, primary-source, and disputed-authority items (`#155`) |
+| [CLINICIAN_REVIEW_DOSSIER_2026-12-26.md](CLINICIAN_REVIEW_DOSSIER_2026-12-26.md) | Read-only clinical-governance synthesis for `#2`, `#3`, and `#12` (`94/94` legacy audit, `275`/`137` Bridge, `LAB-040` `WITHHELD`) |
+| [LAB_SOURCE_GAP_PRIMARY_APPRAISAL_2026-12-26.md](LAB_SOURCE_GAP_PRIMARY_APPRAISAL_2026-12-26.md) | Primary-guideline appraisals for all 7 `LAB-*` `SOURCE_GAP` claims (`#12`); all 7 retained `SOURCE_GAP`, `LAB-040` permanently `WITHHELD` |
 | [REGIONAL_CLAIM_ORG_CROSSWALK_153_2026-12-26.md](REGIONAL_CLAIM_ORG_CROSSWALK_153_2026-12-26.md) | Read-only 35-item regional claim reconciliation (`#153`, `#28`–`#62`) and `#64` Batch D organization crosswalk (`authored_by` / `endorsed_by` / `hosted_by`) |
 | [03_Population_Medication_Response.md](03_Population_Medication_Response.md) | Medication response differences between populations |
 
