@@ -319,3 +319,40 @@ test('clinician dossier and LAB SOURCE_GAP primary appraisal pass boundary check
   }
   assert.equal(batchTotal, 94, `Batch 01-05 row totals must sum to 94, got ${batchTotal}`);
 });
+
+const AUDIT_155_PATH = resolve(root, 'docs/research/evidence/ATLAS_SPECIALTY_EXCEPTION_AUDIT_2026-12-26.md');
+const EXPECTED_155_ISSUES = [127, 128, 129, 132, 133, 134, 135, 139, 140, 142, 143, 144, 145, 146, 148, 149];
+
+test('atlas #155 specialty exception audit covers all 16 active issues, valid live atlas IDs, and passes boundary checks', () => {
+  const audit155 = readFileSync(AUDIT_155_PATH, 'utf8');
+  assert.ok(audit155.trim().length > 1000, 'ATLAS_SPECIALTY_EXCEPTION_AUDIT_2026-12-26.md is unexpectedly short');
+
+  for (const num of EXPECTED_155_ISSUES) {
+    const re = new RegExp(`#${num}(?!\\d)`);
+    assert.ok(re.test(audit155), `ATLAS_SPECIALTY_EXCEPTION_AUDIT_2026-12-26.md missing issue #${num}`);
+  }
+
+  const validAtlasIds = loadLiveAtlasInstitutionIds();
+  const citedIdRe = /(?<![A-Za-z0-9_.:-])([ABCD]:[A-Za-z0-9_.:-]+)/g;
+  const cited = new Set();
+  for (const m of audit155.replace(/research:pub:[a-f0-9]+:[A-Za-z0-9_.:-]+/g, '').matchAll(citedIdRe)) {
+    cited.add(m[1].replace(/[.,;:)`]+$/, ''));
+  }
+  assert.ok(cited.size > 0, '#155 audit should cite at least one live atlas/data.js institution ID');
+  for (const id of cited) {
+    assert.ok(validAtlasIds.has(id), `#155 audit cites unknown atlas/data.js institution ID: ${id}`);
+  }
+
+  for (const { label: ruleLabel, re } of REPORT_BOUNDARY_CHECKS) {
+    assert.ok(!re.test(audit155), `#155 audit violates public-boundary rule (${ruleLabel})`);
+  }
+  const tokens = audit155.toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/g) || [];
+  for (let i = 0; i < tokens.length; i++) {
+    const h1 = createHash('sha256').update(tokens[i], 'utf8').digest('hex');
+    assert.ok(!FORBIDDEN_BIGRAM_SHA256.has(h1), '#155 audit contains forbidden private identifier token');
+    if (i + 1 < tokens.length) {
+      const h2 = createHash('sha256').update(`${tokens[i]} ${tokens[i + 1]}`, 'utf8').digest('hex');
+      assert.ok(!FORBIDDEN_BIGRAM_SHA256.has(h2), '#155 audit contains forbidden private identifier phrase');
+    }
+  }
+});

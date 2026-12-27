@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-26  
 **Parent Issues:** `#154` (keeping **open** pending 24 unresolved publisher-block, imprint/issuer, and primary-source follow-ups), `#64`, `#66`  
-**Scope:** Read-only verification audit of all **51** consolidated Global Atlas authority, international-network, and local-organization source items (`#76`–`#126`: 21 `TD-SRC-*` checks, 5 Team B publisher-imprint/issuer checks, and 25 Team B local-source checks) against live `main` (`atlas/data.js`: 248 UN M49 areas, 672 institutions; `atlas/globe-data.js`: 616 nodes, 850 edges; `data/atlas-lineage.json`: 268 `APPROVED_SCOPED` records).  
+**Scope:** Read-only verification audit of all **51** consolidated Global Atlas authority, international-network, and local-organization source items (`#76`–`#126`: 21 `TD-SRC-*` checks, 5 Team B publisher-imprint/issuer checks, and 25 Team B local-source checks) against live `main` (`atlas/data.js`: 248 UN M49 areas, 685 institutions including +11 Wave 11 external orgs; `atlas/globe-data.js`: 616 nodes, 850 edges; `data/atlas-lineage.json`: 328 `APPROVED_SCOPED` records).  
 **Governance boundary:** Zero edits were made to `data/country-guidelines.json`, `data/atlas-lineage.json`, or `data/folklore-clusters.json`. No source or organization listed here receives blanket clinical validation; clinical appraisals remain separately gated under `#27`.
 
 ---
@@ -29,7 +29,7 @@
 | `bounded_publisher_block_or_error` | 13 | Remote host returned HTTP `403`, `404`, `500`, TLS hostname error, DNS failure, or connection reset during polite automated probing |
 | `open_unresolved_source_gap` | 7 | JavaScript-gated shell, redirect to generic homepage, missing original PDF, or conflicting clinical claim text |
 
-> **Disposition of `#154`:** Keeping `#154` **open**. All 21 institutional/international-network checks (`#76`–`#96`) are verified or explicitly bounded with zero live `atlas/data.js` or `globe-data.js` mismatches, and 6 Team B items (`#102`, `#106`, `#107`, `#109`, `#119`, `#121`) are now resolved/bounded (`#106` and `#109` now return `HTTP 200`, and `#102` is confirmed via PMC full text). The remaining 24 Team B items stay open until publisher-side colophons, JS-gated/redirected PDFs, TLS/404/DNS-broken sources, and clinical-text conflicts are resolved.
+> **Disposition of `#154`:** Keeping `#154` **open**. All 21 institutional/international-network checks (`#76`–`#96`) are verified or explicitly bounded with zero live `atlas/data.js` or `globe-data.js` mismatches, and 6 Team B items (`#102`, `#106`, `#107`, `#109`, `#119`, `#121`) are verified/bounded (`#106` and `#109` return `HTTP 200`, `#102` is confirmed via PMC full text, and `#121` `B:B-IE-CSI` is now integrated into live `atlas/data.js`). Deep PDF/passive-DOM follow-ups completed `2026-12-26` on `#103`, `#104`, `#105`, `#112`, and `#113` confirmed chart denominators (`#112`), ethics-pending trial status (`#105`), unlinked/absent artifacts (`#103`/`#104`), and absent Ilisimatusarfik colophon attribution (`#113`). The remaining 24 Team B items stay open until publisher-side colophons, unlinked/absent PDFs, TLS/404/DNS-broken sources, and clinical-text/attribution conflicts are resolved.
 
 ---
 
@@ -82,7 +82,7 @@
 | `#118` | `B-CL-SCHG` | CL (152) · lactose | — | `HTTP 500` | `bounded_publisher_block_or_error` | Open follow-up |
 | `#119` | `B-CA-CCS` | CA (124) · high_chol | `B:B-CA-CCS` | `HTTP 200` | `verified_with_bounded_scope` | Verified / bounded |
 | `#120` | `B-LT-LDA` | LT (440) · diabetes | — | `ssl_error` | `bounded_publisher_block_or_error` | Open follow-up |
-| `#121` | `B-IE-CSI` | IE (372) · lactose | — | `HTTP 200` | `verified_with_bounded_scope` | Verified / bounded |
+| `#121` | `B-IE-CSI` | IE (372) · lactose | `B:B-IE-CSI` | `HTTP 200` | `verified_with_bounded_scope` | Verified / integrated |
 | `#122` | `B-CL-SCHG` | CL (152) · hemochromatosis | — | `HTTP 200` | `open_unresolved_source_gap` | Open follow-up |
 | `#123` | `B-KE-KCS` | KE (404) · hypertension | — | `network_error` | `bounded_publisher_block_or_error` | Open follow-up |
 | `#124` | `B-IS-GLUTEN` | IS (352) · celiac | — | `ssl_error` | `bounded_publisher_block_or_error` | Open follow-up |
@@ -413,9 +413,9 @@ Twenty-five local-organization source audits covering accessibility, primary PDF
 - **Verified `atlas/data.js` ID(s):** `B:B-SN-SOSECAR`
 - **Live Repository Status:** B:B-SN-SOSECAR is present in atlas/data.js (status: identity, area_codes: [686]) using https://sosecar.sn/information as identity source with conditions: {} (empty); in_globe_nodes is false (0 edges) and atlas-lineage.json holds only DEC-000260 (MSAS/DLMNT).
 - **Probed URL(s):** <https://sosecar.sn/information> (`HTTP 200`)
-- **Finding:** The exact URL returns HTTP 200 but serves a client-rendered Laravel/Inertia.js application shell (component 'site/information') whose static HTML exposes only the page title 'Sosecar', navigation metadata, and route configuration without any readable recommendations text or downloadable PDF links. Consequently, neither the existence nor the authorship/destination of the referenced hypertension recommendations PDF can be confirmed from static retrieval. Live atlas/data.js retains the URL only for society identity with no hypertension condition link.
-- **Bounded Caveat / Remaining Gap:** Client-side JavaScript rendering hides the page body and any linked recommendation PDF URLs from static inspection.
-- **Disposition Note:** The underlying hypertension recommendations PDF destination and issuer remain unverified behind an empty SPA shell.
+- **Finding:** Passive read-only headless Chrome DOM inspection (`2026-12-26`, HTTP `200`, zero anti-bot challenges, `2,631` rendered characters, title `Informations Utiles - SOSECAR`) confirms the Laravel/Inertia.js shell hydrates and displays a card titled *"Recommandations de prise en charge de l'hypertension artérielle"* labeled `PDF • 2.4 MB — Télécharger` alongside a 2023 training calendar. Across all 41 rendered `<a>` elements, however, **zero actual `.pdf` `href` URLs exist** (footer resource links point to `#`). Consequently, the downloadable hypertension PDF file destination, publication date, and issuer remain unlinked/unverified. Live atlas/data.js retains the URL only for society identity with no hypertension condition link.
+- **Bounded Caveat / Remaining Gap:** Although the SPA card text renders client-side, no downloadable `.pdf` URL is exposed in the rendered DOM.
+- **Disposition Note:** The underlying hypertension recommendations PDF destination, edition date, and issuer remain unverified behind an unlinked `Télécharger` card.
 
 ### `#104` — `B-PT-SPD`: Verify diabetes source: Formação sobre Terapia Nutricional no Controlo Glicémico
 
@@ -424,9 +424,9 @@ Twenty-five local-organization source audits covering accessibility, primary PDF
 - **Verified `atlas/data.js` ID(s):** `B:B-PT-SPD`
 - **Live Repository Status:** B:B-PT-SPD is present in atlas/data.js (status: identity, area_codes: [620]) using https://www.spd.pt/ as identity source while conditions.diabetes cites PMID 36538030 rather than the training page; in_globe_nodes is false (0 edges) and atlas-lineage.json holds DEC-000242 (DGS).
 - **Probed URL(s):** <https://www.spd.pt/> (`HTTP 200`)
-- **Finding:** Direct retrieval of https://www.spd.pt/ returns HTTP 200 with a minimal JavaScript-required shell ('Javascript must be enabled') and no static course or publication content. As a result, the specific professional-education item 'Formação sobre Terapia Nutricional no Controlo Glicémico', its edition date, and SPD's authoring versus hosting role cannot be inspected statically. Live atlas/data.js avoids relying on this unverified course for diabetes and instead links PMID 36538030.
-- **Bounded Caveat / Remaining Gap:** The homepage requires JavaScript execution and does not expose a direct static URL or document for the nutrition-therapy training item.
-- **Disposition Note:** The specific training artifact remains uninspected behind a JavaScript-gated homepage.
+- **Finding:** Passive read-only headless Chrome DOM inspection (`2026-12-26`, HTTP `200`, redirects client-side to `https://www.spd.pt/#/`, zero anti-bot challenges, `1,340` rendered characters, title `SPD | Sociedade Portuguesa de Diabetologia`) renders homepage news highlights (23rd Portuguese Diabetes Congress, ADA–EASD 2026 consensus news, Escola SPD Faro, insulin-pump webinar) plus footer links to `http://guidelines.sociedade-portuguesa-diabetologia.com/` and the `Relatório de Atividades 2022` PDF. **Zero DOM hits** appear for `Nutricional`, `Glicémico`, `Terapia`, `Formação`, or `curso` — the specific professional-education item *Formação sobre Terapia Nutricional no Controlo Glicémico* is absent from the homepage. Live atlas/data.js avoids relying on this unverified course for diabetes and instead links PMID 36538030.
+- **Bounded Caveat / Remaining Gap:** The rendered homepage omits any link, date, or authoring attribution for the nutrition-therapy training course.
+- **Disposition Note:** The specific training artifact remains absent/unlocated after passive SPA DOM inspection.
 
 ### `#105` — `B-WS-SIMR`: Verify diabetes, hypertension source: SIMR-MANUIA pilot RCT programme
 
@@ -435,9 +435,9 @@ Twenty-five local-organization source audits covering accessibility, primary PDF
 - **Verified `atlas/data.js` ID(s):** —
 - **Live Repository Status:** B-WS-SIMR is absent from atlas/data.js, globe-data.js, and atlas-lineage.json; Samoa (882) is represented only by A:gov-882-001 (Ministry of Health), DEC-000295, and DEC-000032.
 - **Probed URL(s):** <https://simr.ws/research> (`HTTP 200`)
-- **Finding:** Direct inspection of https://simr.ws/research returns HTTP 200 with a Vite/React client-side SPA shell containing only meta tags for Samoa Institute of Medical Research (SIMR) and no readable research-program text. Secondary web search corroborates that SIMR conducts the 12-week SIMR-MANUIA pilot NCD randomized controlled trial addressing hypertension and type 2 diabetes in Samoa, but primary study protocols, denominators, or published trial outputs cannot be verified from the static URL. B-WS-SIMR remains excluded from live atlas/data.js.
-- **Bounded Caveat / Remaining Gap:** Primary study details and trial outcomes on simr.ws/research are inaccessible to static HTML inspection without client-side JS rendering or a peer-reviewed publication link.
-- **Disposition Note:** Primary source text and trial protocol/publication status for SIMR-MANUIA remain unverified.
+- **Finding:** Passive read-only headless Chrome DOM inspection (`2026-12-26`, HTTP `200`, zero anti-bot challenges, `7,322` rendered characters, title `Research at SIMR – Clinical & Public Health Studies`) confirms the Vite/React SPA renders full program text explicitly describing **`SIMR–MANUIA Pilot Randomized Controlled Trial`** (en-dash): a planned 12-week culturally adapted lifestyle intervention pilot RCT for adults living with hypertension and/or type 2 diabetes in Samoa (`100` participants: `50` intervention, `50` control; PI Dr. Paul Tofilau `MBBS, FRANZCOG (r)`; Co-PI Dr. Keresoma Leaupepe `PhD`). The page explicitly reports **Ethics Status: `"Submitted to SNHRC on 1 December 2025 (pending review)"`** and links `https://simr.ws/SIMR_Brochure_Final.pdf`. No ethics approval, trial registration identifier, or published outcomes appear. B-WS-SIMR remains excluded from live atlas/data.js.
+- **Bounded Caveat / Remaining Gap:** Ethics approval is listed as pending (submitted 2025-12-01), with no published protocol registration or trial results.
+- **Disposition Note:** Keep open as a planned/ethics-pending pilot RCT rather than completed clinical or trial evidence.
 
 ### `#106` — `B-AT-FHCHOL`: Verify high_chol source: Was ist Familiäre Hypercholesterinämie?
 
@@ -512,9 +512,9 @@ Twenty-five local-organization source audits covering accessibility, primary PDF
 - **Verified `atlas/data.js` ID(s):** —
 - **Live Repository Status:** Absent from live atlas/data.js institutions (only A:gov-548-001 exists for VU/548), globe-data.js nodes/edges (0), and bridge items; Vanuatu appears in atlas-lineage.json only via DEC-000293 (Vanuatu MoH NCD Policy 2021-2030), and the WSB PDF URL does not appear.
 - **Probed URL(s):** <https://moh.gov.vu/healthsymposium/docs/2022/SEYMOUR%2C%20Jessica.pdf> (`HTTP 200`)
-- **Finding:** The exact Vanuatu Ministry of Health symposium PDF by Jessica Seymour is publicly accessible (HTTP 200, application/pdf) and documents a retrospective community service review of Wan Smol Bag Theatre's 2019-2021 diabetes support program. At U-tier review, however, the extracted text focuses on diabetes program utilization and does not establish a hypertension-specific outcome or denominator without manual original figure inspection. B-VU-WSB and its URL remain excluded from the live atlas institution, globe, and lineage datasets.
-- **Bounded Caveat / Remaining Gap:** Manual inspection of the original PDF's multimorbidity/risk-factor figures is still required to determine whether any hypertension denominator or outcome is reported.
-- **Disposition Note:** Keep open because the hypertension-specific denominator and outcome remain unverified in the diabetes presentation and B-VU-WSB is unlinked in the live atlas.
+- **Finding:** Direct download (`HTTP 200`, `application/pdf`, 13 slides, 1.28 MB) and visual PNG inspection of image-based result charts on slides 5–8 (`2026-12-26`, `pypdfium2`) resolves the earlier text-extraction gap: total denominator is **`n = 124` participants (2019–2021)** (`2019`: 31.5%, `2020`: 49.2%, `2021`: 19.4%; Male `n = 43` / 34.68%, Female `n = 81` / 65.32%). Slide 7 *"Reason for attendance"* bar chart reports **High Blood Pressure: `20.2%`** (bar height at `25`, consistent with `25/124 = 20.16%`, though no standalone `n=` label is printed on the bar), alongside High Blood Sugar (`69.4%`), Overweight/Obese (`5.6%`), and Preventative (`4.8%`); Multi Condition `n = 21` (16.94%), Single Condition `n = 103` (83.06%). Slide 8 reports health-system engagement (subset `n = 53`) and medication use (subset `n = 62`). Slide 13 acknowledges Wan Smol Bag Theatre, Vanuatu Private Hospital (VPH), Australian Volunteers / Australian Aid, and Vanuatu MoH. B-VU-WSB and its URL remain excluded from the live atlas institution, globe, and lineage datasets.
+- **Bounded Caveat / Remaining Gap:** `20.2%` (`25/124` inferred from bar height) reflects voluntary program attendance reason without a printed standalone `n=`, BP cutoff, or clinical hypertension diagnosis, and is not population hypertension prevalence.
+- **Disposition Note:** Keep open because the chart records attendance reason rather than clinically verified hypertension prevalence and B-VU-WSB remains unlinked in the live atlas.
 
 ### `#113` — `B-GL-ILISIMATUSARFIK`: Verify diabetes, hypertension, high_chol source: Befolkningsundersøgelsen i Grønland 2018. Levevilkår, livsstil og helbred
 
@@ -523,9 +523,9 @@ Twenty-five local-organization source audits covering accessibility, primary PDF
 - **Verified `atlas/data.js` ID(s):** —
 - **Live Repository Status:** Absent from live atlas/data.js institutions (only A:gov-304-001 exists for GL/304), globe-data.js nodes/edges (0), and bridge items; Greenland appears in atlas-lineage.json only via DEC-000069 (PMID 25043022 TBC1D4 study), and the SDU report URL does not appear.
 - **Probed URL(s):** <https://www.sdu.dk/-/media/images/sif/udgivelser/2019/befolkningsundersoegelsen_i_groenland_2018_dansk.pdf> (`HTTP 200`)
-- **Finding:** The 2019 SDU/SIF Danish-language PDF is live (HTTP 200, application/pdf) and reports substantive 2018 Greenland population survey data (n = 2,539) covering diabetes (HbA1c/OGTT), three-measurement blood pressure (Chapter 6.1), and measured lipids (Chapter 6.2). The U-tier audit bounded the attribution because the inspected report identifies a SIF/Steno collaboration rather than sole Ilisimatusarfik authorship or hosting. B-GL-ILISIMATUSARFIK and the SDU report URL are not included in the live atlas datasets.
-- **Bounded Caveat / Remaining Gap:** Independent verification of Ilisimatusarfik's catalogue or researcher affiliation link to the external SIF/SDU report remains incomplete, and lipid data omit medication status and FH genotyping.
-- **Disposition Note:** Keep open until Ilisimatusarfik's exact catalogue or institutional attribution role relative to the SDU/SIF report is verified.
+- **Finding:** Direct download (`HTTP 200`, `application/pdf`, 67 PDF pages, 1.19 MB), full-text keyword search across all 67 pages, and visual PNG inspection of cover (p. 1), colophon (p. 2), and final appendix table (p. 67 / printed p. 62) (`2026-12-26`, `pypdfium2`) confirm **zero text mentions and zero logos** for *Ilisimatusarfik*, *Grønlands Universitet*, or *University of Greenland*. The colophon establishes *SIF's Grønlandsskrifter nr. 30*, `Copyright © 2019 Statens Institut for Folkesundhed, SDU` (`Studiestræde 6, 1455 København K, www.sdu.dk/sif`; print ISBN `978-87-7899-455-4`, electronic ISBN `978-87-7899-456-1`, ISSN `1601-7765`), conducted for Selvstyret (Naalakkersuisut) in collaboration with Steno Diabetes Center Copenhagen (pp. 8, 58, 60; `n = 2,539`, diabetes HbA1c/OGTT Ch. 6.3, blood pressure Ch. 6.1, measured lipids Ch. 6.2). B-GL-ILISIMATUSARFIK and the SDU report URL remain excluded from the live atlas datasets.
+- **Bounded Caveat / Remaining Gap:** The PDF itself carries zero Ilisimatusarfik attribution; any external Ilisimatusarfik catalogue or researcher affiliation link remains unverified, and lipid data omit medication status and FH genotyping.
+- **Disposition Note:** Keep open until external Ilisimatusarfik institutional catalogue or researcher affiliation evidence is documented.
 
 ### `#114` — `B-ST-USTPICS`: Verify hypertension source: Regional variation in incidence and mortality due to hypertension in Sao Tome and Principe
 
@@ -608,12 +608,12 @@ Twenty-five local-organization source audits covering accessibility, primary PDF
 
 - **Area / Network:** IE (372) · lactose
 - **Outcome:** `verified_with_bounded_scope` (verified / bounded in `#154`)
-- **Verified `atlas/data.js` ID(s):** —
-- **Live Repository Status:** Absent from live atlas/data.js institutions (IE/372 has A:gov-372-001 and 4 other other Irish B-class orgs but not Coeliac Society of Ireland), globe-data.js nodes/edges (0), atlas-lineage.json (DEC-000169 hemochromatosis only), and bridge items; the coeliac.ie URL does not appear.
+- **Verified `atlas/data.js` ID(s):** `B:B-IE-CSI`
+- **Live Repository Status:** Added to live `atlas/data.js` in Wave 11 (`2026-12-26`) as `B:B-IE-CSI` (`Coeliac Society of Ireland`, `local: "Cumann Céiliach na hÉireann"`, `type: "specialist_society_or_organization"`, M49 `372`, `source: "https://coeliac.ie/"`, `checked: "2026-12-26"`) with `conditions.celiac` and `conditions.lactose` citing `https://coeliac.ie/about-coeliac-disease/other-linked-conditions/` (`evidence: "S2"`). Coverage parity updated: `coverage["372"].celiac` `0/limited` → `1/qualified`, `coverage["372"].lactose` `0/historical` → `1/qualified`. Absent from globe-data.js (0 edges) and atlas-lineage.json (`DEC-000169` covers Connolly Hospital hemochromatosis; Wave 10 `DEC-000861` in `country-guidelines.json` covers hemochromatosis).
 - **Probed URL(s):** <https://coeliac.ie/about-coeliac-disease/other-linked-conditions/> (`HTTP 200`)
-- **Finding:** The Coeliac Society of Ireland linked-conditions page, previously blocked by timeout and HTTP 403 errors, now resolves cleanly (HTTP 200 OK) with the expected page title. Corroborating search indicates the page provides patient education explaining temporary secondary lactose intolerance resulting from small-intestinal villous damage in untreated coeliac disease rather than primary epidemiological data or a clinical guideline. B-IE-CSI is not yet included in the live atlas datasets.
-- **Bounded Caveat / Remaining Gap:** The verified page is bounded to association patient education on secondary lactose intolerance, and B-IE-CSI has not yet been added to live atlas/data.js.
-- **Disposition Note:** Closeable in #154 because the access blocker is resolved (HTTP 200) and the source role is verified as bounded association patient education.
+- **Finding:** The Coeliac Society of Ireland linked-conditions page, previously blocked by timeout and HTTP 403 errors, resolves cleanly (`HTTP 200 OK`) alongside homepage `https://coeliac.ie/` (`HTTP 200 OK`). The page provides bounded patient education explaining temporary secondary lactose intolerance resulting from small-intestinal villous damage in untreated coeliac disease rather than primary epidemiological data or a clinical guideline. `B:B-IE-CSI` is now live in `atlas/data.js` as `S2` organization/education provenance.
+- **Bounded Caveat / Remaining Gap:** The verified page is bounded strictly to association patient education on secondary lactose intolerance (not clinical guidance or national prevalence).
+- **Disposition Note:** Resolved in `#154` — access blocker cleared (`HTTP 200`), role bounded as `S2` patient education, and `B:B-IE-CSI` integrated into live `atlas/data.js`.
 
 ### `#122` — `B-CL-SCHG`: Verify hemochromatosis source: Manual de Diagnostico y Tratamiento de las Enfermedades Digestivas 2021
 

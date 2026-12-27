@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-26  
 **Parent Issues:** `#153` (keeping **open** pending clinical appraisal of non-covered items), `#64` (fulfills **Batch D** organization crosswalk), `#27` (ongoing clinical appraisal gate)  
-**Scope:** Complete 35-item reconciliation (`#28`–`#62`: `RDI-001`–`RDI-023`, `RHT-001`–`RHT-003`, `RLD-001`, `RGT-001`–`RGT-002`, `RLC-001`, `RCD-001`–`RCD-002`, `RFE-001`–`RFE-003`) against live `main` (`data/country-guidelines.json`: 203 `APPROVED_SCOPED` comparisons across 84 jurisdictions; `data/atlas-lineage.json`: 268 `APPROVED_SCOPED` provenance entries; `atlas/data.js`: 672 institutions across 248 UN M49 areas).  
+**Scope:** Complete 35-item reconciliation (`#28`–`#62`: `RDI-001`–`RDI-023`, `RHT-001`–`RHT-003`, `RLD-001`, `RGT-001`–`RGT-002`, `RLC-001`, `RCD-001`–`RCD-002`, `RFE-001`–`RFE-003`) against live `main` (`data/country-guidelines.json`: 275 `APPROVED_SCOPED` comparisons across 137 jurisdictions; `data/atlas-lineage.json`: 328 `APPROVED_SCOPED` provenance entries; `atlas/data.js`: 685 institutions across 248 UN M49 areas, including +11 HTTP-200 verified Wave 11 external orgs).  
 **Governance boundary:** Zero edits were made to `data/country-guidelines.json`, `data/atlas-lineage.json`, or `data/folklore-clusters.json`. Connecting a claim to an authoring, endorsing, or hosting organization establishes provenance only — it is **not** clinical endorsement or approval for calculator logic.
 
 ---
@@ -18,8 +18,8 @@
 | Candidate guideline pending clinical appraisal | 7 | Pending direct text appraisal and human `APPROVED_SCOPED` sign-off |
 | Candidate observational / population study scope | 1 | Secondary epidemiological context (`RDI-008`), outside clinical guideline scope |
 | Total `#64` Batch D org crosswalk edges | 92 | `authored_by`: 42, `hosted_by`: 47, `endorsed_by`: 3 |
-| Crosswalk edges linked to live `atlas/data.js` IDs | 42 | 28 distinct `atlas/data.js` IDs (`authored_by`: 22, `hosted_by`: 17, `endorsed_by`: 3) |
-| External issuers / journals / hospitals absent from `atlas/data.js` | 50 | Documented explicitly by exact name and role without fabricating Atlas IDs |
+| Crosswalk edges linked to live `atlas/data.js` IDs | 57 | 38 distinct `atlas/data.js` IDs (`authored_by`: 31, `hosted_by`: 23, `endorsed_by`: 3) |
+| External issuers / journals / hospitals absent from `atlas/data.js` | 35 | Documented explicitly by exact name and role without fabricating Atlas IDs (Finnish Society of Internal Medicine / `ssly.fi` skipped due to HTTP 202 CloudFront WAF challenge) |
 
 > **Disposition of `#153` and `#64` Batch D:**
 > - **`#64` Batch D:** **Complete** at the provenance-crosswalk level — all **35/35** `RDI`/`RHT`/`RLD`/`RGT`/`RLC`/`RCD`/`RFE` claims are mapped to exact authoring, endorsing, or hosting organizations (live `atlas/data.js` IDs where present, named external issuers/journals otherwise). `#64` itself remains **open** for ongoing legal/verification/data-hygiene tracks.
@@ -76,29 +76,29 @@ Every issuing, endorsing, and publishing/hosting body is typed explicitly using 
 | Issue | Claim ID | Relationship | `atlas/data.js` ID | Organization / Journal / Host | Evidence Basis |
 | --- | --- | --- | --- | --- | --- |
 | `#28` | `RDI-001` | `authored_by` | `B:B-FI-DL` | Finnish Diabetes Association | Medical council of Finnish Diabetes Association (Diabetesliiton Lääkärineuvosto) co-convenes the Käypä hoito Type 2 diabetes working group. |
-| `#28` | `RDI-001` | `authored_by` | — (external) | Finnish Medical Society Duodecim (Suomalainen Lääkäriseura Duodecim) | Primary clinical guideline publisher convening the Käypä hoito working group; not listed as an institution node in atlas/data.js. |
-| `#28` | `RDI-001` | `hosted_by` | — (external) | Finnish Medical Society Duodecim (Käypä hoito platform) | Hosts the official guideline page at kaypahoito.fi/hoi50056; not listed in atlas/data.js. |
-| `#28` | `RDI-001` | `authored_by` | — (external) | Finnish Society of Internal Medicine (Suomen Sisätautilääkärien yhdistys) | Co-convening specialty society on the Käypä hoito Type 2 diabetes working group; not listed in atlas/data.js. |
+| `#28` | `RDI-001` | `authored_by` | `B:B-FI-DUODECIM` | Finnish Medical Society Duodecim (Suomalainen Lääkäriseura Duodecim) | Primary clinical guideline publisher convening the Käypä hoito working group; added to atlas/data.js (Wave 11, HTTP 200 https://www.duodecim.fi/, diabetes S1 https://www.kaypahoito.fi/hoi50056). |
+| `#28` | `RDI-001` | `hosted_by` | `B:B-FI-DUODECIM` | Finnish Medical Society Duodecim (Käypä hoito platform) | Hosts the official guideline page at kaypahoito.fi/hoi50056 (HTTP 200); linked to B:B-FI-DUODECIM in atlas/data.js. |
+| `#28` | `RDI-001` | `authored_by` | — (external) | Finnish Society of Internal Medicine (Suomen Sisätautilääkärien yhdistys) | Co-convening specialty society on the Käypä hoito Type 2 diabetes working group; https://ssly.fi/ returned HTTP 202 CloudFront WAF challenge (x-amzn-waf-action: challenge, empty body) and was skipped without bypass. |
 | `#29` | `RDI-002` | `authored_by` | `B:B-ES-SED` | Spanish Diabetes Society | Sociedad Española de Diabetes (SED) co-authored the multidisciplinary dietary update. |
 | `#29` | `RDI-002` | `hosted_by` | `B:B-ES-SED` | Spanish Diabetes Society | Hosts the candidate publication record on sediabetes.org. |
 | `#29` | `RDI-002` | `authored_by` | `B:B-ES-SEA` | Spanish Society of Atherosclerosis | Sociedad Española de Arteriosclerosis (SEA) is named on the SED page as a co-authoring society. |
-| `#29` | `RDI-002` | `authored_by` | — (external) | Sociedad Española de Medicina Interna (SEMI) | Named on the SED page as the third co-authoring multidisciplinary society; not listed in atlas/data.js. |
+| `#29` | `RDI-002` | `authored_by` | `B:B-ES-SEMI` | Sociedad Española de Medicina Interna (SEMI) | Named on the SED page as the third co-authoring multidisciplinary society; added to atlas/data.js (Wave 11, HTTP 200 https://www.fesemi.org/). |
 | `#30` | `RDI-003` | `authored_by` | `A:gov-288-001` | Ministry of Health | Ministry of Health, Republic of Ghana issued the 2023 First Edition national diabetes guidelines. |
 | `#30` | `RDI-003` | `endorsed_by` | `B:B-GH-DEMSOG` | Diabetes, Endocrine and Metabolic Society of Ghana | DEMSOG participated in and supports the 2023 national guideline dissemination. |
 | `#30` | `RDI-003` | `hosted_by` | `B:B-GH-DEMSOG` | Diabetes, Endocrine and Metabolic Society of Ghana | Hosts the 2023 Ghana Diabetes Guidelines PDF at demsog.com. |
 | `#31` | `RDI-004` | `authored_by` | `B:B-ZA-SEMDSA` | Society for Endocrinology, Metabolism and Diabetes of South Africa | SEMDSA authored the 2017 Type 2 diabetes guideline indexed on its guidelines portal. |
 | `#31` | `RDI-004` | `hosted_by` | `B:B-ZA-SEMDSA` | Society for Endocrinology, Metabolism and Diabetes of South Africa | Hosts the candidate guideline index page at semdsa.org.za/for-members/guidelines. |
-| `#32` | `RDI-005` | `authored_by` | — (external) | Chinese Diabetes Society (中华医学会糖尿病学分会) | Issuing national specialty society for the 2024 Chinese diabetes guideline; not listed as an institution node in atlas/data.js. |
+| `#32` | `RDI-005` | `authored_by` | `B:B-CN-CDS` | Chinese Diabetes Society (中华医学会糖尿病学分会) | Issuing national specialty society for the 2024 Chinese diabetes guideline; added to atlas/data.js (Wave 11, HTTP 200 https://diab.cma.org.cn/). |
 | `#32` | `RDI-005` | `hosted_by` | `C:journal:CHN_CJDM` | Chinese Journal of Diabetes Mellitus | Publishes the 2025 Vol. 17 No. 01 issue indexed at the candidate TOC URL (article DOI 10.3760/cma.j.cn115791-20241203-00705). |
 | `#32` | `RDI-005` | `hosted_by` | — (external) | Chinese Medical Association Publishing House (中华医学会杂志社) | Operates the cs.medjournals.cn journal hosting platform shown in the issue TOC footer; not separately listed in atlas/data.js. |
 | `#33` | `RDI-006` | `authored_by` | `B:B-JP-JDS` | Japan Diabetes Society | JDS authored the 2024 Clinical Practice Guideline for Diabetes. |
 | `#33` | `RDI-006` | `hosted_by` | `B:B-JP-JDS` | Japan Diabetes Society | Hosts the official 21-chapter guideline index at jds.or.jp. |
 | `#34` | `RDI-007` | `authored_by` | `B:B-KR-KDA` | Korean Diabetes Association | KDA issued and published the 2025 consensus statement (DOI 10.4093/dmj.2025.0978). |
 | `#34` | `RDI-007` | `hosted_by` | — (external) | Diabetes & Metabolism Journal (e-dmj.org) | Official KDA journal hosting the resolved full-text article; not listed among C-journal records in atlas/data.js. |
-| `#35` | `RDI-008` | `authored_by` | — (external) | Indian Council of Medical Research (ICMR) | National biomedical research council that conducted the ICMR-INDIAB multi-state survey; not listed in atlas/data.js. |
-| `#35` | `RDI-008` | `hosted_by` | — (external) | Indian Council of Medical Research (icmr.gov.in) | Hosts the candidate overview page at icmr.gov.in/advancing-biomedical-research; not listed in atlas/data.js. |
-| `#36` | `RDI-009` | `authored_by` | — (external) | Pakistan Endocrine Society (PES) | Issuing national specialty society for the 3rd-edition guidelines (May 2023); not listed in atlas/data.js. |
-| `#36` | `RDI-009` | `hosted_by` | — (external) | Pakistan Endocrine Society (pakendosociety.org) | Hosts the guideline PDF at pakendosociety.org; not listed in atlas/data.js. |
+| `#35` | `RDI-008` | `authored_by` | `B:B-IN-ICMR` | Indian Council of Medical Research (ICMR) | National biomedical research council that conducted the ICMR-INDIAB multi-state survey; added to atlas/data.js (Wave 11, HTTP 200 https://www.icmr.gov.in/). |
+| `#35` | `RDI-008` | `hosted_by` | `B:B-IN-ICMR` | Indian Council of Medical Research (icmr.gov.in) | Hosts the candidate overview page at icmr.gov.in/advancing-biomedical-research; linked to B:B-IN-ICMR in atlas/data.js. |
+| `#36` | `RDI-009` | `authored_by` | `B:B-PK-PES` | Pakistan Endocrine Society (PES) | Issuing national specialty society for the 3rd-edition guidelines (May 2023); added to atlas/data.js (Wave 11, HTTP 200 https://pakendosociety.org/). |
+| `#36` | `RDI-009` | `hosted_by` | `B:B-PK-PES` | Pakistan Endocrine Society (pakendosociety.org) | Hosts the guideline PDF at pakendosociety.org; linked to B:B-PK-PES in atlas/data.js. |
 | `#37` | `RDI-010` | `authored_by` | `B:B-TH-DAT` | Diabetes Association of Thailand | Lead issuing society for the 2023 (BE 2566) diabetes CPG and Feb 2024 revision. |
 | `#37` | `RDI-010` | `hosted_by` | `B:B-TH-DAT` | Diabetes Association of Thailand | Hosts the announcement and download links at dmthai.org. |
 | `#37` | `RDI-010` | `endorsed_by` | `B:B-TH-TES` | Endocrine Society of Thailand | Collaborating Thai endocrine society whose portal also distributes the 2566 CPG referenced in B:B-TH-DAT. |
@@ -112,7 +112,7 @@ Every issuing, endorsing, and publishing/hosting body is typed explicitly using 
 | `#41` | `RDI-014` | `authored_by` | — (external) | Arab Diabetes Forum (ADF) | Multinational regional expert panel authoring the consensus statement in PMID 38955658; not listed in atlas/data.js. |
 | `#41` | `RDI-014` | `hosted_by` | — (external) | Primary Care Diabetes (Elsevier) | Peer-reviewed journal publishing the 2024 consensus statement; not listed in atlas/data.js. |
 | `#41` | `RDI-014` | `hosted_by` | — (external) | PubMed (NCBI / NLM) | Biomedical citation database hosting the candidate URL pubmed.ncbi.nlm.nih.gov/38955658/; not listed in atlas/data.js. |
-| `#42` | `RDI-015` | `authored_by` | — (external) | Saudi Heart Association (SHA) | Issuing Saudi cardiovascular specialty society for the 2024 position statement; not listed in atlas/data.js. |
+| `#42` | `RDI-015` | `authored_by` | `B:B-SA-SHA` | Saudi Heart Association (SHA) | Issuing Saudi cardiovascular specialty society for the 2024 position statement; added to atlas/data.js (Wave 11, HTTP 200 https://saudi-heart.com/). |
 | `#42` | `RDI-015` | `hosted_by` | — (external) | Journal of the Saudi Heart Association | Publishing journal (2024; 36(4):385-407, DOI 10.37616/2212-5043.1407); not listed in atlas/data.js. |
 | `#42` | `RDI-015` | `hosted_by` | — (external) | PubMed Central (PMC / NCBI) | Repository hosting the full-text candidate URL pmc.ncbi.nlm.nih.gov/articles/PMC11737320/; not listed in atlas/data.js. |
 | `#43` | `RDI-016` | `authored_by` | `A:gov-484-001` | Ministry of Health (reviewer translation of Secretaría de Salud) | Secretaría de Salud jointly heads and promulgates the PRONAM federal care protocol notice. |
@@ -130,10 +130,10 @@ Every issuing, endorsing, and publishing/hosting body is typed explicitly using 
 | `#47` | `RDI-020` | `hosted_by` | — (external) | Nature (Springer Nature) | Primary journal of publication (Nature, August 2014); not listed as a C: journal in atlas/data.js. |
 | `#47` | `RDI-020` | `hosted_by` | — (external) | PubMed / NCBI (National Library of Medicine) | Hosts the candidate abstract record at pubmed.ncbi.nlm.nih.gov/25043022/; external bibliographic repository not in atlas/data.js. |
 | `#48` | `RDI-021` | `authored_by` | `A:gov-882-001` | Ministry of Health | Samoa Ministry of Health adapted and issued the 2024 National Diabetes Guidelines from the NZSSD framework. |
-| `#48` | `RDI-021` | `hosted_by` | — (external) | New Zealand Society for the Study of Diabetes (NZSSD) | Hosts the Samoa MoH guideline site at dm-mohsamoa.nzssd.org.nz and provided the underlying Type 2 Diabetes Management framework; NZSSD is not present in atlas/data.js. |
-| `#49` | `RDI-022` | `authored_by` | — (external) | New Zealand Society for the Study of Diabetes (NZSSD) | National specialist society authoring Section 1.1.2 diabetes screening guidance; NZSSD is not listed in atlas/data.js. |
-| `#49` | `RDI-022` | `hosted_by` | — (external) | New Zealand Society for the Study of Diabetes (NZSSD) | Hosts the live guideline portal at t2dm.nzssd.org.nz; not listed in atlas/data.js. |
-| `#50` | `RDI-023` | `authored_by` | — (external) | Baker IDI Heart and Diabetes Institute / AusDiab Consortium | Original scientific developers of the AUSDRISK prediction tool (MJA 2010); external consortium not registered in atlas/data.js. |
+| `#48` | `RDI-021` | `hosted_by` | `B:B-NZ-NZSSD` | New Zealand Society for the Study of Diabetes (NZSSD) | Hosts the Samoa MoH guideline site at dm-mohsamoa.nzssd.org.nz and provided the underlying Type 2 Diabetes Management framework; added to atlas/data.js (Wave 11, HTTP 200 https://www.nzssd.org.nz/). |
+| `#49` | `RDI-022` | `authored_by` | `B:B-NZ-NZSSD` | New Zealand Society for the Study of Diabetes (NZSSD) | National specialist society authoring Section 1.1.2 diabetes screening guidance; added to atlas/data.js (Wave 11, HTTP 200 https://www.nzssd.org.nz/). |
+| `#49` | `RDI-022` | `hosted_by` | `B:B-NZ-NZSSD` | New Zealand Society for the Study of Diabetes (NZSSD) | Hosts the live guideline portal at t2dm.nzssd.org.nz (Section 1.1.2 HTTP 200); linked to B:B-NZ-NZSSD in atlas/data.js. |
+| `#50` | `RDI-023` | `authored_by` | `B:B-AU-BAKER` | Baker IDI Heart and Diabetes Institute / AusDiab Consortium | Original scientific developers of the AUSDRISK prediction tool (MJA 2010); Baker Heart and Diabetes Institute added to atlas/data.js (Wave 11, HTTP 200 https://baker.edu.au/); AusDiab Consortium remains external. |
 | `#50` | `RDI-023` | `endorsed_by` | `A:gov-036-001` | Department of Health, Disability and Ageing | Australian federal health department endorsing AUSDRISK for clinical risk evaluation (including First Nations age-bracket criteria). |
 | `#50` | `RDI-023` | `hosted_by` | `A:gov-036-001` | Department of Health, Disability and Ageing | Hosts the 2025 AUSDRISK PDF publication on health.gov.au (candidate PDF probe timed out). |
 | `#51` | `RHT-001` | `authored_by` | `B:B-JP-JSH` | Japanese Society of Hypertension | Authored JSH2025 (Ohya et al. on behalf of the Japanese Society of Hypertension). |
@@ -146,14 +146,14 @@ Every issuing, endorsing, and publishing/hosting body is typed explicitly using 
 | `#53` | `RHT-003` | `hosted_by` | — (external) | PubMed / NCBI (National Library of Medicine) | Hosts the candidate abstract record at pubmed.ncbi.nlm.nih.gov/42554264/; external repository not in atlas/data.js. |
 | `#54` | `RLD-001` | `authored_by` | `B:B-JP-JAS` | Japan Atherosclerosis Society | Authored the 2022 Adult FH guideline and June 2025 focused update on homozygous FH pharmacotherapy. |
 | `#54` | `RLD-001` | `hosted_by` | `B:B-JP-JAS` | Japan Atherosclerosis Society | Hosts the guideline index at j-athero.org/jp/publications/guideline/ (HTTP 200). |
-| `#55` | `RGT-001` | `authored_by` | — (external) | Chinese Society of Endocrinology (Chinese Medical Association) / Chinese Hyperuricemia and Gout Guideline Update Working Group | Multidisciplinary guideline working group launched by the Chinese Society of Endocrinology; not listed in atlas/data.js (B:B-CN-CSH is Hepatology). |
+| `#55` | `RGT-001` | `authored_by` | `B:B-CN-CSE` | Chinese Society of Endocrinology (Chinese Medical Association) / Chinese Hyperuricemia and Gout Guideline Update Working Group | Multidisciplinary guideline working group launched by the Chinese Society of Endocrinology; CSE added to atlas/data.js (Wave 11, HTTP 200 https://pmc.ncbi.nlm.nih.gov/articles/PMC12280528/ fallback after endo.cma.org.cn returned HTTP 403). |
 | `#55` | `RGT-001` | `hosted_by` | — (external) | Asia Pacific League of Associations for Rheumatology (APLAR) / International Journal of Rheumatic Diseases | Published in International Journal of Rheumatic Diseases on behalf of APLAR; neither entity is registered in atlas/data.js. |
 | `#55` | `RGT-001` | `hosted_by` | — (external) | PubMed Central (PMC / NCBI) | Hosts open-access full text at pmc.ncbi.nlm.nih.gov/articles/PMC12280528/ (HTTP 200); external repository not in atlas/data.js. |
 | `#56` | `RGT-002` | `authored_by` | `B:B-JP-JSG` | 一般社団法人 日本痛風・尿酸核酸学会 (original source name; English translation not assigned) | Japanese Society of Gout and Uric & Nucleic Acids authored the 3rd edition hyperuricemia and gout guideline. |
 | `#56` | `RGT-002` | `hosted_by` | `B:B-JP-JSG` | 一般社団法人 日本痛風・尿酸核酸学会 (original source name; English translation not assigned) | Hosts the English guideline index at tukaku.jp/en/guideline/ (HTTP 200). |
 | `#57` | `RLC-001` | `authored_by` | — (external) | Hakizimana & Alagbonsi (Physiological Genomics PRISMA Systematic Review authors) | Authors of the 2026 systematic review (DOI 10.1152/physiolgenomics.00268.2025 / PMID 41369576); not registered in atlas/data.js. |
 | `#57` | `RLC-001` | `hosted_by` | — (external) | Physiological Genomics (American Physiological Society) | Publisher journal hosting the DOI target at journals.physiology.org (probe returned HTTP 403); not listed in atlas/data.js. |
-| `#58` | `RCD-001` | `authored_by` | — (external) | Multi-Region Indian Adult Celiac Disease Screening Consortium (Christian Medical College Vellore; AIIMS New Delhi; Guwahati Medical College; International Hospital Guwahati; ICMR New Delhi) | Multi-center Indian research consortium (PMID 26729543); constituent hospitals and ICMR are not present in atlas/data.js. |
+| `#58` | `RCD-001` | `authored_by` | — (external) | Multi-Region Indian Adult Celiac Disease Screening Consortium (Christian Medical College Vellore; AIIMS New Delhi; Guwahati Medical College; International Hospital Guwahati; ICMR New Delhi) | Multi-center Indian research consortium (PMID 26729543); ICMR is now live as `B:B-IN-ICMR` while the four constituent hospitals remain external. |
 | `#58` | `RCD-001` | `hosted_by` | — (external) | The American Journal of Gastroenterology | Peer-reviewed journal of publication (2016); not listed in atlas/data.js. |
 | `#58` | `RCD-001` | `hosted_by` | — (external) | PubMed / NCBI (National Library of Medicine) | Hosts the candidate abstract record at pubmed.ncbi.nlm.nih.gov/26729543/; external repository not in atlas/data.js. |
 | `#59` | `RCD-002` | `authored_by` | — (external) | Kermanshah University of Medical Sciences (Imam Reza Hospital Clinical Research Development Center) | Local Iranian academic medical center authoring the 2019-2021 provincial record study (PMID 38665986); not in atlas/data.js. |
@@ -166,7 +166,7 @@ Every issuing, endorsing, and publishing/hosting body is typed explicitly using 
 | `#61` | `RFE-002` | `hosted_by` | `C:journal:BRA_RBHH` | Brazilian Journal of Hematology and Hemotherapy | Published in Hematology, Transfusion and Cell Therapy (updated English title of Revista Brasileira de Hematologia e Hemoterapia, C:journal:BRA_RBHH). |
 | `#61` | `RFE-002` | `hosted_by` | — (external) | PubMed / NCBI (National Library of Medicine) | Hosts the candidate abstract record at pubmed.ncbi.nlm.nih.gov/40378601/; external repository not in atlas/data.js. |
 | `#62` | `RFE-003` | `authored_by` | — (external) | Serviço de Medicina Interna, Unidade Local de Saúde de Braga (Araújo et al.) | Internal Medicine authors at ULS Braga; hospital is not registered in atlas/data.js. |
-| `#62` | `RFE-003` | `hosted_by` | — (external) | Sociedade Portuguesa de Medicina Interna (SPMI) / Portuguese Journal of Internal Medicine (RPMI) | Society and journal hosting the full record at revista.spmi.pt/index.php/rpmi/article/view/2578 (HTTP 200); neither SPMI nor RPMI is registered in atlas/data.js. |
+| `#62` | `RFE-003` | `hosted_by` | `B:B-PT-SPMI` | Sociedade Portuguesa de Medicina Interna (SPMI) / Portuguese Journal of Internal Medicine (RPMI) | Society and journal hosting the full record at revista.spmi.pt/index.php/rpmi/article/view/2578 (HTTP 200); SPMI added to atlas/data.js (Wave 11, HTTP 200 https://www.spmi.pt/); RPMI journal record remains external. |
 
 ---
 
@@ -177,7 +177,7 @@ Every issuing, endorsing, and publishing/hosting body is typed explicitly using 
 - **Condition / Geography:** `diabetes` · Finland (ISO: FI; M49: 246) (`FI`)
 - **Source Category:** `national_guideline`
 - **Appraisal Status:** `covered_in_atlas_lineage_only`
-- **Verified `atlas/data.js` ID(s):** `B:B-FI-DL`
+- **Verified `atlas/data.js` ID(s):** `B:B-FI-DL`, `B:B-FI-DUODECIM`
 - **Live Bridge / Lineage IDs:** Bridge exact: —; Bridge alt same-ISO: —; Atlas Lineage: `DEC-000054`
 - **Probed URL(s):** <https://www.kaypahoito.fi/hoi50056> (`HTTP 200`)
 - **Scope Boundary:** Live atlas-lineage.json covers this exact Käypä hoito URL under DEC-000054, whereas country-guidelines.json has no FI diabetes bridge entry. Applicability remains scoped to Finland's clinical setting rather than ancestry-wide risk, and no claim is clinically promoted by this crosswalk.
@@ -187,7 +187,7 @@ Every issuing, endorsing, and publishing/hosting body is typed explicitly using 
 - **Condition / Geography:** `diabetes` · Spain (ISO: ES; M49: 724) (`ES`)
 - **Source Category:** `professional_society_review`
 - **Appraisal Status:** `candidate_guideline_pending_clinical_appraisal`
-- **Verified `atlas/data.js` ID(s):** `B:B-ES-SED`, `B:B-ES-SEA`
+- **Verified `atlas/data.js` ID(s):** `B:B-ES-SED`, `B:B-ES-SEA`, `B:B-ES-SEMI`
 - **Live Bridge / Lineage IDs:** Bridge exact: —; Bridge alt same-ISO: —; Atlas Lineage: —
 - **Probed URL(s):** <https://www.sediabetes.org/publicaciones/publicaciones-sed/actualizacion-en-el-tratamiento-dietetico-de-la-prediabetes-y-diabetes-tipo-2-2/> (`HTTP 200`)
 - **Scope Boundary:** Neither country-guidelines.json nor atlas-lineage.json currently contains an ES diabetes record for this SED/SEA/SEMI dietary update. It remains an unappraised regional clinical review scoped to Spanish practice, and no claim is clinically promoted by this crosswalk.
@@ -217,7 +217,7 @@ Every issuing, endorsing, and publishing/hosting body is typed explicitly using 
 - **Condition / Geography:** `diabetes` · China (ISO: CN; M49: 156) (`CN`)
 - **Source Category:** `national_guideline`
 - **Appraisal Status:** `candidate_guideline_pending_clinical_appraisal`
-- **Verified `atlas/data.js` ID(s):** `C:journal:CHN_CJDM`
+- **Verified `atlas/data.js` ID(s):** `C:journal:CHN_CJDM`, `B:B-CN-CDS`
 - **Live Bridge / Lineage IDs:** Bridge exact: —; Bridge alt same-ISO: —; Atlas Lineage: —
 - **Probed URL(s):** <https://cs.medjournals.cn/cn/zhtnbzz/toc/65062> (`HTTP 200`)
 - **Scope Boundary:** Neither country-guidelines.json nor atlas-lineage.json currently includes a CN diabetes record, and the candidate URL resolves to a journal issue TOC rather than the specific article DOI. It remains a candidate national guideline scoped to China's clinical setting, and no claim is clinically promoted by this crosswalk.
@@ -247,7 +247,7 @@ Every issuing, endorsing, and publishing/hosting body is typed explicitly using 
 - **Condition / Geography:** `diabetes` · India (ISO: IN; M49: 356) (`IN`)
 - **Source Category:** `population_study`
 - **Appraisal Status:** `candidate_observational_or_secondary_scope`
-- **Verified `atlas/data.js` ID(s):** —
+- **Verified `atlas/data.js` ID(s):** `B:B-IN-ICMR`
 - **Live Bridge / Lineage IDs:** Bridge exact: —; Bridge alt same-ISO: —; Atlas Lineage: —
 - **Probed URL(s):** <https://www.icmr.gov.in/advancing-biomedical-research> (`HTTP 200`)
 - **Scope Boundary:** Neither country-guidelines.json nor atlas-lineage.json contains an IN diabetes record, and the candidate URL is a government epidemiological overview page rather than a clinical guideline. It remains bounded as secondary population-study context highlighting intra-India heterogeneity, and no claim is clinically promoted by this crosswalk.
@@ -257,7 +257,7 @@ Every issuing, endorsing, and publishing/hosting body is typed explicitly using 
 - **Condition / Geography:** `diabetes` · Pakistan (ISO: PK; M49: 586) (`PK`)
 - **Source Category:** `national_guideline`
 - **Appraisal Status:** `covered_in_bridge_approved_scoped`
-- **Verified `atlas/data.js` ID(s):** —
+- **Verified `atlas/data.js` ID(s):** `B:B-PK-PES`
 - **Live Bridge / Lineage IDs:** Bridge exact: `DEC-000031`; Bridge alt same-ISO: —; Atlas Lineage: —
 - **Probed URL(s):** <https://pakendosociety.org/wp-content/uploads/2024/04/PES-Guidelines-Suppl-Final.pdf> (`HTTP 200`)
 - **Scope Boundary:** Live country-guidelines.json covers this exact PES PDF URL under DEC-000031 (while atlas-lineage.json holds a separate DAP/NADEP PROMPT record, DEC-000236). Applicability is scoped to Pakistani clinical care rather than ancestry-wide directives, and no claim is clinically promoted by this crosswalk.
@@ -317,7 +317,7 @@ Every issuing, endorsing, and publishing/hosting body is typed explicitly using 
 - **Condition / Geography:** `diabetes` · Saudi Arabia (ISO: SA; M49: 682) (`SA`)
 - **Source Category:** `society_position_statement`
 - **Appraisal Status:** `covered_in_atlas_lineage_only`
-- **Verified `atlas/data.js` ID(s):** —
+- **Verified `atlas/data.js` ID(s):** `B:B-SA-SHA`
 - **Live Bridge / Lineage IDs:** Bridge exact: —; Bridge alt same-ISO: `DEC-000364`; Atlas Lineage: `DEC-000048`
 - **Probed URL(s):** <https://pmc.ncbi.nlm.nih.gov/articles/PMC11737320/> (`HTTP 200`)
 - **Scope Boundary:** Live atlas-lineage.json covers this exact PMC URL under DEC-000048, whereas country-guidelines.json covers SA diabetes through SNDC screening guidance (DEC-000364). Applicability is scoped to Saudi clinical comorbidity education rather than ancestry-based prediction, and no claim is clinically promoted by this crosswalk.
@@ -377,7 +377,7 @@ Every issuing, endorsing, and publishing/hosting body is typed explicitly using 
 - **Condition / Geography:** `diabetes` · Samoa (ISO WS, M49 882) (`WS`)
 - **Source Category:** `Ministry of Health local guideline; 2024`
 - **Appraisal Status:** `covered_in_bridge_approved_scoped`
-- **Verified `atlas/data.js` ID(s):** `A:gov-882-001`
+- **Verified `atlas/data.js` ID(s):** `A:gov-882-001`, `B:B-NZ-NZSSD`
 - **Live Bridge / Lineage IDs:** Bridge exact: `DEC-000032`; Bridge alt same-ISO: —; Atlas Lineage: —
 - **Probed URL(s):** <https://dm-mohsamoa.nzssd.org.nz/> (`HTTP 200`)
 - **Scope Boundary:** Live country-guidelines.json explicitly covers this exact URL and guideline under DEC-000032 for Samoa (while atlas-lineage.json separately records Samoa's multi-NCD primary care protocol under DEC-000295). Live coverage is strictly scoped to Samoa's healthcare jurisdiction, and no claim is clinically promoted by this crosswalk.
@@ -387,7 +387,7 @@ Every issuing, endorsing, and publishing/hosting body is typed explicitly using 
 - **Condition / Geography:** `diabetes` · New Zealand (Māori and Pacific populations; ISO NZ, M49 554) (`NZ`)
 - **Source Category:** `Professional-society screening guidance`
 - **Appraisal Status:** `covered_in_bridge_approved_scoped`
-- **Verified `atlas/data.js` ID(s):** —
+- **Verified `atlas/data.js` ID(s):** `B:B-NZ-NZSSD`
 - **Live Bridge / Lineage IDs:** Bridge exact: `SEED-BRIDGE-002`; Bridge alt same-ISO: —; Atlas Lineage: `SEED-ATLAS-002`
 - **Probed URL(s):** <https://www.t2dm.nzssd.org.nz/Section-112-Screening-for-diabetes-in-asymptomatic-adults> (`HTTP 200`)
 - **Scope Boundary:** Exact URL and NZSSD Section 1.1.2 guidance are covered in both country-guidelines.json (SEED-BRIDGE-002) and atlas-lineage.json (SEED-ATLAS-002). Coverage is bounded to New Zealand's clinical screening system rather than diaspora testing rules, and no claim is clinically promoted by this crosswalk.
@@ -397,7 +397,7 @@ Every issuing, endorsing, and publishing/hosting body is typed explicitly using 
 - **Condition / Geography:** `diabetes` · Australia (First Nations / Aboriginal and Torres Strait Islander context; ISO AU, M49 036) (`AU`)
 - **Source Category:** `Government risk-assessment document; 2025`
 - **Appraisal Status:** `candidate_guideline_pending_clinical_appraisal`
-- **Verified `atlas/data.js` ID(s):** `A:gov-036-001`
+- **Verified `atlas/data.js` ID(s):** `A:gov-036-001`, `B:B-AU-BAKER`
 - **Live Bridge / Lineage IDs:** Bridge exact: —; Bridge alt same-ISO: —; Atlas Lineage: `DEC-000087`
 - **Probed URL(s):** <https://www.health.gov.au/sites/default/files/2025-03/the-australian-type-2-diabetes-risk-assessment-tool-ausdrisk-pdf-version.pdf> (`timeout`)
 - **Scope Boundary:** Live atlas-lineage.json records the 2010 MJA AUSDRISK derivation paper (DEC-000087), whereas the 2025 health.gov.au PDF is absent from country-guidelines.json and timed out during probing. This government risk-assessment tool remains pending clinical appraisal, and no claim is clinically promoted by this crosswalk.
@@ -447,7 +447,7 @@ Every issuing, endorsing, and publishing/hosting body is typed explicitly using 
 - **Condition / Geography:** `gout` · China (ISO CN, M49 156) (`CN`)
 - **Source Category:** `National expert guideline; 2024 update (published 2025)`
 - **Appraisal Status:** `covered_in_bridge_approved_scoped`
-- **Verified `atlas/data.js` ID(s):** —
+- **Verified `atlas/data.js` ID(s):** `B:B-CN-CSE`
 - **Live Bridge / Lineage IDs:** Bridge exact: `SEED-BRIDGE-008`; Bridge alt same-ISO: —; Atlas Lineage: `SEED-ATLAS-008`, `DEC-000058`
 - **Probed URL(s):** <https://pmc.ncbi.nlm.nih.gov/articles/PMC12280528/> (`HTTP 200`)
 - **Scope Boundary:** Exact PMC12280528 guideline is covered in country-guidelines.json (SEED-BRIDGE-008) and atlas-lineage.json (SEED-ATLAS-008, DEC-000058). Scope is restricted to clinician management of hyperuricemia and gout in China rather than ancestry-based user advice, and no claim is clinically promoted by this crosswalk.
@@ -517,7 +517,7 @@ Every issuing, endorsing, and publishing/hosting body is typed explicitly using 
 - **Condition / Geography:** `hemochromatosis` · Portugal (ISO PT, M49 620) (`PT`)
 - **Source Category:** `Local clinical review; 2024/2025`
 - **Appraisal Status:** `covered_in_atlas_lineage_only`
-- **Verified `atlas/data.js` ID(s):** —
+- **Verified `atlas/data.js` ID(s):** `B:B-PT-SPMI`
 - **Live Bridge / Lineage IDs:** Bridge exact: —; Bridge alt same-ISO: —; Atlas Lineage: `DEC-000060`
 - **Probed URL(s):** <https://revista.spmi.pt/index.php/rpmi/article/view/2578> (`HTTP 200`)
 - **Scope Boundary:** Live atlas-lineage.json covers this exact RPMI article under DEC-000060, while country-guidelines.json contains no hemochromatosis record for Portugal. As a local clinical review article rather than national society guidance, it remains outside the bridge, and no claim is clinically promoted by this crosswalk.
@@ -528,4 +528,5 @@ Every issuing, endorsing, and publishing/hosting body is typed explicitly using 
 
 - **Probe date:** `2026-12-27T00:38:01Z` (read-only polite HTTPS GET; HTTP `403`, `503` backend error on `doi.org/10.1038/s41440-025-02462-y`, TLS negotiation alert on `kemkes.go.id`, and PDF timeout on `health.gov.au` are recorded transparently without bypassing publisher controls).
 - **No blanket clinical validation:** Crosswalk membership links a claim to the organization that authored, endorsed, or hosted the cited source. National or regional guidance must not be applied as ancestry-determined individual rules or substituted for clinician review.
-- **Candidate external organizations noted for future Atlas enrichment:** External societies and research councils identified in Section 3 (e.g., ICMR, Pakistan Endocrine Society, ADA/IDF-linked committees, journal publishers) remain documented cleanly here; no unapproved writes were made to `atlas/data.js`.
+- **Wave 11 `atlas/data.js` enrichment (`2026-12-26`):** Ten HTTP-`200`-verified external organizations from Section 3 (`B:B-FI-DUODECIM`, `B:B-ES-SEMI`, `B:B-CN-CDS`, `B:B-CN-CSE`, `B:B-IN-ICMR`, `B:B-PK-PES`, `B:B-SA-SHA`, `B:B-NZ-NZSSD`, `B:B-AU-BAKER`, `B:B-PT-SPMI`) plus `#154` `#121` (`B:B-IE-CSI`) were added to `atlas/data.js` (`674` → `685` institutions, exact 9-key schema, 100% `1,736`-cell coverage parity). The Finnish Society of Internal Medicine (`https://ssly.fi/`) returned `HTTP 202` with `x-amzn-waf-action: challenge` and empty body and was strictly skipped without bypassing anti-bot controls. Remaining journal publishers, hospitals, and consortia stay documented cleanly as `— (external)`.
+- **Dataset counts synced to Wave 10/11 (`2026-12-26`):** `data/country-guidelines.json` = `275` `APPROVED_SCOPED` comparisons across `137` jurisdictions; `data/atlas-lineage.json` = `328` `APPROVED_SCOPED` entries; `atlas/data.js` = `685` institutions across `248` UN M49 areas. Note: Section 2 live IDs reflect Wave 10 exact/alt matches; `RHT-003` (`#53`) also has alt same-ISO `DEC-000340` in `country-guidelines.json`.

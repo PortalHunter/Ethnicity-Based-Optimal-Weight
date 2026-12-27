@@ -50,7 +50,7 @@ function publicHttps(value) {
 test('Atlas exports only reviewed directory fields and public citation links', () => {
   const { areas, institutions, types, conditions } = projection;
   const known = new Set(areas.map(({ code }) => code));
-  assert.equal(institutions.length, 674);
+  assert.equal(institutions.length, 685);
   assert.equal(new Set(institutions.map(({ id }) => id)).size, institutions.length);
   assert.equal(Object.keys(types).length, 9);
   for (const item of institutions) {
@@ -748,7 +748,7 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     await driver.goto(`${origin}${BASE_PREFIX}/atlas/`);
     await driver.waitFor(() => (
       document.getElementById('area-total')?.textContent === '248'
-      && document.getElementById('entity-total')?.textContent === '674'
+      && document.getElementById('entity-total')?.textContent === '685'
       && document.querySelectorAll('#connection-list button').length > 0
     ));
 
@@ -1161,7 +1161,7 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     await driver.goto(`${origin}${BASE_PREFIX}/atlas/?boot=0`);
     await driver.waitFor(() => (
       document.getElementById('area-total')?.textContent === '248'
-      && document.getElementById('entity-total')?.textContent === '674'
+      && document.getElementById('entity-total')?.textContent === '685'
     ));
 
     // Directory search, journal filter, coverage view & modal dialog
