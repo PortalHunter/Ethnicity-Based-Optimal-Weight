@@ -722,7 +722,7 @@ test('bridge UI: navigation, 7-condition comparisons, gaps, clinician worksheet,
       assert.equal(a11y.questionCountLive, 'polite');
     });
 
-    await t.test('Wave 8 scale: chip counts (203), Wave 8 jurisdictions, pagination, region filter, keyword search, and compact view', async () => {
+    await t.test('Wave 10 scale: chip counts (275), Wave 8/10 jurisdictions, pagination, region filter, keyword search, and compact view', async () => {
       const seedGuidelines = JSON.parse(readFileSync(SEED_PATH, 'utf8'));
       await driver.setViewport(1280, 850);
       await driver.goto(`${origin}${BASE_PREFIX}/bridge/`);
@@ -735,20 +735,22 @@ test('bridge UI: navigation, 7-condition comparisons, gaps, clinician worksheet,
         hasNextBtn: !!document.getElementById('nextPageBtn'),
         hasShowAllBtn: !!document.getElementById('toggleShowAllBtn')
       }));
-      assert.ok(initScale.chipTotal >= 203, `Expected >= 203 total items across chip counts, got ${initScale.chipTotal}`);
+      assert.ok(initScale.chipTotal >= 275, `Expected >= 275 total items across chip counts, got ${initScale.chipTotal}`);
       assert.equal(initScale.chipTotal, seedGuidelines.items.length);
       assert.equal(initScale.pageCards, 8);
       assert.equal(initScale.hasPagination, true);
       assert.equal(initScale.hasNextBtn, true);
       assert.equal(initScale.hasShowAllBtn, true);
 
-      // Verify newly added Wave 8 jurisdictions render with human-readable labels and HTTPS citations
-      const wave8Checks = [
+      // Verify newly added Wave 8 & Wave 10 jurisdictions render with human-readable labels and HTTPS citations
+      const wave10Checks = [
         { cond: 'diabetes', iso: 'SG', labelRe: /Singapore/ },
         { cond: 'hypertension', iso: 'PL', labelRe: /Poland/ },
-        { cond: 'celiac', iso: 'CL', labelRe: /Chile/ }
+        { cond: 'celiac', iso: 'CL', labelRe: /Chile/ },
+        { cond: 'hemochromatosis', iso: 'IE', labelRe: /Ireland/ },
+        { cond: 'hypertension', iso: 'BS', labelRe: /Bahamas/ }
       ];
-      for (const { cond, iso, labelRe } of wave8Checks) {
+      for (const { cond, iso, labelRe } of wave10Checks) {
         await driver.evaluate(({ c, code }) => {
           document.getElementById('resetFiltersBtn').click();
           const sel = document.getElementById('conditionSelect');

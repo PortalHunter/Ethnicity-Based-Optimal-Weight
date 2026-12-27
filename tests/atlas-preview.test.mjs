@@ -368,9 +368,15 @@ test('Atlas guideline lineage bundle passes schema, coordinate parity, and fail-
   });
   assert.equal(res.ok, true, res.errors.join('; '));
   assert.equal(res.stats.itemCount, bundle.items.length);
-  assert.ok(res.stats.itemCount >= 260, `Expected >= 260 lineage items after Wave 4, got ${res.stats.itemCount}`);
+  assert.ok(res.stats.itemCount >= 328, `Expected >= 328 lineage items after Wave 10, got ${res.stats.itemCount}`);
   assert.equal(res.stats.conditionCount, 7);
   assert.deepEqual(res.stats.lineageTypes, ['adapted_regional', 'borrowed_who_us_eu', 'native_cohort', 'unknown']);
+  const countByCond = (cond) => bundle.items.filter((i) => i.condition === cond).length;
+  assert.ok(countByCond('gout') >= 14, `Expected >= 14 gout lineage items, got ${countByCond('gout')}`);
+  assert.ok(countByCond('lactose') >= 13, `Expected >= 13 lactose lineage items, got ${countByCond('lactose')}`);
+  assert.ok(countByCond('celiac') >= 17, `Expected >= 17 celiac lineage items, got ${countByCond('celiac')}`);
+  assert.ok(countByCond('hemochromatosis') >= 16, `Expected >= 16 hemochromatosis lineage items, got ${countByCond('hemochromatosis')}`);
+  assert.ok(countByCond('dyslipidemia') >= 33, `Expected >= 33 dyslipidemia lineage items, got ${countByCond('dyslipidemia')}`);
   const coveredNonUnknown = new Set(bundle.items.filter((i) => i.lineage_type !== 'unknown').map((i) => i.country_iso));
   const unknownM49Areas = projection.areas.filter((a) => !coveredNonUnknown.has(a.iso));
   assert.ok(unknownM49Areas.length <= 15, `Expected <= 15 unknown M49 areas after Wave 4, got ${unknownM49Areas.length}`);
