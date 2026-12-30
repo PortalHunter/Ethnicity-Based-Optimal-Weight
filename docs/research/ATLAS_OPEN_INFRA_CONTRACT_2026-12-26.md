@@ -19,6 +19,8 @@ As of commit `2377de0` (post PR `#174`, `#175`, `#176`):
 | `atlas/data.js` & `atlas/globe-data.js` | 248 UN M49 areas, 85/302 `B:*` orgs ROR-matched, 18 enriched via Europe PMC, 85 cross-border `research` collaboration edges (`2 → 87`) | PR `#175` (live PubMed/DOI HTTPS checks; 95/95 probed) |
 | `data/folklore-clusters.json` | 389 CARE-compliant cultural/historical clusters | `scripts/check-folklore.mjs` |
 
+**Count reconciliation (`main` `57ab97f`, checked 2026-12-30):** the rows above are the `#74` baseline at `2377de0`. Live `main` is now 275 Guideline Bridge comparisons across 137 jurisdictions (1986–2026), 328 lineage entries across 251 ISO areas, 685 institutions, 616 globe nodes / 850 edges, a 1,736-cell coverage grid, and 389 folklore clusters (67 negative controls). Journal and ROR figures in the historical rows were not re-counted in this note.
+
 Zero calculator formulas (`preview-assets/core.js`, `optimal_body_weight_calculator-9.html`), clinical thresholds, or release gates are modified under `#74`.
 
 ---

@@ -1,7 +1,7 @@
 # Cultural Folklore & Historical Health Signals
 
 > **Exploratory Cultural & Historical Signal — Not Medical Advice.**
-> This section documents CARE-compliant schemas, governance safeguards, and 12 curated multi-variant clusters connecting historical folklore and oral traditions to testable biomedical questions. Nothing in `/folklore/` diagnoses disease, establishes ancestry-based risk, measures prevalence, or recommends remedies.
+> This section documents CARE-compliant schemas, governance safeguards, and 389 reviewed multi-variant clusters connecting historical folklore and oral traditions to testable biomedical questions. Nothing in `/folklore/` diagnoses disease, establishes ancestry-based risk, measures prevalence, or recommends remedies.
 
 ## Navigation
 
@@ -36,7 +36,7 @@ Unscreened bulk catalog dumps, copyrighted full texts, private informant details
 
 ## Curated Multi-Variant Clusters (`data/folklore-clusters.json`)
 
-The `APPROVED_SCOPED` public bundle currently contains **12 globally diverse clusters** (38 dated attestations across 38 unique verified HTTPS citations), strictly separating reported experiences, narrative explanations, historical practices/remedies, candidate biomedical questions, and nonmedical alternatives.
+The public bundle currently contains **389** reviewed clusters, including **67** negative controls. Country filters map at least **208 of 248** UN M49 areas. The table below is the original 12-cluster illustration still present in the bundle. It is not the full catalog.
 
 | ID | Cluster | Regions | Dated Attestations | Candidate Question / Control Role |
 |---|---|---|---|---|

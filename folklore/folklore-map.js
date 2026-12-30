@@ -1801,6 +1801,7 @@
     centerOnPin(pin);
     renderHud();
     draw();
+    ensureAnimation();
   }
 
   function setMode(mode) {
@@ -1812,6 +1813,7 @@
     if (globeBtn) globeBtn.setAttribute('aria-pressed', state.mode === 'globe' ? 'true' : 'false');
     if (pauseBtn) pauseBtn.hidden = state.mode !== 'globe';
     draw();
+    ensureAnimation();
   }
 
   function resetView() {
@@ -1841,7 +1843,26 @@
       shouldDraw = true;
     }
     if (shouldDraw) draw();
-    state.rafId = window.requestAnimationFrame(stepAnimation);
+    if (animationNeeded()) {
+      state.rafId = window.requestAnimationFrame(stepAnimation);
+    } else {
+      state.rafId = 0;
+      state.lastFrameTs = 0;
+    }
+  }
+
+  function animationNeeded() {
+    if (state.mode === 'globe' && !state.paused && !state.dragging) return true;
+    if ((state.hoveredId || state.selectedId) && !prefersReducedMotion) return true;
+    return false;
+  }
+
+  function ensureAnimation() {
+    if (typeof window.requestAnimationFrame !== 'function') return;
+    if (!state.rafId && animationNeeded()) {
+      state.lastFrameTs = 0;
+      state.rafId = window.requestAnimationFrame(stepAnimation);
+    }
   }
 
   function wireEvents() {
@@ -1878,6 +1899,7 @@
       state.paused = !state.paused;
       pauseBtn.setAttribute('aria-pressed', state.paused ? 'true' : 'false');
       pauseBtn.textContent = state.paused ? 'Resume' : 'Pause';
+      ensureAnimation();
     });
     if (locSel) locSel.addEventListener('change', function () {
       if (locSel.value) focusCluster(locSel.value);
@@ -1922,6 +1944,7 @@
           state.hoveredId = nextHover;
           canvas.style.cursor = nextHover ? 'pointer' : 'grab';
           draw();
+          ensureAnimation();
         }
       } else if (state.hoveredId) {
         state.hoveredId = null;
@@ -1939,6 +1962,7 @@
           state.selectedId = hit.id;
           renderHud();
           draw();
+          ensureAnimation();
         }
       }
     });
@@ -1961,11 +1985,46 @@
       draw();
     });
 
+    canvas.addEventListener('keydown', function (ev) {
+      var key = ev.key;
+      if (key === '+' || key === '=') {
+        if (state.mode === 'globe') state.globeZoom = Math.min(3.5, state.globeZoom * 1.25);
+        else state.zoom = Math.min(4.8, state.zoom * 1.25);
+      } else if (key === '-' || key === '_') {
+        if (state.mode === 'globe') state.globeZoom = Math.max(0.85, state.globeZoom / 1.25);
+        else state.zoom = Math.max(1, state.zoom / 1.25);
+        if (state.mode !== 'globe' && state.zoom <= 1.01) { state.panX = 0; state.panY = 0; }
+      } else if (key === 'ArrowLeft') {
+        if (state.mode === 'globe') state.lon -= 10;
+        else state.panX += 28;
+      } else if (key === 'ArrowRight') {
+        if (state.mode === 'globe') state.lon += 10;
+        else state.panX -= 28;
+      } else if (key === 'ArrowUp') {
+        if (state.mode === 'globe') state.lat = Math.max(-72, Math.min(72, state.lat + 8));
+        else state.panY += 28;
+      } else if (key === 'ArrowDown') {
+        if (state.mode === 'globe') state.lat = Math.max(-72, Math.min(72, state.lat - 8));
+        else state.panY -= 28;
+      } else if (key === 'Home') {
+        resetView();
+      } else {
+        return;
+      }
+      if (state.mode === 'globe') {
+        state.paused = true;
+        if (pauseBtn) {
+          pauseBtn.setAttribute('aria-pressed', 'true');
+          pauseBtn.textContent = 'Resume';
+        }
+      }
+      ev.preventDefault();
+      draw();
+    });
+
     window.addEventListener('resize', resize);
     resize();
-    if (typeof window.requestAnimationFrame === 'function' && !state.rafId) {
-      state.rafId = window.requestAnimationFrame(stepAnimation);
-    }
+    ensureAnimation();
   }
 
   function centerOnCountry(m49) {

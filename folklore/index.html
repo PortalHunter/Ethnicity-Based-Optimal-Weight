@@ -113,7 +113,10 @@
 
       <div class="map-stage">
         <div class="map-canvas-wrap">
-          <canvas id="folkloreMapCanvas" role="img" aria-label="Interactive antique parchment world map displaying approved folklore clusters and cross-cultural similarity arcs"></canvas>
+          <canvas id="folkloreMapCanvas" tabindex="0" aria-label="Interactive antique parchment world map displaying approved folklore clusters and cross-cultural similarity arcs" aria-describedby="folkloreMapKeys">
+            Use the cluster locator or the list below if the map cannot be drawn.
+          </canvas>
+          <p class="map-keys" id="folkloreMapKeys">Arrow keys pan the map or rotate the globe. + and − zoom. The cluster locator and list work without the map.</p>
         </div>
         <aside id="folkloreMapHud" class="map-hud" aria-live="polite" aria-label="Selected folklore cluster and cross-cultural links"></aside>
       </div>
