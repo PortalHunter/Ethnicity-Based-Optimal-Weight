@@ -1824,6 +1824,7 @@
     state.lat = 18;
     state.globeZoom = 1;
     draw();
+    ensureAnimation();
   }
 
   function stepAnimation(ts) {
@@ -1962,9 +1963,15 @@
           state.selectedId = hit.id;
           renderHud();
           draw();
-          ensureAnimation();
         }
       }
+      ensureAnimation();
+    });
+
+    window.addEventListener('pointercancel', function () {
+      if (!state.dragging) return;
+      state.dragging = false;
+      ensureAnimation();
     });
 
     canvas.addEventListener('wheel', function (ev) {

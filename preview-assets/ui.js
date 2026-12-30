@@ -29,9 +29,13 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function isPublicHttps(raw) {
     if (typeof raw !== 'string') return false;
+    var trimmed = raw.trim();
+    if (!trimmed || /[\s\u0000-\u001f\u007f]/.test(trimmed)) return false;
     try {
-      var parsed = new URL(raw);
-      return parsed.protocol === 'https:' && !parsed.username && !parsed.password;
+      var parsed = new URL(trimmed);
+      if (parsed.protocol !== 'https:' || parsed.username || parsed.password) return false;
+      var host = (parsed.hostname || '').toLowerCase();
+      return Boolean(host) && host !== 'localhost' && !host.endsWith('.local') && !host.endsWith('.internal');
     } catch (ignore) {
       return false;
     }
@@ -587,7 +591,7 @@
     list.innerHTML = order.map(function (k) {
       var x = byKey[k];
       if (!x || !isPublicHttps(x[2])) return '';
-      return '<li data-ref="' + esc(k) + '"><a href="' + esc(x[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(x[1]) + '</a></li>';
+      return '<li data-ref="' + esc(k) + '"><a href="' + esc(x[2].trim()) + '" target="_blank" rel="noopener noreferrer">' + esc(x[1]) + '</a></li>';
     }).join('');
   }
 
