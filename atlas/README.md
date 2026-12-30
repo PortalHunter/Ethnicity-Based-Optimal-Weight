@@ -6,11 +6,11 @@ Open `index.html` in a browser (served locally or via GitHub Pages). All dataset
 
 ## Included Static Data
 
-- **`data.js` (`globalThis.AtlasData`):** 248 canonical UN M49 countries and areas (ISO-only non-M49 entries excluded from the canonical table), 661 sourced directory records across 9 institution types, and condition-coverage dispositions for the 7 tracked conditions.
-- **`globe-data.js` (`globalThis.AtlasGlobeData`):** 563 network nodes, 754 documented connections (370 mappable with coordinates for both endpoints, 384 retained as list-only), 127 Natural Earth coastline rings, and 1,338 land dots.
-- **`office-locations.csv`:** 31 sourced office entries with 29 published street addresses and explicit marker-precision labels (`site`, `street`, `district`, `city`).
-- **`journals.json`:** 27 regional biomedical journals with publisher M49 area name, UN/WHO region, linked condition keys, ISSN/eISSN (when verified), source URLs, peer-review/retraction policy links (when verified), access model, normalized translation basis, 14 verified journal-to-index links, and 13 regional discovery indexes (`discovery_indexes`).
-- **`../data/atlas-lineage.json`:** Human-approved (`APPROVED_SCOPED`) guideline provenance records across the 7 core conditions distinguishing `native_cohort`, `adapted_regional`, `borrowed_who_us_eu`, and explicit `unknown` areas, paired with strict coordinate-precision tags (`site`, `interpolated`, `list-only`).
+- **`data.js` (`globalThis.AtlasData`):** 248 canonical UN M49 countries and areas (ISO-only non-M49 entries excluded from the canonical table), 685 sourced directory records across 9 institution types, and a complete 248 × 7 = 1,736 condition-coverage grid for the 7 tracked conditions.
+- **`globe-data.js` (`globalThis.AtlasGlobeData`):** 616 network nodes, 850 documented connections (848 with coordinates on both endpoints, 2 without), 127 Natural Earth coastline rings, and 1,338 land dots.
+- **`office-locations.csv`:** 325 sourced office entries (46 with a published street address) and explicit marker-precision labels (`site` 14, `street` 7, `district` 68, `city` 236).
+- **`journals.json`:** 255 regional biomedical journals with publisher M49 area name, UN/WHO region, linked condition keys, ISSN/eISSN (when verified), source URLs, peer-review/retraction policy links (when verified), access model, normalized translation basis, 191 journal-to-index links, and 13 regional discovery indexes (`discovery_indexes`).
+- **`../data/atlas-lineage.json`:** 328 human-approved guideline provenance records across 9 condition keys and 251 ISO areas, distinguishing `native_cohort`, `adapted_regional`, `borrowed_who_us_eu`, and explicit `unknown` areas, paired with strict coordinate-precision tags (`site`, `interpolated`, `list-only`).
 
 ## Globe Connections, Provenance Overlay & Controls
 

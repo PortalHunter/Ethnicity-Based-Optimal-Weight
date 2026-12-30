@@ -49,9 +49,9 @@ Rather than duplicating mature open resources, Ancestry Health cross-links direc
 ## What's in this repository
 
 - [`index.html`](index.html) and [`preview-assets/`](preview-assets/): the live calculator.
-- [`bridge/`](bridge/index.html) and [`data/country-guidelines.json`](data/country-guidelines.json): the US vs. Country Clinical Guideline Bridge and its verified 7-condition seed dataset.
-- [`atlas/`](atlas/index.html) and [`data/atlas-lineage.json`](data/atlas-lineage.json): the interactive Global Health Atlas globe, searchable authority/journal directory, and verified guideline-lineage dataset.
-- [`folklore/`](folklore/index.html) and [`data/folklore-clusters.json`](data/folklore-clusters.json): the strictly non-clinical, CARE-compliant Cultural Folklore & Historical Health Signals showcase and its 12 curated multi-variant clusters.
+- [`bridge/`](bridge/index.html) and [`data/country-guidelines.json`](data/country-guidelines.json): the US vs. Country Clinical Guideline Bridge and its 275 human-reviewed comparisons across 137 jurisdictions (1986–2026).
+- [`atlas/`](atlas/index.html) and [`data/atlas-lineage.json`](data/atlas-lineage.json): the interactive Global Health Atlas globe (616 nodes, 850 edges), searchable directory of 685 institutions across 248 UN M49 areas, and 328 reviewed guideline-lineage records.
+- [`folklore/`](folklore/index.html) and [`data/folklore-clusters.json`](data/folklore-clusters.json): the strictly non-clinical, CARE-compliant Cultural Folklore & Historical Health Signals showcase and its 389 reviewed clusters (67 negative controls; country filters cover at least 208 of 248 UN M49 areas).
 - [`optimal_body_weight_calculator-9.html`](optimal_body_weight_calculator-9.html): the classic single-file calculator, which uses the same calculation engine.
 - [`research-preview.html`](research-preview.html): the public list of sources.
 - [`docs/`](docs/README.md): how the calculator works, the research behind it, and maintainer notes.

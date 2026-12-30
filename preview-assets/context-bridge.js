@@ -330,7 +330,17 @@
   function safeHttpsUrl(url) {
     if (typeof url !== 'string') return '';
     var trimmed = url.trim();
-    return /^https:\/\/[^\s]+$/i.test(trimmed) ? trimmed : '';
+    if (!trimmed || /[\s\u0000-\u001f\u007f]/.test(trimmed)) return '';
+    try {
+      var parsed = new URL(trimmed);
+      if (parsed.protocol !== 'https:') return '';
+      if (parsed.username || parsed.password) return '';
+      var host = (parsed.hostname || '').toLowerCase();
+      if (!host || host === 'localhost' || host.endsWith('.local') || host.endsWith('.internal')) return '';
+      return trimmed;
+    } catch (ignore) {
+      return '';
+    }
   }
 
   function canSameOriginFetch() {

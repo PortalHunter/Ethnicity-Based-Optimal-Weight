@@ -38,7 +38,7 @@ jobs:
       - name: JavaScript syntax and linting
         run: |
           node scripts/lint-inline.mjs
-          npx --yes eslint@9.39.2 --no-config-lookup --rule 'no-debugger:error' --rule 'no-unreachable:error' tests/*.mjs scripts/*.mjs
+          npx --yes eslint@9.39.2 --no-config-lookup --rule 'no-debugger:error' --rule 'no-unreachable:error' tests/*.mjs scripts/*.mjs preview-assets/*.js bridge/bridge.js atlas/directory.js atlas/globe.js folklore/folklore.js folklore/folklore-map.js
       - name: Evidence archive, citations and protected baseline checks
         run: node scripts/check-evidence.mjs
       - name: Verify independent legacy-claim review batch integrity
