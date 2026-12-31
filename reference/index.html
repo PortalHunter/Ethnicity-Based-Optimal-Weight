@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Educational structural biology, pharmacogenomics, openFDA label, pathway convergence, and clinician discussion reference for 28 core targets and 5 non-actionable controls.">
+  <title>Structural &amp; Clinical Evidence Reference | Ancestry Health</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="reference.css">
+</head>
+<body>
+  <a class="skip-link no-print" href="#mainContent">Skip to main content</a>
+  <header class="topbar no-print">
+    <strong>Ancestry Health</strong>
+    <nav aria-label="Site navigation">
+      <a href="../index.html">Calculator</a>
+      <a href="../bridge/">Guideline Bridge</a>
+      <a href="index.html" aria-current="page">Reference</a>
+      <a href="../atlas/">World Atlas</a>
+      <a href="../folklore/">Folklore</a>
+      <a href="../research-preview.html">Research sources</a>
+      <a href="https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/issues/new/choose" target="_blank" rel="noopener noreferrer">Contribute</a>
+    </nav>
+  </header>
+
+  <main id="mainContent">
+    <section class="hero">
+      <p class="eyebrow">Educational Public Reference · Literature &amp; API Verified</p>
+      <h1>Structural Biology &amp; Clinical Evidence Reference</h1>
+      <p class="hero-subtitle">A generic, non-diagnostic synthesis covering 28 core targets (27 protein-coding genes + mitochondrial <code>MT-RNR1</code>), 5 non-actionable controls, 20 verbatim openFDA drug labels, a ranked Top 6 3D structure shortlist, permissive pathway convergence, 13 compounding interactions, and a printable clinician discussion checklist.</p>
+
+      <div id="safetyBanner" class="safety-banner" role="note" aria-label="Educational scope and clinical safety boundaries">
+        <strong>Educational-only &amp; clinical-safety boundaries</strong>
+        <ul class="safety-list">
+          <li><strong>Educational reference only (no clinician signoff):</strong> Compiled from public scientific databases to support informed discussion with a licensed physician, clinical pharmacist, or certified genetic counselor.</li>
+          <li><strong>CLIA/CAP confirmation required:</strong> Never start, stop, or alter any medication, dose, diet, or supplement based on this page or printout. Clinical decisions require accredited clinical-grade (CLIA/CAP) testing and clinician judgment.</li>
+          <li><strong>Zero personal genotypes / zero diagnoses:</strong> Every variant, rsID, structure, and drug label shown here uses generic public reference identifiers only.</li>
+          <li><strong>Permissive open-data policy:</strong> Uses <code>CC0-1.0</code>, <code>CC-BY-4.0</code>, and public-domain metadata only. ShareAlike (HPA) and restricted third-party (KEGG) pathway datasets are excluded; ClinPGx is linked out only.</li>
+        </ul>
+      </div>
+
+      <div id="jsNotice" class="js-notice" role="alert">
+        If you can read this message, JavaScript is not running in this viewer. Open this page in Safari, Chrome, Firefox, or Edge to explore the interactive reference.
+      </div>
+      <noscript>
+        <div class="js-notice">
+          JavaScript is disabled or blocked, so the structured reference bundle cannot load. Read the static summary in <a href="../docs/research/STRUCTURAL_CLINICAL_REFERENCE.md">STRUCTURAL_CLINICAL_REFERENCE.md</a>.
+        </div>
+      </noscript>
+    </section>
+
+    <section id="loadError" class="panel error-panel" role="alert" hidden></section>
+
+    <section id="summaryStats" class="stats-grid" aria-label="Reference dataset counts">
+      <div class="stat-card"><strong id="statCoreTargets">28</strong><span>Core targets (27 + MT-RNR1)</span></div>
+      <div class="stat-card"><strong id="statControls">5</strong><span>Non-actionable controls</span></div>
+      <div class="stat-card"><strong id="statFdaLabels">20</strong><span>openFDA drug labels</span></div>
+      <div class="stat-card"><strong id="statStructures">6</strong><span>Top 3D structure shortlist</span></div>
+      <div class="stat-card"><strong id="statInteractions">13</strong><span>Compounding interactions</span></div>
+      <div class="stat-card"><strong id="statFaers">4</strong><span>FAERS signal profiles</span></div>
+    </section>
+
+    <section id="filterPanel" class="panel no-print" aria-labelledby="filterHeading">
+      <h2 id="filterHeading" class="sr-only">Filter core targets and openFDA labels</h2>
+      <div class="filter-bar">
+        <div class="tier-chips" role="group" aria-label="Filter core targets by evidence tier">
+          <button type="button" class="tier-chip is-active" data-tier="all" aria-pressed="true">All tiers</button>
+          <button type="button" class="tier-chip" data-tier="tier_1" aria-pressed="false">Tier 1</button>
+          <button type="button" class="tier-chip" data-tier="tier_2" aria-pressed="false">Tier 2</button>
+          <button type="button" class="tier-chip" data-tier="tier_3_caveat" aria-pressed="false">Tier 3 / Caveats</button>
+        </div>
+        <div class="search-wrap">
+          <label for="searchInput" class="sr-only">Search gene, drug, PMID, or variant</label>
+          <input type="search" id="searchInput" autocomplete="off" placeholder="Search gene, drug, variant, PMID, or set_id…">
+        </div>
+      </div>
+      <p id="filterStatus" class="filter-status" aria-live="polite">Loading structural and clinical reference data…</p>
+    </section>
+
+    <section id="sectionCoreTargets" class="panel" aria-labelledby="coreTargetsHeading">
+      <p class="section-eyebrow">Section A</p>
+      <h2 id="coreTargetsHeading">Core Targets (27 Protein-Coding Genes + MT-RNR1)</h2>
+      <p id="scopeNoteText" class="muted"></p>
+      <div id="incretinCallout" class="callout callout-info" role="note">
+        <strong>GLP1R &amp; GIPR Reconciliation (Research Watchlist Only):</strong> A 2026 <em>Nature</em> GWAS (n=27,885, <code>PMID:41951734</code>) strengthened observational signals for GLP-1RA weight loss and nausea/vomiting (<code>GIPR</code> tirzepatide-specific), but zero replicated prospective randomized PGx trials and zero CPIC or FDA prescribing guidance exist. <code>GLP1R p.Pro7Leu</code> sits inside the cleaved N-terminal signal peptide (1–23).
+      </div>
+      <div id="coreTargetsGrid" class="card-grid"></div>
+    </section>
+
+    <section id="sectionControls" class="panel" aria-labelledby="controlsHeading">
+      <p class="section-eyebrow">Section B</p>
+      <h2 id="controlsHeading">Non-Actionable Controls (Do NOT Act On) &amp; Boundary Caveats</h2>
+      <p class="muted">Explicitly audited low-evidence, replicated-out, or unvalidated markers included as epistemic guardrails.</p>
+      <div id="controlsGrid" class="card-grid"></div>
+      <div id="boundaryCaveatsBox" class="callout callout-warn" role="note">
+        <h3>Additional Screening &amp; Mechanistic Caveats</h3>
+        <ul id="boundaryCaveatsList"></ul>
+      </div>
+    </section>
+
+    <section id="sectionOpenFda" class="panel" aria-labelledby="openFdaHeading">
+      <p class="section-eyebrow">Section C</p>
+      <h2 id="openFdaHeading">openFDA Verbatim Drug Label Registry (20 Labels)</h2>
+      <p class="muted">Official public-domain (<code>CC0-1.0</code>) FDA label identifiers (<code>set_id</code> and <code>effective_time</code>). Note that simvastatin labels use <code>OATP1B1</code> nomenclature (0 literal <code>SLCO1B1</code> matches) and warfarin labels contain 0 <code>CYP4F2</code> matches.</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Gene Group</th>
+              <th>Drug / Title</th>
+              <th>Flags</th>
+              <th>set_id / Effective Date</th>
+              <th>Sections &amp; Summary</th>
+            </tr>
+          </thead>
+          <tbody id="openFdaBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sectionStructures" class="panel" aria-labelledby="structuresHeading">
+      <p class="section-eyebrow">Section D</p>
+      <h2 id="structuresHeading">Ranked Top 6 3D Structure Viewer Shortlist</h2>
+      <div id="apol1Warning" class="callout callout-danger" role="alert">
+        <strong>APOL1 AlphaFold DB v6 Disorder Warning (O14791 / AF-O14791-F1):</strong>
+        <span id="apol1WarningText">Loading disorder diagnostics…</span>
+      </div>
+      <div id="structuresGrid" class="card-grid"></div>
+    </section>
+
+    <section id="sectionPathways" class="panel" aria-labelledby="pathwaysHeading">
+      <p class="section-eyebrow">Section E</p>
+      <h2 id="pathwaysHeading">Permissive Pathway &amp; Network Convergence (Reactome v99 &amp; STRING)</h2>
+      <p class="muted">Converging Tier 2 systems biology across the 27 protein-coding targets (<code>MT-RNR1</code> excluded as non-coding rRNA). Never overrides gene-specific clinical guidelines.</p>
+      <div class="two-col">
+        <div>
+          <h3>Reactome v99 Enrichment (<code>CC0-1.0</code>)</h3>
+          <p id="reactomeMeta" class="muted"></p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Pathway</th>
+                  <th>Found</th>
+                  <th>FDR</th>
+                  <th>Genes</th>
+                </tr>
+              </thead>
+              <tbody id="reactomeBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3>STRING Core PPI, Taxon 9606 (<code>CC-BY-4.0</code>)</h3>
+          <p id="stringMeta" class="muted"></p>
+          <div id="stringClusters"></div>
+          <p id="stringCaveat" class="callout callout-info"></p>
+          <div id="excludedPathwaysBox" class="callout callout-warn">
+            <h4>Excluded Pathway Sources (License Policy)</h4>
+            <ul id="excludedPathwaysList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sectionInteractions" class="panel" aria-labelledby="interactionsHeading">
+      <p class="section-eyebrow">Section F</p>
+      <h2 id="interactionsHeading">13 Compounding Interactions &amp; 4 FAERS Spontaneous Signal Profiles</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Axis &amp; Genes/Exposures</th>
+              <th>Evidence Tag</th>
+              <th>Reactome &amp; PMIDs</th>
+              <th>Takeaway</th>
+            </tr>
+          </thead>
+          <tbody id="interactionsBody"></tbody>
+        </table>
+      </div>
+
+      <div id="faersDisclaimerBanner" class="callout callout-danger" role="alert">
+        <strong>FAERS Non-Incidence &amp; Non-Causality Disclaimer:</strong>
+        <span id="faersDisclaimerText">Unadjusted voluntary spontaneous reports — NOT incidence rates, prevalence estimates, relative risks, or established causality.</span>
+      </div>
+      <div id="faersGrid" class="faers-grid"></div>
+    </section>
+
+    <section id="sectionChecklist" class="panel checklist-panel" aria-labelledby="checklistHeading">
+      <p class="section-eyebrow">Section G · Printable Conversation Aid</p>
+      <h2 id="checklistHeading">Doctor / Genetic Counselor Discussion Checklist</h2>
+      <div id="checklistPrintDisclaimer" class="print-guardrail" role="note"></div>
+      <div id="checklistContainer"></div>
+      <div class="checklist-actions no-print">
+        <button type="button" id="copyChecklistBtn" class="btn-primary">Copy checklist with disclaimers</button>
+        <button type="button" id="printChecklistBtn" class="btn-secondary">Print checklist</button>
+        <button type="button" id="checkAllBtn" class="btn-secondary">Select all</button>
+        <button type="button" id="uncheckAllBtn" class="btn-secondary">Clear all</button>
+        <span id="checklistStatus" class="action-status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <section id="attributionsBlock" aria-labelledby="attrHeading">
+      <h2 id="attrHeading" class="footer-heading">Permissive Open-Data Attributions &amp; Excluded Sources</h2>
+      <ul id="attributionsList" class="attr-list"></ul>
+      <ul id="excludedSourcesList" class="attr-list excluded-list"></ul>
+    </section>
+    <p class="footer-links">
+      <a href="../index.html">Calculator</a> ·
+      <a href="../bridge/">Guideline Bridge</a> ·
+      <a href="../atlas/">World Atlas</a> ·
+      <a href="../folklore/">Folklore</a> ·
+      <a href="../research-preview.html">Research sources</a> ·
+      <a href="../docs/research/STRUCTURAL_CLINICAL_REFERENCE.md">Synthesis dossier</a> ·
+      <a href="../LICENSE-CONTENT.md">CC-BY-4.0 Content License</a> ·
+      <a href="https://www.clinpgx.org/" target="_blank" rel="noopener noreferrer">ClinPGx (link out only)</a>
+    </p>
+    <p class="footer-note">Educational public reference only — no individual clinician signoff, zero personal genotypes, zero diagnoses, zero prescribing directives.</p>
+  </footer>
+
+  <script src="reference.js"></script>
+</body>
+</html>
