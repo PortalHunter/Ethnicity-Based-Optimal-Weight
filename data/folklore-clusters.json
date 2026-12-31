@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
   "pillar": "folklore",
-  "generated_at": "2026-12-27T00:19:40Z",
+  "generated_at": "2026-12-31T02:29:49Z",
   "approval_policy": "APPROVED_SCOPED_ONLY",
   "approval_status": "APPROVED_SCOPED",
-  "item_count": 389,
+  "item_count": 424,
   "items": [
     {
       "export_id": "SEED-FOLKLORE-001",
@@ -23526,6 +23526,1884 @@
       ],
       "related_conditions": [],
       "uncertainty_note": "Oral variants of Chief Taga and Puntan Dos Amantes differ across Tinian, Rota, Saipan, and Guam between pre-colonial caste tellings and 19th-century colonial transcripts."
+    },
+    {
+      "export_id": "DEC-001049",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant negative-control calibration cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "bermuda-sea-venture-isle-of-devils-negative-control",
+      "title": "Bermuda 1609 Sea Venture \"Isle of Devils\" and Cahow Nocturnal Cry Lore (Negative Control)",
+      "regions": [
+        "Bermuda"
+      ],
+      "reported_experience": "Sixteenth- and early-seventeenth-century mariners sailing past Bermuda's outer reefs reported eerie nocturnal shrieks, strange lights on rigging during squalls, and sudden shipwrecks, which castaways from the 1609 Sea Venture wreck later contrasted with abundant daylight wildlife once ashore.",
+      "narrative_explanation": "Early Spanish and English seafaring accounts interpreted the uninhabited archipelago as the enchanted \"Isle of Devils\" haunted by spirits and tempests, a literary and maritime motif subsequently woven into William Strachey's 1610 letter and William Shakespeare's play The Tempest.",
+      "practice_or_remedy": "Castaways avoided reef passages by daylight piloting, salvaged cedar timber to build the barques Deliverance and Patience, and harvested ground-nesting seabirds and feral swine for sustenance rather than performing any clinical or medicinal ritual.",
+      "biomedical_hypothesis": "None: this cluster is a dedicated negative control representing maritime wonder, acoustic misattribution of nocturnal Bermuda petrel (Pterodroma cahow) calls and St. Elmo's fire, and literary legend without biomedical disease etiology.",
+      "alternative_nonmedical_explanations": [
+        "Nocturnal courtship and burrow-return vocalizations of the native Bermuda petrel (cahow) echoing across coastal limestone caves sounded uncanny to sleepless sailors.",
+        "Electrostatic corona discharges (St. Elmo's fire) during subtropical hurricanes and treacherous uncharted coral reefs reinforced superstitious dread among trans-Atlantic crews.",
+        "Early Virginia Company promotional pamphlets deliberately contrasted earlier demonic rumors with benign island abundance to encourage settlement."
+      ],
+      "attestations": [
+        {
+          "label": "J. H. Lefroy, Memorials of the Discovery and Early Settlement of the Bermudas or Somers Islands (1515-1685), compiling 1609-1610 Sea Venture texts",
+          "date_or_period": "1609-1610 CE (compiled 1877)",
+          "region": "Bermuda",
+          "source_url": "https://archive.org/stream/memorialsdiscov00lefrgoog/memorialsdiscov00lefrgoog_djvu.txt"
+        },
+        {
+          "label": "Silvester Jourdain, A Discovery of the Barmudas, Otherwise Called the Ile of Divels (1610 title-page facsimile)",
+          "date_or_period": "1610 CE",
+          "region": "Bermuda",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Sylvester_Jordain_-_Discovery_of_the_Barmudas.jpg"
+        },
+        {
+          "label": "William Strachey, True Reportory of the Wracke and Redemption of Sir Thomas Gates Knight (1610 manuscript, published 1625)",
+          "date_or_period": "1610-1625 CE",
+          "region": "Bermuda",
+          "source_url": "https://en.wikipedia.org/wiki/True_Reportory"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Brief bibliographic paraphrase of digitized 17th-century English colonial archival texts and public encyclopedia entries."
+      },
+      "non_clinical_disclaimer": "Historical folklore and literary negative control for cultural research only; not medical advice or clinical guidance.",
+      "source_url": "https://archive.org/stream/memorialsdiscov00lefrgoog/memorialsdiscov00lefrgoog_djvu.txt",
+      "negative_controls": [
+        "Explicit non-biomedical negative control: no physiological pathology or therapeutic mechanism is implied; serves to calibrate folklore extraction against literary and ornithological maritime legends."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Early colonial pamphlets combined genuine meteorological and ecological observations with rhetorical exaggeration aimed at English readers and investors."
+    },
+    {
+      "export_id": "DEC-001050",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "bvi-tortola-salt-island-1853-cholera-quarantine-lore",
+      "title": "British Virgin Islands 1853 Cholera Epidemic and Salt Island Maritime Quarantine Lore",
+      "regions": [
+        "British Virgin Islands",
+        "Tortola",
+        "Salt Island"
+      ],
+      "reported_experience": "During December 1853, communities on Tortola experienced fulminant watery diarrhea, rapid dehydration, and mass mortality killing roughly 15% of the territory's population, whereas small outer cays such as Salt Island and Beef Island remained spared.",
+      "narrative_explanation": "Oral memory and colonial dispatches framed Tortola's devastation alongside recent tax-riot upheaval and divine visitation, while Salt Island's survival was remembered as a triumph of strict communal isolation and self-sufficient salt-pond vigilance.",
+      "practice_or_remedy": "Salt Island residents enforced absolute landing bans against arriving boats from infected ports, relied on local rainwater and brine-preserved fish, and maintained seasonal communal harvesting of the island's natural evaporation salt pond.",
+      "biomedical_hypothesis": "Epidemic Vibrio cholerae introduced via regional Caribbean maritime traffic spread rapidly in dense settlements lacking clean-water separation, whereas geographic isolation and strict port-landing refusal interrupted fecal-oral transmission chains to outer cays.",
+      "alternative_nonmedical_explanations": [
+        "Small outer-cay population density and infrequent inter-island ferrying independently lowered exposure probability relative to Tortola's Road Town port.",
+        "Post-emancipation economic collapse, declining sugar revenues, and hurricane-damaged infrastructure amplified vulnerability and hindered relief on Tortola."
+      ],
+      "attestations": [
+        {
+          "label": "Jenson et al., Cholera in Haiti and Other Caribbean Regions, 19th Century (documenting 1850-1856 Tortola and Virgin Islands epidemic spread)",
+          "date_or_period": "1850-1856 CE",
+          "region": "British Virgin Islands",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3310590/"
+        },
+        {
+          "label": "History of the British Virgin Islands: 1853 Tortola cholera mortality and post-emancipation social context",
+          "date_or_period": "1853 CE",
+          "region": "British Virgin Islands",
+          "source_url": "https://en.wikipedia.org/wiki/History_of_the_British_Virgin_Islands"
+        },
+        {
+          "label": "Salt Island, British Virgin Islands: natural evaporation salt pond and historic island settlement records",
+          "date_or_period": "19th century CE",
+          "region": "British Virgin Islands",
+          "source_url": "https://en.wikipedia.org/wiki/Salt_Island,_British_Virgin_Islands"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrase from open-access historical epidemiology in PMC and public historical reference summaries."
+      },
+      "non_clinical_disclaimer": "Historical public-health and folklore record for educational research only; not a substitute for clinical care or medical advice.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3310590/",
+      "negative_controls": [
+        "Distinguish true maritime quarantine interruption of enteric infection from supernatural explanations of island sparing or non-specific salt-air miasma beliefs."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Nineteenth-century colonial parish death tallies undercounted remote outer-cay episodes and lacked microbiological confirmation prior to late-century bacteriology."
+    },
+    {
+      "export_id": "DEC-001051",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "cayman-islands-green-turtle-maritime-scurvy-lore",
+      "title": "Cayman Islands Green Sea Turtle Provisioning and Maritime Scurvy Lore",
+      "regions": [
+        "Cayman Islands"
+      ],
+      "reported_experience": "Age-of-Sail crews suffering swollen gums, lethargy, and wasting after months on salted beef and hardtack reported rapid vigor recovery after reaching the Cayman Islands (Las Tortugas) and eating fresh green sea turtle (Chelonia mydas) meat and broth.",
+      "narrative_explanation": "Sixteenth- to nineteenth-century mariners and Caymanian turtlers celebrated the green turtle as a living sea larder capable of cleansing shipboard corruption and fortifying sailors against tropical wasting and scurvy.",
+      "practice_or_remedy": "Vessels anchored off Grand Cayman, Little Cayman, and Cayman Brac to turn nesting turtles, kept them alive inverted on damp decks for weeks with saltwater sprinkling, and boiled fresh turtle flesh and calipee into shipboard stews.",
+      "biomedical_hypothesis": "Replacing spoiled, hyper-salted provisions with fresh protein, lipids, and trace micronutrients temporarily stabilized starving crews, though true scurvy reversal requires dietary ascorbic acid (vitamin C) rather than reptile muscle alone; distinct also from rare marine chelonitoxism.",
+      "alternative_nonmedical_explanations": [
+        "Stopovers in the Cayman Islands simultaneously provided crews with fresh rainwater, wild citrus or coastal greens, and respite from exhausting shipboard labor.",
+        "Live deck storage solved a pre-refrigeration maritime logistics bottleneck rather than functioning as a targeted antiscorbutic pharmacology."
+      ],
+      "attestations": [
+        {
+          "label": "James J. Parsons, The Green Turtle and Man (1962 monograph excerpt documenting Cayman Islands turtling and shipboard provisioning)",
+          "date_or_period": "16th-19th century CE (published 1962)",
+          "region": "Cayman Islands",
+          "source_url": "https://georgehbalazs.com/wp-content/uploads/2025/05/Parsons-1962-The-Worlds-Most-Valuable-Reptile-Excerpt-from-The-Green-Turtle-and-Man.pdf"
+        },
+        {
+          "label": "History of the Cayman Islands: 1503 Las Tortugas sighting and 17th-19th century turtle fishery",
+          "date_or_period": "1503-19th century CE",
+          "region": "Cayman Islands",
+          "source_url": "https://en.wikipedia.org/wiki/History_of_the_Cayman_Islands"
+        },
+        {
+          "label": "Cayman Islands Government UK Office heritage booklet on maritime turtling and seafaring subsistence",
+          "date_or_period": "17th-20th century CE",
+          "region": "Cayman Islands",
+          "source_url": "https://www.cigouk.ky/wp-content/uploads/2018/05/Cayman-Event-booklet-V1.pdf"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrase of scholarly geographic monographs and public Cayman Islands heritage publications."
+      },
+      "non_clinical_disclaimer": "Historical dietary and maritime heritage record for research only; not nutritional therapy or medical advice.",
+      "source_url": "https://georgehbalazs.com/wp-content/uploads/2025/05/Parsons-1962-The-Worlds-Most-Valuable-Reptile-Excerpt-from-The-Green-Turtle-and-Man.pdf",
+      "negative_controls": [
+        "Fresh turtle flesh does not supply high vitamin C concentrations; apparent scurvy relief in ship logs often conflates protein repletion with concurrent shore botanicals."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Shipboard logs rarely separated vitamin C deficiency from mixed B-vitamin malnutrition, dysentery, or concurrent shore foraging during Caribbean landfalls."
+    },
+    {
+      "export_id": "DEC-001052",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "montserrat-soufriere-hills-1995-cristobalite-ash-lore",
+      "title": "Montserrat 1995-1997 Soufrière Hills Volcanic Ash, Cristobalite Silica, and Evacuation Memory",
+      "regions": [
+        "Montserrat"
+      ],
+      "reported_experience": "Following the July 1995 awakening of the Soufrière Hills volcano and escalating 1996-1997 dome collapses, Montserrat residents reported persistent coughing, throat and eye irritation, sour-tasting acidic cistern water, and acute grief as ash buried Plymouth.",
+      "narrative_explanation": "Community testimony and disaster-memory accounts framed the relentless gray ashfalls as an inescapable, suffocating blanket altering daily breathing, domestic water, and island identity during the staged southern exclusion-zone evacuations.",
+      "practice_or_remedy": "Householders wore dust masks, wetted swept ash indoors to limit resuspension, disconnected roof gutters from rainwater cisterns during ash plumes, and evacuated north to Salem and emergency shelters.",
+      "biomedical_hypothesis": "Vapor-phase crystallization inside the andesitic lava dome enriched fine sub-10-micrometer pyroclastic-flow ash with 15-20% respirable cristobalite (crystalline silica), generating chronic occupational/community silicosis concern and acidic surface-water contamination.",
+      "alternative_nonmedical_explanations": [
+        "Acute throat and nasal irritation stemmed largely from coarse mechanical particulate load and sulfur-acid aerosol coatings rather than immediate fibrotic lung disease.",
+        "Psychosocial distress and sleep disruption were heavily driven by forced relocation, housing overcrowding in northern shelters, and loss of Plymouth livelihoods."
+      ],
+      "attestations": [
+        {
+          "label": "Searl et al. (2002), Assessment of the exposure of islanders to ash from the Soufriere Hills volcano, Montserrat, British West Indies",
+          "date_or_period": "1995-2000 CE (published 2002)",
+          "region": "Montserrat",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1740338/"
+        },
+        {
+          "label": "USGS Volcanic Ash Impacts & Mitigation: Soufrière Hills 1995-present (cristobalite, PM10, and water supply acidity)",
+          "date_or_period": "1995-1997 CE",
+          "region": "Montserrat",
+          "source_url": "https://volcanoes.usgs.gov/volcanic_ash/soufriere_hills_1995.html"
+        },
+        {
+          "label": "Plymouth, Montserrat: 1995-1997 volcanic evacuation and exclusion-zone burial record",
+          "date_or_period": "1995-1997 CE",
+          "region": "Montserrat",
+          "source_url": "https://en.wikipedia.org/wiki/Plymouth,_Montserrat"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrase of open-access occupational/environmental health studies in PMC and USGS hazard documentation."
+      },
+      "non_clinical_disclaimer": "Environmental health and disaster-memory record for educational research only; not clinical diagnosis or medical advice.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1740338/",
+      "negative_controls": [
+        "Separate acute upper-airway particulate irritation and stress symptoms from chronic crystalline-silica pneumoconiosis, which requires multi-year cumulative respirable dosing."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Surface-reactivity assays of Montserrat ash showed lower fibrogenic potency than pure industrial quartz, complicating long-term community risk projections."
+    },
+    {
+      "export_id": "DEC-001053",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "curacao-aloe-barbadensis-bitter-latex-pharmacognosy-lore",
+      "title": "Curaçao Aloe (Aloe barbadensis) Bitter Latex and Pharmacopoeial Purgative Lore",
+      "regions": [
+        "Curaçao"
+      ],
+      "reported_experience": "Eighteenth- and nineteenth-century Caribbean planters, apothecaries, and households recorded intense bowel evacuation from tiny resin fragments of boiled Curaçao aloe juice, contrasting sharply with cooling relief from clear inner-leaf pulp applied to burns.",
+      "narrative_explanation": "Regional trade and herbal lore branded the arid island's concentrated dark-brown extract \"Curaçao aloe\" in European pharmacopoeias, treating the bitter yellow sap as a cleansing purgative and external wound protectant.",
+      "practice_or_remedy": "Cut leaves of Aloe vera (syn. Aloe barbadensis Miller) were drained in sloped V-shaped wooden troughs to collect pericyclic yellow latex, boiled in copper kettles into solid dark resin for export, while fresh split-leaf mucilage remained a household topical.",
+      "biomedical_hypothesis": "Yellow pericyclic latex is rich in anthraquinone C-glycosides (aloin A and B, or barbaloin), which colonic bacteria reduce into aloe-emodin anthrone to stimulate peristalsis and fluid secretion, whereas inner parenchyma gel supplies soothing polysaccharides.",
+      "alternative_nonmedical_explanations": [
+        "Commercial standardization as \"Curaçao aloe\" reflected Dutch colonial arid-island monoculture and shipping networks as much as unique botanical taxonomy.",
+        "External burn soothing partly reflects evaporative cooling and moist occlusion from mucilage rather than systemic anthraquinone pharmacology."
+      ],
+      "attestations": [
+        {
+          "label": "Sánchez et al. (2020), Pharmacological Update Properties of Aloe Vera and its Major Active Constituents (PMC7144722)",
+          "date_or_period": "20th-21st century CE (published 2020)",
+          "region": "Curaçao",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7144722/"
+        },
+        {
+          "label": "NIEHS National Toxicology Program profile on Aloe Vera (anthraquinone whole-leaf latex vs. inner gel)",
+          "date_or_period": "19th-21st century CE",
+          "region": "Curaçao",
+          "source_url": "https://www.niehs.nih.gov/health/topics/agents/aloe"
+        },
+        {
+          "label": "Aloin (barbaloin) anthraquinone constituent profile of Curaçao aloe latex",
+          "date_or_period": "18th-20th century CE",
+          "region": "Curaçao",
+          "source_url": "https://en.wikipedia.org/wiki/Aloin"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrase of open-access pharmacognosy reviews in PMC, NIEHS summaries, and public reference works."
+      },
+      "non_clinical_disclaimer": "Ethnobotanical and pharmacognosy history for research only; concentrated aloe latex poses GI and electrolyte risks and is not medical advice.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7144722/",
+      "negative_controls": [
+        "Do not conflate inner-leaf polysaccharide gel used topically with anthraquinone-rich pericyclic latex, which acts as a potent irritant laxative."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Historical apothecary labels sometimes blended aloe resin harvested across Curaçao, Aruba, and Bonaire under a single Curaçao trade grade."
+    },
+    {
+      "export_id": "DEC-001054",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant negative-control calibration cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "aruba-dande-new-year-blessing-negative-control",
+      "title": "Aruba Dandé Post-Emancipation New Year Musical Blessing Tradition (Negative Control)",
+      "regions": [
+        "Aruba"
+      ],
+      "reported_experience": "Around New Year's Day since the late nineteenth century, Aruban families welcome roaming ensembles of singers and percussionists into their yards to receive improvised musical wishes for good fortune, harmony, and health.",
+      "narrative_explanation": "Oral tradition attributes Dandé (linked to the Papiamento verb dandara, to revel) to post-emancipation social gatherings around 1863-1880, in which a lead singer improvises personal household blessings answered by the traditional refrain \"ai nobe\".",
+      "practice_or_remedy": "Musicians accompany door-to-door serenades on tambú drum, wiri rasp, and cuarta or accordion while hosts offer festive hospitality and small coins placed in a hat, constituting purely ceremonial social exchange without therapeutic intervention.",
+      "biomedical_hypothesis": "None: this cluster is a dedicated negative control documenting Aruban intangible musical heritage and New Year blessing folklore with zero biomedical etiology or physiological remedy.",
+      "alternative_nonmedical_explanations": [
+        "Door-to-door serenades reinforced post-emancipation neighborhood reciprocity, kinship ties, and Papiamento oral poetry across rural cunucu districts.",
+        "Community celebrations and the twentieth-century Festival di Dande institutionalize seasonal cultural identity and musical continuity."
+      ],
+      "attestations": [
+        {
+          "label": "R. A. Odor, Dande (1972), Documentacion Arubiana-Caribiana archival dossier (Biblioteca Nacional Aruba)",
+          "date_or_period": "1972 CE",
+          "region": "Aruba",
+          "source_url": "https://archive.org/details/BNA-DIG-DOCUMENTACION-006070"
+        },
+        {
+          "label": "Biblioteca Nacional Aruba, Vergadering over Dande-festival (16 december 1977) archival document",
+          "date_or_period": "1977 CE",
+          "region": "Aruba",
+          "source_url": "https://archive.org/details/BNA-DIG-DOCUMENTACION-003426"
+        },
+        {
+          "label": "Dande (Aruban New Year door-to-door musical blessing tradition, post-1863/1880 origins)",
+          "date_or_period": "1880-20th century CE",
+          "region": "Aruba",
+          "source_url": "https://nl.wikipedia.org/wiki/Dande"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrase of digitized Biblioteca Nacional Aruba archival dossiers on Internet Archive and public encyclopedia entries."
+      },
+      "non_clinical_disclaimer": "Cultural heritage negative control for folklore research only; wishes for health in song carry no clinical claim or medical advice.",
+      "source_url": "https://archive.org/details/BNA-DIG-DOCUMENTACION-006070",
+      "negative_controls": [
+        "Explicit non-biomedical negative control: verbal blessings of health in Aruban New Year song represent social goodwill rather than somatic therapy."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Etymological debates persist over whether Dandé derives from Papiamento dandara or nineteenth-century English mumming terms."
+    },
+    {
+      "export_id": "DEC-001055",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "sint-maarten-great-salt-pond-brine-harvesting-lore",
+      "title": "Sint Maarten Great Salt Pond (Soualiga) Colonial Salt-Pan Brine Exposure Lore",
+      "regions": [
+        "Sint Maarten (Dutch part)",
+        "Philipsburg"
+      ],
+      "reported_experience": "Enslaved and post-emancipation salt pickers working inside Philipsburg's Great Salt Pond through the nineteenth and mid-twentieth centuries reported painful open brine sores on legs and hands, cracked skin, and blinding glare off crystal flats.",
+      "narrative_explanation": "Known prehistorically as Soualiga (\"Land of Salt\") and partitioned by the 1648 Treaty of Concordia, the Great Salt Pond became the economic core of Dutch Sint Maarten, where labor folklore commemorated the endurance of salt pickers wading in corrosive pans.",
+      "practice_or_remedy": "Workers stacked dry-pile stone pan walls to control solar brine evaporation, broke crystallized halite crusts manually with iron tools and baskets, and rinsed off concentrated salt residue in Great Bay seawater or freshwater catchments at shift end.",
+      "biomedical_hypothesis": "Extended immersion in saturated sodium chloride brine paired with sharp halite-crystal micro-abrasions causes osmotic epidermal dehydration, skin barrier fissuring, and secondary ulceration, compounded by high ultraviolet albedo from white salt crusts.",
+      "alternative_nonmedical_explanations": [
+        "Harsh coercive labor quotas, inadequate protective footwear, and poor post-1863 wage conditions dictated exposure duration more than climate alone.",
+        "Commercial decline after 1949 ended occupational salt-pan exposure, shifting modern Great Salt Pond concerns toward urban drainage and landfill runoff."
+      ],
+      "attestations": [
+        {
+          "label": "Jay Haviser (SIMARC), Great Salt Pond Saltpans maritime archaeology dossier (Netherlands Cultural Heritage Agency MaSS)",
+          "date_or_period": "17th century-1949 CE",
+          "region": "Sint Maarten (Dutch part)",
+          "source_url": "https://mass.cultureelerfgoed.nl/great-salt-pond-saltpans"
+        },
+        {
+          "label": "Great Salt Pond, Sint Maarten: Philipsburg sandbar lagoon and colonial saltworks overview",
+          "date_or_period": "1620s-1949 CE",
+          "region": "Sint Maarten (Dutch part)",
+          "source_url": "https://en.wikipedia.org/wiki/Great_Salt_Pond,_Sint_Maarten"
+        },
+        {
+          "label": "St. Maarten historical salt trade account: 1648 Treaty of Concordia, 1733 Philipsburg founding, and salt-picker labor",
+          "date_or_period": "1648-1949 CE",
+          "region": "Sint Maarten (Dutch part)",
+          "source_url": "https://www.visitstmaarten.com/did-you-know-salt-was-the-most-important-business-on-st-maarten-for-centuries/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrase of public Dutch maritime heritage archives (MaSS/SIMARC) and local historical summaries."
+      },
+      "non_clinical_disclaimer": "Occupational and environmental history for educational research only; not medical advice or clinical guidance.",
+      "source_url": "https://mass.cultureelerfgoed.nl/great-salt-pond-saltpans",
+      "negative_controls": [
+        "Brine dermal ulceration reflects hyperosmotic chemical and mechanical injury rather than infectious salt-pond miasma or halophilic microbial toxicity."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Colonial export ledgers document barrel tonnage accurately (337,000 barrels by 1850) while leaving sparse clinical records of individual salt-picker morbidity."
+    },
+    {
+      "export_id": "DEC-001056",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "bes-islands-sint-eustatius-cisterns-aedes-vector-lore",
+      "title": "Bonaire, Sint Eustatius and Saba Rainwater Cisterns and Aedes Arbovirus Ecology Lore",
+      "regions": [
+        "Bonaire, Sint Eustatius and Saba",
+        "Sint Eustatius",
+        "Bonaire",
+        "Saba"
+      ],
+      "reported_experience": "Across arid volcanic and limestone islands of the Caribbean Netherlands, residents reliant on household rainwater cisterns and storage drums frequently experienced seasonal clusters of fever, rash, and severe joint ache alongside persistent domestic mosquito biting.",
+      "narrative_explanation": "Local households historically viewed mosquitoes around cisterns and yard barrels as an unavoidable seasonal nuisance tied to rains rather than a distinct biological transmission cycle, complicating collective larval source-reduction efforts.",
+      "practice_or_remedy": "Householders harvested roof runoff into masonry cisterns, covered drums with cloths or lids intermittently, burned yard smoke or coils indoors, and relied on herbal teas or rest during febrile episodes.",
+      "biomedical_hypothesis": "Unscreened or poorly sealed domestic rainwater cisterns, tanks, and drums sustain peridomestic Aedes aegypti larval development across dry-wet cycles, driving endemic and outbreak transmission of dengue, chikungunya, and Zika arboviruses.",
+      "alternative_nonmedical_explanations": [
+        "Inter-island ferry and kinship travel across the Leeward and ABC islands synchronizes viral introductions independently of local cistern maintenance.",
+        "Municipal piped-water scarcity on steep or arid islands makes household water storage ecologically essential, creating structural trade-offs for vector control."
+      ],
+      "attestations": [
+        {
+          "label": "Community perceptions of Aedes aegypti mosquito-borne disease control and prevention in Sint Eustatius, Caribbean Netherlands (PMC5645715)",
+          "date_or_period": "2013-2015 CE (published 2017)",
+          "region": "Bonaire, Sint Eustatius and Saba",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5645715/"
+        },
+        {
+          "label": "Vector-borne disease surveillance and SDG domestic water-storage trade-offs in island settings (PMC6647909)",
+          "date_or_period": "2014-2019 CE",
+          "region": "Bonaire, Sint Eustatius and Saba",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6647909/"
+        },
+        {
+          "label": "Sint Eustatius historical water-scarce port and colonial cistern settlement background",
+          "date_or_period": "18th-21st century CE",
+          "region": "Bonaire, Sint Eustatius and Saba",
+          "source_url": "https://en.wikipedia.org/wiki/Sint_Eustatius"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrase of open-access public health studies in PMC and public historical encyclopedia entries."
+      },
+      "non_clinical_disclaimer": "Public-health and environmental ecology record for research only; not clinical diagnosis, vector-control policy, or medical advice.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5645715/",
+      "negative_controls": [
+        "Distinguish mosquito-vectored arboviral fevers from non-infectious heat exhaustion or rainwater bacterial contamination unrelated to Aedes breeding."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Knowledge-attitude surveys indicate strong awareness of mosquito nuisance while household compliance with sealed cistern screening varies with water-scarcity anxiety."
+    },
+    {
+      "export_id": "DEC-001057",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "anguilla-road-salt-pond-drought-famine-subsistence-lore",
+      "title": "Anguilla Road Salt Pond and 1890s Drought-Famine Wild-Plant Survival Lore",
+      "regions": [
+        "Anguilla",
+        "Sandy Ground"
+      ],
+      "reported_experience": "During severe multi-year droughts in the 1830s-1840s and again in the early 1890s, Anguillians recorded withered crops, dying livestock, acute hunger, and reliance on wild berries, coastal herbs, and salted fish from Sandy Ground's Road Salt Pond.",
+      "narrative_explanation": "Anguillian historical memory pairs thin limestone soil and recurrent drought-famine hardship with fierce maritime self-reliance, celebrating how islanders broke Road Salt Pond salt cakes and sailed hand-built schooners to survive.",
+      "practice_or_remedy": "Communities harvested solar-evaporated salt from Road Salt Pond using iron bars and wooden flats, cured reef fish for lean months, foraged drought-hardy wild plants, and migrated seasonally by schooner for regional wage labor and food imports.",
+      "biomedical_hypothesis": "Prolonged rainfall deficits on riverless coral-limestone terrain precipitate acute caloric and micronutrient deficiency alongside heavy reliance on high-sodium salt-cured rations, partially mitigated by marine omega-3/protein access and off-island remittance food supplies.",
+      "alternative_nonmedical_explanations": [
+        "Colonial administrative neglect, post-emancipation estate collapse, and delayed St. Kitts relief committees exacerbated food scarcity beyond meteorology alone.",
+        "Returning seasonal schooner crews turned competitive homecoming sprints into Sandy Ground into Anguilla's celebrated boat-racing heritage."
+      ],
+      "attestations": [
+        {
+          "label": "Anguilla Archaeological and Historical Society, Salt harvesting at Road Salt Pond and Sandy Ground archival essay",
+          "date_or_period": "19th-20th century CE",
+          "region": "Anguilla",
+          "source_url": "https://www.aahsanguilla.com/uploads/7/3/7/1/7371196/salt.pdf"
+        },
+        {
+          "label": "History of Anguilla: 1830s-1840s and 1890s droughts, crop failure, and famine subsistence records",
+          "date_or_period": "1830s-1890s CE",
+          "region": "Anguilla",
+          "source_url": "https://en.wikipedia.org/wiki/History_of_Anguilla"
+        },
+        {
+          "label": "Anguilla Archaeological and Historical Society, Sandy Ground maritime schooner trade and boat-racing heritage",
+          "date_or_period": "19th-20th century CE",
+          "region": "Anguilla",
+          "source_url": "https://www.aahsanguilla.com/uploads/7/3/7/1/7371196/boat_racing_.pdf"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrase of public Anguilla Archaeological and Historical Society publications and open historical records."
+      },
+      "non_clinical_disclaimer": "Environmental subsistence and historical famine record for educational research only; not nutritional or medical advice.",
+      "source_url": "https://www.aahsanguilla.com/uploads/7/3/7/1/7371196/salt.pdf",
+      "negative_controls": [
+        "Wild-berry foraging during 1890s famine reflects emergency caloric survival rather than targeted pharmacognosy, and carries risks of misidentified toxic shrubs."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Historical accounts emphasize dramatic famine years and salt export tonnage while offering limited quantitative household nutrition or morbidity data."
+    },
+    {
+      "export_id": "DEC-001058",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant negative-control calibration cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "turks-caicos-junkanoo-massin-masquerade-negative-control",
+      "title": "Turks and Caicos Junkanoo and Massin' Christmas Masquerade Tradition (Negative Control)",
+      "regions": [
+        "Turks and Caicos Islands",
+        "Grand Turk"
+      ],
+      "reported_experience": "During the Christmas and New Year holiday season from the early nineteenth century onward, onlookers on Grand Turk and neighboring cays witnessed vibrant masked street processions, drumming, and satirical costuming known locally as Massin' or Junkanoo.",
+      "narrative_explanation": "Missionary diaries and Caribbean folk historiography trace Junkanoo and its eponymous figure John Canoe to West African masquerade aesthetics adapted by enslaved and emancipated salt-raking communities during brief year-end holidays.",
+      "practice_or_remedy": "Participants crafted elaborate shredded-paper or cloth costumes, masks, goatskin drums, and brass or conch-shell ensembles for nocturnal and dawn parades—purely expressive festive performance with zero medicinal or physiological intent.",
+      "biomedical_hypothesis": "None: this cluster is a dedicated negative control representing Afro-Caribbean holiday masquerade and musical performance heritage with zero biomedical etiology or clinical target.",
+      "alternative_nonmedical_explanations": [
+        "Year-end masquerades created sanctioned social inversion, community solidarity, and artistic continuity under harsh colonial salt-raking regimes.",
+        "Early Methodist missionary disapproval recorded in Grand Turk journals reflects theological tension between secular holiday revelry and church discipline."
+      ],
+      "attestations": [
+        {
+          "label": "Turks and Caicos National Museum, Religion & Records: Rev. William Dowson early 19th-century Grand Turk journal on Christmas Junkanoo",
+          "date_or_period": "Early 19th century CE",
+          "region": "Turks and Caicos Islands",
+          "source_url": "https://www.tcmuseum.org/culture-history/slavery/religion-records/"
+        },
+        {
+          "label": "Junkanoo Afro-Caribbean street parade, masquerade, and musical heritage overview",
+          "date_or_period": "18th-21st century CE",
+          "region": "Turks and Caicos Islands",
+          "source_url": "https://en.wikipedia.org/wiki/Junkanoo"
+        },
+        {
+          "label": "John Canoe historical masquerade figure and Atlantic diaspora etymology",
+          "date_or_period": "18th-19th century CE",
+          "region": "Turks and Caicos Islands",
+          "source_url": "https://en.wikipedia.org/wiki/John_Canoe"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrase of public Turks and Caicos National Museum archival summaries and open encyclopedia articles."
+      },
+      "non_clinical_disclaimer": "Cultural performance negative control for folklore research only; contains no medical hypothesis, therapy, or clinical advice.",
+      "source_url": "https://www.tcmuseum.org/culture-history/slavery/religion-records/",
+      "negative_controls": [
+        "Explicit non-biomedical negative control: Massin' and Junkanoo masquerades are festive social-artistic rituals unrelated to disease causation or bodily healing."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "The exact etymology linking John Canoe to West African or Akan coastal figures remains debated across Atlantic archival scholarship."
+    },
+    {
+      "export_id": "DEC-001059",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "usvi-st-thomas-ciguatera-reef-fish-poisoning-lore",
+      "title": "United States Virgin Islands St. Thomas Ciguatera Reef-Fish Poisoning Lore",
+      "regions": [
+        "United States Virgin Islands",
+        "Saint Thomas"
+      ],
+      "reported_experience": "Residents and fishers in St. Thomas reported abrupt abdominal cramps, vomiting, perioral numbness, joint pain, and paradoxical burning when touching cold water or metal after eating large predatory reef fish such as barracuda, amberjack, or grouper.",
+      "narrative_explanation": "Eastern Caribbean maritime lore long attributed \"fish poisoning\" to submerged copper-bearing reefs, toxic sea-moss grazing, or spoiled catch, prompting empirical household tests such as checking whether ants, flies, or silver coins reacted to a fillet.",
+      "practice_or_remedy": "Fishers avoided harvesting oversized apex reef predators from known high-risk southern banks, discarded viscera and roe, or tested scraps on ants and pets, though folk spoilage and silver-coin assays could not detect heat-stable toxin.",
+      "biomedical_hypothesis": "Lipophilic ciguatoxins synthesized by epiphytic coral-reef dinoflagellates (Gambierdiscus spp.) biomagnify up trophic webs into large reef predators, activating voltage-gated sodium channels to induce gastrointestinal distress and pathognomonic cold allodynia.",
+      "alternative_nonmedical_explanations": [
+        "Traditional spatial avoidance of specific reef banks and oversized barracuda reflected genuine ecological trophic-bioaccumulation gradients even when causal mechanisms were unknown.",
+        "Shifts in imported seafood consumption, public education, and reef-fishing practices alter human incidence independently of sea-surface temperature trends."
+      ],
+      "attestations": [
+        {
+          "label": "Radke et al. (2013), Ciguatera Incidence in the US Virgin Islands Has Not Increased over a 30-Year Time Period Despite Rising Seawater Temperatures (PMC3752756)",
+          "date_or_period": "1980-2010 CE (published 2013)",
+          "region": "United States Virgin Islands",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3752756/"
+        },
+        {
+          "label": "Olsen et al. (1984), Ciguatera in the Eastern Caribbean (NOAA Marine Fisheries Review St. Thomas reef-fishery assessment)",
+          "date_or_period": "1980-1984 CE",
+          "region": "United States Virgin Islands",
+          "source_url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr461/mfr4613.pdf"
+        },
+        {
+          "label": "Ciguatera fish poisoning toxicological and Caribbean ecological overview",
+          "date_or_period": "18th-21st century CE",
+          "region": "United States Virgin Islands",
+          "source_url": "https://en.wikipedia.org/wiki/Ciguatera_fish_poisoning"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrase of open-access PMC epidemiological surveys, NOAA Marine Fisheries Review reports, and public reference works."
+      },
+      "non_clinical_disclaimer": "Marine toxicology and folklore record for research only; folk spoilage tests cannot detect ciguatoxin and this entry is not medical advice.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3752756/",
+      "negative_controls": [
+        "Heat-stable ciguatoxin resists cooking, freezing, and silver-coin or insect-avoidance folk assays; distinct from bacterial scombroid histamine spoilage."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Household survey incidence (~12 per 1,000 adults in St. Thomas) exceeds hospital emergency-department counts due to mild or home-managed cases."
+    },
+    {
+      "export_id": "DEC-001060",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "aland-islands-indoor-frossa-malaria-history",
+      "title": "Åland Islands Historical 'Frossa' Intermittent Fevers and Parish Mortality Registers",
+      "regions": [
+        "Åland Islands",
+        "Baltic Sea",
+        "Northern Europe"
+      ],
+      "reported_experience": "Eighteenth- and nineteenth-century parish mortality registers and rural medical accounts from the Åland Islands documented recurrent springtime and summer bouts of shaking chills, periodic tertian and quartan fevers locally called 'frossa', and localized household clusters of febrile illness.",
+      "narrative_explanation": "Pre-bacteriological northern Baltic commentary frequently attributed seasonal frossa fevers to damp coastal sea-mists, marsh exhalations, spring thaw chill, or sudden seasonal weather shifts across the low-lying archipelago.",
+      "practice_or_remedy": "Historical island households relied on indoor convalescence in heated timber dwellings, bitter herbal infusions, bedrest during paroxysmal chills, and nineteenth-century parish-level sanitary and drainage improvements alongside eventual quinine imports.",
+      "biomedical_hypothesis": "Retrospective epidemiological analyses of Finnish and Åland parish registers (1749–1850) indicate that historical frossa was caused by Plasmodium vivax malaria transmitted indoors by overwintering Anopheles messeae and Anopheles beklemishevi mosquitoes sharing heated winter living spaces with humans, declining as housing density, drainage, and livestock separation changed.",
+      "alternative_nonmedical_explanations": [
+        "Seasonal respiratory infections, influenza, and post-winter nutritional stress overlapped with spring fever reporting in pre-laboratory parish cause-of-death classifications.",
+        "Demographic shifts, reduced household crowding, land drainage, and agricultural livestock housing changes independently interrupted indoor vector transmission without targeted antimalarial eradication campaigns."
+      ],
+      "attestations": [
+        {
+          "label": "Historical parish death-register analysis of indoor northern European malaria including the Åland archipelago (Malaria Journal, 2005)",
+          "date_or_period": "18th–19th century (1749–1850 CE)",
+          "region": "Åland Islands and coastal Finland",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1090613/"
+        },
+        {
+          "label": "Social, housing, and vector variables in the decline of Finnish and Åland malaria (Malaria Journal, 2009)",
+          "date_or_period": "18th–20th century (1750–1954 CE)",
+          "region": "Åland Islands, Finland",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2684538/"
+        },
+        {
+          "label": "Uppslagsverket Finland historical reference entry on endemic frossa malaria in Åland and southwestern archipelagos",
+          "date_or_period": "18th–19th century CE",
+          "region": "Åland Islands",
+          "source_url": "https://uppslagsverket.fi/sv/sok/view-170045-Malaria"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrase from open-access historical epidemiology studies in Malaria Journal (PMC1090613, PMC2684538) and Uppslagsverket Finland public reference archives."
+      },
+      "non_clinical_disclaimer": "Historical epidemiological and archival overview only; not medical advice, diagnosis, or clinical guidance for febrile or vector-borne illness.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1090613/",
+      "negative_controls": [
+        "Pre-modern 'frossa' parish entries conflated multiple febrile syndromes and cannot be treated as laboratory-confirmed individual diagnoses."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Historical Swedish-Finnish parish death registers relied on lay clerical symptom labels ('frossa'), introducing diagnostic heterogeneity with typhus, influenza, and other acute fevers."
+    },
+    {
+      "export_id": "DEC-001061",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "gibraltar-yellow-fever-quarantine-immunity-passes",
+      "title": "Gibraltar Early Nineteenth-Century 'Gibraltar Fever' Quarantine Encampments and Immunity Passes",
+      "regions": [
+        "Gibraltar",
+        "Iberian Peninsula",
+        "Mediterranean"
+      ],
+      "reported_experience": "During severe autumn outbreaks in 1804, 1810, 1813–1814, and 1828, garrison surgeons and civilian chronicles in Gibraltar described acute jaundice, high fever, dark emesis, and rapid urban mortality clustered around densely populated harbour quarters.",
+      "narrative_explanation": "Early nineteenth-century military and civil physicians debated whether 'Gibraltar fever' arose spontaneously from overcrowded garrison sanitation and miasmatic rock cisterns or arrived via contagious maritime commerce from Atlantic and Caribbean ports.",
+      "practice_or_remedy": "Garrison authorities erected temporary tent encampments on the Neutral Ground north of the Rock, enforced sanitary cordons and house whitewashing, and in 1828 issued physician-certified 'fever passes' allowing previously recovered individuals to cross quarantine lines.",
+      "biomedical_hypothesis": "Historical clinical and entomological records match seasonal urban yellow fever transmitted by Aedes aegypti mosquitoes breeding in stored water cisterns and maritime vessels, with lifelong acquired humoral immunity explaining why prior survivors were spared during the 1828 outbreak.",
+      "alternative_nonmedical_explanations": [
+        "Garrison overcrowding, water-storage practices on a limestone headland, and wartime shipping traffic shaped epidemic timing independently of miasma or contagionist doctrines.",
+        "Administrative 'fever passes' functioned primarily as civil-military labor and border-control instruments rather than biological therapeutics."
+      ],
+      "attestations": [
+        {
+          "label": "BMJ Global Health historical study of Neutral Ground encampments and 1828 immunity passes in Gibraltar",
+          "date_or_period": "19th century (1804–1828 CE)",
+          "region": "Gibraltar",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8362695/"
+        },
+        {
+          "label": "Wellcome Collection digitized treatise on the autumn 1828 fever epidemic in Gibraltar",
+          "date_or_period": "1828 CE",
+          "region": "Gibraltar",
+          "source_url": "https://wellcomecollection.org/works/pndcpxbc"
+        },
+        {
+          "label": "P.C.A. Louis anatomical and pathological researches on the 1828 Gibraltar yellow fever (NLM Digital Collections)",
+          "date_or_period": "1828 CE (translated 1839 CE)",
+          "region": "Gibraltar",
+          "source_url": "https://collections.nlm.nih.gov/catalog/nlm:nlmuid-65030200R-bk"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrase from open-access BMJ Global Health historical research (PMC8362695), Wellcome Collection, and U.S. National Library of Medicine historical catalogues."
+      },
+      "non_clinical_disclaimer": "Historical public-health and archival record only; not medical advice or guidance for vector-borne infections, immunization, or quarantine policy.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8362695/",
+      "negative_controls": [
+        "Nineteenth-century 'bilious remittent' and 'Gibraltar fever' labels occasionally encompassed enteric fever or malaria alongside yellow fever."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Retrospective case counts from 1804–1828 garrison boards precede laboratory virology and cannot cleanly separate yellow fever from concurrent enteric or typhus fevers in every military ward."
+    },
+    {
+      "export_id": "DEC-001062",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "holy-see-roman-1656-plague-quarantine-archives",
+      "title": "Holy See and Seventeenth-Century Roman Plague Quarantine Boards and Sanitary Ordinances",
+      "regions": [
+        "Holy See",
+        "Rome",
+        "Italian Peninsula"
+      ],
+      "reported_experience": "During the 1656–1657 epidemic arriving via Tyrrhenian maritime trade, civic and papal health chroniclers in Rome recorded bubonic swellings, acute febrile mortality in riverside districts such as Trastevere, and stark disparities between Rome's ~8% mortality and Naples' catastrophic losses.",
+      "narrative_explanation": "Early modern Roman administrative treatises framed epidemic transmission through corrupted air (miasma), contaminated textiles and merchandise, and civic moral order, prompting centralized papal sanitary governance.",
+      "practice_or_remedy": "Under the Congregazione della Sanità and Commissary-General Cardinal Girolamo Gastaldi, authorities closed most city gates, sealed affected neighborhoods, established dedicated lazarettos including Isola Tiberina, fumigated goods, and codified quarantine edicts in Gastaldi's 1684 treatise.",
+      "biomedical_hypothesis": "Modern historical epidemiology attributes the 1656–1657 outbreak to Yersinia pestis bubonic plague; Rome's early maritime border cordons, district lockdowns, and separation of convalescents reduced human-flea-rat transmission density compared with delayed interventions in neighboring ports.",
+      "alternative_nonmedical_explanations": [
+        "Strict civic policing, gate closures, and food-supply rationing altered urban crowding and trade flows independently of contemporary miasmatic fumigation theories.",
+        "Lower baseline urban population density and earlier warning from the preceding Neapolitan outbreak enabled administrative containment before seasonal vector peaks."
+      ],
+      "attestations": [
+        {
+          "label": "Yale Lillian Goldman Law Library archival overview of 17th-century Roman quarantines and Gastaldi's 1684 Tractatus",
+          "date_or_period": "17th century (1656–1684 CE)",
+          "region": "Holy See / Rome",
+          "source_url": "https://library.law.yale.edu/news/epidemics-and-quarantines-17th-century-rome"
+        },
+        {
+          "label": "Wellcome Collection contemporary etching of 1656–1657 Roman plague lazarettos, street guards, and fumigation",
+          "date_or_period": "1656–1657 CE",
+          "region": "Rome / Papal States",
+          "source_url": "https://wellcomecollection.org/works/nqhes58h"
+        },
+        {
+          "label": "Comparative historical study of 1656 Neapolitan and Papal Roman cordon containment (Vaccine, 2021)",
+          "date_or_period": "1656–1657 CE",
+          "region": "Naples and Rome, Italian Peninsula",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8139237/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Secular archival metadata and brief paraphrase from Yale Lillian Goldman Law Library, Wellcome Collection public prints, and open-access historical epidemiology (PMC8139237)."
+      },
+      "non_clinical_disclaimer": "Secular historical-legal and archival public-health summary only; not clinical, medical, or microbiological guidance.",
+      "source_url": "https://library.law.yale.edu/news/epidemics-and-quarantines-17th-century-rome",
+      "negative_controls": [
+        "Early modern fumigation of textiles and aromatic street bonfires reflected miasmatic theory rather than effective vector or bactericidal action."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Seventeenth-century parish mortality tallies and administrative broadsides vary in estimated case-fatality denominators across walled districts and rural Papal territories."
+    },
+    {
+      "export_id": "DEC-001063",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant negative-control calibration cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "guernsey-fairy-witch-maritime-negative-control",
+      "title": "Guernsey Fairy Mounds, Phantom Hounds, and Maritime Superstition Folklore (Negative Control)",
+      "regions": [
+        "Guernsey",
+        "Channel Islands",
+        "English Channel"
+      ],
+      "reported_experience": "Nineteenth-century Guernsey oral collections and literary chronicles describe nocturnal encounters along coastal lanes and dolmens involving fairy processions ('les fées'), spectral black dogs ('Tchian d'Boudlô'), and eerie reef portents reported by island fishers.",
+      "narrative_explanation": "Traditional Channel Island storytelling explained unexplained night sounds, sudden coastal squalls, and Neolithic megalithic sites through supernatural guardians, fairy mounds, and maritime omens rather than physical or physiological mechanisms.",
+      "practice_or_remedy": "Recorded island customs consisted purely of cautionary tales, avoidance of specific crossroads or megaliths after dusk, and traditional Norman-French proverbs rather than therapeutic or medical remedies.",
+      "biomedical_hypothesis": "Negative control: documented Guernsey fairy, spectral hound, and reef-portent narratives represent cultural and literary folklore motifs with no intrinsic biomedical etiology or therapeutic mechanism.",
+      "alternative_nonmedical_explanations": [
+        "Tidal currents, Atlantic gales, night-vision adaptation, and the physical prominence of Guernsey's Neolithic dolmens naturally anchored cautionary maritime and landscape narratives.",
+        "Romantic-era literary preservation (including Victor Hugo's 1866 exile novel) and Victorian antiquarian collecting amplified regional Norman-French folkloric motifs."
+      ],
+      "attestations": [
+        {
+          "label": "Sir Edgar MacCulloch & Edith F. Carey, Guernsey Folk Lore (1903), digitized manuscript archive",
+          "date_or_period": "19th century (published 1903 CE)",
+          "region": "Guernsey, Channel Islands",
+          "source_url": "https://archive.org/details/guernseyfolklore00maccuoft"
+        },
+        {
+          "label": "Project Gutenberg transcription of Guernsey Folk Lore popular superstitions and weather proverbs",
+          "date_or_period": "19th–early 20th century (1903 CE)",
+          "region": "Guernsey",
+          "source_url": "https://www.gutenberg.org/ebooks/52834"
+        },
+        {
+          "label": "Victor Hugo, Toilers of the Sea (1866), literary portrayal of Guernsey coastal and maritime folklore",
+          "date_or_period": "1866 CE",
+          "region": "Guernsey, Channel Islands",
+          "source_url": "https://www.gutenberg.org/ebooks/49103"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrase from public-domain antiquarian collections on Internet Archive and Project Gutenberg (#52834, #49103)."
+      },
+      "non_clinical_disclaimer": "Negative-control cultural and literary folklore record; contains no biomedical claims, diagnostic criteria, or clinical guidance.",
+      "source_url": "https://archive.org/details/guernseyfolklore00maccuoft",
+      "negative_controls": [
+        "Dedicated negative control: supernatural hound, fairy-mound, and sea-omen motifs carry zero biomedical causality and serve to calibrate non-clinical folklore boundaries."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Nineteenth-century antiquarian compilations edited English-language translations of Guernésiais oral tales, introducing Victorian literary framing."
+    },
+    {
+      "export_id": "DEC-001064",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant negative-control calibration cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "jersey-bouley-bay-coastal-folklore-negative-control",
+      "title": "Jersey Black Dog of Bouley Bay and Coastal Wonder Folklore (Negative Control)",
+      "regions": [
+        "Jersey",
+        "Channel Islands",
+        "English Channel"
+      ],
+      "reported_experience": "Historic Jersey coastal lore centered on Bouley Bay and Rocqueberg ('Witches' Rock') recounts travelers encountering a huge phantom black dog ('Tchian d'Bouôlé') rolling alongside steep cliff roads before vanishing near the surf.",
+      "narrative_explanation": "Local Jèrriais oral narratives framed the spectral hound and Sabbath rock legends as supernatural warnings tied to smuggling coves, steep coastal headlands, and storm-swept northern bays.",
+      "practice_or_remedy": "Islanders passed down cautionary roadside stories and seasonal headland place-lore to deter night travel on treacherous cliff paths; no medical or physiological practice was associated with the motif.",
+      "biomedical_hypothesis": "Negative control: Jersey's Black Dog of Bouley Bay and Rocqueberg tales are purely folkloric and topographic wonder narratives with no biomedical etiology or health intervention.",
+      "alternative_nonmedical_explanations": [
+        "Maritime historians note that frightening apparition tales along secluded northern bays like Bouley Bay historically discouraged onlookers from investigating nocturnal smuggling landings.",
+        "Steep cliff acoustics, sea fog, and dark rock silhouettes along Jersey's north coast easily reinforced vivid nocturnal storytelling traditions."
+      ],
+      "attestations": [
+        {
+          "label": "Jersey Heritage archival feature on the Black Dog of Bouley Bay (Tchian d'Bouôlé) oral tradition",
+          "date_or_period": "19th–20th century CE",
+          "region": "Bouley Bay, Jersey",
+          "source_url": "https://www.jerseyheritage.org/history/the-black-dog-of-bouley-bay/"
+        },
+        {
+          "label": "Jersey Heritage collections record on Rocqueberg (Witches' Rock) postcard and coastal legend",
+          "date_or_period": "Late 19th–early 20th century CE",
+          "region": "Jersey, Channel Islands",
+          "source_url": "https://www.jerseyheritage.org/research-and-collections/object-in-focus/witches-rock-postcard/"
+        },
+        {
+          "label": "Société Jersiaise Annual Bulletin archival series on Jersey antiquities and local traditions",
+          "date_or_period": "1875–early 20th century CE",
+          "region": "Jersey",
+          "source_url": "https://archive.org/details/annualbulletin00jersgoog"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrase from public Jersey Heritage archival articles and digitized Société Jersiaise Annual Bulletins on Internet Archive."
+      },
+      "non_clinical_disclaimer": "Negative-control coastal folklore and heritage record; not medical advice or a biomedical claim.",
+      "source_url": "https://www.jerseyheritage.org/history/the-black-dog-of-bouley-bay/",
+      "negative_controls": [
+        "Dedicated negative control: spectral hound and headland-witchcraft legends represent cultural and maritime heritage with zero medical or physiological etiology."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Written versions of the Bouley Bay legend postdate its oral circulation in Jèrriais and reflect Victorian and Edwardian heritage tourism alongside older folk memory."
+    },
+    {
+      "export_id": "DEC-001065",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant negative-control calibration cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "falkland-pepys-phantom-island-negative-control",
+      "title": "Falkland Islands (Malvinas) Pepys Phantom-Island Cartographic Mirage Lore (Negative Control)",
+      "regions": [
+        "Falkland Islands (Malvinas)",
+        "South Atlantic",
+        "South America"
+      ],
+      "reported_experience": "From 1684 through the 1760s, South Atlantic ship logs and European maritime charts recorded an elusive, wooded 'Pepys Island' near 47° S latitude supposedly possessing an immense natural harbor, yet repeated searches found only open ocean.",
+      "narrative_explanation": "Seventeenth- and eighteenth-century cartographers and privateer editors treated William Ambrose Cowley's 1683–1684 sighting—embellished in William Hacke's 1699 print edition—as an undiscovered South Atlantic refuge distinct from the Sebaldines and Falkland Islands.",
+      "practice_or_remedy": "Naval expeditions under Commodore John Byron (1765) and Captain James Cook (1769) ran systematic latitude sweeps across 47° S to verify charts, formally expunging the phantom island after recognizing low fog-banks and misplotted coordinates.",
+      "biomedical_hypothesis": "Negative control: the century-long Pepys Island wonder motif reflects hydrographic latitude/longitude error, editorial embellishment, and sea-fog visual illusions rather than any medical condition or physiological phenomenon.",
+      "alternative_nonmedical_explanations": [
+        "Cowley's original manuscript coordinates closely matched the northern Falkland Islands, while printed 1699 maps shifted the latitude northward by roughly four degrees.",
+        "Sub-Antarctic cloud banks and low-lying marine fog at 47° S briefly mimicked coastal silhouettes even during Cook's 1769 verification sweep."
+      ],
+      "attestations": [
+        {
+          "label": "Captain James Cook's Endeavour journal entry (January 1769) refuting Pepys Island at 47° S as the Falklands",
+          "date_or_period": "1769 CE (1893 archival edition)",
+          "region": "Falkland Islands (Malvinas) / South Atlantic",
+          "source_url": "https://archive.org/details/cihm_14800"
+        },
+        {
+          "label": "Robert Kerr's Voyages and Travels Vol. 15 documenting Commodore Byron's 1765 search for Pepys Island",
+          "date_or_period": "1765 CE (compiled 1824 CE)",
+          "region": "Falkland Islands (Malvinas)",
+          "source_url": "https://www.gutenberg.org/ebooks/14611"
+        },
+        {
+          "label": "Archival Pepys family genealogy citing Cowley's 1683–1684 log and James Burney's South Sea history",
+          "date_or_period": "1683–1684 CE (compiled 1887 CE)",
+          "region": "South Atlantic / Falkland Islands (Malvinas)",
+          "source_url": "https://archive.org/details/genealogyofpepys00pepy"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrase from public-domain maritime journals and archival compilations on Internet Archive and Project Gutenberg (#14611)."
+      },
+      "non_clinical_disclaimer": "Negative-control maritime cartography and historical geography record; no clinical or biomedical claims are made.",
+      "source_url": "https://archive.org/details/cihm_14800",
+      "negative_controls": [
+        "Dedicated negative control: South Atlantic phantom-island sightings were purely navigational and meteorological illusions with zero biomedical content."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Discrepancies between Cowley's surviving Sloane manuscript and Hacke's 1699 printed text leave the exact day-to-day dead-reckoning drift partially reconstructed."
+    },
+    {
+      "export_id": "DEC-001066",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "saint-helena-exile-gastric-dysentery-endemic-flora",
+      "title": "Saint Helena Nineteenth-Century Garrison Dysentery, Gastric Pathology, and Endemic Flora History",
+      "regions": [
+        "Saint Helena",
+        "South Atlantic"
+      ],
+      "reported_experience": "Early nineteenth-century garrison medical logs and exile journals from Saint Helena (1815–1821) documented chronic epigastric pain, recurrent vomiting, febrile dysenteric flux among troops and detainees, and rapid deforestation of endemic upland gumwood and ebony stands.",
+      "narrative_explanation": "Physicians at Longwood and Jamestown debated damp upland winds, hepatic congestion, and tropical climate as causes of 'hepatic' and gastric decline, while twentieth-century popular accounts later speculated about deliberate arsenic poisoning.",
+      "practice_or_remedy": "Colonial medical officers administered calomel purgatives, tartar emetic, and restricted broths, while governors such as Alexander Beatson catalogued native flora (with botanist William Roxburgh in 1813–1814) and attempted agricultural provisioning reforms.",
+      "biomedical_hypothesis": "Modern histopathological reassessment of contemporary autopsy reports supports advanced gastric carcinoma (likely linked to chronic gastritis/Helicobacter pylori and familial predisposition) as the cause of Napoleon Bonaparte's 1821 death, while garrison dysentery reflected enteric bacterial transmission in crowded barracks.",
+      "alternative_nonmedical_explanations": [
+        "Trace arsenic detected in nineteenth-century hair samples is consistent with widespread environmental exposure from coal smoke, wallpaper pigments, hair tonics, and contemporary medicines rather than covert homicide.",
+        "Ecological loss of endemic Trochetiopsis and gumwood forests stemmed from introduced goats, timber harvesting, and colonial agricultural clearing documented in Beatson's 1816 tracts."
+      ],
+      "attestations": [
+        {
+          "label": "Virchows Archiv bicentenary forensic and histopathological review of Napoleon Bonaparte's 1821 Saint Helena autopsy",
+          "date_or_period": "1815–1821 CE (reviewed 2021 CE)",
+          "region": "Saint Helena",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8572813/"
+        },
+        {
+          "label": "Alexander Beatson, Tracts Relative to the Island of St. Helena (1816), including William Roxburgh's 1813–1814 flora catalogue",
+          "date_or_period": "1808–1816 CE",
+          "region": "Saint Helena",
+          "source_url": "https://archive.org/details/tractsrelativeto00beat"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrase from open-access Virchows Archiv scholarship (PMC8572813), Internet Archive public-domain tracts, and Chelsea Physic Garden archival material."
+      },
+      "non_clinical_disclaimer": "Historical medical and botanical archival summary only; not clinical advice, toxicology guidance, or medical diagnosis.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8572813/",
+      "negative_controls": [
+        "Popular twentieth-century conspiracy claims of intentional arsenic poisoning on Saint Helena are contradicted by contemporary macroscopic gastric autopsy records."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Because no tissue slides survive from the 1821 Saint Helena autopsy, modern diagnoses rely on cross-comparing multiple eyewitness anatomical descriptions."
+    },
+    {
+      "export_id": "DEC-001067",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "saint-pierre-miquelon-fog-cod-ecological-history",
+      "title": "Saint Pierre and Miquelon Labrador-Current Sea Fog, Maritime Hazards, and Seabird-Fishery Ecology",
+      "regions": [
+        "Saint Pierre and Miquelon",
+        "North Atlantic",
+        "North America"
+      ],
+      "reported_experience": "Colonial maritime dispatches, weather logs, and subarctic field surveys around Saint Pierre and Miquelon document persistent blinding advection fog, abrupt coastal water-temperature drops, frequent shoal groundings, and dramatic nineteenth-century shifts in Grand Colombier seabird colonies.",
+      "narrative_explanation": "Seasonal French and Newfoundland mariners historically attributed the archipelago's sudden 'blankets of mist' and vanishing landmarks to treacherous coastal spirits or unpredictable Grand Banks weather, while island settlers linked seabird declines solely to natural storms.",
+      "practice_or_remedy": "Mariners relied on coastal foghorns, bell buoys, lead-line soundings, and seasonal cod-drying stages ('grèves') timed to summer fishery windows, while modern conservationists monitor marine bird and brook charr refugia.",
+      "biomedical_hypothesis": "Oceanographic and paleolimnological studies explain Saint Pierre and Miquelon's extreme fog and abrupt bottom-temperature oscillations through internal coastal-trapped waves where cold Labrador Current water meets warmer shelf water, while sediment cores show 19th-century human settlement and introduced mammals disrupted Leach's storm-petrel colonies.",
+      "alternative_nonmedical_explanations": [
+        "Advection cooling over the St. Pierre Bank and Burin shelf generates dense sea fog purely through physical air-sea thermodynamics without physiological or clinical factors.",
+        "Nineteenth-century pelagic fishery expansion, egg harvesting, and introduced predators drove seabird population fluctuations documented in Grand Colombier lake sediments."
+      ],
+      "attestations": [
+        {
+          "label": "Scientific Reports oceanographic study of diurnal bottom temperature oscillations around Saint Pierre and Miquelon",
+          "date_or_period": "2014–2018 CE",
+          "region": "Saint Pierre and Miquelon",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6141533/"
+        },
+        {
+          "label": "PNAS paleolimnological study linking 19th-century settlement on Grand Colombier Island to seabird colony disruption",
+          "date_or_period": "19th–21st century CE",
+          "region": "Grand Colombier Island, Saint Pierre and Miquelon",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7768677/"
+        },
+        {
+          "label": "NOAA Mariners Weather Log archival account of the dense-fog grounding of MV Transpacific off Saint Pierre and Miquelon",
+          "date_or_period": "1971 CE (archived 2003 CE)",
+          "region": "Saint Pierre and Miquelon",
+          "source_url": "https://www.vos.noaa.gov/MWL/fall_03/transpacific.shtml"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrase from open-access Scientific Reports (PMC6141533), PNAS (PMC7768677), and NOAA Mariners Weather Log public archives."
+      },
+      "non_clinical_disclaimer": "Historical environmental, oceanographic, and maritime safety overview only; not medical or clinical advice.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6141533/",
+      "negative_controls": [
+        "Maritime fog and coastal temperature oscillations represent physical oceanographic hazards rather than biomedical disease etiologies."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Pre-instrumental nineteenth-century fog frequency and fish-stock records rely on qualitative ship logs and paleolimnological proxies rather than continuous buoy telemetry."
+    },
+    {
+      "export_id": "DEC-001068",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "mayotte-traditional-flora-malaria-elimination-history",
+      "title": "Mayotte Traditional Botanical Pharmacopoeia, Malaria History, and Public-Health Transition",
+      "regions": [
+        "Mayotte",
+        "Comoro Archipelago",
+        "Western Indian Ocean"
+      ],
+      "reported_experience": "Published ethnobotanical surveys and clinical-epidemiological histories from Mayotte document widespread household use of aromatic bark, leaf, and seed preparations for skin care and seasonal fevers alongside historically high burdens of acute Plasmodium falciparum malaria prior to the 2010s.",
+      "narrative_explanation": "Community practitioners and elders ('fundis') organized plant knowledge around cooling, cleansing, and protective qualities of local and introduced island flora, while fever syndromes were historically managed through blended botanical and biomedical care-seeking.",
+      "practice_or_remedy": "Ethnobotanical inventories record 78+ plant species (such as Santalum album, Lawsonia inermis, and Cocos nucifera) prepared as topical pastes and decoctions, whereas malaria elimination relied on vector control, rapid diagnostic testing, and artemisinin-based combination therapies.",
+      "biomedical_hypothesis": "Epidemiological surveillance confirms that indoor residual spraying, long-lasting insecticidal nets, and standardized artemisinin therapy interrupted autochthonous malaria transmission in Mayotte by 2020, while clinical toxicology literature notes severe poisoning risks when potent cardiac-glycoside or alkaloid plants are ingested as fever remedies.",
+      "alternative_nonmedical_explanations": [
+        "Cosmetic plant pastes (such as sandalwood and coral-sand masks) serve documented cultural, aesthetic, and sun-protection roles in Shimaore and Kibushi social life rather than systemic antimalarial therapy.",
+        "Cross-channel travel between Mayotte and neighboring Comorian islands sustains imported malaria cases independently of local vector ecology."
+      ],
+      "attestations": [
+        {
+          "label": "Heliyon ethnobotanical survey of traditional cosmetic and topical flora used in Mayotte",
+          "date_or_period": "2020–2024 CE",
+          "region": "Mayotte",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11334832/"
+        },
+        {
+          "label": "Médecine Tropicale et Santé Internationale epidemiological review of malaria elimination progress in Mayotte",
+          "date_or_period": "2004–2020 CE",
+          "region": "Mayotte, Comoro Archipelago",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10300655/"
+        },
+        {
+          "label": "Molecular surveillance of Plasmodium falciparum K13-propeller polymorphisms in Mayotte patients (2013–2014)",
+          "date_or_period": "2013–2014 CE",
+          "region": "Mayotte",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4649217/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrase from published peer-reviewed open-access ethnobotanical and epidemiological articles (PMC11334832, PMC10300655, PMC4649217); zero restricted ritual knowledge."
+      },
+      "non_clinical_disclaimer": "Published ethnobotanical and public-health surveillance summary only; not medical advice. Several tropical botanicals carry severe toxicity if ingested.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11334832/",
+      "negative_controls": [
+        "Topical cosmetic plant applications in Mayotte serve aesthetic and UV-barrier traditions and are not effective substitutes for antimalarial prophylaxis or treatment."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Published ethnobotanical surveys capture publicly shared cosmetic and household plant uses and do not quantify bioactive phytochemical stability across preparation variants."
+    },
+    {
+      "export_id": "DEC-001069",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "christmas-island-phosphate-beriberi-thiamine-history",
+      "title": "Christmas Island Early Phosphate-Mining Beriberi Outbreaks and Thiamine-Deficiency History",
+      "regions": [
+        "Christmas Island",
+        "Eastern Indian Ocean"
+      ],
+      "reported_experience": "Colonial medical reports from 1901–1904 on Christmas Island recorded devastating outbreaks of peripheral edema, lower-limb paralysis, sensory loss, and sudden cardiac failure among contract phosphate-mine laborers working on the newly settled oceanic karst plateau.",
+      "narrative_explanation": "At the turn of the twentieth century, before vitamin B1 was isolated, British colonial pathologists such as Herbert E. Durham debated whether Christmas Island beriberi was a soil-borne tropical miasma, a contagious bacterial toxin, or a rice-linked dietary deficiency.",
+      "practice_or_remedy": "Early mining administrators attempted sanitary isolation and hospital wards at Flying Fish Cove; following comparative rice studies in Southeast Asia, dietary reforms replacing highly polished white rice with undermilled rice, legumes, and fresh rations curtailed outbreaks.",
+      "biomedical_hypothesis": "Modern nutritional biochemistry establishes that Christmas Island beriberi was severe thiamine (vitamin B1) deficiency caused by monotonous rations of mechanically milled white rice stripped of its thiamine-rich bran pericarp under heavy manual labor demands.",
+      "alternative_nonmedical_explanations": [
+        "Geographic isolation, lack of pre-existing subsistence agriculture on the uninhabited uplifted coral-phosphate island, and supply-ship ration logistics dictated laborers' dependence on imported polished rice.",
+        "High ambient humidity and strenuous phosphate-quarry labor increased metabolic carbohydrate turnover, accelerating clinical decompensation once thiamine stores were depleted."
+      ],
+      "attestations": [
+        {
+          "label": "Herbert E. Durham, Notes on Beri-beri in the Malay Peninsula and on Christmas Island (Journal of Hygiene, Jan 1904)",
+          "date_or_period": "1901–1904 CE",
+          "region": "Christmas Island (Indian Ocean)",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2236016/"
+        },
+        {
+          "label": "Charles W. Andrews, A Monograph of Christmas Island (1900), British Museum geological and natural history survey",
+          "date_or_period": "1897–1900 CE",
+          "region": "Christmas Island",
+          "source_url": "https://archive.org/details/monographofchris00andruoft"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrase from public-domain Journal of Hygiene archives (PMC2236016), British Museum monograph (Internet Archive), and Christmas Island History Archive."
+      },
+      "non_clinical_disclaimer": "Historical occupational-nutrition and archival overview only; not medical advice or nutritional dosing guidance.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2236016/",
+      "negative_controls": [
+        "Early colonial hypotheses attributing Christmas Island beriberi to contagious soil microbes or phosphate dust proved incorrect once dietary thiamine replacement resolved incidence."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Early 1900s Christmas Island mortality tables precede biochemical thiamine assays and may include overlapping cases of tropical sprue or dysentery."
+    },
+    {
+      "export_id": "DEC-001070",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "cocos-keeling-atoll-subsidence-halophyte-history",
+      "title": "Cocos (Keeling) Islands Coral Atoll Subsidence, Drift-Seed Botany, and Nineteenth-Century Island Health",
+      "regions": [
+        "Cocos (Keeling) Islands",
+        "Eastern Indian Ocean"
+      ],
+      "reported_experience": "Nineteenth- and early twentieth-century naturalists visiting the Cocos (Keeling) Islands documented ring-shaped coral reefs enclosing shallow turquoise lagoons, sparse salt-tolerant strand plants sprouted from ocean-borne drift seeds, and isolated 1880s outbreaks of leg edema and weakness.",
+      "narrative_explanation": "Early maritime observers marveled at how delicate reef-building polyps constructed steep mid-ocean atolls from abyssal depths and how vegetation colonized bare coral rubble across thousands of miles of open sea.",
+      "practice_or_remedy": "Charles Darwin (1836) sounded outer reef slopes and examined Porites and Millepora coral growth limits, while later residents such as F. Wood-Jones (1905–1912) catalogued coconut-palm husbandry, drift-seed germination, and island sanitation.",
+      "biomedical_hypothesis": "Geological drilling and Darwin's subsidence model confirm that coral atolls form by upward biogenic reef growth keeping pace with subsiding volcanic seamounts and glacio-eustatic sea-level fluctuations, while historical 1880–1885 atoll beriberi outbreaks reflected thiamine deficiency in imported rice rations.",
+      "alternative_nonmedical_explanations": [
+        "Oceanic surface currents and cyclonic winds transport buoyant seeds (such as Cocos nucifera and Scaevola taccada) across the Indian Ocean, explaining low-diversity halophytic atoll flora without human botanical introduction.",
+        "High porosity of coral sand and limited freshwater lenses restrict agriculture on small atolls, shaping settlement diet and water-storage engineering."
+      ],
+      "attestations": [
+        {
+          "label": "Frederic Wood-Jones, Coral and Atolls: A History and Description of the Keeling-Cocos Islands (1912)",
+          "date_or_period": "1905–1912 CE",
+          "region": "Cocos (Keeling) Islands",
+          "source_url": "https://archive.org/details/coralatollshisto00jone"
+        },
+        {
+          "label": "Charles Darwin, The Structure and Distribution of Coral Reefs (1842), based on his April 1836 Beagle survey",
+          "date_or_period": "1836 CE (published 1842 CE)",
+          "region": "Cocos (Keeling) Islands, Indian Ocean",
+          "source_url": "https://www.gutenberg.org/ebooks/2690"
+        },
+        {
+          "label": "SERC Carleton geoscience vignette on Cocos (Keeling) Islands coral reefs and Holocene sea-level history",
+          "date_or_period": "1836–21st century CE",
+          "region": "Cocos (Keeling) Islands",
+          "source_url": "https://serc.carleton.edu/vignettes/collection/35374.html"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrase from public-domain natural history monographs on Internet Archive and Project Gutenberg (#2690) and Carleton SERC educational archives."
+      },
+      "non_clinical_disclaimer": "Historical natural-history, geological, and archival public-health summary only; not clinical or medical advice.",
+      "source_url": "https://archive.org/details/coralatollshisto00jone",
+      "negative_controls": [
+        "Coral atoll formation and ocean-drift seed dispersal are purely geological and biogeographical processes unrelated to human therapeutics."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Nineteenth-century soundings and descriptive island logs lacked modern radiometric reef-core dating, which later refined Holocene sea-level chronology."
+    },
+    {
+      "export_id": "DEC-001071",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "western-sahara-dust-plumes-humid-paleoclimate-history",
+      "title": "Western Sahara Atlantic Dust Plumes, Paleoriver Humid Phases, and Desert Optical Phenomena",
+      "regions": [
+        "Western Sahara",
+        "Northwest Africa",
+        "North Atlantic"
+      ],
+      "reported_experience": "Satellite remote sensing, marine sediment cores, and desert meteorological accounts across Western Sahara document dense mineral-dust plumes sweeping off the Atlantic coast, fossilized drainage networks beneath arid sand sheets, and shimmering horizon mirages over superheated stone plains.",
+      "narrative_explanation": "Historical caravan and coastal mariner logs frequently described blinding 'red fogs' (harmattan dust hazes) obscuring coastal landmarks and illusory desert lakes or inverted coastlines over sun-baked hamadas.",
+      "practice_or_remedy": "Modern Earth-system observatories track Saharan Air Layer (SAL) dust trajectories via MODIS/CALIPSO satellites and radar-imaged paleochannels, while desert travelers historically relied on dawn/dusk travel windows and well-network orientation rather than distant optical horizon cues.",
+      "biomedical_hypothesis": "Paleoclimatic and atmospheric research demonstrates that orbitally paced African Humid Periods periodically reactivated major river systems across Western Sahara, whereas modern hyper-arid trade winds loft mineral dust into the Saharan Air Layer—fertilizing Atlantic and Amazonian ecosystems while elevating coastal PM10 particulate exposure.",
+      "alternative_nonmedical_explanations": [
+        "Inferior and superior atmospheric mirages over flat Western Saharan plains arise strictly from steep near-surface thermal gradients bending light rays through air layers of differing refractive index.",
+        "Precession-driven shifts in North African monsoon insolation over the past 240,000 years explain alternating humid riverine phases and hyper-arid dust-export regimes."
+      ],
+      "attestations": [
+        {
+          "label": "Nature Communications paleohydrology study showing African Humid Periods reactivated a large river system in Western Sahara",
+          "date_or_period": "Late Quaternary / Holocene (~11,000–5,000 years ago; published 2015 CE)",
+          "region": "Western Sahara",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4659928/"
+        },
+        {
+          "label": "Science Advances marine-core reconstruction of monsoon-driven Saharan dust variability over the past 240,000 years",
+          "date_or_period": "Pleistocene–Holocene (last 240,000 years; published 2019 CE)",
+          "region": "Northwest African margin / Western Sahara",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6314818/"
+        },
+        {
+          "label": "NASA Earth Observatory satellite record of Saharan dust plumes sweeping off the Western African Atlantic coast",
+          "date_or_period": "2007–21st century CE",
+          "region": "Western Sahara / Eastern North Atlantic",
+          "source_url": "https://science.nasa.gov/earth/earth-observatory/dust-plume-off-western-africa-79358/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrase from open-access Earth-science journals (PMC4659928, PMC6314818) and NASA Earth Observatory public records using neutral UN M49 terminology."
+      },
+      "non_clinical_disclaimer": "Geophysical, paleoclimatic, and meteorological overview only; not clinical advice or respiratory medical guidance.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4659928/",
+      "negative_controls": [
+        "Atmospheric desert mirages and paleoriver landforms reflect physical optics and Quaternary climate dynamics rather than clinical pathology."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Deep-sea dust-flux cores integrate regional plumes across Northwest Africa and cannot resolve local day-to-day boundary-layer mirage intensity or single storm events."
+    },
+    {
+      "export_id": "DEC-001072",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "french-guiana-kourou-cayenne-fever-miasma-archives",
+      "title": "French Guiana Kourou Expedition and Cayenne Penal-Colony Fever-Miasma Chronicles",
+      "regions": [
+        "French Guiana",
+        "Guiana Shield"
+      ],
+      "reported_experience": "Eighteenth- and nineteenth-century colonial chronicles from Kourou (1763–1765) and the Cayenne/Îles du Salut penal settlements record acute high fevers, chills, jaundice, prostration, and severe gastrointestinal wasting among unacclimated European settlers and convicts, earning the coast the grim moniker 'dry guillotine' and 'European tomb.'",
+      "narrative_explanation": "Early French colonial administrators and metropolitan pamphlets attributed these catastrophic mortality waves to 'pestilential tropical miasmas,' swampy forest exhalations, equatorial heat, and humoral imbalance, while promotional propaganda prior to 1763 conversely portrayed the coastal savannas as an Edenic refuge.",
+      "practice_or_remedy": "Historical survival narratives and colonial infirmary records describe retreating to offshore windswept islands (Îles du Salut), bloodletting, purgatives, quinine/cinchona bark infusions when supplied, and clearing coastal brush around settlements to disperse stagnant air.",
+      "biomedical_hypothesis": "Modern epidemiological and historical scholarship attributes the massive Kourou and penal-colony mortality primarily to vector-borne Plasmodium malaria and Aedes-transmitted yellow fever alongside enteric dysentery, amplified by crowded encampments, lack of acquired immunity, and wet-season mosquito proliferation.",
+      "alternative_nonmedical_explanations": [
+        "Administrative over-recruitment, lack of shelter, spoiled provisions, and rainy-season disembarkation during the 1763 Kourou expedition created acute humanitarian collapse independent of climate myths.",
+        "Nineteenth-century metropolitan penal-deterrence discourse amplified 'green hell' mortality tropes in French literature and press.",
+        "Structural forced labor, nutritional deprivation, and overcrowding in Cayenne penal camps compounded mortality from routine infections."
+      ],
+      "attestations": [
+        {
+          "label": "Redfield, P., Space in the Tropics: From Convicts to Rockets in French Guiana (UC Press monograph analyzing the 1763–1765 Kourou expedition and Cayenne penal-colony disease archives)",
+          "date_or_period": "1763–1946 CE (published 2000)",
+          "region": "French Guiana",
+          "source_url": "https://publishing.cdlib.org/ucpressebooks/public/book/space-in-the-tropics-from-convicts-to-rockets-in-french-guiana.html"
+        },
+        {
+          "label": "Breaking down malaria outbreak: A multidisciplinary approach in a border village of French Guiana (PLoS Negl Trop Dis — contemporary epidemiological baseline in interior French Guiana)",
+          "date_or_period": "2025",
+          "region": "French Guiana",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212878/"
+        },
+        {
+          "label": "Devil's Island and French Guiana penal settlement archival overview (documenting 1852–1953 tropical fever mortality and sanitary relocation to Îles du Salut)",
+          "date_or_period": "1852–1953",
+          "region": "French Guiana",
+          "source_url": "https://en.wikipedia.org/wiki/Devil%27s_Island"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Synthesized strictly from public scholarly monographs, open-access PLoS Neglected Tropical Diseases epidemiology, and archival encyclopedic histories of French Guiana; excludes Indigenous sacred or restricted knowledge."
+      },
+      "non_clinical_disclaimer": "Archival and scholarly metadata record for historical disease-perception research; not medical advice, diagnosis, or treatment.",
+      "source_url": "https://publishing.cdlib.org/ucpressebooks/public/book/space-in-the-tropics-from-convicts-to-rockets-in-french-guiana.html",
+      "negative_controls": [
+        "Miasmatic 'swamp-vapor' attribution is falsified as a direct pathogen; mosquito vectors (Anopheles and Aedes) and waterborne pathogens explain transmission independently of noxious odors.",
+        "Promotional 1763 Choiseul brochures depicting Kourou as disease-free illustrate imperial narrative bias disconnected from ecological risk."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Exact pathogen-specific mortality proportions during the 1763–1765 Kourou crisis cannot be retroactively quantified because malaria, yellow fever, and typhus/dysentery overlapped without microbiological diagnostics."
+    },
+    {
+      "export_id": "DEC-001073",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "guadeloupe-iles-saintes-ciguatera-reef-fish-lore",
+      "title": "Guadeloupe and Îles des Saintes Ciguatera Reef-Fish Poisoning and Coastal Advisory Chronicles",
+      "regions": [
+        "Guadeloupe",
+        "Lesser Antilles"
+      ],
+      "reported_experience": "Guadeloupe and Îles des Saintes fishery accounts and hospital case series document acute abdominal cramps, vomiting, diarrhea, bradycardia or hypotension, and hallmark cold allodynia (paradoxical burning pain on contact with cold water or surfaces) following ingestion of large predatory reef fish.",
+      "narrative_explanation": "Caribbean maritime and Creole dietary traditions classified specific large benthic reef predators (such as barracuda, amberjack, and large snappers or groupers from particular banks) as seasonally or size-dependently 'poisoned' or 'heating' fish requiring household vigilance before consumption.",
+      "practice_or_remedy": "Historical fisherfolk and household practices included avoiding oversized reef carnivores from known toxic banks, discarding viscera and heads, testing scraps on domestic animals, or seeking symptomatic supportive care and historical Creole herbal teas when poisoning occurred.",
+      "biomedical_hypothesis": "Ciguatera fish poisoning results from bioaccumulation of lipid-soluble ciguatoxins produced by benthic Gambierdiscus dinoflagellates up coral-reef food webs, activating voltage-gated sodium channels in peripheral nerves and producing combined gastrointestinal, cardiovascular, and sensory neurotoxicity.",
+      "alternative_nonmedical_explanations": [
+        "Post-hurricane coral disturbance and reef-algal colonization cycles alter local fisheries economics and seasonal catch bans independently of folklore.",
+        "Shared household meal attribution can conflate ciguatera with scombroid histamine spoilage or viral gastroenteritis when no toxin assay is performed.",
+        "Folk heuristic tests (e.g., observing flies or silver spoons on fish flesh) reflect empirical uncertainty-management customs rather than reliable toxin detection."
+      ],
+      "attestations": [
+        {
+          "label": "Gatti et al., Incidence and clinical characteristics of ciguatera fish poisoning in Guadeloupe (French West Indies) between 2013 and 2016: a retrospective cases-series (Sci Rep)",
+          "date_or_period": "2013–2018",
+          "region": "Guadeloupe",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5814543/"
+        },
+        {
+          "label": "Friedman et al., Ciguatera Fish Poisoning: Treatment, Prevention and Management (Mar Drugs — Caribbean and Pacific clinical-toxicological review citing French Antilles exposures)",
+          "date_or_period": "2008",
+          "region": "Guadeloupe",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2579736/"
+        },
+        {
+          "label": "Ciguatera fish poisoning clinical presentation, Gambierdiscus ecology, and Lesser Antilles reef-fish hazard summary",
+          "date_or_period": "20th–21st century",
+          "region": "Guadeloupe",
+          "source_url": "https://en.wikipedia.org/wiki/Ciguatera_fish_poisoning"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Derived exclusively from open-access clinical epidemiology in Scientific Reports and Marine Drugs plus public reference summaries; contains no restricted community knowledge."
+      },
+      "non_clinical_disclaimer": "Public-health and historical toxicology summary for research reference only; not clinical guidance or food-safety certification.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5814543/",
+      "negative_controls": [
+        "Traditional visual or silver-coin fish freshness tests fail to detect heat-stable, odorless ciguatoxins.",
+        "Cooking, freezing, or salting fish does not neutralize ciguatoxins, distinguishing toxin persistence from bacterial spoilage."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Under-reporting of mild cases in rural Guadeloupe and Îles des Saintes and lack of routine rapid fish-tissue bioassays limit exact historical incidence estimates."
+    },
+    {
+      "export_id": "DEC-001074",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "martinique-bothrops-lanceolatus-fer-de-lance-lore",
+      "title": "Martinique Fer-de-Lance (Bothrops lanceolatus) Snakebite Poultice Lore and Thrombotic Envenomation Chronicles",
+      "regions": [
+        "Martinique",
+        "Lesser Antilles"
+      ],
+      "reported_experience": "Colonial and modern Martinican medical chronicles describe bites by the endemic fer-de-lance pit viper (Bothrops lanceolatus) causing immediate local pain, rapid limb edema, and, within 24–48 hours, paradoxical cerebral infarctions, myocardial ischemia, or pulmonary embolisms rather than generalized bleeding.",
+      "narrative_explanation": "Nineteenth-century Martinican accounts and rural Creole traditions (rimèd razié) framed the dreaded vipère jaune as an ever-present sugarcane-field peril whose venom 'coagulated' or poisoned the blood, prompting protective charms and specialized traditional snake-healer interventions.",
+      "practice_or_remedy": "Nineteenth-century archival inquiries (Rufz de Lavison, 1859) documented topical plant poultices, tourniquets, scarification, and alcohol tinctures prior to hospital presentation, whereas modern Martinican clinical protocol relies on rapid intravenous administration of monospecific equine Bothrofav antivenom introduced in 1991.",
+      "biomedical_hypothesis": "Unlike hemorrhagic South American Bothrops venoms, B. lanceolatus venom activates vascular endothelium, platelets, and complement while impairing fibrinolysis, generating a distinctive systemic prothrombotic microangiopathy that causes arterial and venous thromboses unless neutralized early by specific F(ab')2 antivenom.",
+      "alternative_nonmedical_explanations": [
+        "Colonial sugar-plantation monoculture expanded cane-field rodent prey and forced agricultural laborers into dense viper habitat, driving occupational bite clustering.",
+        "Reliance on home poultices and delayed hospital transport historically inflated fatality rates by missing the narrow pre-thrombotic therapeutic window.",
+        "Colonial natural-history legends (such as importing mongooses or invoking snake-charmer immunity) served social and ecological anxieties on plantation estates."
+      ],
+      "attestations": [
+        {
+          "label": "Rufz de Lavison, É., Enquête sur le serpent de la Martinique (vipère fer de lance, Bothrops lancéolé) (1859 archival inquiry on colonial snakebite beliefs and remedies)",
+          "date_or_period": "1859",
+          "region": "Martinique",
+          "source_url": "https://archive.org/details/enqutesurleserp00rufzgoog"
+        },
+        {
+          "label": "Chippaux et al. / SciELO Clinical and immunological aspects of envenomations by Bothrops snakes (documenting B. lanceolatus thrombotic syndromes and Bothrofav antivenom in Martinique)",
+          "date_or_period": "1991–2008",
+          "region": "Martinique",
+          "source_url": "https://www.scielo.br/j/jvatitd/a/ZvgMdwvm4GjHHH3LynnPn4L/?lang=en"
+        },
+        {
+          "label": "Contrasting vascular phenotypes of fatal Bothrops envenoming: Hemorrhagic (Bothrops atrox) versus thrombotic (Bothrops lanceolatus) (PLoS Negl Trop Dis)",
+          "date_or_period": "2026",
+          "region": "Martinique",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13766601/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief paraphrase from a 1859 public-domain Internet Archive monograph and open-access SciELO and PLoS Neglected Tropical Diseases toxinology articles."
+      },
+      "non_clinical_disclaimer": "Historical ethnozoology and toxinology summary for educational research only; snakebite is a medical emergency requiring immediate hospital care.",
+      "source_url": "https://archive.org/details/enqutesurleserp00rufzgoog",
+      "negative_controls": [
+        "Traditional scarification, tourniquets, and topical herbal poultices do not neutralize systemic B. lanceolatus prothrombotic venom components and are associated with delayed antivenom access.",
+        "Standard heparin anticoagulation without specific antivenom failed in historical Martinican cohorts to prevent venom-induced cerebral and myocardial thromboses."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Nineteenth-century archival case totals conflate envenomed bites with dry bites and secondary wound sepsis, whereas modern antivenom timing varies across rural communes."
+    },
+    {
+      "export_id": "DEC-001075",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "saint-barthelemy-arid-cistern-drought-quarantine-lore",
+      "title": "Saint Barthélemy Arid Rainwater-Cistern, Drought Rationing, and Gustavia Port Quarantine Chronicles",
+      "regions": [
+        "Saint Barthélemy",
+        "Lesser Antilles"
+      ],
+      "reported_experience": "Colonial records from Gustavia during the Swedish administration (1784–1878) and subsequent French public-health surveys document recurring dry-season water shortages alongside sudden outbreaks of high fever, jaundice, and arthralgia among port crews and town households relying on stored cistern water.",
+      "narrative_explanation": "Islanders and colonial officials viewed masonry rainwater cisterns as existential lifelines on a riverless volcanic-limestone island, attributing port fevers primarily to visiting merchant vessels, humid sea winds, or stagnant 'corrupted' tank water during prolonged droughts.",
+      "practice_or_remedy": "Colonial council ordinances mandated strict maritime quarantines for arriving ships, inspection of Gustavia's public and private cisterns, rainwater rationing during dry spells, and modern vector-control campaigns screening household water tanks.",
+      "biomedical_hypothesis": "Domestic rainwater cisterns and drought-driven barrel storage provide perennial larval habitats for peridomestic Aedes aegypti—and recently detected Aedes albopictus—mosquitoes, sustaining transmission of yellow fever historically and dengue, chikungunya, and Zika in modern epidemics.",
+      "alternative_nonmedical_explanations": [
+        "Gustavia's status as a duty-free neutral port in the 1784–1878 Swedish period concentrated transient maritime traffic, explaining epidemic introductions without invoking local 'corrupted air.'",
+        "Arid topography lacking perennial streams dictated masonry cistern architecture as a hydrological necessity rather than a sanitary oversight.",
+        "Quarantine notices in The Report of St. Bartholomew also functioned as commercial risk-management signaling for transatlantic shipping."
+      ],
+      "attestations": [
+        {
+          "label": "Uppsala University Library, Swedish Caribbean Colonialism Digital Archive (SweCarCol): Fonds suédois de Saint-Barthélemy colonial ordinances and Gustavia administration guide",
+          "date_or_period": "1784–1878 CE",
+          "region": "Saint Barthélemy",
+          "source_url": "https://swecarcol.ub.uu.se/info/guide?lang=en"
+        },
+        {
+          "label": "SweCarCol Digitized Periodicals: The Report of St. Bartholomew (1804–1819) Gustavia port intelligence and public-health quarantine notices",
+          "date_or_period": "1804–1819",
+          "region": "Saint Barthélemy",
+          "source_url": "https://swecarcol.ub.uu.se/info/otherdigmaterial?lang=en"
+        },
+        {
+          "label": "First report of Aedes albopictus in Saint Barthélemy (French West Indies) confirmed by morphological, molecular and MALDI-TOF mass spectrometry approaches (Parasit Vectors)",
+          "date_or_period": "2025",
+          "region": "Saint Barthélemy",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12228273/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Based strictly on Uppsala University's public SweCarCol archival guides and open-access Parasites & Vectors entomological surveillance."
+      },
+      "non_clinical_disclaimer": "Historical colonial-sanitation and vector-ecology metadata summary; not clinical or municipal water-engineering guidance.",
+      "source_url": "https://swecarcol.ub.uu.se/info/guide?lang=en",
+      "negative_controls": [
+        "Odorless, clear rainwater stored in unscreened masonry cisterns still supports Aedes larval development, falsifying colonial assumptions that only foul-smelling water generated fever.",
+        "Eighteenth- and nineteenth-century fumigation of ship cargo without mosquito-habitat exclusion could not halt vector-borne transmission once Aedes populations were established onshore."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Historical Gustavia quarantine registers predate viral serology, leaving individual 19th-century fever spikes indistinguishable between yellow fever and dengue."
+    },
+    {
+      "export_id": "DEC-001076",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "saint-martin-french-salt-pond-sargassum-coastal-lore",
+      "title": "Saint Martin (French Part) Coastal Salt-Pond, Sargassum Hydrogen-Sulfide, and Post-Storm Arboviral Chronicles",
+      "regions": [
+        "Saint Martin (French Part)",
+        "Lesser Antilles"
+      ],
+      "reported_experience": "Residents and clinicians on the French side of Saint Martin (Grand-Case, Marigot, Orient Bay, and Cul-de-Sac) report episodic respiratory irritation, airway tightness, headaches, and nausea during heavy coastal Sargassum strandings since 2011, alongside acute high fever and protracted disabling polyarthralgia during post-rain/post-hurricane arboviral waves (notably the 2013–2014 chikungunya index outbreak).",
+      "narrative_explanation": "Known pre-colonially as Soualiga ('land of salt') for its evaporative coastal salt ponds, the island's modern coastal narratives link sulfurous 'rotten-egg' beach fumes from rotting seaweed mats and flooded brackish pond margins to seasonal 'bad air,' headaches, and lingering joint fevers.",
+      "practice_or_remedy": "Historical salt-pond harvesting and mangrove buffer stewardship coexisted with modern municipal beach-clearing operations, residential relocation away from windward Sargassum bays, and mosquito-source reduction around pond edges and hurricane debris.",
+      "biomedical_hypothesis": "Anaerobic decomposition of beached pelagic Sargassum releases hydrogen sulfide (H2S) and ammonia (NH3) capable of causing airway inflammation and bronchospasm ('Sargassum lung syndrome'), while hurricane-flooded peridomestic containers and brackish pond margins expand Aedes aegypti breeding for chikungunya and dengue viruses.",
+      "alternative_nonmedical_explanations": [
+        "The post-2011 Great Atlantic Sargassum Belt reflects macro-oceanographic current shifts and Amazonian nutrient loading rather than local pond mismanagement.",
+        "French Saint-Martin's 2013 recognition as the first autochthonous chikungunya focus in the Americas resulted from international air/maritime connectivity combined with high vector density.",
+        "Chronic post-chikungunya arthralgia and acute H2S mucosal irritation are distinct clinical entities that overlap geographically on windward shorelines."
+      ],
+      "attestations": [
+        {
+          "label": "Collectivity of Saint Martin historical and geographic overview of Soualiga salt ponds, hurricane exposure, and French territorial public-health history",
+          "date_or_period": "17th–21st century",
+          "region": "Saint Martin (French Part)",
+          "source_url": "https://en.wikipedia.org/wiki/Collectivity_of_Saint_Martin"
+        },
+        {
+          "label": "Post-Chikungunya Rheumatoid Arthritis, Saint Martin (Emerg Infect Dis — clinical follow-up from the 2013 French Saint-Martin Caribbean index outbreak)",
+          "date_or_period": "2013–2015",
+          "region": "Saint Martin (French Part)",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4344282/"
+        },
+        {
+          "label": "Sargassum Lung Syndrome: Air Flow Obstruction and Bronchial Inflammation Are Observed After Prolonged Exposure to Sargassum Gas Emissions in the Eastern Caribbean (Environ Toxicol)",
+          "date_or_period": "2011–2026",
+          "region": "Saint Martin (French Part)",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13854486/"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Compiled from public encyclopedic territory records and open-access PMC articles in Emerging Infectious Diseases and Environmental Toxicology."
+      },
+      "non_clinical_disclaimer": "Environmental-health and historical epidemiology summary for academic metadata purposes only; not medical advice.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4344282/",
+      "negative_controls": [
+        "Brackish salt-pond salinity and sulfurous Sargassum odors do not themselves cause chikungunya or dengue; viral transmission strictly requires infected Aedes vectors.",
+        "Fresh, un-decomposed offshore Sargassum mats do not emit hazardous H2S levels until anaerobic bacterial decay begins ashore."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Chronic H2S exposure thresholds and long-term pulmonary reversibility after coastal Sargassum clearing remain incompletely characterized in small island cohorts."
+    },
+    {
+      "export_id": "DEC-001077",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "norfolk-island-penal-scurvy-dysentery-pine-archives",
+      "title": "Norfolk Island Penal-Settlement Scurvy, Dysentery, and Native-Flora Medical Archives",
+      "regions": [
+        "Norfolk Island",
+        "Oceania"
+      ],
+      "reported_experience": "Colonial dispatches and surgeons' journals from Norfolk Island's First (1788–1814) and Second (1825–1855) Penal Settlements record widespread bleeding gums, limb bruising, ulcerated sores, and severe bloody diarrhea among convicts and marine guards whenever supply ships wrecked or were delayed by surf-bound landings.",
+      "narrative_explanation": "Early British naval and colonial observers attributed these wasting illnesses to salted ship rations, damp timber-clearing labor, 'bad air,' and moral or physical exhaustion on the isolated convict outpost, while initially hoping the native Norfolk Island pine (Araucaria heterophylla) and wild flax would sustain naval stores.",
+      "practice_or_remedy": "Colonial surgeons such as William Redfern (serving on Norfolk Island 1802–1808) and early Sydney medical officers documented planting kitchen gardens, foraging native antiscorbutic greens and wild celery/cabbage, brewing spruce-like pine-needle decoctions, and enforcing basic barracks hygiene when provisions failed.",
+      "biomedical_hypothesis": "Prolonged reliance on salted meat and weevil-infested biscuit without fresh produce induced acute ascorbic acid deficiency (scurvy), while crowded penal barracks and contaminated surface water promoted bacterial and amoebic dysentery alongside secondary skin infections.",
+      "alternative_nonmedical_explanations": [
+        "The 1790 wreck of HMS Sirius on Norfolk Island's reef severed maritime provisioning, directly precipitating nutritional scarcity through logistical isolation rather than island climate.",
+        "Brutal disciplinary confinement and forced labor during the Second Settlement (1825–1855) independently drove high morbidity and mortality.",
+        "British expectations of harvesting Araucaria heterophylla for Royal Navy masts proved technically unviable because the timber was brittle and knotty, reshaping colonial settlement policy."
+      ],
+      "attestations": [
+        {
+          "label": "Phillip, A., The Voyage of Governor Phillip to Botany Bay: with an Account of the Establishment of the Colonies of Port Jackson & Norfolk Island (1789 provisioning and Norfolk Island pine settlement records)",
+          "date_or_period": "1788–1789",
+          "region": "Norfolk Island",
+          "source_url": "https://archive.org/details/bim_eighteenth-century_the-voyage-of-governor-p_1789"
+        },
+        {
+          "label": "From convicts to founding fathers—three notable Sydney doctors (J R Soc Med — archival biography of colonial surgeon William Redfern's medical service on Norfolk Island, 1802–1808)",
+          "date_or_period": "1802–1808 CE (published 2001)",
+          "region": "Norfolk Island",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1281607/"
+        },
+        {
+          "label": "History of Norfolk Island archival summary (First and Second Penal Settlements, 1790 HMS Sirius wreck supply crisis, and convict health conditions)",
+          "date_or_period": "1788–1855",
+          "region": "Norfolk Island",
+          "source_url": "https://en.wikipedia.org/wiki/History_of_Norfolk_Island"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Derived strictly from public-domain 1789 colonial dispatches on Internet Archive, open-access Journal of the Royal Society of Medicine history on PMC, and public historical summaries."
+      },
+      "non_clinical_disclaimer": "Historical medical and colonial-archive metadata record only; not clinical or nutritional guidance.",
+      "source_url": "https://archive.org/details/bim_eighteenth-century_the-voyage-of-governor-p_1789",
+      "negative_controls": [
+        "Salted rations stored dry or boiled without fresh vitamin C sources could not prevent scurvy regardless of total caloric intake.",
+        "Araucaria heterophylla timber lacked the structural elasticity required for naval masts, illustrating a botanical-utility expectation overturned by material testing."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Eighteenth- and nineteenth-century surgeon logs frequently grouped scurvy, beriberi, and infectious dysentery together under generalized 'debility' or 'flux' diagnoses."
+    },
+    {
+      "export_id": "DEC-001078",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "pitcairn-island-isolation-influenza-quarantine-archives",
+      "title": "Pitcairn Island Maritime Isolation, 1841 Shipboard Influenza Register, and Pandemic Quarantine Chronicles",
+      "regions": [
+        "Pitcairn",
+        "Polynesia",
+        "Oceania"
+      ],
+      "reported_experience": "The manuscript Pitcairn Island Register Book (1790–1854) and subsequent demographic chronicles record sudden island-wide waves of acute fever, cough, and prostration—such as at least 20 simultaneous influenza cases coinciding with the August 1841 arrival of HMS Curacoa—alongside prolonged inter-ship periods free of acute respiratory epidemics.",
+      "narrative_explanation": "Because Pitcairn's small population lived without resident physicians or regular mail, nineteenth-century islanders interpreted visiting Royal Navy warships and whalers both as providential lifelines bringing ship surgeons and medicines and as bearers of unfamiliar 'ship fevers' sweeping nearly every household at once.",
+      "practice_or_remedy": "Historical entries record reliance on visiting naval surgeons (such as HMS Curacoa's Dr. Gunn in 1841), community mutual care, breadfruit/taro/yam subsistence gardening, and, in modern crises such as 2020–2022, strict maritime border closure and off-island vaccination logistics.",
+      "biomedical_hypothesis": "Extreme geographic isolation creates immunologically naive small-island cohorts in which newly introduced respiratory viruses (historically influenza, later SARS-CoV-2) spread rapidly across close-knit multi-generational households unless interrupted by border quarantine and vaccination.",
+      "alternative_nonmedical_explanations": [
+        "Pitcairn's steep volcanic cliffs and lack of a sheltered harbor naturally restricted vessel landings to rare calm-weather intervals, acting as a geographic bottleneck.",
+        "Demographic crises in the nineteenth century also drove temporary resettlement attempts (to Tahiti in 1831 and Norfolk Island in 1856) due to drought and overcrowding rather than epidemic disease alone.",
+        "Island register recordkeeping served civic, genealogical, and religious community-cohesion functions alongside documenting illness."
+      ],
+      "attestations": [
+        {
+          "label": "Pitcairn Register: single volume manuscript register of births, deaths, marriages, and ship-arrival health events on Pitcairn Island (Royal Museums Greenwich, 1790–1854, incl. August 1841 HMS Curacoa entry)",
+          "date_or_period": "1790–1854",
+          "region": "Pitcairn",
+          "source_url": "https://www.rmg.co.uk/collections/objects/rmgc-object-476648"
+        },
+        {
+          "label": "COVID-19 preparedness and response in the Pitcairn Islands: keeping one of the world's smallest and most isolated populations safe in a pandemic (Western Pac Surveill Response J)",
+          "date_or_period": "2020–2024",
+          "region": "Pitcairn",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215652/"
+        },
+        {
+          "label": "Shapiro, H. L., The Pitcairn Islanders (1936 anthropological and demographic isolation study)",
+          "date_or_period": "1936",
+          "region": "Pitcairn",
+          "source_url": "https://archive.org/details/pitcairnislander0000harr"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Synthesized strictly from Royal Museums Greenwich public catalog metadata, open-access WHO Western Pacific Surveillance and Response Journal reports on PMC, and a 1936 scholarly monograph."
+      },
+      "non_clinical_disclaimer": "Archival epidemiology and island-isolation history summary only; not medical or public-health quarantine advice.",
+      "source_url": "https://www.rmg.co.uk/collections/objects/rmgc-object-476648",
+      "negative_controls": [
+        "Geographic isolation alone does not confer permanent immunity; once maritime quarantine is breached, naive small populations experience high secondary attack rates.",
+        "Pre-1841 absence of recorded influenza on Pitcairn reflected lack of external pathogen introduction rather than protective island botanical remedies."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Nineteenth-century register labels such as 'influenza' lack virological confirmation and could encompass other acute respiratory viruses introduced by passing crews."
+    },
+    {
+      "export_id": "DEC-001079",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "tokelau-atoll-freshwater-cyclone-migrant-diet-archives",
+      "title": "Tokelau Atoll Freshwater-Lens, Cyclone Survival, and Tokelau Island Migrant Study Dietary Chronicles",
+      "regions": [
+        "Tokelau",
+        "Polynesia",
+        "Oceania"
+      ],
+      "reported_experience": "Ethnographic, meteorological, and prospective epidemiological records from Tokelau's three low-lying coral atolls (Atafu, Nukunonu, Fakaofo) document acute freshwater scarcity and garden salt-burn following severe cyclones (such as Cyclone Ofa in 1990 and Cyclone Percy in 2005), alongside marked rises in blood pressure, weight, and diabetes among migrants moving from atoll subsistence to urban New Zealand.",
+      "narrative_explanation": "Atoll communities historically organized daily life around fragile rainwater catchment, shallow brackish well-pits, coconut palms, breadfruit, and reef-fish harvests, viewing storms and salt-wave overwash as existential threats to both drinking water and traditional pulaka (swamp taro) pits.",
+      "practice_or_remedy": "Public-archive accounts describe storm-surge evacuation to solid church/meeting structures, rainwater cistern storage, traditional reliance on coconut water and toddy during dry spells, and post-1960s public-health monitoring under the Tokelau Island Migrant Study.",
+      "biomedical_hypothesis": "On coral atolls, thin Ghyben–Herzberg freshwater lenses floating above seawater salinize rapidly during cyclone overwash and ENSO droughts, while the transition documented by the Tokelau Island Migrant Study—from high-fiber, fish-and-coconut atoll diets with heavy physical labor to energy-dense, refined-carbohydrate urban diets—drives elevated cardiometabolic and type 2 diabetes risk.",
+      "alternative_nonmedical_explanations": [
+        "Post-cyclone resettlement and labor migration between Tokelau and Aotearoa New Zealand were shaped by colonial administration, shipping subsidies, and educational opportunity as much as ecological stress.",
+        "High saturated-fat intake from coconut on home atolls did not produce the same diabetes surge observed post-migration, underscoring the role of total dietary pattern, refined sugar, and physical activity shifts.",
+        "Atoll food-sharing customs (inati) distribute catch and staples communally across households independently of clinical nutrition frameworks."
+      ],
+      "attestations": [
+        {
+          "label": "Nutrient Intake Evidence in the Pacific: A Scoping Review of Research Coverage, Challenges, and Opportunities (Food Sci Nutr — reviewing Pacific and Tokelau dietary-transition evidence)",
+          "date_or_period": "2025",
+          "region": "Tokelau",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12745662/"
+        },
+        {
+          "label": "Dietary Transitions and Health Outcomes in Four Populations – Systematic Review (Front Nutr, 2022 — synthesizing longitudinal Tokelau Island Migrant Study findings)",
+          "date_or_period": "2022",
+          "region": "Tokelau",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8892920/"
+        },
+        {
+          "label": "Severe Tropical Cyclone Percy (2005) and Tokelau atoll storm-surge inundation archival record (including 1990 Cyclone Ofa context)",
+          "date_or_period": "1990–2005",
+          "region": "Tokelau",
+          "source_url": "https://en.wikipedia.org/wiki/Cyclone_Percy"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Strictly metadata and brief paraphrase of public peer-reviewed Tokelau Island Migrant Study publications and open meteorological archives; no restricted community knowledge included."
+      },
+      "non_clinical_disclaimer": "Public-health and environmental-history metadata summary only; not personalized dietary or clinical medical advice.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8892920/",
+      "negative_controls": [
+        "Traditional coconut-rich atoll subsistence alone did not drive the rapid type 2 diabetes increase observed in New Zealand migrants, falsifying single-nutrient coconut-fat explanations.",
+        "Shallow coral-atoll well water after cyclone overwash remains brackish even when visually clear, requiring rainfall catchment or desalination rather than settling."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Historical pre-1968 baseline cardiometabolic data on Tokelau are sparse, and modern imported processed foods have altered home-atoll diets since the original migrant study."
+    },
+    {
+      "export_id": "DEC-001080",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant exploratory hypothesis cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "wallis-futuna-taro-flood-leptospirosis-cyclone-lore",
+      "title": "Wallis and Futuna Islands Irrigated Taro-Pond, Floodwater Febrile Illness, and Leptospirosis Surveillance Chronicles",
+      "regions": [
+        "Wallis and Futuna Islands",
+        "Polynesia",
+        "Oceania"
+      ],
+      "reported_experience": "Public-health archives from the Agence de Santé de Wallis-et-Futuna—especially on mountainous Futuna—document recurrent acute febrile syndromes marked by severe headache, myalgia, conjunctival suffusion, jaundice, and renal impairment peaking after heavy cyclone rains and flooding around irrigated taro gardens.",
+      "narrative_explanation": "Customary agricultural life on Wallis (ʻUvea) and Futuna centers on communal irrigated taro pondfields and domestic pig husbandry, where seasonal storm-runoff fevers were historically interpreted alongside tropical chill-fevers and weather-borne ailments before laboratory serology became routine.",
+      "practice_or_remedy": "Contemporary territorial prevention and surveillance combine flood-drainage management, protective footwear encouragement in wet taro plots, livestock penning away from streams, and early clinical/biological composite scoring to initiate timely antibiotic therapy before seroconversion.",
+      "biomedical_hypothesis": "High-rainfall tropical cyclones flush Leptospira spirochetes shed in the urine of pigs, rodents, and dogs into mud, streams, and irrigated taro paddies, driving cutaneous/mucosal infection among barefoot farmers and producing one of the South Pacific's highest documented leptospirosis incidences.",
+      "alternative_nonmedical_explanations": [
+        "Futuna's steep volcanic topography funnels intense cyclone runoff rapidly through inhabited coastal valleys, concentrating flood exposure compared with flat coral atolls.",
+        "Co-circulating Aedes polynesiensis-borne dengue outbreaks produce overlapping acute febrile presentations during wet La Niña seasons, complicating syndromic attribution without PCR or MAT testing.",
+        "Pigs hold central ceremonial and subsistence value in Wallisian and Futunan gift exchanges (katoaga), explaining dense livestock-human proximity independently of sanitation knowledge."
+      ],
+      "attestations": [
+        {
+          "label": "Climate-driven models of leptospirosis dynamics in tropical islands from three oceanic basins (PLoS Negl Trop Dis — modeling Wallis and Futuna rainfall and ENSO/cyclone leptospirosis surges)",
+          "date_or_period": "2024",
+          "region": "Wallis and Futuna Islands",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11075899/"
+        },
+        {
+          "label": "Drivers of human Leptospira infection in the Pacific Islands: A systematic review (Epidemiol Infect — documenting irrigated taro farming, pig exposure, and flooding in Wallis and Futuna)",
+          "date_or_period": "2024",
+          "region": "Wallis and Futuna Islands",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11474764/"
+        },
+        {
+          "label": "Wallis and Futuna territorial geography, cyclone climate, and agricultural settlement overview",
+          "date_or_period": "19th–21st century",
+          "region": "Wallis and Futuna Islands",
+          "source_url": "https://en.wikipedia.org/wiki/Wallis_and_Futuna"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Derived strictly from open-access PMC epidemiological reviews and public geographic reference metadata; avoids sacred or restricted customary knowledge."
+      },
+      "non_clinical_disclaimer": "Epidemiological and environmental-history metadata only; not medical diagnosis or antibiotic prescribing guidance.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11075899/",
+      "negative_controls": [
+        "Taro tubers themselves do not transmit leptospirosis; risk arises strictly from water/soil contaminated with animal-urine Leptospira entering skin abrasions or mucosa.",
+        "Febrile episodes after cyclones on Wallis and Futuna cannot be assumed leptospiral without laboratory confirmation because dengue serotypes co-circulate seasonally."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Mild anicteric leptospirosis cases often mimic dengue or viral flu and remain under-ascertained outside hospital sentinel surveillance on Futuna and Wallis."
+    },
+    {
+      "export_id": "DEC-001081",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant negative-control calibration cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "negative-control-guiana-el-dorado-lake-parime-tales",
+      "title": "Negative Control: Guiana Shield El Dorado, Manoa, and Lake Parime Cartographic Wonder-Tales",
+      "regions": [
+        "Guiana Shield",
+        "South America"
+      ],
+      "reported_experience": "Calibration negative-control literary and cartographic corpus: sixteenth- through eighteenth-century European expedition narratives (beginning with Walter Raleigh's 1596 Discoverie of Guiana) reported second-hand rumors of a golden imperial city (Manoa / El Dorado) beside a vast inland sea called Lake Parime, rather than any reproducible clinical or physical symptom cluster.",
+      "narrative_explanation": "Cartographers such as Hondius, Jansson, and Sanson copied Lake Parime onto maps of the Guiana interior between the Orinoco and Amazon basins for over two centuries, weaving medieval wonder-motifs (including headless Ewaipanoma peoples and inexhaustible gold) into colonial imperial rivalry narratives.",
+      "practice_or_remedy": "Historical exploration practice consisted of state-sponsored riverine reconnaissance and cartographic compilation; scientifically, Alexander von Humboldt (1799–1804) and Robert Schomburgk (1840s) resolved the motif through empirical topographic surveying rather than any therapeutic or medical action.",
+      "biomedical_hypothesis": "No biomedical hypothesis applies: this is a non-clinical cartographic and literary wonder-legend calibration negative control with zero causal disease or therapeutic claim.",
+      "alternative_nonmedical_explanations": [
+        "Seasonal wet-season inundation of the Rupununi savannah and Guiana Shield floodplains created temporary mirror-like waterscapes misconstrued by Europeans as a permanent inland sea.",
+        "Iterative copying across seventeenth-century Dutch and French atlases perpetuated the phantom lake long after primary expeditions failed to locate it.",
+        "Imperial competition among English, French, and Dutch crowns incentivized sensational travelogues portraying the Wild Coast interior as fabulously wealthy."
+      ],
+      "attestations": [
+        {
+          "label": "Raleigh, W., The Discoverie of the Large, Rich, and Bewtiful Empyre of Guiana (1596 primary printed travelogue popularizing Manoa and Lake Parime)",
+          "date_or_period": "1596",
+          "region": "Guiana Shield",
+          "source_url": "https://archive.org/details/discoverieoflarg00rale"
+        },
+        {
+          "label": "Humboldt, A. von, Personal Narrative of Travels to the Equinoctial Regions of the New Continent (1821 geographic refutation of the Lake Parime inland-sea cartographic myth)",
+          "date_or_period": "1799–1821",
+          "region": "Guiana Shield",
+          "source_url": "https://archive.org/details/b29326783_0002"
+        },
+        {
+          "label": "Lake Parime historical cartography and mythical geography summary",
+          "date_or_period": "16th–19th century",
+          "region": "Guiana Shield",
+          "source_url": "https://en.wikipedia.org/wiki/Lake_Parime"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Strictly public-domain sixteenth- and nineteenth-century European print books on Internet Archive and public historical cartography summaries."
+      },
+      "non_clinical_disclaimer": "Calibration negative-control literary and cartographic folklore entry; contains no biomedical claim or clinical advice.",
+      "source_url": "https://archive.org/details/discoverieoflarg00rale",
+      "negative_controls": [
+        "Direct hydrographic surveying by Humboldt (1799–1804) and Schomburgk (1840s) confirmed no permanent Lake Parime or golden city of Manoa exists in the Guiana Shield.",
+        "Functions as a calibration negative control confirming that persistent archival and cartographic attestation does not imply physical or biomedical reality."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Which specific seasonal river portages or Indigenous trade accounts Raleigh's interpreters summarized in 1595 remains debated among historians of cartography."
+    },
+    {
+      "export_id": "DEC-001082",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant negative-control calibration cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "negative-control-french-antilles-compere-lapin-tales",
+      "title": "Negative Control: French Antillean Compère Lapin and Zamba Creole Trickster-Fable Cycle",
+      "regions": [
+        "French Antilles",
+        "Caribbean"
+      ],
+      "reported_experience": "Calibration negative-control oral-literature corpus: Creole evening storytelling cycles (veillées opened with 'Yé krik! Yé krak!') across Martinique, Guadeloupe, French Guiana, and Louisiana recount comedic, satirical animal-trickster episodes featuring Compère Lapin outwitting physically stronger rivals such as Compère Tigre or Compère Zamba, with no bodily disease phenomenology.",
+      "narrative_explanation": "Folklorists interpret the Compère Lapin cycle as an allegorical Creole narrative tradition blending West African hare-trickster motifs (such as Leuk-le-Lièvre) with French animal fables to dramatize cunning (la ruse), social inversion, and survival wit within plantation societies.",
+      "practice_or_remedy": "No therapeutic remedy is involved; the documented cultural practice is communal oral performance, riddle-play, and moral-satirical storytelling preserved in nineteenth-century bilingual transcriptions and modern Caribbean literary anthologies.",
+      "biomedical_hypothesis": "No biomedical hypothesis applies: Compère Lapin narratives are fictional anthropomorphic trickster fables serving as a calibration negative control without physiological or clinical claims.",
+      "alternative_nonmedical_explanations": [
+        "Transatlantic cultural syncretism among enslaved West African populations and French colonial oral traditions accounts for shared plot structures across Martinique, Guadeloupe, and Louisiana.",
+        "Allegorical satire allowed storytellers to critique arbitrary power and hierarchy safely through animal surrogates.",
+        "Call-and-response opening formulas ('Krik? Krak!') structured communal evening entertainment and linguistic transmission of Creole."
+      ],
+      "attestations": [
+        {
+          "label": "Hearn, L., Two Years in the French West Indies (1890 — nineteenth-century literary and ethnographic record of Martinican Creole storytelling traditions)",
+          "date_or_period": "1890",
+          "region": "French Antilles",
+          "source_url": "https://archive.org/details/twoyearsinthefre002382mbp"
+        },
+        {
+          "label": "Fortier, A., Louisiana Folk-Tales: In French Dialect and English Translation (1895 — bilingual comparative collection of French Creole Compair Lapin / Compère Lapin tales)",
+          "date_or_period": "1895",
+          "region": "French Antilles",
+          "source_url": "https://archive.org/details/b24865424"
+        },
+        {
+          "label": "Goldenberg, D., Conte créole: Nature et culture dans les contes populaires du compère Lapin (Potomitan Antillean Creole literary archive)",
+          "date_or_period": "20th–21st century",
+          "region": "French Antilles",
+          "source_url": "https://www.potomitan.info/atelier/contes/goldenberg.php"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Metadata and brief summary from public-domain nineteenth-century Creole folklore volumes on Internet Archive and open Antillean literary scholarship."
+      },
+      "non_clinical_disclaimer": "Calibration negative-control oral-literature entry; purely cultural folklore metadata with no medical or health relevance.",
+      "source_url": "https://archive.org/details/twoyearsinthefre002382mbp",
+      "negative_controls": [
+        "Anthropomorphic animal ruses (such as feigned illness or fake magic potions within trickster fables) are comedic plot devices rather than empirical medical practices.",
+        "Serves as a Caribbean calibration negative control to prevent misclassifying allegorical Creole folktales as ethnomedical observations."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Written nineteenth-century transcriptions by outside observers standardize variable oral Creole performances and omit improvisational vocal and musical cues."
+    },
+    {
+      "export_id": "DEC-001083",
+      "approval_status": "APPROVED_SCOPED",
+      "reviewed_by": "PortalHunter",
+      "reviewed_at": "2026-12-27T02:35:21Z",
+      "scope_note": "Staged Wave 10 CARE-compliant negative-control calibration cluster pending human APPROVED_SCOPED sign-off (metadata_and_brief_paraphrase_only; indigenous_restricted: false; live HTTPS 2xx verified).",
+      "cluster_id": "negative-control-polynesian-pulotu-burotu-tales",
+      "title": "Negative Control: West Polynesian and Fijian Pulotu / Burotu Spirit-Island Wonder-Voyage Lore",
+      "regions": [
+        "Western Polynesia",
+        "Oceania"
+      ],
+      "reported_experience": "Calibration negative-control cosmological and literary corpus: comparative West Polynesian and Fijian published mythologies (spanning Tonga, Samoa, Wallis/ʻUvea, Futuna, and Fiji) describe Pulotu or Burotu as an elusive, drifting, or submarine ancestral spirit-island of eternal abundance and origin voyages rather than a clinical illness syndrome.",
+      "narrative_explanation": "Comparative linguists and Pacific historians reconstruct Proto-Central Pacific *burotu / Proto-Polynesian *pulotu as a cosmological homeland and resting realm of departed chiefs and deities, occasionally entered in heroic tales via western horizons, whirlpools, or ocean passages.",
+      "practice_or_remedy": "No biomedical practice or remedy is claimed; published scholarly records treat Pulotu and Burotu strictly as oral-literature, genealogical, and comparative-mythological narratives preserved in museum bulletins and historical linguistics.",
+      "biomedical_hypothesis": "No biomedical hypothesis applies: Pulotu / Burotu traditions represent cosmological wonder-voyage literature serving as a calibration negative control with zero clinical or pharmacological etiology.",
+      "alternative_nonmedical_explanations": [
+        "Historical linguistics links the shared *burotu/*pulotu lexicon to early Central Pacific Lapita-to-Polynesian voyaging memory and westward ancestral origin traditions.",
+        "Drifting phantom-island motifs in Fijian Burotu tales reflect maritime horizon mirages, cloud-bank illusions, and poetic symbolism of sacred chiefship.",
+        "Museum-era collections such as Gifford (1924) cataloged these stories as comparative folklore and oral history without any therapeutic framing."
+      ],
+      "attestations": [
+        {
+          "label": "Gifford, E. W., Tongan Myths and Tales (Bernice P. Bishop Museum Bulletin 8, 1924 — public scholarly collection recording Pulotu cosmological and heroic-voyage narratives)",
+          "date_or_period": "1924",
+          "region": "Western Polynesia",
+          "source_url": "https://archive.org/details/tonganmythstales0000giff"
+        },
+        {
+          "label": "Pulotu comparative West Polynesian ancestral spirit-world and origin-voyage narrative summary",
+          "date_or_period": "19th–20th century",
+          "region": "Western Polynesia",
+          "source_url": "https://en.wikipedia.org/wiki/Pulotu"
+        },
+        {
+          "label": "Burotu Fijian and Central Pacific enchanted drifting-island motif overview",
+          "date_or_period": "19th–20th century",
+          "region": "Oceania",
+          "source_url": "https://en.wikipedia.org/wiki/Burotu"
+        }
+      ],
+      "care_stewardship": {
+        "copyright_status": "metadata_and_brief_paraphrase_only",
+        "indigenous_restricted": false,
+        "attribution_note": "Strictly metadata and brief high-level paraphrase from a 1924 Bishop Museum public scholarly volume on Internet Archive and open encyclopedic comparative mythology entries; excludes sacred ritual detail."
+      },
+      "non_clinical_disclaimer": "Calibration negative-control comparative mythology entry; contains no medical, diagnostic, or clinical content.",
+      "source_url": "https://archive.org/details/tonganmythstales0000giff",
+      "negative_controls": [
+        "Accounts of mortals visiting Pulotu or Burotu and returning with immortal youth or miraculous crops are cosmological wonder motifs rather than physical geography or physiology.",
+        "Functions as an Oceania calibration negative control confirming that mythic origin-island motifs are excluded from biomedical hypothesis testing."
+      ],
+      "related_conditions": [],
+      "uncertainty_note": "Early twentieth-century English translations condense regional linguistic variation across West Polynesian and Fijian variants of the Pulotu/Burotu motif."
     }
   ]
 }

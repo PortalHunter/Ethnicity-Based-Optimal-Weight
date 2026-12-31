@@ -86,7 +86,7 @@ function buildScale400Fixture() {
     'Peru', 'Japan', 'India', 'Nigeria', 'Egypt', 'Norway', 'Mexico', 'Brazil',
     'Ethiopia', 'Greece', 'Italy', 'Poland', 'Indonesia', 'Vietnam', 'Australia'
   ];
-  const items = seed.items.map((it) => JSON.parse(JSON.stringify(it)));
+  const items = seed.items.slice(0, 400).map((it) => JSON.parse(JSON.stringify(it)));
   const templateSignal = items.find((it) => !/negative[-_\s]control/i.test(`${it.cluster_id} ${it.title}`)) || items[0];
   const templateControl = items.find((it) => /negative[-_\s]control/i.test(`${it.cluster_id} ${it.title}`)) || items[0];
 

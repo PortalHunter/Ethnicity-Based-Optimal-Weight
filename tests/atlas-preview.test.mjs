@@ -865,7 +865,7 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     assert.equal(bootChecks.hasReplayBtn, true);
     assert.equal(bootChecks.folkloreToggleOutside, true);
     assert.ok(bootChecks.folkloreCount >= 250, `Expected >= 250 folklore clusters on globe, got ${bootChecks.folkloreCount}`);
-    assert.equal(bootChecks.folkloreCount, 389);
+    assert.equal(bootChecks.folkloreCount, 424);
 
     // Replay boot sequence and skip via button
     await driver.evaluate(() => document.getElementById('globe-replay-boot').click());
@@ -1144,7 +1144,7 @@ test('Atlas browser smoke test: globe, directory, navigation, mobile & zero exte
     // Deep-link folklore layer & specific cluster opens #agency-hud
     await driver.goto(`${origin}${BASE_PREFIX}/atlas/?boot=0&layer=folklore&folklore=bangungot-lai-tai-pokkuri-nocturnal-death`);
     await driver.waitFor(() => (
-      globalThis.AtlasGlobeState?.().folkloreCount === 389
+      globalThis.AtlasGlobeState?.().folkloreCount === 424
       && document.getElementById('folklore-toggle')?.getAttribute('aria-pressed') === 'true'
       && document.getElementById('agency-hud') && !document.getElementById('agency-hud').hidden
     ));
