@@ -5,9 +5,10 @@ import { readFileSync, existsSync } from 'node:fs';
 import { loadCore } from '../tests/load-core.mjs';
 
 const root = new URL('../', import.meta.url);
-const pages = ['README.md', 'CONTRIBUTING.md', 'index.html', 'bridge/index.html', 'atlas/index.html', 'atlas/README.md', 'folklore/index.html', 'folklore/README.md', 'folklore/GOVERNANCE.md', 'research-preview.html',
+const pages = ['README.md', 'CONTRIBUTING.md', 'index.html', 'bridge/index.html', 'reference/index.html', 'atlas/index.html', 'atlas/README.md', 'folklore/index.html', 'folklore/README.md', 'folklore/GOVERNANCE.md', 'research-preview.html',
   'optimal_body_weight_calculator-9.html', 'docs/EVIDENCE_INTEGRATION.md',
   'docs/research/SOURCE_INDEX.md', 'docs/README.md', 'docs/research/README.md',
+  'docs/research/STRUCTURAL_CLINICAL_REFERENCE.md',
   'docs/research/evidence/README.md', 'docs/research/process-notes/README.md',
   'docs/process/README.md', 'docs/research/PHASE1_POPULATION_PROFILES.md'];
 const internal = [];
@@ -90,6 +91,19 @@ if (existsSync(journalsUrl)) {
       }
     }
   }
+}
+const structuralRefUrl = new URL('data/structural-clinical-reference.json', root);
+if (existsSync(structuralRefUrl)) {
+  const refData = JSON.parse(readFileSync(structuralRefUrl, 'utf8'));
+  const walkUrls = (node) => {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) { node.forEach(walkUrls); return; }
+    for (const [k, v] of Object.entries(node)) {
+      if ((k === 'url' || k.endsWith('_url')) && typeof v === 'string') external.add(v);
+      else walkUrls(v);
+    }
+  };
+  walkUrls(refData);
 }
 for (const url of external) assert.equal(new URL(url).protocol, 'https:', 'External citation must be HTTPS: ' + url);
 console.log('Local links: ' + internal.length + '; external HTTPS references: ' + external.size);

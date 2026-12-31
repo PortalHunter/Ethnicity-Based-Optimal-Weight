@@ -185,6 +185,7 @@ input,select,button{border:1px solid #d2d2d7;border-radius:12px;padding:12px 14p
 </style>
 <style id="context-bridge-style">
 .print-actions{display:flex;justify-content:flex-end;margin:0 0 14px}
+.print-guardrail{margin:12px 0 16px;padding:10px 14px;background:#fff9ec;border:1px solid #e7d19d;border-left:4px solid #9a6700;border-radius:10px;font-size:13px;line-height:1.45;color:#3f2d00}
 .print-summary-btn{width:auto;min-height:40px;padding:9px 16px;margin:0;background:#fff;color:#0b4f8c;border:1px solid #b8d8f8;border-radius:999px;font-size:14px;font-weight:650;cursor:pointer}
 .print-summary-btn:hover{background:#eef5ff}
 #homelandGuidelinesPanel{margin-top:22px;padding:24px;background:#fff;border:1px solid #dce4ef;border-radius:20px}
@@ -238,6 +239,7 @@ input,select,button{border:1px solid #d2d2d7;border-radius:12px;padding:12px 14p
   .topbar,.hero,#calculator,.notes-panel,.footer,.print-actions,.globe-launch-pill,.context-bridge-cta,.atlas-launch-cta,.no-print,#labDetails>summary,#labForm,#labErrors,#dietEvidenceDetails,.result-details,#researchPreviewNotice,#jsNotice,.wrist-guide{display:none!important}
   body>main{max-width:none;padding:0;margin:0}
   #personalSummary{display:block!important;background:#fff!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 14pt!important}
+  #printClinicalGuardrail{display:block!important;background:#fff!important;border:1pt solid #666!important;border-left:3pt solid #333!important;color:#000!important;font-size:9.5pt!important;padding:8pt 10pt!important;margin:8pt 0 10pt!important;break-inside:avoid;page-break-inside:avoid}
   #personalSummary[hidden]{display:none!important}
   #personalSummary>h2{font-size:18pt;margin:0 0 6pt}
   .primary-result,#homelandGuidelinesPanel,.bridge-card,.dual-band-badge,.metric,.lab-result-card{background:#fff!important;box-shadow:none!important;border-color:#999!important;break-inside:avoid;page-break-inside:avoid}
@@ -255,7 +257,7 @@ input,select,button{border:1px solid #d2d2d7;border-radius:12px;padding:12px 14p
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Skip to main content</a>
-<div class="topbar"><strong>Ancestry Health</strong><nav aria-label="Site navigation"><a href="#calculator">Calculator</a><a href="#personalSummary">Results</a><a href="bridge/">Guideline Bridge</a><a href="atlas/">World Atlas</a><a href="folklore/">Folklore</a><a href="research-preview.html">Research sources</a><a href="https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/issues/new/choose" target="_blank" rel="noopener noreferrer">Contribute</a><a id="launchGlobeTopCta" class="globe-launch-pill no-print" href="atlas/">Launch Agency Globe</a></nav></div>
+<div class="topbar"><strong>Ancestry Health</strong><nav aria-label="Site navigation"><a href="#calculator">Calculator</a><a href="#personalSummary">Results</a><a href="bridge/">Guideline Bridge</a><a href="reference/">Reference</a><a href="atlas/">World Atlas</a><a href="folklore/">Folklore</a><a href="research-preview.html">Research sources</a><a href="https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/issues/new/choose" target="_blank" rel="noopener noreferrer">Contribute</a><a id="launchGlobeTopCta" class="globe-launch-pill no-print" href="atlas/">Launch Agency Globe</a></nav></div>
 <main id="mainContent">
 <header class="hero"><p class="eyebrow">Understand your numbers</p><h1>A clearer view of your weight and health.</h1><p>An ancestry-aware educational estimate, with transparent evidence and explanations.</p><div class="dual-band-hero" id="dualBandHero" role="note" aria-label="Guideline Screening Band vs. Exploratory Frame Heuristic"><div class="band-row band-guideline"><span class="band-pill band-pill-guideline">Guideline Screening Band</span><span><strong>Guideline BMI / Waist Band</strong> — established WHO/NICE/ADA population screening thresholds.</span></div><div class="band-row band-heuristic"><span class="band-pill band-pill-heuristic">Exploratory Frame Heuristic</span><span><strong>Frame-Adjusted Sub-Range</strong> — exploratory skeletal heuristic from Grant/MetLife + classic IBW overlap (not established metabolic/energetic research).</span></div></div><a class="pill" href="#calculator">Enter your details</a></header>
 
@@ -426,7 +428,7 @@ input,select,button{border:1px solid #d2d2d7;border-radius:12px;padding:12px 14p
 <div id="errors" role="alert" tabindex="-1" hidden></div>
 <button type="submit" id="calcBtn">See my weight-range estimate</button>
 </form></section>
-<section id="personalSummary" aria-labelledby="summaryTitle" hidden><div class="print-actions"><button type="button" id="printSummaryBtn" class="print-summary-btn">Print Clinician Visit Summary</button></div><p class="eyebrow">Your personalized estimate</p><h2 id="summaryTitle">Your ancestry &amp; health-condition weight estimate</h2><p class="intro">An experimental estimate, not a clinically validated medical target.</p><div id="resultsEmpty" hidden></div><div id="results" aria-live="polite"></div><div id="homelandGuidelinesPanel" aria-live="polite" hidden></div></section>
+<section id="personalSummary" aria-labelledby="summaryTitle" hidden><div class="print-actions"><button type="button" id="printSummaryBtn" class="print-summary-btn">Print Clinician Visit Summary</button></div><p class="eyebrow">Your personalized estimate</p><h2 id="summaryTitle">Your ancestry &amp; health-condition weight estimate</h2><p class="intro">An experimental estimate, not a clinically validated medical target.</p><div id="printClinicalGuardrail" class="print-guardrail" role="note"><strong>Clinical-safety printout notice:</strong> Educational estimate only — not a medical diagnosis or prescribing directive. Accredited clinical-grade (CLIA/CAP) confirmation and clinician judgment are required before any medical, medication, or diet change. Never start, stop, or alter any medication based on this printout. Non-actionable consumer/marketing markers (<code>FTO</code>, <code>APOA2</code>, <code>OPRM1</code>, <code>COMT</code>, <code>SLC6A4</code>, <code>HTR2A</code>, <code>SLC22A1</code>) must not drive diet or prescribing decisions.</div><div id="resultsEmpty" hidden></div><div id="results" aria-live="polite"></div><div id="homelandGuidelinesPanel" aria-live="polite" hidden></div></section>
 <section id="labPanel" class="input-panel lab-panel" aria-labelledby="labTitle">
   <h2 id="labTitle">Optional Lab Results &amp; Nutrition Guidance</h2>
   <p class="intro">Choose whether to add reported lab results for evidence-linked explanations, general food-pattern ideas when appropriate, and questions to discuss with your clinician. Your ideal-weight calculation never changes.</p>
@@ -523,7 +525,7 @@ input,select,button{border:1px solid #d2d2d7;border-radius:12px;padding:12px 14p
 </details>
 </div>
 
-</section></main><footer class="footer"><a href="bridge/">Guideline Bridge</a> · <a href="atlas/">World Atlas</a> · <a href="folklore/">Folklore</a> · <a href="research-preview.html">Research sources</a> · <a href="optimal_body_weight_calculator-9.html">Classic calculator</a> · <a href="https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/issues/new/choose" target="_blank" rel="noopener noreferrer">Submit research or feedback</a></footer><script id="calc-core" src="preview-assets/core.js"></script>
+</section></main><footer class="footer"><a href="bridge/">Guideline Bridge</a> · <a href="reference/">Reference</a> · <a href="atlas/">World Atlas</a> · <a href="folklore/">Folklore</a> · <a href="research-preview.html">Research sources</a> · <a href="optimal_body_weight_calculator-9.html">Classic calculator</a> · <a href="https://github.com/PortalHunter/Ethnicity-Based-Optimal-Weight/issues/new/choose" target="_blank" rel="noopener noreferrer">Submit research or feedback</a></footer><script id="calc-core" src="preview-assets/core.js"></script>
 <script id="calc-ui" src="preview-assets/ui.js"></script>
 <script id="lab-education" src="preview-assets/lab-education.js"></script>
 <script id="context-bridge" src="preview-assets/context-bridge.js"></script>

@@ -1,0 +1,485 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://portalhunter.github.io/Ethnicity-Based-Optimal-Weight/data/schemas/structural-clinical-reference.schema.json",
+  "title": "Ancestry Health Structural & Clinical Reference Bundle",
+  "description": "Strict schema for generic, public-API-verified, non-clinical structural biology and pharmacogenomic educational reference metadata displayed in /reference/. Omits approval_status/review_status intentionally because this bundle is educational literature metadata without individual clinician signoff.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "pillar",
+    "generated_at",
+    "verification_status",
+    "clinical_signoff",
+    "educational_only",
+    "curation_scope",
+    "content_license",
+    "scope_note",
+    "disclaimers",
+    "counts",
+    "core_targets",
+    "non_actionable_controls",
+    "boundary_caveats",
+    "openfda_labels",
+    "structure_viewer_shortlist",
+    "pathway_convergence",
+    "compounding_interactions",
+    "faers_spontaneous_signals",
+    "doctor_discussion_checklist",
+    "source_attributions",
+    "excluded_sources"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "pillar": { "const": "structural-clinical-reference" },
+    "generated_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "verification_status": { "const": "educational_public_reference_literature_verified" },
+    "clinical_signoff": { "const": false },
+    "educational_only": { "const": true },
+    "curation_scope": { "const": "generic_public_api_verified_non_clinical" },
+    "content_license": { "const": "CC-BY-4.0" },
+    "scope_note": { "type": "string", "minLength": 40, "maxLength": 1000 },
+    "disclaimers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "educational_only",
+        "clia_cap_confirmation",
+        "faers_non_incidence",
+        "apol1_disorder_warning",
+        "no_prescribing_directives"
+      ],
+      "properties": {
+        "educational_only": { "type": "string", "minLength": 40 },
+        "clia_cap_confirmation": { "type": "string", "minLength": 40 },
+        "faers_non_incidence": { "type": "string", "minLength": 40 },
+        "apol1_disorder_warning": { "type": "string", "minLength": 40 },
+        "no_prescribing_directives": { "type": "string", "minLength": 40 }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "core_targets_total",
+        "protein_coding_genes",
+        "non_coding_rna_targets",
+        "non_actionable_controls",
+        "openfda_labels",
+        "structure_shortlist",
+        "compounding_interactions",
+        "faers_profiles"
+      ],
+      "properties": {
+        "core_targets_total": { "const": 28 },
+        "protein_coding_genes": { "const": 27 },
+        "non_coding_rna_targets": { "const": 1 },
+        "non_actionable_controls": { "const": 5 },
+        "openfda_labels": { "const": 20 },
+        "structure_shortlist": { "const": 6 },
+        "compounding_interactions": { "const": 13 },
+        "faers_profiles": { "const": 4 }
+      }
+    },
+    "core_targets": {
+      "type": "array",
+      "minItems": 28,
+      "maxItems": 28,
+      "items": { "$ref": "#/$defs/coreTarget" }
+    },
+    "non_actionable_controls": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": { "$ref": "#/$defs/nonActionableControl" }
+    },
+    "boundary_caveats": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "minLength": 20 }
+    },
+    "openfda_labels": {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 20,
+      "items": { "$ref": "#/$defs/openfdaLabel" }
+    },
+    "structure_viewer_shortlist": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": { "$ref": "#/$defs/structureItem" }
+    },
+    "pathway_convergence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reactome_v99", "string_ppi_core", "excluded_pathway_sources"],
+      "properties": {
+        "reactome_v99": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "license",
+            "analysis_token",
+            "mapped_proteins",
+            "pathways_matched",
+            "significant_fdr_le_005",
+            "top_pathways",
+            "source_url",
+            "attribution"
+          ],
+          "properties": {
+            "license": { "const": "CC0-1.0" },
+            "analysis_token": { "type": "string", "minLength": 8 },
+            "mapped_proteins": { "const": "27/27" },
+            "pathways_matched": { "type": "integer", "minimum": 1 },
+            "significant_fdr_le_005": { "type": "integer", "minimum": 1 },
+            "top_pathways": {
+              "type": "array",
+              "minItems": 10,
+              "items": { "$ref": "#/$defs/reactomePathway" }
+            },
+            "source_url": { "type": "string", "pattern": "^https://" },
+            "attribution": { "type": "string", "minLength": 20 }
+          }
+        },
+        "string_ppi_core": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "license",
+            "taxon_id",
+            "mapped_proteins",
+            "observed_edges",
+            "expected_edges",
+            "avg_node_degree",
+            "clustering_coefficient",
+            "high_confidence_edges",
+            "physical_edges",
+            "physical_clusters",
+            "hubs",
+            "caveat",
+            "source_url",
+            "attribution"
+          ],
+          "properties": {
+            "license": { "const": "CC-BY-4.0" },
+            "taxon_id": { "const": 9606 },
+            "mapped_proteins": { "const": "27/27" },
+            "observed_edges": { "type": "integer", "minimum": 1 },
+            "expected_edges": { "type": "integer", "minimum": 0 },
+            "avg_node_degree": { "type": "number", "minimum": 0 },
+            "clustering_coefficient": { "type": "number", "minimum": 0, "maximum": 1 },
+            "high_confidence_edges": { "type": "integer", "minimum": 0 },
+            "physical_edges": { "type": "integer", "minimum": 0 },
+            "physical_clusters": {
+              "type": "array",
+              "minItems": 5,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["name", "edges"],
+                "properties": {
+                  "name": { "type": "string", "minLength": 4 },
+                  "edges": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 4 } }
+                }
+              }
+            },
+            "hubs": {
+              "type": "array",
+              "minItems": 5,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["gene", "role", "degree", "weighted_degree"],
+                "properties": {
+                  "gene": { "type": "string", "minLength": 2 },
+                  "role": { "type": "string", "enum": ["pgx_hub", "metabolic_bridge"] },
+                  "degree": { "type": "integer", "minimum": 1 },
+                  "weighted_degree": { "type": "number", "minimum": 0 }
+                }
+              }
+            },
+            "caveat": { "type": "string", "minLength": 20 },
+            "source_url": { "type": "string", "pattern": "^https://" },
+            "attribution": { "type": "string", "minLength": 20 }
+          }
+        },
+        "excluded_pathway_sources": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source", "license", "reason"],
+            "properties": {
+              "source": { "type": "string", "minLength": 3 },
+              "license": { "type": "string", "minLength": 3 },
+              "reason": { "type": "string", "minLength": 10 }
+            }
+          }
+        }
+      }
+    },
+    "compounding_interactions": {
+      "type": "array",
+      "minItems": 13,
+      "maxItems": 13,
+      "items": { "$ref": "#/$defs/interactionItem" }
+    },
+    "faers_spontaneous_signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["disclaimer", "license", "profiles"],
+      "properties": {
+        "disclaimer": { "type": "string", "minLength": 40 },
+        "license": { "const": "CC0-1.0" },
+        "profiles": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["generic_name", "top_reactions"],
+            "properties": {
+              "generic_name": { "type": "string", "minLength": 3 },
+              "top_reactions": {
+                "type": "array",
+                "minItems": 5,
+                "maxItems": 5,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["term", "count"],
+                  "properties": {
+                    "term": { "type": "string", "minLength": 2 },
+                    "count": { "type": "integer", "minimum": 1 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "doctor_discussion_checklist": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["print_disclaimer", "sections"],
+      "properties": {
+        "print_disclaimer": { "type": "string", "minLength": 40 },
+        "sections": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "title", "items"],
+            "properties": {
+              "id": { "type": "string", "enum": ["pgx", "hereditary", "nutrition", "do_not_act"] },
+              "title": { "type": "string", "minLength": 4 },
+              "items": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 15 } }
+            }
+          }
+        }
+      }
+    },
+    "source_attributions": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "license", "url", "verbatim_attribution"],
+        "properties": {
+          "name": { "type": "string", "minLength": 3 },
+          "license": { "type": "string", "enum": ["CC0-1.0", "CC-BY-4.0", "US-PD-METADATA"] },
+          "url": { "type": "string", "pattern": "^https://" },
+          "verbatim_attribution": { "type": "string", "minLength": 15 }
+        }
+      }
+    },
+    "excluded_sources": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "license", "disposition", "reason"],
+        "properties": {
+          "name": { "type": "string", "minLength": 3 },
+          "license": { "type": "string", "minLength": 3 },
+          "disposition": { "type": "string", "enum": ["EXCLUDED", "LINK_OUT_ONLY"] },
+          "reason": { "type": "string", "minLength": 10 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "coreTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gene",
+        "molecule_type",
+        "evidence_tier",
+        "uniprot_id",
+        "reference_variants",
+        "co_mentioned_context_markers",
+        "clinical_domain",
+        "summary",
+        "reactome_ids",
+        "pmids",
+        "nct_ids",
+        "fda_label_status",
+        "boundary_note"
+      ],
+      "properties": {
+        "gene": { "type": "string", "minLength": 2, "maxLength": 20 },
+        "molecule_type": { "type": "string", "enum": ["protein_coding", "mt_rrna"] },
+        "evidence_tier": { "type": "string", "enum": ["tier_1", "tier_2", "tier_3_caveat"] },
+        "uniprot_id": { "type": ["string", "null"] },
+        "reference_variants": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 3 } },
+        "co_mentioned_context_markers": { "type": "array", "items": { "type": "string", "minLength": 2 } },
+        "clinical_domain": { "type": "string", "minLength": 4 },
+        "summary": { "type": "string", "minLength": 15 },
+        "reactome_ids": { "type": "array", "items": { "type": "string", "pattern": "^R-HSA-\\d+$" } },
+        "pmids": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^\\d{6,9}$" } },
+        "nct_ids": { "type": "array", "items": { "type": "string", "pattern": "^NCT\\d{8}$" } },
+        "fda_label_status": { "type": "string", "minLength": 3 },
+        "boundary_note": { "type": "string", "minLength": 10 }
+      }
+    },
+    "nonActionableControl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "genes",
+        "variants",
+        "marketed_claim",
+        "verdict",
+        "do_not_act_on",
+        "rationale",
+        "pmids",
+        "nct_ids",
+        "openfda_status"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^NAC-0[1-5]$" },
+        "genes": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 2 } },
+        "variants": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 3 } },
+        "marketed_claim": { "type": "string", "minLength": 5 },
+        "verdict": { "type": "string", "enum": ["REPLICATED_OUT", "EXPLORATORY_UNVALIDATED", "NON_ACTIONABLE"] },
+        "do_not_act_on": { "const": true },
+        "rationale": { "type": "string", "minLength": 20 },
+        "pmids": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^\\d{6,9}$" } },
+        "nct_ids": { "type": "array", "items": { "type": "string", "pattern": "^NCT\\d{8}$" } },
+        "openfda_status": { "type": "string", "minLength": 5 }
+      }
+    },
+    "openfdaLabel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gene_group",
+        "generic_name",
+        "brand_or_title",
+        "set_id",
+        "effective_time",
+        "label_sections",
+        "boxed_warning",
+        "contraindicated",
+        "regulatory_summary",
+        "source_url"
+      ],
+      "properties": {
+        "gene_group": { "type": "string", "minLength": 2 },
+        "generic_name": { "type": "string", "minLength": 3 },
+        "brand_or_title": { "type": "string", "minLength": 2 },
+        "set_id": { "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" },
+        "effective_time": { "type": "string", "pattern": "^\\d{8}$" },
+        "label_sections": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 3 } },
+        "boxed_warning": { "type": "boolean" },
+        "contraindicated": { "type": "boolean" },
+        "regulatory_summary": { "type": "string", "minLength": 15 },
+        "source_url": { "type": "string", "pattern": "^https://api\\.fda\\.gov/drug/label\\.json\\?search=set_id:[0-9a-f-]{36}$" }
+      }
+    },
+    "structureItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rank",
+        "gene",
+        "variant_context",
+        "uniprot_id",
+        "primary_structure_id",
+        "paired_structure_ids",
+        "source_db",
+        "method",
+        "resolution_angstrom",
+        "afdb_global_plddt",
+        "residues_and_ligands",
+        "educational_rationale",
+        "license",
+        "viewer_url",
+        "attribution"
+      ],
+      "properties": {
+        "rank": { "type": "integer", "minimum": 1, "maximum": 6 },
+        "gene": { "type": "string", "minLength": 2 },
+        "variant_context": { "type": "string", "minLength": 5 },
+        "uniprot_id": { "type": "string", "pattern": "^[A-Z0-9]{6,10}$" },
+        "primary_structure_id": { "type": "string", "minLength": 4 },
+        "paired_structure_ids": { "type": "array", "items": { "type": "string", "minLength": 4 } },
+        "source_db": { "type": "string", "enum": ["RCSB_PDB", "ALPHAFOLD_DB_V6"] },
+        "method": { "type": "string", "minLength": 3 },
+        "resolution_angstrom": { "type": ["number", "null"] },
+        "afdb_global_plddt": { "type": "number", "minimum": 0, "maximum": 100 },
+        "residues_and_ligands": { "type": "string", "minLength": 10 },
+        "educational_rationale": { "type": "string", "minLength": 20 },
+        "license": { "type": "string", "enum": ["CC0-1.0", "CC-BY-4.0"] },
+        "viewer_url": { "type": "string", "pattern": "^https://(?:www\\.rcsb\\.org/structure/[A-Z0-9]{4}|alphafold\\.ebi\\.ac\\.uk/entry/[A-Z0-9]{6,10})$" },
+        "attribution": { "type": "string", "minLength": 15 }
+      }
+    },
+    "reactomePathway": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain", "reactome_id", "name", "found", "total", "p_value", "fdr", "genes"],
+      "properties": {
+        "domain": { "type": "string", "minLength": 3 },
+        "reactome_id": { "type": "string", "pattern": "^R-HSA-\\d+$" },
+        "name": { "type": "string", "minLength": 4 },
+        "found": { "type": "integer", "minimum": 1 },
+        "total": { "type": "integer", "minimum": 1 },
+        "p_value": { "type": "number", "minimum": 0, "maximum": 1 },
+        "fdr": { "type": "number", "minimum": 0, "maximum": 1 },
+        "genes": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 2 } }
+      }
+    },
+    "interactionItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "axis", "genes_or_exposures", "reactome_ids", "evidence_tag", "pmids", "takeaway"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^\\d+\\.\\d+[a-z]?$" },
+        "axis": { "type": "string", "minLength": 5 },
+        "genes_or_exposures": { "type": "string", "minLength": 3 },
+        "reactome_ids": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^R-HSA-\\d+$" } },
+        "evidence_tag": {
+          "type": "string",
+          "enum": ["Clinically Validated", "Replicated Human PK/Observational", "Mechanistic Hypothesis"]
+        },
+        "pmids": { "type": "array", "items": { "type": "string", "pattern": "^\\d{6,9}$" } },
+        "takeaway": { "type": "string", "minLength": 20 }
+      }
+    }
+  }
+}

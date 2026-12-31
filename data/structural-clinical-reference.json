@@ -1,0 +1,1262 @@
+{
+  "schema_version": "1.0.0",
+  "pillar": "structural-clinical-reference",
+  "generated_at": "2026-12-31T00:00:00Z",
+  "verification_status": "educational_public_reference_literature_verified",
+  "clinical_signoff": false,
+  "educational_only": true,
+  "curation_scope": "generic_public_api_verified_non_clinical",
+  "content_license": "CC-BY-4.0",
+  "scope_note": "Generic public educational reference covering 27 protein-coding genes plus mitochondrial 12S rRNA MT-RNR1 (28 core targets) and 5 non-actionable control groups. Contains zero personal genotypes, zero diagnoses, and zero prescribing directives. This bundle is literature- and public-API-verified educational metadata without individual clinician signoff. CYP3A5 (PGX-021) and NAT2 (PGX-032) remain tracked in the pharmacogenetics evidence matrix outside this structural deep-dive scope.",
+  "disclaimers": {
+    "educational_only": "Educational research reference only. Compiled strictly to support informed discussion with a licensed physician, clinical pharmacist, or certified genetic counselor.",
+    "clia_cap_confirmation": "Any clinical action requires accredited clinical-grade testing (such as CLIA/CAP-certified laboratories) and interpretation by a licensed clinician grounded in medical history and laboratory phenotype.",
+    "faers_non_incidence": "openFDA FAERS counts reflect unadjusted voluntary spontaneous adverse-event reports — NOT incidence rates, prevalence estimates, relative risks, or established causality. They cannot be used to compare drug safety.",
+    "apol1_disorder_warning": "AlphaFold DB v6 diagnostics classify human APOL1 (O14791, AF-O14791-F1) as mostly poorly predicted and likely intrinsically disordered (global mean pLDDT 51.91; 56.3% below 50; only 2.0% above 90; PAE mean error 23.45 A; only 6.4% pairs below 5 A). G1/G2 sites lie outside all 5 human PDB fragments (residues 61-172) and outside the single rigid domain (57-127). Do NOT use the full-length AlphaFold APOL1 file for docking, Foldseek, or quantitative stability modeling.",
+    "no_prescribing_directives": "Nothing in this reference constitutes a diagnosis, risk score, or directive to start, stop, or alter any medication, dosage, diet, or supplement."
+  },
+  "counts": {
+    "core_targets_total": 28,
+    "protein_coding_genes": 27,
+    "non_coding_rna_targets": 1,
+    "non_actionable_controls": 5,
+    "openfda_labels": 20,
+    "structure_shortlist": 6,
+    "compounding_interactions": 13,
+    "faers_profiles": 4
+  },
+  "core_targets": [
+    {
+      "gene": "SLCO1B1",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_1",
+      "uniprot_id": "Q9Y6L6",
+      "reference_variants": [
+        "rs4149056 (c.521T>C, p.Val174Ala, *5/*15)",
+        "rs2306283 (p.Asn130Asp, *37 backbone)",
+        "rs59502379 (p.Gly488Ala, *9/*31)",
+        "p.Arg253* (*39); p.Arg580* (*45)"
+      ],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Statin hepatic uptake / simvastatin myopathy & SAMS",
+      "summary": "CPIC 2022 statin guideline links reduced-function SLCO1B1 alleles to increased systemic statin exposure and simvastatin myopathy risk (SEARCH GWAS OR 4.5/allele, 16.9 CC vs TT). Combinatorial SLCO1B1 + ABCG2 guidance applies to rosuvastatin PK.",
+      "reactome_ids": ["R-HSA-9748784", "R-HSA-9754706", "R-HSA-879518", "R-HSA-189483"],
+      "pmids": ["35152405", "24918167", "18650507", "35942816", "37490620", "36739136"],
+      "nct_ids": ["NCT02871934", "NCT03093818"],
+      "fda_label_status": "SIMVASTATIN (OATP1B1); ROSUVASTATIN CALCIUM (SLCO1B1 521T>C)",
+      "boundary_note": "Educational reference only; simvastatin labels use OATP1B1 protein nomenclature rather than literal SLCO1B1 gene text."
+    },
+    {
+      "gene": "ABCG2",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_1",
+      "uniprot_id": "Q9UNQ0",
+      "reference_variants": ["rs2231142 (c.421C>A, p.Gln141Lys)"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Rosuvastatin PK (Tier 1); gout / allopurinol response (Tier 2)",
+      "summary": "CPIC 2022 statin guideline cites ABCG2 c.421C>A for elevated rosuvastatin AUC (+144% in AA vs CC crossover PK). Separately, reduced urate efflux links to hyperuricemia/gout and lower allopurinol response (Tier 2 observational).",
+      "reactome_ids": ["R-HSA-9748784", "R-HSA-9818032", "R-HSA-9759194", "R-HSA-917937", "R-HSA-189483"],
+      "pmids": ["35152405", "19474787", "35942816", "26081159", "37490620", "19506252", "18834626", "29342288"],
+      "nct_ids": [],
+      "fda_label_status": "ROSUVASTATIN CALCIUM (BCRP in clinical_pharmacology)",
+      "boundary_note": "Real-world biobank showed no significant clinical statin intolerance association alone; gout/allopurinol role is not a standalone prescribing rule."
+    },
+    {
+      "gene": "DPYD",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_1",
+      "uniprot_id": "Q12882",
+      "reference_variants": [
+        "*13 (rs55886062, c.1679T>G, p.Ile560Ser)",
+        "rs67376798 (c.2846A>T, p.Asp949Val)",
+        "*2A (rs3918290)",
+        "rs115232898 (c.557A>G, p.Tyr186Cys — equity-critical)",
+        "HapB3 (rs75017182 / c.1236G>A)"
+      ],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Fluoropyrimidines (5-fluorouracil, capecitabine) severe toxicity",
+      "summary": "CPIC guideline and prospective trials support pre-treatment DPYD testing to reduce severe/fatal fluoropyrimidine toxicity. Zero human experimental PDB structures exist; AlphaFold DB v6 AF-Q12882-F1 maps all three missense sites at very high confidence.",
+      "reactome_ids": ["R-HSA-73621"],
+      "pmids": ["29152729", "23988873", "30348537", "26573078", "36739136"],
+      "nct_ids": ["NCT02324452", "NCT04194957"],
+      "fda_label_status": "Boxed Warning: FLUOROURACIL & CAPECITABINE",
+      "boundary_note": "c.557A>G is underrepresented in European-only panels; HapB3 25% dose reduction showed residual toxicity nuance (RR 1.69 vs 1.72 historical)."
+    },
+    {
+      "gene": "TPMT",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_1",
+      "uniprot_id": null,
+      "reference_variants": ["No-function and decreased-function TPMT star alleles"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Thiopurines (azathioprine, mercaptopurine, thioguanine) myelosuppression",
+      "summary": "CPIC 2025 update and 2026 correction cover TPMT alongside NUDT15 for thiopurine toxicity prevention. Dual TPMT/NUDT15 intermediate metabolizers tolerate markedly lower mercaptopurine exposure in pediatric cohorts.",
+      "reactome_ids": ["R-HSA-9748787", "R-HSA-9748784", "R-HSA-156581", "R-HSA-5578995", "R-HSA-2393930"],
+      "pmids": ["41618934", "42050374", "30447069", "38230823", "25108385", "26878724", "36739136"],
+      "nct_ids": [],
+      "fda_label_status": "AZATHIOPRINE & MERCAPTOPURINE (explicitly addressed)",
+      "boundary_note": "Requires clinical-grade testing and hematology/oncology supervision; never alter thiopurine therapy outside a prescriber's care."
+    },
+    {
+      "gene": "NUDT15",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_1",
+      "uniprot_id": "Q9NV35",
+      "reference_variants": ["*3 (rs116855232, c.415C>T, p.Arg139Cys; *3.001/*3.002)"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Thiopurines (azathioprine, mercaptopurine, thioguanine) myelosuppression",
+      "summary": "CPIC 2025 update and 2026 correction pair NUDT15 with TPMT. Experimental PDB 5LPG (WT + 6-thio-GMP) and 7B65 (R139C mutant) demonstrate thermal destabilization distant from the active site.",
+      "reactome_ids": ["R-HSA-9748787", "R-HSA-9748784", "R-HSA-156581", "R-HSA-5578995", "R-HSA-2393930"],
+      "pmids": ["41618934", "42050374", "30447069", "38230823", "25108385", "26878724", "36739136"],
+      "nct_ids": [],
+      "fda_label_status": "AZATHIOPRINE & MERCAPTOPURINE (explicitly addressed)",
+      "boundary_note": "Evaluate jointly with TPMT phenotype via accredited clinical laboratory testing."
+    },
+    {
+      "gene": "CYP2C9",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_1",
+      "uniprot_id": null,
+      "reference_variants": ["Decreased-function CYP2C9 alleles (*2/*3 and CPIC-classified variants)"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Warfarin clearance & anticoagulation safety",
+      "summary": "CPIC 2017 warfarin guideline and GIFT Phase 3 RCT incorporate CYP2C9 with VKORC1 for genotype-informed initial warfarin dosing considerations alongside clinical factors and INR monitoring.",
+      "reactome_ids": ["R-HSA-9748784", "R-HSA-211897", "R-HSA-211945", "R-HSA-6806664", "R-HSA-6806667"],
+      "pmids": ["28198005", "21900891", "33080066", "31673144", "33811620"],
+      "nct_ids": ["NCT01006733"],
+      "fda_label_status": "WARFARIN SODIUM (Jantoven dosing tables)",
+      "boundary_note": "Genotype never replaces routine INR monitoring or clinician-directed anticoagulation management."
+    },
+    {
+      "gene": "VKORC1",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_1",
+      "uniprot_id": null,
+      "reference_variants": ["rs9923231 (-1639G>A)"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Warfarin pharmacodynamic sensitivity & dietary Vitamin K interaction",
+      "summary": "VKORC1 -1639G>A modifies hepatic vitamin K epoxide reductase abundance and warfarin dose requirements; observational studies also indicate genotype-dependent sensitivity to dietary Vitamin K fluctuation.",
+      "reactome_ids": ["R-HSA-9748784", "R-HSA-6806664", "R-HSA-6806667"],
+      "pmids": ["28198005", "21900891", "33080066", "23928870", "20653669", "29094808", "24052022"],
+      "nct_ids": ["NCT01006733"],
+      "fda_label_status": "WARFARIN SODIUM (Jantoven dosing tables)",
+      "boundary_note": "Consistent day-to-day Vitamin K intake supports INR stability; never abruptly eliminate Vitamin K-rich foods without medical guidance."
+    },
+    {
+      "gene": "CYP2C19",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_1",
+      "uniprot_id": null,
+      "reference_variants": ["*2 (rs4244285)", "*3 (rs4986893)", "*17"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Clopidogrel (ACS/PCI); escitalopram & citalopram (SSRIs)",
+      "summary": "CPIC 2022 clopidogrel and 2023 SRI guidelines address CYP2C19 metabolizer phenotypes. POPular Genetics showed noninferior net events with reduced bleeding (HR 0.78); TAILOR-PCI reported HR 0.66 (P=0.06).",
+      "reactome_ids": ["R-HSA-9748784", "R-HSA-211897", "R-HSA-211981", "R-HSA-211945"],
+      "pmids": ["35034351", "23698643", "37032427", "31479209", "32840598", "36739136"],
+      "nct_ids": ["NCT01761786", "NCT01742117", "NCT07939516"],
+      "fda_label_status": "Boxed Warning: CLOPIDOGREL; labeled: CITALOPRAM (20 mg max in PM), ESCITALOPRAM",
+      "boundary_note": "CYP2C19 inhibitors (such as certain PPIs or fluvoxamine) can phenoconvert effective enzyme activity beyond genotype alone."
+    },
+    {
+      "gene": "CYP2D6",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_1",
+      "uniprot_id": null,
+      "reference_variants": ["Gene duplications (UM)", "No-function diplotypes (PM)", "Activity score alleles"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Codeine, tramadol, atomoxetine, metoprolol & selected SSRIs",
+      "summary": "CPIC opioid, atomoxetine (~10-fold higher AUC in PMs), and SRI guidelines integrate CYP2D6 activity score. PREPARE 12-gene panel trial reduced clinically relevant ADRs (OR 0.70, P<0.0001).",
+      "reactome_ids": ["R-HSA-9748784", "R-HSA-211897", "R-HSA-211981", "R-HSA-211945"],
+      "pmids": ["33387367", "24458010", "30801677", "37032427", "36739136", "28940476"],
+      "nct_ids": ["NCT03093818", "NCT06322238"],
+      "fda_label_status": "Boxed Warning: CODEINE & TRAMADOL; labeled: ATOMOXETINE",
+      "boundary_note": "Consumer arrays often omit copy-number/structural variants and cannot replace clinical-grade CYP2D6 assays; strong inhibitors drive phenoconversion."
+    },
+    {
+      "gene": "HLA-B",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_1",
+      "uniprot_id": null,
+      "reference_variants": ["HLA-B*15:02", "HLA-B*58:01", "HLA-B*57:01"],
+      "co_mentioned_context_markers": ["HLA-A*31:01"],
+      "clinical_domain": "Severe drug hypersensitivity (SJS/TEN/SCAR): carbamazepine, allopurinol, abacavir",
+      "summary": "High-consequence CPIC guidelines link specific HLA-B alleles to severe immune-mediated hypersensitivity reactions. HLA-A*31:01 is co-mentioned in carbamazepine warnings as a secondary context marker.",
+      "reactome_ids": ["R-HSA-983170"],
+      "pmids": ["29392710", "23695185", "26094938", "23232549", "24561393", "22378157"],
+      "nct_ids": [],
+      "fda_label_status": "Boxed Warning: CARBAMAZEPINE (*1502), ABACAVIR (*5701, contraindicated); labeled: ALLOPURINOL (*58:01)",
+      "boundary_note": "Requires accredited HLA typing prior to high-risk drug initiation; never infer HLA allele status from self-reported ancestry."
+    },
+    {
+      "gene": "MT-RNR1",
+      "molecule_type": "mt_rrna",
+      "evidence_tier": "tier_1",
+      "uniprot_id": null,
+      "reference_variants": ["m.1555A>G", "m.1494C>T", "m.1095T>C"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Aminoglycoside-induced permanent ototoxicity (gentamicin, amikacin)",
+      "summary": "CPIC 2022 guideline advises avoiding aminoglycosides in carriers of high-risk mitochondrial 12S rRNA variants unless infection severity outweighs permanent hearing-loss risk and no safe alternative exists.",
+      "reactome_ids": [],
+      "pmids": ["34032273"],
+      "nct_ids": [],
+      "fda_label_status": "Boxed Warning (ototoxicity) + MT-RNR1 / m.1555A>G warnings: GENTAMICIN & AMIKACIN SULFATE",
+      "boundary_note": "Non-coding mitochondrial 12S rRNA; excluded from protein-only databases (UniProt, Reactome v99, STRING PPI)."
+    },
+    {
+      "gene": "G6PD",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_1",
+      "uniprot_id": null,
+      "reference_variants": ["rs1050828 (G202A / Val98Met) and CPIC-classified G6PD deficiency alleles"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Oxidative hemolytic drugs (rasburicase, primaquine) & HbA1c diagnostic interference",
+      "summary": "CPIC 2023 expanded G6PD guideline classifies high-risk hemolytic drugs. Independently, G6PD deficiency shortens RBC lifespan and lowers HbA1c (~0.81%-units M / 0.68%-units F for rs1050828) independent of glycemia, risking missed diabetes detection.",
+      "reactome_ids": ["R-HSA-9818028", "R-HSA-9759194", "R-HSA-9755511", "R-HSA-9711123"],
+      "pmids": ["36049896", "24787449", "28898252", "38918629", "39710070", "32702756", "30380124"],
+      "nct_ids": [],
+      "fda_label_status": "Boxed Warning & Contraindicated: RASBURICASE; Contraindicated: PRIMAQUINE PHOSPHATE",
+      "boundary_note": "Quantitative enzymatic assay confirms phenotype; discuss alternative glycemic markers (fasting glucose, OGTT, fructosamine, CGM) if suspected."
+    },
+    {
+      "gene": "HFE",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_1",
+      "uniprot_id": "Q30201",
+      "reference_variants": ["rs1800562 (p.Cys282Tyr, C282Y homozygosity)"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Hereditary hemochromatosis (HFE1, MIM:235200) / iron overload",
+      "summary": "Incomplete penetrance: clinical iron-overload disease occurred in 28.4% M vs 1.2% F (Allen cohort); UK Biobank showed elevated male hepatic malignancy HR (10.5). PDB 1DE4 illustrates how C282Y disrupts the buried Cys225-Cys282 disulfide.",
+      "reactome_ids": ["R-HSA-917937", "R-HSA-917977"],
+      "pmids": ["18199861", "30651232", "33231665", "39644049", "39889898", "19444013", "23418762"],
+      "nct_ids": [],
+      "fda_label_status": "N/A (hereditary condition; phenotype-guided clinical management)",
+      "boundary_note": "Fasting serum ferritin and transferrin saturation guide clinical evaluation; never infer carrier or iron status from ancestry."
+    },
+    {
+      "gene": "LDLR",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_1",
+      "uniprot_id": null,
+      "reference_variants": ["Rare pathogenic familial hypercholesterolemia (FH) variants"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Familial hypercholesterolemia (HeFH ~1:311-1:313 general population)",
+      "summary": "Lifelong LDL-C elevation from pathogenic LDLR/APOB/PCSK9 variants substantially raises CAD risk (OR 22.3 vs 6.0 for LDL-C >=190 mg/dL without FH variant) and merits medical lipid evaluation and cascade screening.",
+      "reactome_ids": ["R-HSA-8964038", "R-HSA-8964043", "R-HSA-8964026", "R-HSA-174824"],
+      "pmids": ["32439005", "32468833", "27050191"],
+      "nct_ids": ["NCT03397121", "NCT03814187"],
+      "fda_label_status": "N/A (monogenic lipid disorder)",
+      "boundary_note": "Diet alone does not replace medical evaluation or lipid-lowering therapy for confirmed FH."
+    },
+    {
+      "gene": "APOB",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_1",
+      "uniprot_id": null,
+      "reference_variants": ["Rare pathogenic FH variants in APOB"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Familial hypercholesterolemia / LDL clearance",
+      "summary": "Core apolipoprotein ligand for LDLR-mediated LDL clearance. Rare pathogenic APOB variants contribute to monogenic familial hypercholesterolemia evaluated via fasting lipid panels and clinical genetics.",
+      "reactome_ids": ["R-HSA-8964038", "R-HSA-8964043", "R-HSA-8964026", "R-HSA-174824", "R-HSA-8957275"],
+      "pmids": ["32439005", "32468833", "27050191"],
+      "nct_ids": ["NCT03397121", "NCT03814187"],
+      "fda_label_status": "N/A (monogenic lipid disorder)",
+      "boundary_note": "Requires clinical lipid panel integration and accredited genetic confirmation."
+    },
+    {
+      "gene": "PCSK9",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_1",
+      "uniprot_id": null,
+      "reference_variants": ["Rare pathogenic gain-of-function FH variants in PCSK9"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Familial hypercholesterolemia / LDLR recycling",
+      "summary": "Regulates hepatic LDLR degradation; rare gain-of-function variants cause autosomal-dominant familial hypercholesterolemia evaluated alongside LDLR and APOB.",
+      "reactome_ids": ["R-HSA-8964038", "R-HSA-8964043", "R-HSA-174824", "R-HSA-8957275"],
+      "pmids": ["32439005", "32468833", "27050191"],
+      "nct_ids": ["NCT03397121", "NCT03814187"],
+      "fda_label_status": "N/A (monogenic lipid disorder)",
+      "boundary_note": "Requires specialist lipid/genetic assessment; not inferred from ancestry or consumer wellness scores."
+    },
+    {
+      "gene": "GCK",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_1",
+      "uniprot_id": null,
+      "reference_variants": ["Rare pathogenic GCK-MODY2 variants"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Monogenic diabetes (GCK-MODY2)",
+      "summary": "GCK-MODY2 causes mild stable fasting hyperglycemia with very low microvascular complication risk (1% vs 2% controls, 36% young-onset T2D), generally supporting non-pharmacologic monitoring outside pregnancy.",
+      "reactome_ids": ["R-HSA-186712", "R-HSA-210745", "R-HSA-5619073"],
+      "pmids": ["24430320"],
+      "nct_ids": ["NCT04021199"],
+      "fda_label_status": "N/A (monogenic diabetes)",
+      "boundary_note": "Management differs sharply in pregnancy and requires endocrinology/genetics confirmation."
+    },
+    {
+      "gene": "HNF1A",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_1",
+      "uniprot_id": null,
+      "reference_variants": ["Rare pathogenic HNF1A-MODY3 variants"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Monogenic diabetes (HNF1A-MODY3)",
+      "summary": "HNF1A-MODY3 displays markedly greater glucose lowering with sulfonylureas versus metformin (5.2-fold response difference in landmark crossover study), making diagnostic accuracy clinically consequential.",
+      "reactome_ids": ["R-HSA-186712", "R-HSA-210745"],
+      "pmids": ["14575972"],
+      "nct_ids": ["NCT04021199"],
+      "fda_label_status": "N/A (monogenic diabetes)",
+      "boundary_note": "Requires accredited diagnostic sequencing and endocrinology oversight before any therapy change."
+    },
+    {
+      "gene": "HNF4A",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_1",
+      "uniprot_id": null,
+      "reference_variants": ["Rare pathogenic HNF4A-MODY1 variants"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Monogenic diabetes (HNF4A-MODY1) & hepatic transcriptional hub",
+      "summary": "Beta-cell and hepatic transcription factor underlying HNF4A-MODY1; also serves as a STRING cross-module bridge connecting MODY transcription to CYP450, lipid, and transporter genes.",
+      "reactome_ids": ["R-HSA-186712", "R-HSA-210745", "R-HSA-9937080", "R-HSA-9831926"],
+      "pmids": ["24430320", "14575972"],
+      "nct_ids": ["NCT04021199"],
+      "fda_label_status": "N/A (monogenic diabetes)",
+      "boundary_note": "Circadian HNF4A interactions remain mechanistic-only hypotheses with zero clinical chronotherapy guidelines."
+    },
+    {
+      "gene": "HNF1B",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_1",
+      "uniprot_id": null,
+      "reference_variants": ["Rare pathogenic HNF1B-MODY / renal-developmental variants"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Monogenic diabetes & renal developmental syndromes",
+      "summary": "Pairs physically with HNF1A in the MODY transcription factor heterodimer and maps strongly to beta-cell and nephron development pathways in Reactome v99.",
+      "reactome_ids": ["R-HSA-186712", "R-HSA-9937080", "R-HSA-9831926"],
+      "pmids": ["24430320"],
+      "nct_ids": ["NCT04021199"],
+      "fda_label_status": "N/A (monogenic diabetes/renal disorder)",
+      "boundary_note": "Clinical genetics and nephrology/endocrinology referral required for confirmed or suspected cases."
+    },
+    {
+      "gene": "PAH",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_1",
+      "uniprot_id": null,
+      "reference_variants": ["Biallelic pathogenic PAH variants"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Phenylketonuria (PKU) — inborn error of metabolism",
+      "summary": "Biallelic pathogenic PAH deficiency requires specialist biochemical-genetics care and lifelong medical nutrition therapy (target plasma Phe 120-360 umol/L in ACMG guidance).",
+      "reactome_ids": ["R-HSA-2160456"],
+      "pmids": ["24385074"],
+      "nct_ids": [],
+      "fda_label_status": "N/A (monogenic inborn error of metabolism)",
+      "boundary_note": "Strict dietary Phe restriction applies strictly to clinically confirmed biallelic PKU under metabolic specialist supervision."
+    },
+    {
+      "gene": "ALDOB",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_1",
+      "uniprot_id": null,
+      "reference_variants": ["Biallelic pathogenic ALDOB variants"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Hereditary fructose intolerance (HFI) — inborn error of metabolism",
+      "summary": "Biallelic ALDOB deficiency traps fructose-1-phosphate upon fructose/sucrose/sorbitol exposure, requiring strict avoidance under metabolic specialist care.",
+      "reactome_ids": ["R-HSA-5657560", "R-HSA-70350"],
+      "pmids": ["34524712", "32426234"],
+      "nct_ids": [],
+      "fda_label_status": "N/A (monogenic inborn error of metabolism)",
+      "boundary_note": "Dietary elimination applies strictly to diagnosed biallelic HFI; hard specialist referral required."
+    },
+    {
+      "gene": "ACADM",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_1",
+      "uniprot_id": null,
+      "reference_variants": ["Biallelic pathogenic ACADM variants"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "MCAD deficiency (MCADD) — fatty acid beta-oxidation disorder",
+      "summary": "Biallelic ACADM deficiency risks acute hypoketotic hypoglycemia during prolonged fasting or intercurrent illness; strict avoidance of prolonged fasting/ketogenic diets under specialist protocol.",
+      "reactome_ids": ["R-HSA-77286", "R-HSA-77348", "R-HSA-8978868"],
+      "pmids": ["41239521", "31836396", "37162351", "40199742"],
+      "nct_ids": [],
+      "fda_label_status": "N/A (monogenic inborn error of metabolism)",
+      "boundary_note": "Hard metabolic specialist referral and emergency sick-day protocol required for confirmed MCADD."
+    },
+    {
+      "gene": "CYP4F2",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_2",
+      "uniprot_id": "P78329",
+      "reference_variants": ["rs2108622 (p.Val433Met)"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Optional warfarin dose modifier & hepatic vitamin K1 catabolism",
+      "summary": "Modest optional warfarin dose-increase modifier in CPIC 2017 guideline; Val433Met sits in a buried P450 core in AlphaFold AF-P78329-F1 (0 human PDBs). Zero FDA warfarin labels cite CYP4F2.",
+      "reactome_ids": ["R-HSA-211897", "R-HSA-6806664", "R-HSA-6806667", "R-HSA-8978868"],
+      "pmids": ["28198005", "23928870", "20653669", "29094808", "24052022"],
+      "nct_ids": [],
+      "fda_label_status": "0 FDA warfarin label matches (optional CPIC modifier only)",
+      "boundary_note": "Modifier only; never overrides CYP2C9/VKORC1 or INR-guided anticoagulation management."
+    },
+    {
+      "gene": "GLP1R",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_2",
+      "uniprot_id": "P43220",
+      "reference_variants": ["rs10305420 (p.Pro7Leu)"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Incretin pharmacogenomics — research watchlist only",
+      "summary": "2026 Nature GWAS (n=27,885) linked GLP1R variation to GLP-1RA weight loss (-0.76 kg/allele, P=2.9e-10) and nausea/vomiting, adding to small pilot cohorts. p.Pro7Leu sits in the cleaved N-terminal signal peptide (1-23), absent from mature 6X18 structure.",
+      "reactome_ids": ["R-HSA-420092", "R-HSA-381676"],
+      "pmids": ["41951734", "25991051", "30883264", "39693247", "36509857"],
+      "nct_ids": [],
+      "fda_label_status": "0 CPIC / 0 FDA prescribing guidance (watchlist only)",
+      "boundary_note": "Zero replicated prospective randomized PGx trials; NOT for BMI/diet matching or incretin drug selection."
+    },
+    {
+      "gene": "GIPR",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_2",
+      "uniprot_id": "P48546",
+      "reference_variants": ["rs1800437 (p.Glu354Gln)"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "Tirzepatide GI tolerability — research watchlist only",
+      "summary": "2026 Nature GWAS (n=27,885) linked GIPR variation specifically to tirzepatide-related nausea/vomiting. Cellular desensitization is documented, while fracture/BMD (N=1.2M) and childhood obesity signals were null/neutral.",
+      "reactome_ids": ["R-HSA-420092"],
+      "pmids": ["41951734", "25047836", "38118020", "20516203", "37591245", "38878772"],
+      "nct_ids": [],
+      "fda_label_status": "0 CPIC / 0 FDA prescribing guidance (watchlist only)",
+      "boundary_note": "Zero replicated prospective RCTs for GI prediction; research watchlist only."
+    },
+    {
+      "gene": "LCT",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_2",
+      "uniprot_id": null,
+      "reference_variants": ["Regulatory lactase non-persistence context variants (via MCM6 region)"],
+      "co_mentioned_context_markers": ["MCM6"],
+      "clinical_domain": "Lactose malabsorption & LCT x dairy x gut Bifidobacterium signal",
+      "summary": "Symptom-guided lactose tolerance and dairy-avoidance calcium/vitamin D awareness are clinically supported; MiBioGen (N=18,340) and FINRISK (N=5,959) replicate dairy-dependent gut Bifidobacterium abundance shifts.",
+      "reactome_ids": ["R-HSA-189085", "R-HSA-5659898"],
+      "pmids": ["31427404", "28421381", "33462485", "35115689"],
+      "nct_ids": [],
+      "fda_label_status": "N/A (symptom-guided dietary context)",
+      "boundary_note": "Evaluate actual gastrointestinal symptoms, not ancestry or generic consumer predictions."
+    },
+    {
+      "gene": "APOL1",
+      "molecule_type": "protein_coding",
+      "evidence_tier": "tier_3_caveat",
+      "uniprot_id": "O14791",
+      "reference_variants": ["G1 (rs73885319 p.Ser342Gly + rs60910145 p.Ile384Met)", "G2 (p.Asn388_Tyr389del)"],
+      "co_mentioned_context_markers": [],
+      "clinical_domain": "APOL1-mediated kidney disease (Tier 2 association) & KDIGO 2025 screening caveat",
+      "summary": "Strong recessive CKD association (FSGS OR 10.5, ESKD OR 7.3) and Phase 2a inaxaplin UPCR reduction (-47.6%), yet KDIGO 2025 concludes insufficient evidence for routine asymptomatic population screening.",
+      "reactome_ids": ["R-HSA-8957275"],
+      "pmids": ["20647424", "24206458", "36920755", "40582702"],
+      "nct_ids": ["NCT04340362", "NCT05312879", "NCT06794996", "NCT03615235", "NCT04191824", "NCT05237388"],
+      "fda_label_status": "No approved APOL1-targeted therapy (clinical trial stage)",
+      "boundary_note": "Do NOT routinely screen asymptomatic populations; reserve discussion for CKD evaluation, living kidney donation, or trial eligibility. AFDB v6 APOL1 model is mostly disordered (pLDDT 51.91)."
+    }
+  ],
+  "non_actionable_controls": [
+    {
+      "id": "NAC-01",
+      "genes": ["FTO"],
+      "variants": ["rs9939609"],
+      "marketed_claim": "Weight-loss diet or exercise matching by common FTO genotype",
+      "verdict": "REPLICATED_OUT",
+      "do_not_act_on": true,
+      "rationale": "Individual-participant-data meta-analysis of 8 RCTs (N=9,563) found zero genotype x intervention interaction for BMI, weight, or waist circumference across diet, exercise, or drug arms.",
+      "pmids": ["27650503"],
+      "nct_ids": [],
+      "openfda_status": "No FDA pharmacogenetic or dietary matching label"
+    },
+    {
+      "id": "NAC-02",
+      "genes": ["APOA2"],
+      "variants": ["rs5082 (-265T>C)"],
+      "marketed_claim": "Personalized saturated-fat restriction based on APOA2 genotype",
+      "verdict": "EXPLORATORY_UNVALIDATED",
+      "do_not_act_on": true,
+      "rationale": "Observational cohorts reported CC obesity OR 1.84 at >=22 g/d SFA and exploratory methylation signals, but zero preregistered randomized dietary trials confirm clinical utility.",
+      "pmids": ["19901143", "20975728", "29901700"],
+      "nct_ids": ["NCT03452787"],
+      "openfda_status": "No FDA label or clinical dietary guideline"
+    },
+    {
+      "id": "NAC-03",
+      "genes": ["OPRM1", "COMT"],
+      "variants": ["OPRM1 rs1799971 (p.Asn40Asp)", "COMT rs4680 (p.Val158Met)"],
+      "marketed_claim": "Opioid dose selection or pain-medication prescribing from OPRM1/COMT",
+      "verdict": "NON_ACTIONABLE",
+      "do_not_act_on": true,
+      "rationale": "CPIC 2021 opioid guideline finds limited/weak evidence and issues no prescribing rules for OPRM1 or COMT. COMT 3BWY proves biophysical thermolability alone does not yield clinical opioid utility.",
+      "pmids": ["33387367"],
+      "nct_ids": [],
+      "openfda_status": "0 FDA opioid PGx labels cite OPRM1 or COMT"
+    },
+    {
+      "id": "NAC-04",
+      "genes": ["SLC6A4", "HTR2A"],
+      "variants": ["SLC6A4 5-HTTLPR", "HTR2A common variants"],
+      "marketed_claim": "Antidepressant (SSRI) selection from SLC6A4 / HTR2A panel scores",
+      "verdict": "NON_ACTIONABLE",
+      "do_not_act_on": true,
+      "rationale": "CPIC 2023 SRI guideline concludes existing data do not support clinical use of SLC6A4 or HTR2A in antidepressant prescribing (U1 insufficient evidence).",
+      "pmids": ["37032427"],
+      "nct_ids": [],
+      "openfda_status": "0 FDA labels for SLC6A4 and 0 FDA labels for HTR2A"
+    },
+    {
+      "id": "NAC-05",
+      "genes": ["SLC22A1"],
+      "variants": ["R61C", "420del", "rs622342", "rs628031"],
+      "marketed_claim": "Metformin glycemic response or GI-intolerance prediction from OCT1 variants",
+      "verdict": "NON_ACTIONABLE",
+      "do_not_act_on": true,
+      "rationale": "GoDARTS (N=3,450; 1,531 definable response) showed null effects of R61C/420del on HbA1c drop (P=0.47/0.92) or failure (P=0.85/0.56). Meta-analysis signals remain small and inconsistent.",
+      "pmids": ["19336679", "37546319", "30885951"],
+      "nct_ids": [],
+      "openfda_status": "No FDA metformin PGx labeling for SLC22A1"
+    }
+  ],
+  "boundary_caveats": [
+    "APOL1 KDIGO 2025 asymptomatic screening caveat (PMID:40582702): insufficient evidence for routine population screening; reserve discussion for CKD evaluation, living kidney donation, or clinical trial eligibility.",
+    "NFE2L2 hub (G6PD + ABCG2, R-HSA-9759194) and circadian axes (HNF4A / CYP / GLP1R) represent mechanistic-only hypotheses with zero human clinical chronopharmacogenetic or co-variant prescribing guidelines.",
+    "CYP3A5 (PGX-021) and NAT2 (PGX-032) remain tracked in the pharmacogenetics evidence matrix outside this 28-target structural deep-dive scope.",
+    "GLP1R (rs10305420) and GIPR (rs1800437) remain research watchlist markers only: zero replicated prospective RCTs and zero CPIC or FDA prescribing guidance."
+  ],
+  "openfda_labels": [
+    {
+      "gene_group": "SLCO1B1",
+      "generic_name": "SIMVASTATIN",
+      "brand_or_title": "SIMVASTATIN",
+      "set_id": "00896fff-081d-4553-be8c-1999a8a73dda",
+      "effective_time": "20260226",
+      "label_sections": ["clinical_pharmacology", "warnings_and_cautions", "use_in_specific_populations"],
+      "boxed_warning": false,
+      "contraindicated": false,
+      "regulatory_summary": "0 labels match literal SLCO1B1; 119 labels cite OATP1B1 hepatic transport and inhibitor myopathy risk.",
+      "source_url": "https://api.fda.gov/drug/label.json?search=set_id:00896fff-081d-4553-be8c-1999a8a73dda"
+    },
+    {
+      "gene_group": "SLCO1B1, ABCG2",
+      "generic_name": "ROSUVASTATIN CALCIUM",
+      "brand_or_title": "Rosuvastatin Calcium",
+      "set_id": "02797697-300a-43db-92cf-9b78f08626be",
+      "effective_time": "20261117",
+      "label_sections": ["clinical_pharmacology"],
+      "boxed_warning": false,
+      "contraindicated": false,
+      "regulatory_summary": "Explicitly cites SLCO1B1 521T>C (OATP1B1) and BCRP (ABCG2) systemic exposure effects.",
+      "source_url": "https://api.fda.gov/drug/label.json?search=set_id:02797697-300a-43db-92cf-9b78f08626be"
+    },
+    {
+      "gene_group": "DPYD",
+      "generic_name": "FLUOROURACIL",
+      "brand_or_title": "FAVLYXA",
+      "set_id": "1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b",
+      "effective_time": "20261023",
+      "label_sections": ["boxed_warning", "warnings_and_cautions", "dosage_and_administration", "clinical_pharmacology", "pharmacogenomics"],
+      "boxed_warning": true,
+      "contraindicated": false,
+      "regulatory_summary": "Boxed Warning for complete DPD deficiency; directs pre-treatment DPYD testing unless urgent.",
+      "source_url": "https://api.fda.gov/drug/label.json?search=set_id:1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b"
+    },
+    {
+      "gene_group": "DPYD",
+      "generic_name": "CAPECITABINE",
+      "brand_or_title": "Capecitabine",
+      "set_id": "06a88b03-6c06-4dae-b3bc-1e8dd81c9067",
+      "effective_time": "20260617",
+      "label_sections": ["boxed_warning", "warnings_and_cautions", "dosage_and_administration", "clinical_pharmacology"],
+      "boxed_warning": true,
+      "contraindicated": false,
+      "regulatory_summary": "Boxed Warning and clinician-guided dosing/PGx considerations for DPYD variants and DPD deficiency.",
+      "source_url": "https://api.fda.gov/drug/label.json?search=set_id:06a88b03-6c06-4dae-b3bc-1e8dd81c9067"
+    },
+    {
+      "gene_group": "TPMT, NUDT15",
+      "generic_name": "AZATHIOPRINE",
+      "brand_or_title": "Azathioprine",
+      "set_id": "040d010a-b1b2-4db7-905d-8aa7f1bab0cd",
+      "effective_time": "20250519",
+      "label_sections": ["warnings", "dosage_and_administration", "clinical_pharmacology", "precautions"],
+      "boxed_warning": false,
+      "contraindicated": false,
+      "regulatory_summary": "Addresses both TPMT and NUDT15 for severe myelosuppression and clinician-guided starting-dose considerations.",
+      "source_url": "https://api.fda.gov/drug/label.json?search=set_id:040d010a-b1b2-4db7-905d-8aa7f1bab0cd"
+    },
+    {
+      "gene_group": "TPMT, NUDT15",
+      "generic_name": "MERCAPTOPURINE",
+      "brand_or_title": "MERCAPTOPURINE",
+      "set_id": "0a366cf3-91f0-4aa4-8f34-a7a27cad8f15",
+      "effective_time": "20260722",
+      "label_sections": ["warnings_and_cautions", "dosage_and_administration", "clinical_pharmacology", "pharmacogenomics"],
+      "boxed_warning": false,
+      "contraindicated": false,
+      "regulatory_summary": "Covers both TPMT and NUDT15 across warnings, dosing considerations, and pharmacogenomics sections.",
+      "source_url": "https://api.fda.gov/drug/label.json?search=set_id:0a366cf3-91f0-4aa4-8f34-a7a27cad8f15"
+    },
+    {
+      "gene_group": "CYP2C9, VKORC1",
+      "generic_name": "WARFARIN SODIUM",
+      "brand_or_title": "Jantoven",
+      "set_id": "19a69a72-ac5d-45d5-a94d-a5aaecbe4730",
+      "effective_time": "20261028",
+      "label_sections": ["dosage_and_administration", "clinical_pharmacology"],
+      "boxed_warning": false,
+      "contraindicated": false,
+      "regulatory_summary": "Includes genotype-informed initial dosing tables for CYP2C9 and VKORC1; CYP4F2 has 0 FDA warfarin label matches.",
+      "source_url": "https://api.fda.gov/drug/label.json?search=set_id:19a69a72-ac5d-45d5-a94d-a5aaecbe4730"
+    },
+    {
+      "gene_group": "CYP2C19",
+      "generic_name": "CLOPIDOGREL BISULFATE",
+      "brand_or_title": "Clopidogrel Bisulfate",
+      "set_id": "03bec9ad-cd22-44d3-9b82-2796157de1d1",
+      "effective_time": "20261105",
+      "label_sections": ["boxed_warning", "warnings_and_cautions", "clinical_pharmacology"],
+      "boxed_warning": true,
+      "contraindicated": false,
+      "regulatory_summary": "Boxed Warning for diminished antiplatelet effect in CYP2C19 poor metabolizers; notes alternative P2Y12 inhibitor options for clinicians.",
+      "source_url": "https://api.fda.gov/drug/label.json?search=set_id:03bec9ad-cd22-44d3-9b82-2796157de1d1"
+    },
+    {
+      "gene_group": "CYP2C19",
+      "generic_name": "ESCITALOPRAM",
+      "brand_or_title": "Escitalopram Oxalate",
+      "set_id": "09894a38-4e3a-475d-96cd-c6c8ed87869a",
+      "effective_time": "20261208",
+      "label_sections": ["clinical_pharmacology"],
+      "boxed_warning": false,
+      "contraindicated": false,
+      "regulatory_summary": "Describes CYP2C19 metabolism and exposure differences in poor metabolizers.",
+      "source_url": "https://api.fda.gov/drug/label.json?search=set_id:09894a38-4e3a-475d-96cd-c6c8ed87869a"
+    },
+    {
+      "gene_group": "CYP2C19",
+      "generic_name": "CITALOPRAM HYDROBROMIDE",
+      "brand_or_title": "Citalopram",
+      "set_id": "0109f365-bebd-4810-a56f-4451e10245db",
+      "effective_time": "20260904",
+      "label_sections": ["warnings_and_cautions", "dosage_and_administration", "clinical_pharmacology"],
+      "boxed_warning": false,
+      "contraindicated": false,
+      "regulatory_summary": "Notes 20 mg/day maximum recommended label limit in CYP2C19 poor metabolizers due to QT prolongation risk.",
+      "source_url": "https://api.fda.gov/drug/label.json?search=set_id:0109f365-bebd-4810-a56f-4451e10245db"
+    },
+    {
+      "gene_group": "CYP2D6",
+      "generic_name": "CODEINE SULFATE",
+      "brand_or_title": "Codeine sulfate",
+      "set_id": "62a8b12a-e078-daa1-e063-6294a90a3a28",
+      "effective_time": "20261215",
+      "label_sections": ["boxed_warning", "warnings_and_cautions", "use_in_specific_populations"],
+      "boxed_warning": true,
+      "contraindicated": false,
+      "regulatory_summary": "Boxed Warning for CYP2D6 ultra-rapid metabolism linked to life-threatening respiratory depression.",
+      "source_url": "https://api.fda.gov/drug/label.json?search=set_id:62a8b12a-e078-daa1-e063-6294a90a3a28"
+    },
+    {
+      "gene_group": "CYP2D6",
+      "generic_name": "TRAMADOL HYDROCHLORIDE",
+      "brand_or_title": "Tramadol Hydrochloride",
+      "set_id": "007bf37f-0e46-426a-ac8c-be63d4b7414c",
+      "effective_time": "20261216",
+      "label_sections": ["boxed_warning", "warnings_and_cautions", "clinical_pharmacology"],
+      "boxed_warning": true,
+      "contraindicated": false,
+      "regulatory_summary": "Boxed Warning for CYP2D6 ultra-rapid metabolism and pediatric/breastfeeding respiratory risks.",
+      "source_url": "https://api.fda.gov/drug/label.json?search=set_id:007bf37f-0e46-426a-ac8c-be63d4b7414c"
+    },
+    {
+      "gene_group": "CYP2D6",
+      "generic_name": "ATOMOXETINE",
+      "brand_or_title": "atomoxetine",
+      "set_id": "0ab8d905-e890-4e91-a730-3e5d12f5c23f",
+      "effective_time": "20260929",
+      "label_sections": ["warnings_and_cautions", "dosage_and_administration", "clinical_pharmacology", "use_in_specific_populations", "pharmacogenomics"],
+      "boxed_warning": false,
+      "contraindicated": false,
+      "regulatory_summary": "Documents CYP2D6 poor-metabolizer dosing considerations and ~10-fold higher AUC exposure.",
+      "source_url": "https://api.fda.gov/drug/label.json?search=set_id:0ab8d905-e890-4e91-a730-3e5d12f5c23f"
+    },
+    {
+      "gene_group": "HLA-B (*15:02)",
+      "generic_name": "CARBAMAZEPINE",
+      "brand_or_title": "Carbamazepine",
+      "set_id": "0ccee1ed-3d7c-452b-9519-c1ddb92893df",
+      "effective_time": "20261216",
+      "label_sections": ["boxed_warning", "warnings", "precautions"],
+      "boxed_warning": true,
+      "contraindicated": false,
+      "regulatory_summary": "Boxed Warning for SJS/TEN in HLA-B*15:02-positive individuals; also references HLA-A*31:01 in warnings.",
+      "source_url": "https://api.fda.gov/drug/label.json?search=set_id:0ccee1ed-3d7c-452b-9519-c1ddb92893df"
+    },
+    {
+      "gene_group": "HLA-B (*58:01)",
+      "generic_name": "ALLOPURINOL",
+      "brand_or_title": "Allopurinol",
+      "set_id": "00b27899-e68f-e9d9-e063-6394a90a88cb",
+      "effective_time": "20260603",
+      "label_sections": ["warnings_and_cautions", "clinical_pharmacology"],
+      "boxed_warning": false,
+      "contraindicated": false,
+      "regulatory_summary": "Warns against use in HLA-B*58:01-positive individuals unless benefits outweigh risks; notes high-risk screening.",
+      "source_url": "https://api.fda.gov/drug/label.json?search=set_id:00b27899-e68f-e9d9-e063-6394a90a88cb"
+    },
+    {
+      "gene_group": "HLA-B (*57:01)",
+      "generic_name": "ABACAVIR",
+      "brand_or_title": "Abacavir",
+      "set_id": "01e46f58-8bda-4ff3-ab21-57d5b540d440",
+      "effective_time": "20240801",
+      "label_sections": ["boxed_warning", "contraindications", "warnings_and_cautions", "dosage_and_administration"],
+      "boxed_warning": true,
+      "contraindicated": true,
+      "regulatory_summary": "Boxed Warning and Contraindication: screen for HLA-B*57:01 prior to clinical initiation.",
+      "source_url": "https://api.fda.gov/drug/label.json?search=set_id:01e46f58-8bda-4ff3-ab21-57d5b540d440"
+    },
+    {
+      "gene_group": "MT-RNR1 (m.1555A>G)",
+      "generic_name": "GENTAMICIN",
+      "brand_or_title": "Gentamicin",
+      "set_id": "1c5514c2-40ef-4817-8f43-edb3ea3c34b5",
+      "effective_time": "20260921",
+      "label_sections": ["boxed_warning", "warnings"],
+      "boxed_warning": true,
+      "contraindicated": false,
+      "regulatory_summary": "Boxed Warning (ototoxicity) and warnings naming MT-RNR1 and m.1555A>G for permanent aminoglycoside hearing loss.",
+      "source_url": "https://api.fda.gov/drug/label.json?search=set_id:1c5514c2-40ef-4817-8f43-edb3ea3c34b5"
+    },
+    {
+      "gene_group": "MT-RNR1 (m.1555A>G)",
+      "generic_name": "AMIKACIN SULFATE",
+      "brand_or_title": "Amikacin Sulfate",
+      "set_id": "0b56f6df-a05d-4520-8bf0-d7cefe20f6ad",
+      "effective_time": "20240408",
+      "label_sections": ["boxed_warning", "warnings"],
+      "boxed_warning": true,
+      "contraindicated": false,
+      "regulatory_summary": "Boxed Warning (ototoxicity) and warnings naming MT-RNR1 and m.1555A>G at therapeutic serum levels.",
+      "source_url": "https://api.fda.gov/drug/label.json?search=set_id:0b56f6df-a05d-4520-8bf0-d7cefe20f6ad"
+    },
+    {
+      "gene_group": "G6PD",
+      "generic_name": "RASBURICASE",
+      "brand_or_title": "Elitek",
+      "set_id": "0ae10bc4-6b65-402f-9db5-2d7753054922",
+      "effective_time": "20260730",
+      "label_sections": ["boxed_warning", "contraindications", "warnings_and_cautions"],
+      "boxed_warning": true,
+      "contraindicated": true,
+      "regulatory_summary": "Boxed Warning and Contraindication in G6PD deficiency due to severe hemolysis; advises high-risk screening.",
+      "source_url": "https://api.fda.gov/drug/label.json?search=set_id:0ae10bc4-6b65-402f-9db5-2d7753054922"
+    },
+    {
+      "gene_group": "G6PD",
+      "generic_name": "PRIMAQUINE PHOSPHATE",
+      "brand_or_title": "Primaquine Phosphate",
+      "set_id": "0c8c2bc6-428b-40b6-8114-6df80290878d",
+      "effective_time": "20260225",
+      "label_sections": ["contraindications", "warnings", "precautions"],
+      "boxed_warning": false,
+      "contraindicated": true,
+      "regulatory_summary": "Contraindicated in severe G6PD deficiency (acute hemolytic anemia); routine testing advised prior to use.",
+      "source_url": "https://api.fda.gov/drug/label.json?search=set_id:0c8c2bc6-428b-40b6-8114-6df80290878d"
+    }
+  ],
+  "structure_viewer_shortlist": [
+    {
+      "rank": 1,
+      "gene": "NUDT15",
+      "variant_context": "p.Arg139Cys (*3) — canonical reference site only",
+      "uniprot_id": "Q9NV35",
+      "primary_structure_id": "5LPG",
+      "paired_structure_ids": ["7B65"],
+      "source_db": "RCSB_PDB",
+      "method": "X-ray",
+      "resolution_angstrom": 1.70,
+      "afdb_global_plddt": 92.75,
+      "residues_and_ligands": "Arg139 (alpha-helix, pLDDT 96.06, RSA 0.215), bound 6-thio-GMP (71V), catalytic MG ions",
+      "educational_rationale": "Pairs WT+substrate (5LPG, 1.70 A) with experimental R139C mutant (7B65, 1.60 A) to visually illustrate thermal destabilization distant from the active site.",
+      "license": "CC0-1.0",
+      "viewer_url": "https://www.rcsb.org/structure/5LPG",
+      "attribution": "RCSB Protein Data Bank / wwPDB (CC0-1.0). Attribute original structure depositors when reusing coordinates."
+    },
+    {
+      "rank": 2,
+      "gene": "SLCO1B1",
+      "variant_context": "p.Val174Ala (rs4149056, *5/*15) — canonical reference site only",
+      "uniprot_id": "Q9Y6L6",
+      "primary_structure_id": "9CY3",
+      "paired_structure_ids": ["8K6L"],
+      "source_db": "RCSB_PDB",
+      "method": "Cryo-EM",
+      "resolution_angstrom": 3.20,
+      "afdb_global_plddt": 80.25,
+      "residues_and_ligands": "Val174 in TM4 (pLDDT 96.00, RSA 0.004, 29 C-beta neighbors) with bound atorvastatin (117)",
+      "educational_rationale": "Shows a clinical statin inside human OATP1B1 alongside deeply buried Val174 in TM4, illustrating reduced transporter maturation without touching the drug pocket.",
+      "license": "CC0-1.0",
+      "viewer_url": "https://www.rcsb.org/structure/9CY3",
+      "attribution": "RCSB Protein Data Bank / wwPDB (CC0-1.0). Attribute original structure depositors when reusing coordinates."
+    },
+    {
+      "rank": 3,
+      "gene": "HFE",
+      "variant_context": "p.Cys282Tyr (rs1800562) — canonical reference site only",
+      "uniprot_id": "Q30201",
+      "primary_structure_id": "1DE4",
+      "paired_structure_ids": ["1A6Z"],
+      "source_db": "RCSB_PDB",
+      "method": "X-ray",
+      "resolution_angstrom": 2.80,
+      "afdb_global_plddt": 88.06,
+      "residues_and_ligands": "Cys282-Cys225 disulfide (pLDDT 96.44, RSA 0.000) in alpha-3 domain with beta-2-microglobulin and Transferrin Receptor interface",
+      "educational_rationale": "Classic structural example showing how abolishing one buried intradomain disulfide collapses the alpha-3 fold required for B2M dimerization and TfR assembly.",
+      "license": "CC0-1.0",
+      "viewer_url": "https://www.rcsb.org/structure/1DE4",
+      "attribution": "RCSB Protein Data Bank / wwPDB (CC0-1.0). Attribute original structure depositors when reusing coordinates."
+    },
+    {
+      "rank": 4,
+      "gene": "ABCG2",
+      "variant_context": "p.Gln141Lys (rs2231142) — canonical reference site only",
+      "uniprot_id": "Q9UNQ0",
+      "primary_structure_id": "6HBU",
+      "paired_structure_ids": ["8QCM"],
+      "source_db": "RCSB_PDB",
+      "method": "Cryo-EM",
+      "resolution_angstrom": 3.09,
+      "afdb_global_plddt": 85.25,
+      "residues_and_ligands": "Gln141 in cytoplasmic NBD (pLDDT 97.06, RSA 0.262) plus ATP and MG (pair 8QCM at 2.39 A with V0U and CLR)",
+      "educational_rationale": "Displays homodimeric ABC transporter architecture and shows how Q141K at the NBD-TMD coupling interface destabilizes protein abundance for rosuvastatin and urate efflux.",
+      "license": "CC0-1.0",
+      "viewer_url": "https://www.rcsb.org/structure/6HBU",
+      "attribution": "RCSB Protein Data Bank / wwPDB (CC0-1.0). Attribute original structure depositors when reusing coordinates."
+    },
+    {
+      "rank": 5,
+      "gene": "DPYD",
+      "variant_context": "p.Ile560Ser (*13), p.Asp949Val, p.Tyr186Cys — canonical reference sites only",
+      "uniprot_id": "Q12882",
+      "primary_structure_id": "AF-Q12882-F1",
+      "paired_structure_ids": [],
+      "source_db": "ALPHAFOLD_DB_V6",
+      "method": "AlphaFold DB v6 predicted model",
+      "resolution_angstrom": null,
+      "afdb_global_plddt": 96.12,
+      "residues_and_ligands": "Ile560 (pLDDT 98.81, RSA 0.004), Asp949 (pLDDT 97.25, 4Fe-4S domain 944-976), Tyr186 (pLDDT 97.94, RSA 0.155)",
+      "educational_rationale": "Zero human experimental PDB structures exist for DPYD; this ultra-high-confidence AlphaFold v6 model (94.5% very high pLDDT, PAE 4.97 A) maps all three Tier 1 variants across TIM-barrel, FAD, and [4Fe-4S] domains.",
+      "license": "CC-BY-4.0",
+      "viewer_url": "https://alphafold.ebi.ac.uk/entry/Q12882",
+      "attribution": "AlphaFold Protein Structure Database v6 (EMBL-EBI / Google DeepMind), CC-BY-4.0."
+    },
+    {
+      "rank": 6,
+      "gene": "COMT",
+      "variant_context": "p.Val158Met (rs4680, S-COMT 108M) — epistemic contrast benchmark",
+      "uniprot_id": "P21964",
+      "primary_structure_id": "3BWY",
+      "paired_structure_ids": ["6I3C"],
+      "source_db": "RCSB_PDB",
+      "method": "X-ray",
+      "resolution_angstrom": 1.30,
+      "afdb_global_plddt": 93.94,
+      "residues_and_ligands": "Met108 (Val158Met, pLDDT 98.50, RSA 0.061) with SAM, MG, and DNC (pair 6I3C WT at 1.34 A)",
+      "educational_rationale": "Highest-resolution mutant crystal structure (1.30 A) in the set; serves as an epistemic benchmark proving biophysical stability loss does not establish clinical opioid prescribing utility.",
+      "license": "CC0-1.0",
+      "viewer_url": "https://www.rcsb.org/structure/3BWY",
+      "attribution": "RCSB Protein Data Bank / wwPDB (CC0-1.0). Attribute original structure depositors when reusing coordinates."
+    }
+  ],
+  "pathway_convergence": {
+    "reactome_v99": {
+      "license": "CC0-1.0",
+      "analysis_token": "MjAyNjEyMzAyMjQyMDNfMTQyMjA%3D",
+      "mapped_proteins": "27/27",
+      "pathways_matched": 185,
+      "significant_fdr_le_005": 62,
+      "top_pathways": [
+        { "domain": "Beta-Cell / MODY / Incretin", "reactome_id": "R-HSA-186712", "name": "Regulation of beta-cell development", "found": 9, "total": 67, "p_value": 5.806e-14, "fdr": 1.080e-11, "genes": ["HNF4A", "HNF1B", "HNF1A", "GCK"] },
+        { "domain": "Beta-Cell / MODY / Incretin", "reactome_id": "R-HSA-210745", "name": "Regulation of gene expression in beta cells", "found": 7, "total": 35, "p_value": 2.844e-12, "fdr": 2.644e-10, "genes": ["HNF4A", "HNF1A", "GCK"] },
+        { "domain": "Beta-Cell / MODY / Incretin", "reactome_id": "R-HSA-9937080", "name": "Developmental Lineage of Multipotent Pancreatic Progenitor Cells", "found": 3, "total": 38, "p_value": 1.056e-4, "fdr": 2.429e-3, "genes": ["HNF4A", "HNF1B"] },
+        { "domain": "Beta-Cell / MODY / Incretin", "reactome_id": "R-HSA-420092", "name": "Glucagon-type ligand receptors", "found": 2, "total": 35, "p_value": 3.178e-3, "fdr": 1.865e-2, "genes": ["GLP1R", "GIPR"] },
+        { "domain": "Beta-Cell / MODY / Incretin", "reactome_id": "R-HSA-5619073", "name": "Defective GCK causes maturity-onset diabetes of the young 2 (MODY2)", "found": 1, "total": 3, "p_value": 7.082e-3, "fdr": 2.833e-2, "genes": ["GCK"] },
+        { "domain": "Xenobiotic / Drug ADME", "reactome_id": "R-HSA-9748784", "name": "Drug ADME", "found": 7, "total": 236, "p_value": 1.279e-6, "fdr": 7.928e-5, "genes": ["SLCO1B1", "CYP2C9", "TPMT", "CYP2D6", "NUDT15", "CYP2C19", "ABCG2"] },
+        { "domain": "Xenobiotic / Drug ADME", "reactome_id": "R-HSA-2142816", "name": "Synthesis of (16-20)-hydroxyeicosatetraenoic acids (HETE)", "found": 3, "total": 20, "p_value": 1.585e-5, "fdr": 7.293e-4, "genes": ["CYP2C9", "CYP4F2", "CYP2C19"] },
+        { "domain": "Xenobiotic / Drug ADME", "reactome_id": "R-HSA-211999", "name": "CYP2E1 reactions", "found": 3, "total": 30, "p_value": 5.264e-5, "fdr": 1.369e-3, "genes": ["CYP2C9", "CYP2D6", "CYP2C19"] },
+        { "domain": "Xenobiotic / Drug ADME", "reactome_id": "R-HSA-211981", "name": "Xenobiotics", "found": 3, "total": 72, "p_value": 6.794e-4, "fdr": 7.464e-3, "genes": ["CYP2C9", "CYP2D6", "CYP2C19"] },
+        { "domain": "Xenobiotic / Drug ADME", "reactome_id": "R-HSA-9749641", "name": "Aspirin ADME", "found": 3, "total": 79, "p_value": 8.873e-4, "fdr": 7.985e-3, "genes": ["CYP2C9", "CYP2D6", "CYP2C19"] },
+        { "domain": "Xenobiotic / Drug ADME", "reactome_id": "R-HSA-211897", "name": "Cytochrome P450 - arranged by substrate type", "found": 4, "total": 191, "p_value": 1.077e-3, "fdr": 8.619e-3, "genes": ["CYP2C9", "CYP2D6", "CYP4F2", "CYP2C19"] },
+        { "domain": "Xenobiotic / Drug ADME", "reactome_id": "R-HSA-6806667", "name": "Metabolism of fat-soluble vitamins", "found": 3, "total": 83, "p_value": 1.022e-3, "fdr": 8.490e-3, "genes": ["VKORC1", "APOB", "LDLR"] },
+        { "domain": "Xenobiotic / Drug ADME", "reactome_id": "R-HSA-211945", "name": "Phase I - Functionalization of compounds", "found": 4, "total": 297, "p_value": 5.266e-3, "fdr": 2.633e-2, "genes": ["CYP2C9", "CYP2D6", "CYP4F2", "CYP2C19"] },
+        { "domain": "Xenobiotic / Drug ADME", "reactome_id": "R-HSA-211859", "name": "Biological oxidations", "found": 5, "total": 543, "p_value": 8.830e-3, "fdr": 3.532e-2, "genes": ["CYP2C9", "CYP2D6", "CYP4F2", "CYP2C19", "TPMT"] },
+        { "domain": "Xenobiotic / Drug ADME", "reactome_id": "R-HSA-6806664", "name": "Metabolism of vitamin K", "found": 1, "total": 9, "p_value": 2.110e-2, "fdr": 4.683e-2, "genes": ["VKORC1"] },
+        { "domain": "Lipid / LDL Transport", "reactome_id": "R-HSA-8964038", "name": "LDL clearance", "found": 3, "total": 28, "p_value": 4.294e-5, "fdr": 1.331e-3, "genes": ["PCSK9", "APOB", "LDLR"] },
+        { "domain": "Lipid / LDL Transport", "reactome_id": "R-HSA-8964043", "name": "Plasma lipoprotein clearance", "found": 3, "total": 46, "p_value": 1.849e-4, "fdr": 3.697e-3, "genes": ["PCSK9", "APOB", "LDLR"] },
+        { "domain": "Lipid / LDL Transport", "reactome_id": "R-HSA-8964026", "name": "Chylomicron clearance", "found": 2, "total": 9, "p_value": 2.185e-4, "fdr": 3.932e-3, "genes": ["APOB", "LDLR"] },
+        { "domain": "Lipid / LDL Transport", "reactome_id": "R-HSA-174824", "name": "Plasma lipoprotein assembly, remodeling, and clearance", "found": 3, "total": 101, "p_value": 1.789e-3, "fdr": 1.252e-2, "genes": ["PCSK9", "APOB", "LDLR"] },
+        { "domain": "Lipid / LDL Transport", "reactome_id": "R-HSA-8957275", "name": "Post-translational protein phosphorylation", "found": 3, "total": 109, "p_value": 2.219e-3, "fdr": 1.332e-2, "genes": ["PCSK9", "APOB", "APOL1"] },
+        { "domain": "Thiopurine / Iron / Redox", "reactome_id": "R-HSA-9759194", "name": "Nuclear events mediated by NFE2L2", "found": 4, "total": 135, "p_value": 2.956e-4, "fdr": 4.730e-3, "genes": ["G6PD", "ABCG2"] },
+        { "domain": "Thiopurine / Iron / Redox", "reactome_id": "R-HSA-9755511", "name": "KEAP1-NFE2L2 pathway", "found": 4, "total": 169, "p_value": 6.854e-4, "fdr": 7.464e-3, "genes": ["G6PD", "ABCG2"] },
+        { "domain": "Thiopurine / Iron / Redox", "reactome_id": "R-HSA-189483", "name": "Heme degradation", "found": 2, "total": 38, "p_value": 3.730e-3, "fdr": 1.865e-2, "genes": ["SLCO1B1", "ABCG2"] },
+        { "domain": "Thiopurine / Iron / Redox", "reactome_id": "R-HSA-5578995", "name": "Defective TPMT causes TPMT deficiency", "found": 1, "total": 3, "p_value": 7.082e-3, "fdr": 2.833e-2, "genes": ["TPMT"] },
+        { "domain": "Thiopurine / Iron / Redox", "reactome_id": "R-HSA-9748787", "name": "Azathioprine ADME", "found": 2, "total": 58, "p_value": 8.434e-3, "fdr": 3.374e-2, "genes": ["NUDT15", "TPMT"] },
+        { "domain": "Thiopurine / Iron / Redox", "reactome_id": "R-HSA-917937", "name": "Iron uptake and transport", "found": 2, "total": 84, "p_value": 1.702e-2, "fdr": 4.683e-2, "genes": ["HFE", "ABCG2"] },
+        { "domain": "Kidney / Inborn Errors", "reactome_id": "R-HSA-9831926", "name": "Nephron development", "found": 3, "total": 23, "p_value": 2.399e-5, "fdr": 8.878e-4, "genes": ["HNF4A", "HNF1B"] },
+        { "domain": "Kidney / Inborn Errors", "reactome_id": "R-HSA-9830369", "name": "Kidney development", "found": 3, "total": 75, "p_value": 7.642e-4, "fdr": 7.642e-3, "genes": ["HNF4A", "HNF1B"] },
+        { "domain": "Kidney / Inborn Errors", "reactome_id": "R-HSA-5657560", "name": "Hereditary fructose intolerance", "found": 1, "total": 2, "p_value": 4.727e-3, "fdr": 2.363e-2, "genes": ["ALDOB"] },
+        { "domain": "Kidney / Inborn Errors", "reactome_id": "R-HSA-2160456", "name": "Phenylketonuria", "found": 1, "total": 5, "p_value": 1.178e-2, "fdr": 3.920e-2, "genes": ["PAH"] },
+        { "domain": "Kidney / Inborn Errors", "reactome_id": "R-HSA-8978868", "name": "Fatty acid metabolism", "found": 4, "total": 426, "p_value": 1.794e-2, "fdr": 4.683e-2, "genes": ["CYP2C9", "CYP4F2", "ACADM", "CYP2C19"] }
+      ],
+      "source_url": "https://reactome.org/license",
+      "attribution": "Reactome Pathway Database v99 structured pathway data and enrichment metrics (CC0-1.0)."
+    },
+    "string_ppi_core": {
+      "license": "CC-BY-4.0",
+      "taxon_id": 9606,
+      "mapped_proteins": "27/27",
+      "observed_edges": 86,
+      "expected_edges": 6,
+      "avg_node_degree": 6.37,
+      "clustering_coefficient": 0.648,
+      "high_confidence_edges": 38,
+      "physical_edges": 10,
+      "physical_clusters": [
+        { "name": "Lipoprotein Receptor Complex", "edges": ["PCSK9--LDLR (0.995)", "APOB--LDLR (0.937)", "APOB--APOL1 (0.788)", "APOB--PCSK9 (0.649)", "APOL1--LDLR (0.540)"] },
+        { "name": "Hepatic CYP450 ER Complex", "edges": ["CYP2C9--CYP2C19 (0.967)", "CYP2C9--CYP2D6 (0.705)"] },
+        { "name": "MODY Transcription Factor Heterodimer", "edges": ["HNF1A--HNF1B (0.922)"] },
+        { "name": "MHC-I / Iron-Sensing Structural Family", "edges": ["HLA-B--HFE (0.559)"] },
+        { "name": "Incretin Class B GPCR Pair", "edges": ["GLP1R--GIPR (0.530)"] }
+      ],
+      "hubs": [
+        { "gene": "CYP2C9", "role": "pgx_hub", "degree": 12, "weighted_degree": 8.744 },
+        { "gene": "CYP2D6", "role": "pgx_hub", "degree": 12, "weighted_degree": 8.207 },
+        { "gene": "CYP2C19", "role": "pgx_hub", "degree": 11, "weighted_degree": 8.251 },
+        { "gene": "SLCO1B1", "role": "pgx_hub", "degree": 11, "weighted_degree": 7.717 },
+        { "gene": "TPMT", "role": "pgx_hub", "degree": 10, "weighted_degree": 7.340 },
+        { "gene": "DPYD", "role": "pgx_hub", "degree": 10, "weighted_degree": 6.363 },
+        { "gene": "VKORC1", "role": "pgx_hub", "degree": 9, "weighted_degree": 7.094 },
+        { "gene": "CYP4F2", "role": "pgx_hub", "degree": 8, "weighted_degree": 5.911 },
+        { "gene": "NUDT15", "role": "pgx_hub", "degree": 8, "weighted_degree": 5.070 },
+        { "gene": "HNF4A", "role": "metabolic_bridge", "degree": 10, "weighted_degree": 5.836 },
+        { "gene": "APOB", "role": "metabolic_bridge", "degree": 9, "weighted_degree": 5.752 },
+        { "gene": "GCK", "role": "metabolic_bridge", "degree": 7, "weighted_degree": 5.722 },
+        { "gene": "HNF1A", "role": "metabolic_bridge", "degree": 7, "weighted_degree": 5.169 }
+      ],
+      "caveat": "Medium-confidence HLA-B edges (0.442-0.593) reflect clinical PGx literature co-citation (textmining), not physical binding. Systems convergence is Tier 2 context and never overrides gene-specific guidelines.",
+      "source_url": "https://string-db.org/cgi/access",
+      "attribution": "STRING Protein-Protein Interaction Network core data, NCBI Taxon 9606 (CC-BY-4.0). Third-party KEGG enrichment cross-checks are excluded."
+    },
+    "excluded_pathway_sources": [
+      {
+        "source": "Human Protein Atlas (HPA)",
+        "license": "CC-BY-SA-4.0",
+        "reason": "Excluded from embedded data, docs, and UI due to ShareAlike copyleft licensing policy."
+      },
+      {
+        "source": "KEGG Pathways (third-party enrichment)",
+        "license": "Proprietary / Academic-restricted",
+        "reason": "Excluded due to third-party redistribution restrictions even when surfaced via STRING."
+      }
+    ]
+  },
+  "compounding_interactions": [
+    {
+      "id": "1.1",
+      "axis": "Dual-transporter statin exposure (hepatic uptake + intestinal/biliary efflux)",
+      "genes_or_exposures": "SLCO1B1 + ABCG2 (+ CYP2C9 for fluvastatin)",
+      "reactome_ids": ["R-HSA-9748784", "R-HSA-9754706", "R-HSA-879518", "R-HSA-9818032"],
+      "evidence_tag": "Clinically Validated",
+      "pmids": ["35152405", "35942816", "32729746", "26081159", "29472495"],
+      "takeaway": "Reduced ABCG2 efflux plus reduced SLCO1B1 hepatic uptake create an additive systemic rosuvastatin AUC bottleneck; CPIC 2022 provides combinatorial phenotype guidance."
+    },
+    {
+      "id": "1.2a",
+      "axis": "Multi-gene warfarin PK/PD convergence",
+      "genes_or_exposures": "CYP2C9 + VKORC1 + CYP4F2",
+      "reactome_ids": ["R-HSA-211897", "R-HSA-211945", "R-HSA-6806664", "R-HSA-6806667"],
+      "evidence_tag": "Clinically Validated",
+      "pmids": ["28198005", "31673144", "33080066", "33811620"],
+      "takeaway": "CYP2C9 clearance and VKORC1 target abundance lower dose needs; CYP4F2 V433M preserves hepatic Vitamin K pools, modestly raising dose requirements as an optional modifier."
+    },
+    {
+      "id": "1.2b",
+      "axis": "Vitamin K cycle x dietary Vitamin K intake",
+      "genes_or_exposures": "VKORC1 / CYP4F2 x dietary Vitamin K",
+      "reactome_ids": ["R-HSA-6806664", "R-HSA-211897"],
+      "evidence_tag": "Replicated Human PK/Observational",
+      "pmids": ["23928870", "20653669", "29094808", "24052022"],
+      "takeaway": "Dietary Vitamin K intake modifies warfarin maintenance dose in a VKORC1 -1639 genotype-dependent manner; dietary consistency supports INR stability."
+    },
+    {
+      "id": "1.3",
+      "axis": "Thiopurine dual-inactivation bottleneck (compound/trans heterozygosity)",
+      "genes_or_exposures": "TPMT + NUDT15",
+      "reactome_ids": ["R-HSA-9748787", "R-HSA-9748784", "R-HSA-156581", "R-HSA-2393930"],
+      "evidence_tag": "Clinically Validated",
+      "pmids": ["41618934", "30447069", "38230823"],
+      "takeaway": "Sequential upstream (TPMT) and downstream (NUDT15) bottlenecks compound DNA-TG toxicity; dual IM/IM cohorts tolerate markedly lower mercaptopurine doses (25.7 mg/m2/d, P<0.001)."
+    },
+    {
+      "id": "2.1",
+      "axis": "Iron overload x alcohol, dietary iron/vitamin C & steatotic liver injury",
+      "genes_or_exposures": "HFE (C282Y) x alcohol / heme iron / vitamin C / MASLD",
+      "reactome_ids": ["R-HSA-917977", "R-HSA-917937"],
+      "evidence_tag": "Clinically Validated",
+      "pmids": ["39644049", "39889898", "19444013", "23418762", "39700361"],
+      "takeaway": "Alcohol suppresses hepcidin further and sharply accelerates cirrhosis in C282Y iron overload; supplemental vitamin C increases non-heme iron uptake and MASLD compounds liver injury."
+    },
+    {
+      "id": "2.2",
+      "axis": "Lactase non-persistence x dairy/calcium/vitamin D & gut Bifidobacterium",
+      "genes_or_exposures": "LCT / MCM6 x dairy intake / microbiome",
+      "reactome_ids": ["R-HSA-189085", "R-HSA-5659898"],
+      "evidence_tag": "Replicated Human PK/Observational",
+      "pmids": ["31427404", "28421381", "33462485", "35115689"],
+      "takeaway": "Uncompensated dairy avoidance risks calcium/vitamin D shortfall; colonic lactose drives replicated dairy-dependent Bifidobacterium enrichment (N=18,340 and N=5,959)."
+    },
+    {
+      "id": "2.3",
+      "axis": "Acute substrate/fasting decompensation in inborn metabolic bottlenecks",
+      "genes_or_exposures": "ALDOB (fructose) & ACADM (fasting / beta-oxidation)",
+      "reactome_ids": ["R-HSA-70350", "R-HSA-5657560", "R-HSA-77286", "R-HSA-77348", "R-HSA-1989781"],
+      "evidence_tag": "Clinically Validated",
+      "pmids": ["34524712", "32426234", "19768653", "31836396", "37162351", "40199742"],
+      "takeaway": "Biallelic ALDOB traps F-1-P on fructose/sucrose/sorbitol; biallelic ACADM triggers hypoketotic hypoglycemia during prolonged fasting/illness. Hard metabolic specialist referral."
+    },
+    {
+      "id": "3.1a",
+      "axis": "G6PD deficiency x HbA1c diagnostic bias & clinical under-treatment",
+      "genes_or_exposures": "G6PD x erythrocyte lifespan / HbA1c",
+      "reactome_ids": ["R-HSA-9818028", "R-HSA-9755511"],
+      "evidence_tag": "Clinically Validated",
+      "pmids": ["39710070", "29522974", "31213470", "28898252", "38918629"],
+      "takeaway": "Shortened RBC lifespan falsely lowers HbA1c; 20-year cohort (3,913 G6PD-deficient) showed under-treatment and higher severe CKD (aHR 1.44), MI (aHR 1.75), and neuropathy (aHR 1.27)."
+    },
+    {
+      "id": "3.1b",
+      "axis": "G6PD deficiency x oxidative drugs / fava beans",
+      "genes_or_exposures": "G6PD x rasburicase / primaquine / methylene blue / fava",
+      "reactome_ids": ["R-HSA-9818028", "R-HSA-9711123"],
+      "evidence_tag": "Clinically Validated",
+      "pmids": ["36049896", "32702756", "30380124", "33987056"],
+      "takeaway": "Sole RBC NADPH source; CPIC stratifies high-risk hemolytic drugs (rasburicase, primaquine, tafenoquine, dapsone, methylene blue), while fava beans are the top dietary oxidative trigger."
+    },
+    {
+      "id": "3.1c",
+      "axis": "Shared stress-response hub: NFE2L2 co-regulation of G6PD + ABCG2",
+      "genes_or_exposures": "G6PD + ABCG2 via KEAP1-NFE2L2",
+      "reactome_ids": ["R-HSA-9759194", "R-HSA-9755511", "R-HSA-9818028", "R-HSA-9818032"],
+      "evidence_tag": "Mechanistic Hypothesis",
+      "pmids": [],
+      "takeaway": "Shared NRF2 transcriptional hub links cellular redox defense (G6PD) and xenobiotic efflux (ABCG2); hypothesis-generating pathway co-membership only, not clinically actionable."
+    },
+    {
+      "id": "3.2",
+      "axis": "Incretin receptor convergence & dual-agonist pharmacogenomics",
+      "genes_or_exposures": "GLP1R + GIPR (coupled to GCK/HNF4A/HNF1A)",
+      "reactome_ids": ["R-HSA-420092", "R-HSA-381676", "R-HSA-210745"],
+      "evidence_tag": "Replicated Human PK/Observational",
+      "pmids": ["41951734", "36509857", "37591245", "38878772", "34003802", "30883264", "25991051"],
+      "takeaway": "2026 Nature GWAS (n=27,885) shows GLP1R weight-loss and GLP1R/GIPR nausea signals (GIPR tirzepatide-specific), converging on Class B GPCR signaling; awaits prospective RCT validation."
+    },
+    {
+      "id": "3.3",
+      "axis": "Drug-drug-gene phenoconversion of hepatic CYPs",
+      "genes_or_exposures": "CYP2D6 & CYP2C19 x strong/moderate inhibitors (SSRIs, PPIs)",
+      "reactome_ids": ["R-HSA-9748784", "R-HSA-211897", "R-HSA-211945"],
+      "evidence_tag": "Clinically Validated",
+      "pmids": ["28940476", "36597259", "40391533", "39295933", "41873481"],
+      "takeaway": "Strong inhibitors phenoconvert genotypic NM/IM to phenotypic PM; heterozygous CYP2D6 NMs convert disproportionately (94% vs 56% on paroxetine) requiring medication reconciliation."
+    },
+    {
+      "id": "3.4",
+      "axis": "Circadian clock x hepatic HNF4A / CYP / GLP1R chronobiology",
+      "genes_or_exposures": "HNF4A + CLOCK:BMAL1 + hepatic CYPs + GLP1R",
+      "reactome_ids": ["R-HSA-210745", "R-HSA-211897", "R-HSA-381676"],
+      "evidence_tag": "Mechanistic Hypothesis",
+      "pmids": ["30530698", "34732735", "38111711", "31404943", "30154104", "30179226", "36531506", "24789917"],
+      "takeaway": "HNF4A interacts with CLOCK:BMAL1 and hepatic CYPs/GLP-1 secretion oscillate diurnally, yet zero human chronopharmacogenetic clinical guidelines exist."
+    }
+  ],
+  "faers_spontaneous_signals": {
+    "disclaimer": "Unadjusted voluntary spontaneous adverse-event reports from openFDA FAERS (/drug/event.json) — NOT incidence rates, prevalence estimates, relative risks, or established causality. Counts reflect prescription volume, indication, notoriety bias, and reporting practices and cannot be used to compare drug safety.",
+    "license": "CC0-1.0",
+    "profiles": [
+      {
+        "generic_name": "CLOPIDOGREL",
+        "top_reactions": [
+          { "term": "DYSPNOEA", "count": 10291 },
+          { "term": "MYOCARDIAL INFARCTION", "count": 9574 },
+          { "term": "FATIGUE", "count": 8827 },
+          { "term": "GASTROINTESTINAL HAEMORRHAGE", "count": 8322 },
+          { "term": "NAUSEA", "count": 8149 }
+        ]
+      },
+      {
+        "generic_name": "WARFARIN",
+        "top_reactions": [
+          { "term": "INTERNATIONAL NORMALISED RATIO INCREASED", "count": 10399 },
+          { "term": "DYSPNOEA", "count": 8543 },
+          { "term": "DRUG INTERACTION", "count": 6397 },
+          { "term": "FATIGUE", "count": 6263 },
+          { "term": "NAUSEA", "count": 6042 }
+        ]
+      },
+      {
+        "generic_name": "CARBAMAZEPINE",
+        "top_reactions": [
+          { "term": "DRUG INEFFECTIVE", "count": 5106 },
+          { "term": "SEIZURE", "count": 3770 },
+          { "term": "DRUG INTERACTION", "count": 3529 },
+          { "term": "FALL", "count": 3086 },
+          { "term": "DIZZINESS", "count": 2949 }
+        ]
+      },
+      {
+        "generic_name": "ABACAVIR",
+        "top_reactions": [
+          { "term": "PYREXIA", "count": 474 },
+          { "term": "VIROLOGIC FAILURE", "count": 423 },
+          { "term": "DRUG INTERACTION", "count": 409 },
+          { "term": "NAUSEA", "count": 384 },
+          { "term": "VOMITING", "count": 372 }
+        ]
+      }
+    ]
+  },
+  "doctor_discussion_checklist": {
+    "print_disclaimer": "Educational discussion aid only — NOT a diagnosis or prescribing directive. Accredited clinical-grade (CLIA/CAP) confirmation and clinician judgment are required before any medical, medication, or diet change. Never start, stop, or alter any medication based on this printout. Non-actionable consumer markers (FTO, APOA2, OPRM1, COMT, SLC6A4, HTR2A, SLC22A1) must not drive diet or prescribing changes.",
+    "sections": [
+      {
+        "id": "pgx",
+        "title": "Pharmacogenomics & Medication Safety",
+        "items": [
+          "If a consumer or research report flags a high-evidence pharmacogene (CYP2C19, CYP2D6, SLCO1B1, ABCG2, DPYD, TPMT, NUDT15, CYP2C9/VKORC1, HLA-B, MT-RNR1, or G6PD), what accredited CLIA/CAP clinical assay would confirm star alleles, copy-number variants, and ancestry-inclusive alleles (such as DPYD c.557A>G)?",
+          "Could any current prescriptions, OTC medicines, or supplements (e.g., strong CYP2D6/CYP2C19 inhibitors such as certain SSRIs or PPIs) phenoconvert effective enzyme activity beyond genotype alone?",
+          "Should clinically confirmed high-severity flags (DPYD, TPMT/NUDT15, HLA-B*15:02/*58:01/*57:01, MT-RNR1, or G6PD) be documented as structured alerts in the electronic health record?",
+          "If a statin or warfarin is clinically indicated, how would confirmed SLCO1B1+ABCG2 or CYP2C9+VKORC1 (and optional CYP4F2) results be integrated with organ function and monitoring labs?"
+        ]
+      },
+      {
+        "id": "hereditary",
+        "title": "Hereditary & Cardiometabolic Screening (Phenotype vs. Genotype)",
+        "items": [
+          "For HFE C282Y (incomplete penetrance; never inferred from ancestry), should evaluation rely on fasting serum ferritin and transferrin saturation to guide hematology/hepatology follow-up?",
+          "Given fasting LDL-C and family cardiovascular history, are criteria met for clinical familial hypercholesterolemia (LDLR/APOB/PCSK9) testing or cascade screening?",
+          "If G6PD deficiency or another erythrocytic condition is suspected or confirmed, should glycemic screening use fasting glucose, OGTT, fructosamine, or CGM rather than HbA1c alone?",
+          "If persistent mild fasting hyperglycemia or early-onset familial diabetes is present, is MODY evaluation (GCK vs HNF1A/HNF4A/HNF1B) appropriate?",
+          "Consistent with KDIGO 2025 consensus against routine population APOL1 screening, are there specific clinical contexts (proteinuric CKD, living donor evaluation, or clinical trial eligibility) where APOL1 testing changes care?"
+        ]
+      },
+      {
+        "id": "nutrition",
+        "title": "Nutrition & Lifestyle Evidence Boundaries",
+        "items": [
+          "For confirmed HFE iron overload only: what specific guidance applies to alcohol intake, supplemental iron, supplemental vitamin C, and co-existing metabolic liver steatosis (MASLD)?",
+          "For warfarin therapy: how can day-to-day dietary Vitamin K intake stay consistent rather than eliminating Vitamin K-rich foods?",
+          "For lactose tolerance (LCT/MCM6): should dairy adjustments follow actual gastrointestinal symptoms while protecting calcium and vitamin D intake?",
+          "Confirm that strict metabolic dietary restrictions (PAH, ALDOB, ACADM) apply strictly to clinically confirmed biallelic diagnoses under metabolic specialist supervision.",
+          "Confirm that emerging GWAS incretin signals (GLP1R rs10305420, GIPR rs1800437) remain research-stage and should not drive diet matching or GLP-1/GIP medication selection."
+        ]
+      },
+      {
+        "id": "do_not_act",
+        "title": "Claims Explicitly NOT Worth Acting On",
+        "items": [
+          "Do NOT alter diet or weight plans based on FTO (rs9939609; replicated null across 8 RCTs, N=9,563) or APOA2 (rs5082; observational-only, zero preregistered dietary RCTs).",
+          "Do NOT alter pain or psychiatric prescriptions based on OPRM1 (rs1799971), COMT (rs4680), SLC6A4 (5-HTTLPR), or HTR2A (non-actionable in CPIC guidelines; zero FDA opioid/SSRI PGx labels).",
+          "Do NOT alter metformin therapy based on SLC22A1 (OCT1) common variants (null in GoDARTS; insufficient evidence).",
+          "Do NOT pursue routine asymptomatic population APOL1 screening outside kidney disease evaluation, living-donor assessment, or clinical trial contexts (KDIGO 2025).",
+          "Do NOT act clinically on mechanistic-only hypotheses (NFE2L2 G6PD+ABCG2 co-regulation or HNF4A/CYP/GLP1R circadian chronobiology)."
+        ]
+      }
+    ]
+  },
+  "source_attributions": [
+    {
+      "name": "AlphaFold Protein Structure Database (v6)",
+      "license": "CC-BY-4.0",
+      "url": "https://alphafold.ebi.ac.uk/",
+      "verbatim_attribution": "AlphaFold DB v6 predicted protein structure metadata (EMBL-EBI / Google DeepMind), licensed under CC-BY-4.0."
+    },
+    {
+      "name": "RCSB Protein Data Bank (wwPDB)",
+      "license": "CC0-1.0",
+      "url": "https://www.rcsb.org/pages/usage-policy",
+      "verbatim_attribution": "RCSB Protein Data Bank / wwPDB structural metadata dedicated under CC0-1.0; original structure depositors acknowledged."
+    },
+    {
+      "name": "UniProtKB (Swiss-Prot)",
+      "license": "CC-BY-4.0",
+      "url": "https://www.uniprot.org/help/license",
+      "verbatim_attribution": "UniProtKB Swiss-Prot curated protein accessions and variant mappings by the UniProt Consortium (CC-BY-4.0)."
+    },
+    {
+      "name": "InterPro & Pfam (EMBL-EBI)",
+      "license": "CC0-1.0",
+      "url": "https://www.ebi.ac.uk/interpro/",
+      "verbatim_attribution": "InterPro and Pfam protein domain metadata from EMBL-EBI (CC0-1.0)."
+    },
+    {
+      "name": "Reactome Pathway Database (v99)",
+      "license": "CC0-1.0",
+      "url": "https://reactome.org/license",
+      "verbatim_attribution": "Reactome Pathway Database v99 structured pathway IDs and enrichment data (CC0-1.0)."
+    },
+    {
+      "name": "STRING Protein Interaction Network (core PPI, Taxon 9606)",
+      "license": "CC-BY-4.0",
+      "url": "https://string-db.org/cgi/access",
+      "verbatim_attribution": "STRING core protein-protein interaction network statistics and edges for Homo sapiens (CC-BY-4.0). Third-party KEGG enrichment excluded."
+    },
+    {
+      "name": "openFDA API (/drug/label.json & /drug/event.json)",
+      "license": "CC0-1.0",
+      "url": "https://open.fda.gov/license",
+      "verbatim_attribution": "openFDA public domain drug label set_id metadata and FAERS spontaneous event counts (CC0-1.0, US Public Domain)."
+    },
+    {
+      "name": "CPIC Guidelines & Curated Tables",
+      "license": "CC0-1.0",
+      "url": "https://cpicpgx.org/",
+      "verbatim_attribution": "Clinical Pharmacogenetics Implementation Consortium (CPIC) guideline citations and evidence summaries (Public Domain / CC0-compatible)."
+    },
+    {
+      "name": "NCBI PubMed & ClinicalTrials.gov (metadata identifiers only)",
+      "license": "US-PD-METADATA",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/disclaimer/",
+      "verbatim_attribution": "Bibliographic PMID and NCT identifiers from NCBI PubMed and ClinicalTrials.gov (US Public Domain metadata; no copyrighted full text or abstracts reproduced)."
+    }
+  ],
+  "excluded_sources": [
+    {
+      "name": "Human Protein Atlas (HPA)",
+      "license": "CC-BY-SA-4.0",
+      "disposition": "EXCLUDED",
+      "reason": "ShareAlike copyleft license incompatibility; zero HPA expression or staining dataset values are embedded."
+    },
+    {
+      "name": "KEGG Pathways (via STRING enrichment cross-checks)",
+      "license": "Proprietary / Academic-restricted",
+      "disposition": "EXCLUDED",
+      "reason": "Third-party commercial and redistribution restrictions; zero KEGG pathway IDs or enrichment tables are embedded."
+    },
+    {
+      "name": "ClinPGx / PharmGKB (curated bulk data & pathway images)",
+      "license": "CC-BY-SA-4.0",
+      "disposition": "LINK_OUT_ONLY",
+      "reason": "ShareAlike license; outbound canonical hyperlinks to https://www.clinpgx.org/ only, with zero embedded text, tables, or images."
+    },
+    {
+      "name": "AlphaFold Kinome / AlphaFold 3 Model Weights",
+      "license": "CC-BY-NC-4.0 / Restricted",
+      "disposition": "EXCLUDED",
+      "reason": "Non-commercial / restricted licensing excluded; only core AlphaFold DB v6 (CC-BY-4.0) metadata is included."
+    }
+  ]
+}

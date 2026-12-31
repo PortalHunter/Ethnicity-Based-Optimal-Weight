@@ -7,6 +7,7 @@
 | [LAB_SOURCE_GAP_FOLLOWUP_2026-11-04.md](evidence/LAB_SOURCE_GAP_FOLLOWUP_2026-11-04.md) | Targeted verification of replacement primary/guideline references for seven LAB gaps; does not upgrade claim approval. |
 | [04_LAB_CLAIM_AUDIT_2026-11-04.md](evidence/04_LAB_CLAIM_AUDIT_2026-11-04.md) | Targeted claim-by-claim audit of 42 lab findings; seven citation gaps and lab-driven ideal-weight inference withheld. |
 | [SOURCE_INDEX.md](SOURCE_INDEX.md) | Every report and every web source the calculator cites, in one list. |
+| [STRUCTURAL_CLINICAL_REFERENCE.md](STRUCTURAL_CLINICAL_REFERENCE.md) | Scrubbed `CC-BY-4.0` educational synthesis of 28 core targets (`27` + `MT-RNR1`), 5 non-actionable controls, 20 openFDA labels, Top 6 3D structure shortlist, Reactome v99 / STRING core PPI, 13 interactions, and 4 FAERS profiles (zero HPA/KEGG). |
 | [handoffs/grok-2026-11-04/](handoffs/grok-2026-11-04/README.md) | Claim-level integration register for all 26 Grok handoff rows, provenance SHA-256 manifest, source-review statuses, safety release gates, and reproducible import procedure. |
 | [GROK_HANDOFF_TRIAGE_2026-11-04.md](GROK_HANDOFF_TRIAGE_2026-11-04.md) | Intake and independent source/data-quality triage of the four newly received dietary research handoffs; lists import blockers and safety gates. |
 | [DIET_PATTERN_EVIDENCE_2026-11-04.md](DIET_PATTERN_EVIDENCE_2026-11-04.md) | Primary diet trials, study corrections, safety limitations and guidance boundaries for optional lab notes. |

@@ -1115,7 +1115,7 @@
     }
 
     lines.push('');
-    lines.push('Disclaimer: Educational comparison only — not medical advice, diagnosis, or prescribing guidance. National guidelines apply to their studied jurisdictions and do not replace individual testing or clinical judgment.');
+    lines.push('Disclaimer: Educational comparison only — not medical advice, diagnosis, or prescribing guidance. National guidelines apply to their studied jurisdictions and do not replace individual testing or clinical judgment. Accredited clinical-grade (CLIA/CAP) confirmation is required before any medication or medical change; never alter or stop medications based on this worksheet, and non-actionable consumer markers (FTO, APOA2, OPRM1, COMT, SLC6A4, HTR2A, SLC22A1) must not drive diet or prescribing changes.');
     return lines.join('\n');
   }
 

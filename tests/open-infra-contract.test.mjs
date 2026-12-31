@@ -356,3 +356,73 @@ test('atlas #155 specialty exception audit covers all 16 active issues, valid li
     }
   }
 });
+
+test('Wave 12 structural/clinical reference enforces honest non-clinical labeling, permissive licenses, zero HPA/KEGG/script leaks, print guardrails, and frozen invariants', () => {
+  const refJsonPath = resolve(root, 'data/structural-clinical-reference.json');
+  const refDocPath = resolve(root, 'docs/research/STRUCTURAL_CLINICAL_REFERENCE.md');
+  const refHtmlPath = resolve(root, 'reference/index.html');
+  const refCssPath = resolve(root, 'reference/reference.css');
+  const refJsPath = resolve(root, 'reference/reference.js');
+  const refData = JSON.parse(readFileSync(refJsonPath, 'utf8'));
+
+  assert.equal(Object.hasOwn(refData, 'approval_status'), false, 'Do not spoof approval_status');
+  assert.equal(Object.hasOwn(refData, 'review_status'), false, 'Do not spoof review_status');
+  assert.equal(refData.clinical_signoff, false);
+  assert.equal(refData.educational_only, true);
+  assert.equal(refData.verification_status, 'educational_public_reference_literature_verified');
+  assert.equal(refData.core_targets.length, 28);
+  assert.equal(refData.core_targets.filter((t) => t.molecule_type === 'protein_coding').length, 27);
+  assert.equal(refData.core_targets.filter((t) => t.molecule_type === 'mt_rrna').length, 1);
+  assert.equal(refData.non_actionable_controls.length, 5);
+  assert.equal(refData.openfda_labels.length, 20);
+  assert.equal(refData.structure_viewer_shortlist.length, 6);
+  assert.equal(refData.compounding_interactions.length, 13);
+  assert.equal(refData.faers_spontaneous_signals.profiles.length, 4);
+
+  const allowedLicenses = new Set(['CC0-1.0', 'CC-BY-4.0', 'US-PD-METADATA']);
+  for (const attr of refData.source_attributions) {
+    assert.ok(allowedLicenses.has(attr.license), `Disallowed license in source_attributions: ${attr.license}`);
+  }
+  for (const st of refData.structure_viewer_shortlist) {
+    assert.ok(allowedLicenses.has(st.license), `Disallowed license in structure_viewer_shortlist: ${st.license}`);
+  }
+
+  const forbiddenRes = [
+    new RegExp(`\\bhsa0(?:${['4950', '4979', '0982', '4976'].join('|')})\\b`, 'i'),
+    new RegExp(`\\b(?:${['Cluster 66', 'score 610', 'Cluster 5 Spleen', 'IHC arrays?'].join('|')})\\b`, 'i'),
+    new RegExp(`\\b(?:${['uniprot_tools', 'interpro_client', 'fetch_structure', 'analyze_plddt', 'analyze_pae', 'search_pdb', 'fetch_pdb_metadata', 'reactome_analysis', 'string_cli', 'hpa_cli', 'openfda_query', 'pubmed_api', 'clinical_trials_api'].join('|')})\\.py\\b`, 'i'),
+    new RegExp('\\bres-[a-z0-9-]+_ckpt\\.md\\b', 'i'),
+    /\/Users\/[A-Za-z0-9._-]+\//
+  ];
+  for (const [label, full] of [
+    ['structural JSON', refJsonPath],
+    ['structural doc', refDocPath],
+    ['reference HTML', refHtmlPath],
+    ['reference CSS', refCssPath],
+    ['reference JS', refJsPath]
+  ]) {
+    const text = readFileSync(full, 'utf8');
+    for (const re of forbiddenRes) {
+      assert.ok(!re.test(text), `${label} contains forbidden token matching ${re}`);
+    }
+  }
+
+  const indexHtml = readFileSync(resolve(root, 'index.html'), 'utf8');
+  assert.ok(indexHtml.includes('id="printClinicalGuardrail"'), 'index.html missing #printClinicalGuardrail');
+  assert.match(indexHtml, /#printClinicalGuardrail\{display:block!important/, 'index.html must keep #printClinicalGuardrail visible in print');
+
+  const bridgeHtml = readFileSync(resolve(root, 'bridge/index.html'), 'utf8');
+  assert.ok(bridgeHtml.includes('https://www.clinpgx.org/'), 'bridge/index.html must link to https://www.clinpgx.org/');
+  assert.ok(!bridgeHtml.includes('https://www.pharmgkb.org/'), 'bridge/index.html must not keep stale pharmgkb.org link');
+  assert.ok(bridgeHtml.includes('clinician-print-guardrail'), 'bridge/index.html missing print guardrail');
+
+  const bridgeJs = readFileSync(resolve(root, 'bridge/bridge.js'), 'utf8');
+  assert.ok(bridgeJs.includes('CLIA/CAP'), 'bridge/bridge.js worksheet disclaimer must mention CLIA/CAP');
+
+  const coreBytes = readFileSync(resolve(root, 'preview-assets/core.js'));
+  const coreBlobSha1 = createHash('sha1').update(Buffer.concat([Buffer.from(`blob ${coreBytes.length}\0`), coreBytes])).digest('hex');
+  assert.equal(coreBlobSha1, 'a41cb39b53c15e4b975a59ccc27099bf848acf8c', 'preview-assets/core.js must remain untouched');
+
+  const labAudit = readFileSync(resolve(root, 'docs/research/evidence/04_LAB_CLAIM_AUDIT_2026-11-04.md'), 'utf8');
+  assert.ok(labAudit.split('\n').find((l) => l.includes('[LAB-040]'))?.includes('WITHHELD'), 'LAB-040 must remain WITHHELD');
+});
