@@ -289,3 +289,126 @@ test('reference/ renders all sections, filters cleanly, prints disclaimers, and 
     server.close();
   }
 });
+
+test('index.html keeps #printClinicalGuardrail visible in print on blank load and topbar on one row at 1280px', async () => {
+  const chromePath = findChrome();
+  assert.ok(chromePath, 'Chrome binary required for headless browser test (set CHROME_PATH)');
+
+  const { server, origin } = await startStaticServer();
+  const cdp = await createCdpClient(chromePath);
+  const consoleErrors = [];
+  const pageErrors = [];
+  const externalRequests = [];
+
+  try {
+    await cdp.send('Runtime.enable');
+    await cdp.send('Network.enable');
+    await cdp.send('Page.enable');
+
+    cdp.on('Runtime.consoleAPICalled', (p) => {
+      if (p.type === 'error') consoleErrors.push(p.args.map((a) => a.value ?? a.description).join(' '));
+    });
+    cdp.on('Runtime.exceptionThrown', (p) => {
+      pageErrors.push(p.exceptionDetails?.text || 'exception');
+    });
+    cdp.on('Network.requestWillBeSent', (p) => {
+      const url = p.request?.url || '';
+      if (url.startsWith('http://') || url.startsWith('https://')) {
+        if (!url.startsWith(origin)) externalRequests.push(url);
+      }
+    });
+
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: 1280, height: 900, deviceScaleFactor: 1, mobile: false
+    });
+    await cdp.send('Page.navigate', { url: `${origin}${BASE_PREFIX}/index.html` });
+
+    const evalJson = async (expression) => {
+      const res = await cdp.send('Runtime.evaluate', { expression, returnByValue: true });
+      if (res.exceptionDetails) throw new Error(res.exceptionDetails.text);
+      return res.result.value;
+    };
+
+    await cdp.send('Runtime.evaluate', {
+      expression: `new Promise((resolve) => {
+        if (document.readyState === 'complete') return resolve(true);
+        window.addEventListener('load', () => resolve(true), { once: true });
+      })`,
+      awaitPromise: true
+    });
+
+    const screenCheck = await evalJson(`(() => {
+      const guardrail = document.getElementById('printClinicalGuardrail');
+      const brand = document.querySelector('.topbar strong');
+      const navLinks = [...document.querySelectorAll('.topbar nav a')];
+      const brandRect = brand.getBoundingClientRect();
+      const linkTops = navLinks.map((a) => a.getBoundingClientRect().top + a.getBoundingClientRect().height / 2);
+      const minCenter = Math.min(...linkTops);
+      const maxCenter = Math.max(...linkTops);
+      return {
+        guardrailScreenDisplay: getComputedStyle(guardrail).display,
+        personalSummaryHidden: document.getElementById('personalSummary').hasAttribute('hidden'),
+        brandHeight: brandRect.height,
+        brandCenterY: brandRect.top + brandRect.height / 2,
+        navCenterSpread: maxCenter - minCenter,
+        navCount: navLinks.length,
+        scrollWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth
+      };
+    })()`);
+
+    assert.equal(screenCheck.guardrailScreenDisplay, 'none', '#printClinicalGuardrail must stay hidden on screen');
+    assert.equal(screenCheck.personalSummaryHidden, true, '#personalSummary should start hidden on blank load');
+    assert.ok(screenCheck.brandHeight <= 28, `Desktop brand wrapped: height=${screenCheck.brandHeight}`);
+    assert.ok(screenCheck.navCenterSpread <= 6, `Desktop nav wrapped across rows: centerSpread=${screenCheck.navCenterSpread}`);
+    assert.ok(screenCheck.scrollWidth <= screenCheck.clientWidth, `Desktop overflow: ${screenCheck.scrollWidth} > ${screenCheck.clientWidth}`);
+
+    // Emulate print media on blank load: #printClinicalGuardrail and ALL ancestors must be visible
+    await cdp.send('Emulation.setEmulatedMedia', { media: 'print' });
+    const printCheck = await evalJson(`(() => {
+      const el = document.getElementById('printClinicalGuardrail');
+      if (!el) return { found: false };
+      const cs = getComputedStyle(el);
+      const hiddenAncestors = [];
+      let cur = el.parentElement;
+      while (cur && cur !== document.documentElement.parentElement) {
+        const acs = getComputedStyle(cur);
+        if (cur.hasAttribute('hidden') || acs.display === 'none' || acs.visibility === 'hidden') {
+          hiddenAncestors.push({ tag: cur.tagName, id: cur.id || null, hasHidden: cur.hasAttribute('hidden'), display: acs.display, visibility: acs.visibility });
+        }
+        cur = cur.parentElement;
+      }
+      return {
+        found: true,
+        display: cs.display,
+        visibility: cs.visibility,
+        text: el.textContent || '',
+        hiddenAncestors
+      };
+    })()`);
+
+    assert.equal(printCheck.found, true);
+    assert.equal(printCheck.display, 'block');
+    assert.equal(printCheck.visibility, 'visible');
+    assert.ok(printCheck.text.includes('CLIA/CAP'), 'Print guardrail must mention CLIA/CAP');
+    assert.deepEqual(printCheck.hiddenAncestors, [], `Hidden ancestors block print guardrail: ${JSON.stringify(printCheck.hiddenAncestors)}`);
+
+    // Mobile 390x844 check
+    await cdp.send('Emulation.setEmulatedMedia', { media: 'screen' });
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: 390, height: 844, deviceScaleFactor: 2, mobile: true
+    });
+    const mobileOverflow = await evalJson(`({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth
+    })`);
+    assert.ok(mobileOverflow.scrollWidth <= mobileOverflow.clientWidth, `Mobile overflow: ${mobileOverflow.scrollWidth} > ${mobileOverflow.clientWidth}`);
+
+    assert.deepEqual(externalRequests, [], `Unexpected external runtime fetches: ${externalRequests.join(', ')}`);
+    assert.deepEqual(consoleErrors, [], `Console errors: ${consoleErrors.join('; ')}`);
+    assert.deepEqual(pageErrors, [], `Page errors: ${pageErrors.join('; ')}`);
+  } finally {
+    cdp.close();
+    server.close();
+  }
+});
