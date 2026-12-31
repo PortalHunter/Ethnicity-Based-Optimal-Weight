@@ -200,7 +200,7 @@ function sampleResearchDossier() {
   };
 }
 
-test('live folklore directory hygiene, 6-entity research schema, and curated 389-cluster bundle pass', () => {
+test('live folklore directory hygiene, 6-entity research schema, and curated 424-cluster bundle pass', () => {
   const hygiene = checkFolkloreDirectoryHygiene(FOLKLORE_DIR_PATH);
   assert.equal(hygiene.ok, true, hygiene.errors.join('\n'));
   for (const entity of REQUIRED_RESEARCH_ENTITIES) {
@@ -211,12 +211,12 @@ test('live folklore directory hygiene, 6-entity research schema, and curated 389
   });
   assert.equal(res.ok, true, res.errors.join('\n'));
   assert.ok(res.stats.itemCount >= 250, `Expected >= 250 curated clusters, got ${res.stats.itemCount}`);
-  assert.equal(res.stats.itemCount, 389);
+  assert.equal(res.stats.itemCount, 424);
   const totalAttestations = clusterBundle.items.reduce(
     (sum, item) => sum + item.attestations.length,
     0
   );
-  assert.equal(totalAttestations, 1466);
+  assert.equal(totalAttestations, 1569);
 
   const requiredIds = [
     'bangungot-lai-tai-pokkuri-nocturnal-death',
@@ -236,11 +236,11 @@ test('live folklore directory hygiene, 6-entity research schema, and curated 389
   for (const id of requiredIds) {
     assert.ok(actualIds.includes(id), `Missing curated cluster ${id}`);
   }
-  assert.equal(new Set(actualIds).size, 389);
+  assert.equal(new Set(actualIds).size, 424);
   const negControlCount = clusterBundle.items.filter((item) =>
     /negative[-_\s]control/i.test(`${item.cluster_id} ${item.title}`)
   ).length;
-  assert.ok(negControlCount >= 67, `Expected >= 67 negative-control clusters, got ${negControlCount}`);
+  assert.ok(negControlCount >= 76, `Expected >= 76 negative-control clusters, got ${negControlCount}`);
 
   for (const item of clusterBundle.items) {
     assert.ok(item.attestations.length >= 2, `${item.cluster_id} needs >= 2 dated attestations`);
